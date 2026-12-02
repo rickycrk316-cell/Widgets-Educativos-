@@ -1,0 +1,100 @@
+{
+ "titulo": "Elevación aguda y crónica de los azoados",
+ "salida": "../Elevacion_de_azoados_widget_v11.html",
+ "tipo": "v11",
+ "tema": "urologia",
+ "modo": "multi",
+ "entidades": {
+  "e1": "Prerrenal",
+  "e2": "Renal intrínseca",
+  "e3": "Posrenal",
+  "e4": "ERC"
+ },
+ "principal": "e1",
+ "amenaza": "e3",
+ "tabs": [
+  "pan",
+  "vis",
+  "e1",
+  "e2",
+  "e3",
+  "e4",
+  "sin"
+ ],
+ "pg": {
+  "vis": 4,
+  "e1": 5,
+  "e2": 3,
+  "e3": 3,
+  "e4": 3
+ },
+ "fey": {
+  "e1": 2,
+  "e2": 1,
+  "e3": 1,
+  "e4": 1
+ },
+ "nodos": {
+  "e1": 6,
+  "e2": 8,
+  "e3": 5,
+  "e4": 6
+ },
+ "signos": {
+  "e1": 5,
+  "e2": 5,
+  "e3": 3,
+  "e4": 4
+ },
+ "dc": [
+  "vis",
+  "e1",
+  "e2",
+  "e3",
+  "e4"
+ ],
+ "nucleo": {
+  "vis": [
+   "Eje 1, tiempo: creatinina que sube en horas o días es lesión renal aguda (LRA); filtrado menor de 60 o albuminuria por más de 3 meses es enfermedad renal crónica (ERC)",
+   "Eje 2, lugar: antes del riñón (perfusión), dentro (túbulo, intersticio, glomérulo) o después (obstrucción); lo reversible se descarta primero: volumen y obstrucción",
+   "Eje 3, índices: el túbulo sano conserva sodio y agua (FENa menor de 1 %, orina concentrada, cilindros hialinos); el túbulo dañado no (FENa mayor de 2 %, cilindros granulosos pardos)",
+   "Eje 4, hemodinámica glomerular: los IECA y ARA-II dilatan la arteriola eferente y los AINE contraen la aferente; juntos y con un diurético son el «triple whammy»",
+   "Eje 5, urgencia: ecografía renovesical y potasio con ECG en todos; con ECG alterado el primer paso es calcio IV"
+  ],
+  "e1": [
+   "Cae la perfusión renal por pérdida o bajo gasto",
+   "Fármaco rompe la autorregulación: triple whammy",
+   "Cae la presión de filtración y el filtrado",
+   "Túbulo sano reabsorbe sodio, agua y urea al máximo",
+   "Orina concentrada con sodio bajo y creatinina que baja con volumen",
+   "Tiempo, volemia y fármacos del paciente",
+   "Cristaloide isotónico si hay hipovolemia"
+  ],
+  "e2": [
+   "El túbulo deja de reabsorber sodio y de concentrar",
+   "Detritus celulares forman cilindros y obstruyen el túbulo",
+   "El fármaco activa linfocitos T en el intersticio",
+   "Inflamación glomerular: sedimento nefrítico",
+   "Con filtrado bajo se acumulan potasio, ácido y agua",
+   "Cilindros granulosos pardos con FENa mayor de 2 %",
+   "Sedimento urinario fresco y creatinina previa"
+  ],
+  "e3": [
+   "La presión retrógrada dilata la vía urinaria",
+   "Oliguria o anuria brusca, a veces alternante",
+   "Estasis, infección y daño tubular progresivo",
+   "Hidronefrosis o globo vesical en la ecografía",
+   "Ecografía renal y vesical en toda LRA",
+   "Sonda vesical, catéter ureteral o nefrostomía"
+  ],
+  "e4": [
+   "Hiperfiltración causa albuminuria y esclerosis glomerular",
+   "Fibrosis tubulointersticial y descenso sostenido del filtrado",
+   "Cae la eritropoyetina y aparece anemia",
+   "Retención de fosfato y alteración mineral y ósea",
+   "Filtrado menor de 60 por más de 3 meses con albuminuria",
+   "Confirmar más de 3 meses y albuminuria",
+   "IECA o ARA-II a dosis máxima tolerada"
+  ]
+ }
+}

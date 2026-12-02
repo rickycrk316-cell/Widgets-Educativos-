@@ -1,0 +1,149 @@
+<script>
+function par(t){return '<p>'+t+'</p>';}
+function hv(a,v){return a.indexOf(v)>-1;}
+function vacio(dc,t){out(dc,par(t));}
+
+function dcVis(dc){
+  var t=sel(dc,'tiempo'),e=sel(dc,'eco'),c=sel(dc,'ctx'),o=sel(dc,'orina'),k=sel(dc,'k');
+  if(!(t.length||e.length||c.length||o.length||k.length)){
+    vacio(dc,'Elige el tiempo de evolución, la ecografía, el contexto, la orina y el potasio. El simulador propone la entidad compatible, el dato que falta y la conducta inicial; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(k,'alto')) x.push(par('<b>Hiperpotasemia con ECG alterado</b>: se trata antes de seguir el estudio. Conducta inicial: calcio IV, luego insulina con glucosa o β2, eliminación y diálisis si no responde [11].'));
+  if(hv(e,'hidro')){
+    x.push(par('<b>LRA posrenal</b>: la hidronefrosis o el globo vesical hacen obstructivo el cuadro. Falta identificar el nivel y si hay infección o anuria. Conducta inicial: derivar la vía (sonda vesical si es baja; catéter ureteral o nefrostomía si es alta) [15][4].'));
+  } else if(hv(t,'cronico')||hv(e,'pequenos')){
+    x.push(par('<b>ERC</b>: más de 3 meses con filtrado menor de 60 o albuminuria, con riñones pequeños, indican cronicidad. Falta estadificar G y A con el filtrado y la relación albúmina/creatinina. Conducta inicial: IECA o ARA-II si hay albuminuria, inhibidor de SGLT2 y referir a nefrología si el filtrado es menor de 45 [2][12].'));
+  } else if(hv(t,'agudo')||o.length||c.length){
+    if(hv(o,'nefritico')){
+      x.push(par('<b>LRA intrínseca glomerular</b>: sedimento nefrítico. Falta serología y biopsia. Conducta inicial: transferir a nefrología y descartar causa sistémica [16][12].'));
+    } else if(hv(o,'piuria')||hv(c,'farmaco')){
+      x.push(par('<b>Nefritis intersticial aguda por fármaco</b>: piuria estéril y fármaco nuevo. Falta confirmar con biopsia si hay dudas. Conducta inicial: suspender el fármaco; considerar corticoide si no mejora en 3 a 5 días [21].'));
+    } else if(hv(o,'pardos')||hv(c,'toxico')&&!hv(o,'conc')){
+      x.push(par('<b>Necrosis tubular aguda</b>: cilindros granulosos pardos y FENa mayor de 2 %, o isquemia o nefrotoxina. Falta descartar obstrucción con ecografía. Conducta inicial: retirar la nefrotoxina, sostener y tratar potasio y sobrecarga [7][5][8].'));
+    } else if(hv(o,'conc')||hv(c,'volumen')||hv(c,'whammy')){
+      x.push(par('<b>LRA prerrenal</b>: '+(hv(o,'conc')?'orina concentrada con FENa menor de 1 %':'contexto de pérdida de perfusión o fármacos hemodinámicos')+'. Falta ecografía para descartar obstrucción y ver si la creatinina baja con volumen. Conducta inicial: restituir volumen y retirar AINE, IECA/ARA-II y diurético [1][10][6].'));
+    } else {
+      x.push(par('Con LRA aguda y sin más datos, completa tiempo, ecografía y orina antes de rotular; empieza por descartar obstrucción [15][1].'));
+    }
+  }
+  if(!x.length) x.push(par('Los datos elegidos no bastan para sostener una entidad. Define el tiempo, la ecografía y la orina.'));
+  x.push('<span class="cf">Si la ecografía muestra hidronefrosis o globo vesical → la conducta cambia de volumen o de retirar la causa a drenar la vía urinaria [15].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1d(dc){
+  var una=num(dc,'una'),pna=num(dc,'pna'),ucr=num(dc,'ucr'),pcr=num(dc,'pcr'),uur=num(dc,'uur'),pur=num(dc,'pur'),d=sel(dc,'diu');
+  var okNa=!isNaN(una)&&!isNaN(pna)&&!isNaN(ucr)&&!isNaN(pcr)&&pna>0&&ucr>0;
+  var okUr=!isNaN(uur)&&!isNaN(pur)&&!isNaN(ucr)&&!isNaN(pcr)&&pur>0&&ucr>0;
+  var algo=!isNaN(una)||!isNaN(pna)||!isNaN(ucr)||!isNaN(pcr)||!isNaN(uur)||!isNaN(pur)||d.length;
+  if(!okNa&&!okUr){
+    if(algo){vacio(dc,'Faltan datos: para el FENa escribe sodio y creatinina en orina y plasma; para la FEUrea, urea y creatinina en ambos. Con diurético reciente, la FEUrea es el índice útil [5].');return;}
+    vacio(dc,'Escribe sodio y creatinina en orina y plasma (y urea si hay diurético). El simulador calcula FENa y FEUrea y propone la lectura.');return;}
+  var x=[],dr=hv(d,'si');
+  if(okNa){
+    var fe=(una*pcr)/(pna*ucr)*100;
+    var l=fe<1?'compatible con prerrenal (túbulo que conserva sodio)':(fe>2?'sugiere necrosis tubular (túbulo que no conserva sodio)':'zona intermedia: el índice no decide');
+    x.push(par('<b>FENa = '+rd(fe,2)+' %</b>: '+l+' [5]. '+(dr?'Con diurético el FENa pierde valor: solo 48 % de las prerrenales lo tienen menor de 1 % [17].':'')));
+  }
+  if(okUr){
+    var fu=(uur*pcr)/(pur*ucr)*100;
+    var lu=fu<=35?'compatible con prerrenal':'sugiere necrosis tubular';
+    x.push(par('<b>FEUrea = '+rd(fu,1)+' %</b>: '+lu+'; el punto de corte de 35 % funcionó mejor que el FENa en pacientes con diurético [17].'));
+  } else if(dr){
+    x.push(par('Con diurético, completa urea en orina y plasma: la FEUrea reemplaza al FENa [17].'));
+  }
+  x.push('<span class="cf">Si hay diurético reciente, sepsis o ERC previa → no decidas con el FENa: usa FEUrea y el sedimento, con cilindros granulosos pardos a favor de necrosis tubular [17][19][7].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1t(dc){
+  var c=sel(dc,'causa'),r=sel(dc,'resp');
+  if(!(c.length||r.length)){
+    vacio(dc,'Elige la causa de la caída de perfusión y la respuesta tras restituirla. El simulador propone la conducta.');return;}
+  var x=[];
+  if(hv(c,'perdida')) x.push(par('Pérdidas: cristaloide isotónico intravenoso con reevaluación hemodinámica; retira AINE, IECA/ARA-II y diuréticos [1].'));
+  if(hv(c,'gasto')) x.push(par('Bajo gasto o cirrosis con sobrecarga: no se da volumen a ciegas; trata la causa cardiaca o hepática y usa diurético solo si hay sobrecarga [1][20].'));
+  if(hv(c,'vaso')) x.push(par('Sepsis o vasodilatación: vasopresor junto con el volumen para mantener la presión de perfusión renal [1].'));
+  if(hv(c,'farmaco')) x.push(par('Fármacos hemodinámicos: suspende AINE, IECA/ARA-II y diurético; reintroduce el IECA con la regla de 30 % cuando el paciente esté euvolémico [8][10][9].'));
+  if(hv(r,'baja')) x.push(par('La creatinina baja: confirma prerrenal. Reevalúa potasio y creatinina y revisa qué fármacos reintroducir [4][9].'));
+  if(hv(r,'nobaja')) x.push(par('La creatinina no baja: sospecha necrosis tubular; revisa el sedimento y los índices urinarios, y ecografía para excluir obstrucción (ver «Renal intrínseca») [7][15].'));
+  x.push('<span class="cf">Si la creatinina no baja al restituir la perfusión → ya no es prerrenal: cambia a manejo de necrosis tubular y descarta obstrucción [4][7].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE2(dc){
+  var s=sel(dc,'sub'),m=sel(dc,'mej'),k=num(dc,'k'),e=sel(dc,'ecg'),a=sel(dc,'aeiou');
+  if(!(s.length||m.length||!isNaN(k)||e.length||a.length)){
+    vacio(dc,'Elige el subtipo, la respuesta al retirar el fármaco, el potasio y el ECG. El simulador da la conducta del subtipo y el paso de la hiperpotasemia.');return;}
+  var x=[];
+  if(hv(s,'nta')) x.push(par('<b>NTA</b>: retira la nefrotoxina, evita nuevos nefrotóxicos, sostén al paciente y trata sobrecarga, acidosis y potasio; el túbulo puede regenerar [8][13].'));
+  if(hv(s,'nia')){
+    x.push(par('<b>NIA por fármaco</b>: suspende el fármaco sospechoso'+(hv(m,'no')?'; sin mejoría a los 3 a 5 días el corticoide es razonable (evidencia retrospectiva) y conviene biopsia si hay dudas':(hv(m,'si')?'; la mejoría apoya el diagnóstico y se evita volver a dar el fármaco':''))+' [21].'));
+  }
+  if(hv(s,'gn')) x.push(par('<b>Glomerular</b>: transferir a nefrología para biopsia y tratamiento específico según la guía de glomerulopatías [16][12].'));
+  if(!isNaN(k)){
+    if(k>=7||hv(e,'alt')) x.push(par('<b>Hiperpotasemia'+(hv(e,'alt')?' con ECG alterado':' de 7 mEq/L o más')+'</b>: calcio IV primero; luego insulina de acción corta con glucosa o β2; después eliminación (diurético de asa si hay diuresis, ciclosilicato de zirconio y sodio o patiromer); diálisis si no responde. Con potasio mayor de 7 mEq/L, transfiere a un servicio con nefrólogo [11][12].'));
+    else if(k>=5.5) x.push(par('Potasio elevado sin cambios en el ECG: busca la causa (IECA, ahorradores de potasio, acidosis), controla el potasio y trata según el paso siguiente si sube o aparecen cambios eléctricos [11].'));
+    else x.push(par('Potasio sin hiperpotasemia: se mantiene la vigilancia mientras dure la LRA [11].'));
+  } else if(hv(e,'alt')) x.push(par('ECG alterado por hiperpotasemia: calcio IV de inmediato, sin esperar el resultado de laboratorio, y luego los pasos de desplazamiento y eliminación [11].'));
+  if(a.length) x.push(par('Indicaciones de diálisis presentes ('+a.join(', ')+'): nefrología para valorar diálisis según AEIOU [13][11].'));
+  x.push('<span class="cf">Si el potasio es mayor de 7 mEq/L o el ECG se altera → el primer paso cambia a calcio IV y la conducta pasa a transferencia a un servicio con nefrólogo [11][12].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE3(dc){
+  var n=sel(dc,'nivel'),g=sel(dc,'grav');
+  if(!(n.length||g.length)){
+    vacio(dc,'Elige el nivel de la obstrucción y los datos de gravedad. El simulador propone la derivación y la urgencia.');return;}
+  var x=[];
+  if(hv(n,'baja')) x.push(par('Obstrucción baja: sonda vesical, residuo posmiccional y tratamiento de la causa con urología; vigila la diuresis posobstructiva [4][13].'));
+  if(hv(n,'alta')) x.push(par('Obstrucción alta: catéter ureteral o nefrostomía percutánea con urología [15].'));
+  if(hv(n,'eco')) x.push(par('Ecografía normal con sospecha alta: pide TC; la obstrucción sin dilatación existe, sobre todo con fibrosis retroperitoneal o cáncer [15].'));
+  if(hv(g,'fiebre')) x.push(par('<b>Fiebre o sepsis con obstrucción</b>: urgencia; drenaje inmediato además del antibiótico [13].'));
+  if(hv(g,'k')) x.push(par('<b>Hiperpotasemia con ECG alterado</b>: calcio IV y manejo escalonado a la par del drenaje (ver «Renal intrínseca») [11].'));
+  if(hv(g,'anuria')) x.push(par('Anuria: obstrucción hasta descartarla con ecografía y sonda; drenar sin demora [13][15].'));
+  if(!x.length) x.push(par('Define el nivel de la obstrucción.'));
+  x.push('<span class="cf">Si hay fiebre, anuria o hiperpotasemia sobre la obstrucción → el drenaje deja de ser diferible y pasa a urgencia con urología [15][13].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE4d(dc){
+  var fg=num(dc,'fg'),acr=num(dc,'acr'),d=sel(dc,'dur');
+  if(isNaN(fg)&&isNaN(acr)){
+    vacio(dc,'Escribe el filtrado estimado y la relación albúmina/creatinina. El simulador asigna G y A y resume el riesgo.');return;}
+  var x=[];
+  var G='',A='';
+  if(!isNaN(fg)){
+    G=fg>=90?'G1':fg>=60?'G2':fg>=45?'G3a':fg>=30?'G3b':fg>=15?'G4':'G5';
+  }
+  if(!isNaN(acr)){
+    A=acr<30?'A1':acr<=300?'A2':'A3';
+  }
+  x.push(par('<b>Categoría: '+(G||'G sin dato')+' '+(A||'A sin dato')+'</b> [2].'));
+  var cron=hv(d,'mas3');
+  if(!cron) x.push(par('Sin confirmar más de 3 meses no se rotula ERC: repite filtrado y albuminuria; si el cambio es agudo, piensa en LRA o enfermedad renal aguda [2][3].'));
+  else if((G==='G1'||G==='G2')&&A==='A1') x.push(par('Con G1 o G2 y A1 no hay ERC salvo otros marcadores de daño [2].'));
+  else x.push(par('ERC confirmada por duración y marcadores [2].'));
+  if(G==='G3b'||G==='G4'||G==='G5'||A==='A2'||A==='A3') x.push(par('Criterio de referencia a nefrología de la GPC del MSP: filtrado menor de 45 o albuminuria de 30 mg/g o más [12].'));
+  x.push('<span class="cf">Si el filtrado cae menos de 15 o aparece uremia, hiperpotasemia o sobrecarga → pasa de seguimiento a transferencia como emergencia [12].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE4(dc){
+  var fg=num(dc,'fg'),acr=num(dc,'acr'),c=sel(dc,'cond'),r=sel(dc,'cr');
+  if(isNaN(fg)&&isNaN(acr)&&!c.length&&!r.length){
+    vacio(dc,'Escribe filtrado y albuminuria y elige las condiciones. El simulador propone los fármacos nefroprotectores y las reglas de seguimiento.');return;}
+  var x=[];
+  var a3=!isNaN(acr)&&acr>300, a2=!isNaN(acr)&&acr>=30&&acr<=300, dm=hv(c,'dm'), ic=hv(c,'ic');
+  if(a3||(a2&&dm)) x.push(par('IECA o ARA-II a la dosis máxima tolerada: hay albuminuria grave, o moderada con diabetes [2].'));
+  else if(a2) x.push(par('Albuminuria moderada sin diabetes: IECA o ARA-II se consideran si hay hipertensión; ajusta según la guía [2].'));
+  if(!isNaN(fg)&&fg>=20&&((!isNaN(acr)&&acr>=200)||ic)) x.push(par('Inhibidor de SGLT2: filtrado de 20 o más con albuminuria de 200 mg/g o más, o con insuficiencia cardiaca; dapagliflozina 10 mg o empagliflozina 10 mg al día [2][23][24].'));
+  if(!isNaN(fg)&&fg<45) x.push(par('Filtrado menor de 45: referir a nefrología según la GPC del MSP [12].'));
+  if(hv(r,'hasta30')) x.push(par('La creatinina sube hasta 30 % y se estabiliza: continúa el IECA o ARA-II [9].'));
+  if(hv(r,'mas30')) x.push(par('La creatinina sube más de 30 %: suspende el fármaco y busca hipovolemia, estenosis de arteria renal o AINE [9][10].'));
+  if(hv(c,'k')) x.push(par('Potasio de 5,6 mEq/L o más con IECA o ARA-II: suspende el fármaco y trata la hiperpotasemia [9][11].'));
+  if(!x.length) x.push(par('Con los datos elegidos no hay indicación clara de nefroprotección; completa el mapa G×A [2].'));
+  x.push('<span class="cf">Si la albuminuria pasa de moderada a mayor de 300 mg/g, o aparece insuficiencia cardiaca → la conducta cambia a IECA o ARA-II a dosis máxima tolerada y SGLT2 con filtrado de 20 o más [2][24].</span>');
+  out(dc,x.join(''));
+}
+</script>
