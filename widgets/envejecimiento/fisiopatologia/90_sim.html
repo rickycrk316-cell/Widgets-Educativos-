@@ -1,0 +1,101 @@
+<script>
+function dcDx(dc){
+  var ini=sel(dc,'ini')[0], fun=sel(dc,'fun')[0], pat=sel(dc,'pat')[0], vel=num(dc,'vel');
+  var hayVel=!isNaN(vel);
+  if(!ini&&!fun&&!pat&&!hayVel){out(dc,'<p>Elige el inicio, la función o el patrón del hallazgo (o escribe la velocidad de marcha) para ver si es compatible con senescencia o sugiere enfermedad.</p>');return;}
+  var h='', cf='', enf=false;
+  if(ini==='bru'){
+    enf=true;
+    h+='<p><b>Alarma:</b> inicio brusco. No es senescencia: busca una causa aguda (infección, fármaco, delirium, descompensación de una enfermedad crónica).</p>';
+    cf='Si el inicio fuera gradual en meses o años → se vuelve a evaluar con los criterios de senescencia (gradual, simétrico, sin pérdida de función).';
+  }
+  if(fun==='per'){
+    enf=true;
+    h+='<p><b>Pérdida de función:</b> la senescencia reduce la reserva, no la función en reposo; esto es sospecha de enfermedad o fragilidad. Estudia causas tratables y valora el índice de fragilidad [74].</p>';
+    if(!cf) cf='Si la función estuviera conservada → el hallazgo podría ser una reducción de reserva propia de la edad, tras descartar enfermedad.';
+  }
+  if(pat==='foc'){
+    enf=true;
+    h+='<p><b>Patrón focal o asimétrico:</b> la senescencia es universal y simétrica; un cambio focal sugiere lesión localizada. Busca enfermedad estructural.</p>';
+    if(!cf) cf='Si el patrón fuera simétrico y universal → compatible con senescencia, siempre que sea gradual y sin pérdida de función.';
+  }
+  if(hayVel){
+    if(vel<=0||vel>3){h+='<p>Escribe la velocidad en m/s sobre 4 m (por ejemplo 0,8): revisa el valor.</p>';}
+    else if(vel<=0.8){
+      enf=true;
+      h+='<p><b>Marcha '+String(vel).replace('.',',')+' m/s:</b> en el umbral de sarcopenia grave (0,8 m/s o menos). No se atribuye a la edad: mide fuerza de prensión y masa muscular y busca causas [62]; la marcha lenta se asocia con menor supervivencia [72].</p>';
+      if(!cf) cf='Si la velocidad fuera mayor de 0,8 m/s → no alcanza el indicador de sarcopenia grave [62].';
+    } else {
+      h+='<p><b>Marcha '+String(vel).replace('.',',')+' m/s:</b> sobre el umbral de 0,8 m/s; no excluye sarcopenia, que se define primero por la fuerza [62].</p>';
+    }
+  }
+  if(!enf&&ini==='gra'&&fun==='con'&&pat==='sim'){
+    h+='<p><b>Cambio compatible con senescencia:</b> gradual, simétrico, universal y sin pérdida de función. Es un diagnóstico de exclusión: confirma antes que no haya enfermedad, fármacos ni depresión de fondo. No se piden telómeros ni relojes epigenéticos [76].</p>';
+    cf='Si apareciera pérdida de función, un inicio brusco o un patrón focal → sospecha de enfermedad.';
+  } else if(!enf){
+    h+='<p>Con los datos elegidos aún no se descarta enfermedad: completa inicio, función y patrón. La senescencia exige que se cumplan los tres criterios.</p>';
+    if(!cf) cf='Si el inicio fuera brusco, la función estuviera perdida o el patrón fuera focal → sospecha de enfermedad.';
+  } else {
+    h+='<p><b>Sospecha de enfermedad:</b> estudia la causa; no atribuyas el hallazgo a la edad.</p>';
+  }
+  out(dc,h+'<span class="cf">'+cf+'</span>');
+}
+
+function dcTx(dc){
+  var mk=sel(dc,'mk')[0], kg=num(dc,'kg'), rn=sel(dc,'rn')[0], h='', cf='';
+  if(!mk){out(dc,'<p>Elige la marca diana para ver la intervención con evidencia en humanos, su nivel de evidencia y la conducta práctica.</p>');return;}
+  var ren=(rn==='si');
+  var prot=ren?'Proteína: con filtrado menor de 30 mL/min/1,73 m² sin diálisis puede ser necesario limitarla; decisión con el especialista [81].':'Proteína: al menos de 1,0 a 1,2 g/kg/día, y 1,2 g/kg/día o más si hace ejercicio [81].';
+  if(!ren&&!isNaN(kg)&&kg>0){prot+=' Con '+kg+' kg: de '+(Math.round(kg*10)/10)+' a '+(Math.round(kg*12)/10)+' g al día como mínimo, y desde '+(Math.round(kg*12)/10)+' g si entrena [81].';}
+  if(mk==='mito'){
+    h+='<p><b>Evidencia en humanos:</b> ejercicio regular, que actúa sobre la mitocondria entre otras marcas [90].</p>';
+    h+='<p><b>En investigación:</b> precursores de NAD+ (nicotinamida ribósido): en 20 adultos mayores con DCL subió el NAD+ 2,6 veces y no cambió la cognición; sin beneficio clínico probado [87].</p>';
+    cf='Si pidiera un precursor de NAD+ como tratamiento → no tiene beneficio clínico demostrado; se mantiene el ejercicio [87].';
+  } else if(mk==='nut'){
+    h+='<p><b>Evidencia en humanos:</b> restricción calórica de 2 años (CALERIE): mejoró factores cardiometabólicos y enlenteció DunedinPACE; no demostró menos enfermedad ni mayor sobrevida [82] [83].</p>';
+    h+='<p><b>En investigación:</b> metformina (ensayo TAME planteado, sin resultados) [84]; rapamicina y rapálogos: animales y ensayo pequeño con mejor respuesta a la vacuna [85].</p>';
+    cf='Si pidiera metformina para «retrasar la edad» → no está probada para ello ni se usa fuera de su indicación [84].';
+  } else if(mk==='sen'){
+    h+='<p><b>Evidencia en humanos:</b> solo un piloto abierto de dasatinib más quercetina en 14 pacientes con FPI: mejoró la función física, no la pulmonar [86].</p>';
+    h+='<p><b>Base:</b> la senescencia se aborda hoy con ejercicio y proteína; los senolíticos no tienen indicación fuera de ensayos [86].</p>';
+    cf='Si hubiera un ensayo aleatorizado grande con desenlaces clínicos → cambiaría el nivel de evidencia; hoy no existe [86].';
+  } else if(mk==='inf'){
+    h+='<p><b>Evidencia en humanos:</b> la restricción calórica redujo la PCR en CALERIE [82]; el ejercicio actúa sobre la inflamación crónica [90].</p>';
+    h+='<p><b>En investigación:</b> rapálogos y senolíticos, con ensayos pequeños [85] [86].</p>';
+    cf='Si la PCR estuviera alta por una infección aguda → se estudia la causa antes de atribuirla al envejecimiento [82].';
+  } else {
+    h+='<p><b>Evidencia en humanos:</b> ejercicio de fuerza y proteína suficiente son la base frente a la sarcopenia [57] [8] [81].</p>';
+    h+='<p><b>Fármacos:</b> ninguno de la tabla está aprobado para tratar la sarcopenia o el envejecimiento [84] [85] [86] [87].</p>';
+    cf='Si la marcha fuera lenta de inicio agudo → no es sarcopenia: se busca una causa aguda [57].';
+  }
+  h+='<p><b>Conducta práctica:</b> aeróbico de 150 a 300 minutos por semana de intensidad moderada, o de 75 a 150 de vigorosa, más fuerza regular [8].</p><p>'+prot+'</p>';
+  out(dc,h+'<span class="cf">'+cf+'</span>');
+}
+
+function dcSeg(dc){
+  var rs=sel(dc,'rs')[0], es=sel(dc,'es')[0], h='', cf='';
+  if(!rs||!es){out(dc,'<p>Elige el nivel de reserva y el estresor para ver qué sistema se descompensa y la conducta preventiva.</p>');return;}
+  var nr={rob:'robusto',pre:'prefrágil',fra:'frágil'}[rs];
+  var m={
+    inf:{sis:'inmune y cerebro',mec:'la inmunosenescencia reduce la respuesta a infecciones y la presentación es atípica, así que la infección se detecta tarde y puede manifestarse como delirium o caída [31] [61] [98]',pre:'busca infección sin esperar fiebre, vigila la cognición y la marcha, y revisa el estado de vacunación [61] [31]'},
+    far:{sis:'sistema nervioso central y riñón',mec:'la farmacocinética y la farmacodinamia cambian con la edad, por lo que el mismo fármaco actúa más y más tiempo; el resultado típico es delirium, caída o lesión renal [34] [94]',pre:'consulta los criterios de Beers antes de prescribir, ajusta la dosis a la función renal y reevalúa la lista de fármacos [94] [34]'},
+    cir:{sis:'reserva global (cardiopulmonar, cognitiva y funcional)',mec:'la fragilidad refleja la reserva fisiológica: predice complicaciones, estancia más larga y alta a una institución [95] [93]',pre:'tamiza fragilidad antes de operar y ofrece valoración geriátrica integral durante la hospitalización [95] [97]'},
+    deh:{sis:'riñón',mec:'el riñón envejecido tolera peor una agresión hemodinámica y es más susceptible a lesión renal aguda y a progresión a enfermedad renal crónica [56]',pre:'vigila el volumen y la diuresis, evita fármacos nefrotóxicos y suspende o ajusta los que dependen del filtrado glomerular [56] [94]'}
+  }[es];
+  if(rs==='rob'){
+    h='<p><b>Reserva conservada ('+nr+')</b> [92]. El sistema más expuesto sería el '+m.sis+', pero es probable que compense el estresor sin descompensarse.</p>';
+    h+='<p><b>Prevención:</b> '+m.pre+'. Mantén la actividad física y la nutrición que sostienen la reserva [96].</p>';
+    cf='<span class="cf">Si cumpliera 3 o más criterios de Fried (frágil) → el mismo estresor descompensaría el sistema con más facilidad [93] [92].</span>';
+  } else if(rs==='pre'){
+    h='<p><b>Reserva intermedia ('+nr+')</b> [92]. El sistema más probable de descompensarse es el '+m.sis+': '+m.mec+'.</p>';
+    h+='<p><b>Prevención:</b> '+m.pre+'. Es el momento de intervenir sobre cada criterio para evitar la progresión a fragilidad [92] [96].</p>';
+    cf='<span class="cf">Si sumara un tercer criterio → sería frágil y el estresor produciría una descompensación desproporcionada [93] [92].</span>';
+  } else {
+    h='<p><b>Reserva baja ('+nr+')</b> [92]. El sistema más probable de descompensarse es el '+m.sis+': '+m.mec+'. Un estresor menor puede causar un cambio desproporcionado en el estado de salud [93].</p>';
+    h+='<p><b>Prevención:</b> '+m.pre+'. Añade valoración geriátrica integral, ejercicio supervisado y nutrición con proteína y vitamina D [96] [97].</p>';
+    cf='<span class="cf">Si el estresor desencadenara una caída → se ofrecería una valoración multifactorial del riesgo con intervención personalizada [99].</span>';
+  }
+  out(dc,h+cf);
+}
+
+</script>
