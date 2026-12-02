@@ -1,0 +1,89 @@
+<script>
+function dcDx(dc){
+  var t=num(dc,'tin'), u=num(dc,'tug'), v=num(dc,'vel'), f=num(dc,'fri'), r=num(dc,'fra'), h='', n=0;
+  if(isNaN(t)&&isNaN(u)&&isNaN(v)&&isNaN(f)&&isNaN(r)){out(dc,'<p>Introduce al menos un valor (Tinetti, TUG, velocidad de marcha, criterios de Fried o puntos FRAIL) para clasificarlo.</p>');return;}
+  if(!isNaN(t)){
+    if(t<0||t>28||t!==Math.floor(t)){h+='<p><b>Tinetti:</b> usa un entero de 0 a 28.</p>';}
+    else{
+      var a=t<=18?'riesgo alto':(t<=23?'riesgo moderado':'riesgo bajo');
+      var b=t<19?'riesgo alto':(t<=24?'riesgo medio':'riesgo bajo');
+      h+='<p><b>Tinetti '+t+' de 28:</b> variante A (18 o menos, 19–23, 24 o más): '+a+' [25]. Variante B (menos de 19, 19–24, 25–28): '+b+' [33].</p>';n++;
+    }
+  }
+  if(!isNaN(u)){
+    if(u<=0){h+='<p><b>TUG:</b> indica un tiempo mayor que 0.</p>';}
+    else{
+      h+='<p><b>TUG '+u+' s:</b> '+(u>=12?'12 segundos o más: riesgo de caídas según el CDC [27]':'por debajo de 12 segundos: sin riesgo de caídas según el corte del CDC [27]')+'; '+(u>=20?'además cumple el límite de 20 segundos de EWGSOP2 [28].':'no llega al límite de 20 segundos de EWGSOP2 [28].')+'</p>';n++;
+    }
+  }
+  if(!isNaN(v)){
+    if(v<=0){h+='<p><b>Velocidad:</b> indica un valor mayor que 0 m/s.</p>';}
+    else{h+='<p><b>Velocidad '+v+' m/s:</b> '+(v<=0.8?'0,8 m/s o menos: marcha lenta [28]; por cada 0,1 m/s menos aumenta el riesgo de muerte [32].':'por encima de 0,8 m/s: no es marcha lenta con el corte de EWGSOP2 [28].')+'</p>';n++;}
+  }
+  if(!isNaN(f)){
+    if(f<0||f>5||f!==Math.floor(f)){h+='<p><b>Fried:</b> usa un entero de 0 a 5.</p>';}
+    else{h+='<p><b>Fried, '+f+' criterios:</b> '+(f>=3?'frágil (3 o más)':(f>=1?'intermedio o prefrágil (1–2)':'robusto (0)'))+' [29]. Recuerda que el MMSE no es criterio.</p>';n++;}
+  }
+  if(!isNaN(r)){
+    if(r<0||r>5||r!==Math.floor(r)){h+='<p><b>FRAIL:</b> usa un entero de 0 a 5.</p>';}
+    else{h+='<p><b>FRAIL, '+r+' puntos:</b> '+(r>=3?'frágil (3–5)':(r>=1?'prefrágil (1–2)':'robusto (0)'))+' [31].</p>';n++;}
+  }
+  if(n===0){out(dc,h);return;}
+  h+='<span class="cf">Si el Tinetti fuera exactamente 24 → la variante A lo clasifica como riesgo bajo y la variante B como riesgo medio; si fuera 18, ambas lo clasifican como riesgo alto [25] [33].</span>';
+  out(dc,h);
+}
+function dcTx(dc){
+  var m=num(dc,'mna'), b=num(dc,'bra'), l=sel(dc,'les')[0], h='', n=0;
+  if(isNaN(m)&&isNaN(b)&&!l){out(dc,'<p>Introduce el MNA-SF, el Braden o el aspecto de la lesión para clasificarlo.</p>');return;}
+  if(!isNaN(m)){
+    if(m<0||m>14||m!==Math.floor(m)){h+='<p><b>MNA-SF:</b> usa un entero de 0 a 14.</p>';}
+    else{h+='<p><b>MNA-SF '+m+' de 14:</b> '+(m>=12?'estado nutricional normal (12–14)':(m>=8?'riesgo de malnutrición (8–11), no malnutrición':'malnutrición (0–7)'))+' [35]. En el desarrollo de 2001, 11 o más se consideraba normal [40].</p>';n++;}
+  }
+  if(!isNaN(b)){
+    if(b<6||b>23||b!==Math.floor(b)){h+='<p><b>Braden:</b> usa un entero de 6 a 23.</p>';}
+    else{h+='<p><b>Braden '+b+' de 23:</b> '+(b<=9?'riesgo muy alto (9 o menos)':(b<=12?'riesgo alto (10–12)':(b<=14?'riesgo moderado (13–14)':(b<=18?'riesgo leve (15–18)':'sin riesgo (19–23)'))))+' [37]. A menor puntaje, mayor riesgo [36].</p>';n++;}
+  }
+  if(l){
+    var T={e1:'Estadio 1: eritema que no blanquea sobre piel íntegra',e2:'Estadio 2: pérdida parcial de espesor con dermis expuesta',e3:'Estadio 3: pérdida de piel de espesor total',e4:'Estadio 4: pérdida de piel y tejido de espesor total',ne:'No estadificable: el esfacelo o la escara ocultan la extensión de la pérdida de tejido',tp:'Lesión por presión de tejido profundo: decoloración roja oscura, granate o púrpura persistente'};
+    h+='<p><b>NPIAP:</b> '+T[l]+' [39] [38].</p>';n++;
+  }
+  if(n===0){out(dc,h);return;}
+  h+='<span class="cf">Si el MNA-SF fuera de 8 a 11 en vez de 0 a 7 → deja de ser malnutrición y pasa a riesgo de malnutrición; si el Braden pasara de 12 a 13 → el riesgo baja de alto a moderado [35] [37].</span>';
+  out(dc,h);
+}
+function dcSeg(dc){
+  var sx=sel(dc,'sex')[0], a=num(dc,'aud'), c=num(dc,'audc'), g=num(dc,'cage'), w=num(dc,'ciwa'), o=num(dc,'cows'), h='', n=0;
+  if(isNaN(a)&&isNaN(c)&&isNaN(g)&&isNaN(w)&&isNaN(o)){out(dc,'<p>Introduce al menos un puntaje (AUDIT, AUDIT-C, CAGE, CIWA-Ar o COWS) para clasificarlo; para el AUDIT-C elige también el sexo.</p>');return;}
+  if(!isNaN(a)){
+    if(a<0||a>40||a!==Math.floor(a)){h+='<p><b>AUDIT:</b> usa un entero de 0 a 40.</p>';}
+    else{h+='<p><b>AUDIT '+a+' de 40:</b> '+(a<=7?'zona I (0–7): educación sobre el alcohol':(a<=15?'zona II (8–15): consejo simple':(a<=19?'zona III (16–19): consejo simple, intervención breve y seguimiento':'zona IV (20 o más): derivación al especialista')))+' [45] [48].</p>';n++;}
+  }
+  if(!isNaN(c)){
+    if(c<0||c>12||c!==Math.floor(c)){h+='<p><b>AUDIT-C:</b> usa un entero de 0 a 12.</p>';}
+    else if(!sx){h+='<p><b>AUDIT-C '+c+':</b> elige el sexo: el corte es distinto en hombres y en mujeres.</p>';}
+    else{
+      var tb=sx==='h'?4:3, tm=sx==='h'?5:4;
+      h+='<p><b>AUDIT-C '+c+' ('+(sx==='h'?'hombre':'mujer')+'):</b> con Bradley (desde '+tb+') es '+(c>=tb?'positivo':'negativo')+' [47]; con el protocolo del MSP (desde '+tm+') es '+(c>=tm?'positivo':'negativo')+' [48].</p>';n++;
+    }
+  }
+  if(!isNaN(g)){
+    if(g<0||g>4||g!==Math.floor(g)){h+='<p><b>CAGE:</b> usa un entero de 0 a 4.</p>';}
+    else{h+='<p><b>CAGE, '+g+' respuestas afirmativas:</b> '+(g>=2?'dos o más: consumo nocivo':'menos de dos: no alcanza el corte')+' [48].</p>';n++;}
+  }
+  if(!isNaN(w)){
+    if(w<0||w>67||w!==Math.floor(w)){h+='<p><b>CIWA-Ar:</b> usa un entero de 0 a 67.</p>';}
+    else{
+      var ms=w<=8?'leve; no se recomienda tratamiento farmacológico':(w<=15?'moderada; se considera tratamiento farmacológico':'grave; se recomienda iniciar tratamiento farmacológico y hospitalizar');
+      var as=w<10?'leve':(w<=18?'moderada: tratamiento farmacológico':'grave');
+      h+='<p><b>CIWA-Ar '+w+' de 67:</b> protocolo del MSP, abstinencia '+ms+' [48]; guía de la ASAM, '+as+' [53]; el inicio por síntomas suele fijarse en 8–10 [54].</p>';n++;
+    }
+  }
+  if(!isNaN(o)){
+    if(o<0||o!==Math.floor(o)){h+='<p><b>COWS:</b> usa un entero mayor o igual que 0.</p>';}
+    else{h+='<p><b>COWS '+o+':</b> '+(o<5?'por debajo de 5, fuera de las bandas de Wesson y Ling':(o<=12?'abstinencia leve (5–12)':(o<=24?'moderada (13–24)':(o<=36?'moderadamente grave (25–36)':'grave (más de 36)'))))+' [52].</p>';n++;}
+  }
+  if(n===0){out(dc,h);return;}
+  h+='<span class="cf">Si el CIWA-Ar fuera 9 en lugar de 8 → el MSP pasa de abstinencia leve a moderada y la ASAM sigue en leve; si fuera 10, ambas fuentes coinciden en que ya es moderada [48] [53].</span>';
+  out(dc,h);
+}
+</script>
