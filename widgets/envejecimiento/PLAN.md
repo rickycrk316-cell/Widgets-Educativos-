@@ -56,3 +56,51 @@ Cambios sin ficha propia (tabla de signos menores en cli): hígado y farmacocin�
 ## Referencias
 
 Banco común 1–31 (`refs_pool.txt` del orquestador). Cada ejecutor usa un tramo propio para referencias nuevas: def 101–120 · eco 121–140 · fis 141–160 · cli 161–180 · dx 181–210 · tx 211–240 · seg 241–270. El orquestador densifica, arma la `ol.vanc` en `15_seg` y ejecuta `kit/renumerar.py`.
+
+---
+
+# Widget 2 · Fisiopatología del envejecimiento (`fisiopatologia/`)
+
+Pedido de Ricardo: widget dedicado a la fisiopatología. Mismo caso (sílabo 2.ª rotación, Caso 2, «Fisiología de los procesos de envejecimiento y sus teorías»; Caso 6 trabajo autónomo «Características del envejecimiento cerebral»). Más profundo que la pestaña «Teorías y fisiopatología» del widget 1; no lo sustituye.
+
+`Modo: mono · Entidades: e1=Envejecimiento biológico (fisiopatología) · Amenaza: — · Override: no · Enfoque: fisiopatológico`
+
+| Parte | data-tab | Botón | Contenido |
+|---|---|---|---|
+| 10_def | def | Definición | envejecimiento biológico, homeostenosis, edad biológica y cronológica, longevidad; epidemiología mínima |
+| 10x_teo | teo | Teorías | estocásticas, programadas, evolutivas (pleiotropía antagonista, soma desechable, acumulación de mutaciones), integración por marcas |
+| 11_fis | fis | Marcas y cadena | 12 marcas a fondo; ol.tl m-1…m-12 |
+| 12_cli | cli | Fisiopatología por sistemas | signos s-1…s-10 + tabla por aparato (incluye envejecimiento cerebral) |
+| 13_dx | dx | Medir el envejecimiento | biomarcadores (telómeros, relojes epigenéticos, índice de fragilidad, función física), senescencia vs enfermedad; simulador |
+| 14_tx | tx | Intervenir los mecanismos | ejercicio, restricción calórica, proteína, geroprotectores en investigación (metformina, rapamicina, senolíticos, precursores de NAD+) con nivel de evidencia; simulador |
+| 15_seg | seg | Del mecanismo a la enfermedad | hipótesis de la geociencia: inflammaging → ECV, DM2, cáncer, neurodegeneración; fragilidad y sarcopenia; simulador; `.acc.refs` |
+
+| id | data-paso | clin | Enlaza a |
+|---|---|---|---|
+| m-1 | Daño del ADN supera la reparación | 0 | — |
+| m-2 | Telómeros cortos detienen la división | 0 | — |
+| m-3 | Epigenoma alterado cambia la expresión génica | 0 | — |
+| m-4 | Proteostasis y autofagia fallan | 1 | s-6 |
+| m-5 | Detección de nutrientes desregulada | 1 | s-5 |
+| m-6 | Mitocondria disfuncional y estrés oxidativo | 1 | s-4, s-10 |
+| m-7 | Senescencia celular con secreción proinflamatoria | 0 | — |
+| m-8 | Células madre agotadas regeneran menos | 1 | s-7 |
+| m-9 | Comunicación alterada e inflamación crónica | 1 | s-8 |
+| m-10 | Disbiosis de la microbiota intestinal | 1 | s-9 |
+| m-11 | Fibrosis y pérdida de unidades funcionales | 1 | s-1, s-2, s-3 |
+| m-12 | Homeostenosis: menor reserva ante el estrés | 1 | s-10 |
+
+| id | Signo (h4) | ← Nodo |
+|---|---|---|
+| s-1 | Presión de pulso amplia por rigidez arterial | m-11 |
+| s-2 | Menor reserva respiratoria y tos débil | m-11 |
+| s-3 | Filtrado glomerular bajo con creatinina normal | m-11 |
+| s-4 | Presbiacusia | m-6 |
+| s-5 | Intolerancia a la glucosa y más grasa visceral | m-5 |
+| s-6 | Enlentecimiento cognitivo sin pérdida de función | m-4 |
+| s-7 | Piel delgada y cicatrización lenta | m-8 |
+| s-8 | Infección con presentación atípica | m-9 |
+| s-9 | Estreñimiento y cambio de la microbiota | m-10 |
+| s-10 | Sarcopenia y marcha lenta | m-6, m-12 |
+
+Referencias: banco 1–107 = lista verificada del widget 1 (`refs_pool.txt` del orquestador). Tramos nuevos: def 201–215 · teo 221–240 · fis 241–270 · cli 271–290 · dx 291–320 · tx 321–350 · seg 351–380.
