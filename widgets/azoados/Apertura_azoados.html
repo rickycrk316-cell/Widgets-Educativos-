@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apertura · Elevación de azoados (caso de Carola)</title>
+<style>
+/* Vademécum · widget de apertura (def_head + clases de apertura): mismas tintas y tipografía que DESIGN.md */
+:root{
+--paper:#FBFBFC;--paper-2:#F1F2F5;--ink:#16181D;--ink-2:#3A3D46;--ink-3:#686C78;--rule:#D7D9E0;--rule-strong:#16181D;
+--accent:#2342A6;--accent-ink:#1B358A;--accent-field:#EAEEFA;--on-accent:#FFFFFF;
+--am:#7A4A06;--am-f:#FBF1DF;--ro:#9E1F1F;--ro-f:#FBE9E7;--ve:#2F5E12;--ve-f:#EBF3E1;--pu:#4C3FA8;--pu-f:#EEECFB;--co:#8E3517;--co-f:#FAEDE6;--rs:#8A2C52;--rs-f:#FAEAF1;
+--f-serif:ui-serif,"New York","Iowan Old Style","Charter","Source Serif Pro",Georgia,"Times New Roman",serif;
+--f-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--r:3px;
+/* alias de la v10 para compatibilidad */
+--surface-0:var(--paper);--surface-1:var(--paper-2);--border:var(--rule);--border-accent:var(--accent);--bg-accent:var(--accent-field);--text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--ink-3);--text-accent:var(--accent-ink);--radius:var(--r);--font-sans:var(--f-sans);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121317;--paper-2:#1C1E24;--ink:#E7E8EC;--ink-2:#C3C5CD;--ink-3:#9497A3;--rule:#33363F;--rule-strong:#E7E8EC;--accent:#8EA4FF;--accent-ink:#B4C3FF;--accent-field:#1A2347;--on-accent:#0E1330;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121317;--paper-2:#1C1E24;--ink:#E7E8EC;--ink-2:#C3C5CD;--ink-3:#9497A3;--rule:#33363F;--rule-strong:#E7E8EC;--accent:#8EA4FF;--accent-ink:#B4C3FF;--accent-field:#1A2347;--on-accent:#0E1330;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;color-scheme:dark}
+html{color-scheme:light dark;-webkit-tap-highlight-color:transparent}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--on-accent)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--f-sans);-webkit-text-size-adjust:100%;caret-color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 56px;background:transparent}
+h1{font:600 26px/1.2 var(--f-serif);letter-spacing:-.012em;margin:6px 0 14px;padding-bottom:12px;border-bottom:2px solid var(--rule-strong);text-wrap:balance}
+h2{font:600 19px/1.3 var(--f-serif);margin:34px 0 12px;padding-top:12px;border-top:1px solid var(--rule-strong);text-wrap:balance}
+h3{font:600 16px/1.35 var(--f-serif);margin:18px 0 6px;text-wrap:balance}
+p{margin:0 0 12px;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* índice de canto */
+.tabs{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 0 0;border-bottom:2px solid var(--rule-strong);margin-bottom:16px;position:-webkit-sticky;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);scroll-snap-type:x proximity;scroll-padding-inline:56px}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;min-height:44px;padding:9px 15px 8px;border:1px solid var(--rule);border-bottom:0;border-radius:var(--r) var(--r) 0 0;background:var(--paper-2);color:var(--ink-2);font:600 13px/1.2 var(--f-sans);white-space:nowrap;scroll-snap-align:start}
+.tb:hover{background:var(--accent-field);color:var(--accent-ink)}
+.tb.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.tab{display:none}
+.tab.active{display:block}
+/* idea rectora */
+.hb{border-radius:var(--r);padding:12px 14px;margin:14px 0;border:1px solid var(--accent);background:var(--accent-field);font-size:15px;line-height:1.6}
+.hb-t{font:600 16px/1.35 var(--f-serif);color:var(--accent-ink);margin-bottom:6px}
+/* prerrequisitos (rol rosa) */
+.pre{border:1px solid var(--rs);border-radius:var(--r);background:var(--rs-f);padding:12px 14px;margin:16px 0}
+.pre-t{font:600 16px/1.35 var(--f-serif);color:var(--rs);margin-bottom:8px}
+.pre .acc{background:var(--paper);border-color:var(--rs)}
+.pre .acc-h{background:var(--paper)}
+.rem-line{font-size:13px;color:var(--ink-2);margin:8px 0;line-height:1.5}
+.chip-rs{display:inline-block;font:700 11px/1.4 var(--f-sans);padding:1px 7px;border:1px solid var(--rs);border-radius:2px;background:var(--rs-f);color:var(--rs);margin-right:6px;vertical-align:1px}
+/* cards */
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;margin:12px 0;font-size:15px;line-height:1.6}
+.card p:last-child{margin-bottom:0}
+.card-t{font:600 16px/1.35 var(--f-serif);margin:0 0 6px}
+.card.fey{background:var(--co-f);border-color:var(--co)}
+.card.fey .card-t{color:var(--co)}
+.card.fey p{font:400 16px/1.6 var(--f-serif)}
+.card.ej{background:var(--paper);border-top:2px solid var(--rule-strong)}
+.badge{display:inline-block;font:700 11px/1.4 var(--f-sans);letter-spacing:.02em;padding:2px 7px;border-radius:2px;margin:6px 4px 0 0;vertical-align:middle;border:1px solid currentColor}
+.b-az{background:var(--accent-field);color:var(--accent-ink)}
+.b-ro{background:var(--ro-f);color:var(--ro)}
+.b-am{background:var(--am-f);color:var(--am)}
+.b-ve{background:var(--ve-f);color:var(--ve)}
+.b-pu{background:var(--pu-f);color:var(--pu)}
+.b-co{background:var(--co-f);color:var(--co)}
+.b-rs{background:var(--rs-f);color:var(--rs)}
+.mini{font-size:12.5px;color:var(--ink-3);line-height:1.5;margin:6px 0}
+.mini.am{color:var(--am);background:var(--am-f);border:1px solid var(--am);border-radius:var(--r);padding:6px 9px}
+/* acordeones */
+.acc{border:1px solid var(--rule);border-radius:var(--r);margin:10px 0;overflow:hidden;background:var(--paper)}
+.acc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 14px;border:0;background:var(--paper-2);font:600 14.5px/1.35 var(--f-sans);text-align:left}
+.acc-h:hover{background:var(--accent-field)}
+.chev{transition:transform .2s;color:var(--accent-ink);flex:0 0 auto}
+.acc.op .chev{transform:rotate(180deg)}
+.acc-b{display:none;padding:10px 14px;font-size:15px;line-height:1.6}
+.acc.op .acc-b{display:block}
+.acc.no .acc-h{color:var(--ro)}
+/* tablas */
+.tw{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{border:0;border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+thead th{font:700 14.5px/1.35 var(--f-sans);font-variant-caps:all-small-caps;letter-spacing:.04em;color:var(--ink-2);border-top:2px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);background:var(--paper-2)}
+tbody tr:last-child>*{border-bottom:1px solid var(--rule-strong)}
+tbody th{font-weight:700;background:var(--paper-2)}
+/* mini-timeline */
+.tl{list-style:none;margin:12px 0;padding:0 0 0 20px;border-left:2px solid var(--accent)}
+.tl>li{position:relative;margin:0 0 12px;padding:9px 12px;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r);font-size:14.5px;line-height:1.55}
+.tl>li::before{content:"";position:absolute;left:-27px;top:13px;width:12px;height:12px;border-radius:1px;background:var(--accent);box-shadow:0 0 0 3px var(--paper)}
+.tl b{font-family:var(--f-serif)}
+/* simulador de recall */
+.rc{border:1px solid var(--rule-strong);border-radius:var(--r);padding:14px 16px;margin:24px 0;background:var(--paper)}
+.rc-t{font:600 16px/1.35 var(--f-serif);color:var(--accent-ink);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rc-count{font:600 13px/1.4 var(--f-sans);color:var(--ink-3);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.rc-card{border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);padding:14px;min-height:110px}
+.rc-q{font:400 16px/1.6 var(--f-serif);margin:0}
+.rc-a{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--accent);font-size:15px;line-height:1.6}
+.rc-a b{color:var(--accent-ink)}
+.rc-hint{font-size:13px;color:var(--am);margin-top:8px}
+.rc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.go{min-height:44px;padding:8px 16px;border:1px solid var(--accent);border-radius:var(--r);background:var(--accent);color:var(--on-accent);font:600 14px/1.2 var(--f-sans)}
+.go:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.gr{min-height:44px;padding:8px 14px;border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--paper);font:600 14px/1.2 var(--f-sans)}
+.gr.ok{border-color:var(--ve);color:var(--ve)}
+.gr.mid{border-color:var(--am);color:var(--am)}
+.gr.ko{border-color:var(--ro);color:var(--ro)}
+.gr.ok:hover{background:var(--ve-f)}.gr.mid:hover{background:var(--am-f)}.gr.ko:hover{background:var(--ro-f)}
+.ghost{min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);font:600 14px/1.2 var(--f-sans);color:var(--ink-2)}
+.rc-end{margin-top:12px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--rule);font-size:15px}
+.rc-end.ok{background:var(--ve-f);border-color:var(--ve);color:var(--ve)}
+.rc-end.rep{background:var(--am-f);border-color:var(--am);color:var(--am)}
+.gloss{font-size:12.5px;color:var(--ink-3);line-height:1.5;margin:18px 0 0;padding-top:8px;border-top:1px solid var(--rule)}
+.vanc{font-size:12.5px;line-height:1.5;padding-left:24px}
+.vanc li{margin:5px 0;word-break:break-word}
+.vanc li::marker{color:var(--ink-3);font-variant-numeric:tabular-nums}
+/* apertura: caso, ejes B/P/S/FR, problemas, jerarquía, hipótesis y diagramas (tokens existentes: el modo oscuro es automático) */
+.card.caso{background:var(--paper);border-left:3px solid var(--rule-strong)}
+.card.caso p{margin:0 0 10px}
+.card.vin{border-left:3px solid var(--accent)}
+.card.vin .card-t{color:var(--accent-ink)}
+.card.hx{background:var(--paper);border-left:3px solid var(--accent)}
+.card.hx .card-t{color:var(--accent-ink)}
+.ley{font-size:13px;line-height:1.9;color:var(--ink-2);margin:10px 0;padding:6px 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2)}
+.chip-b,.chip-p,.chip-s,.chip-fr{display:inline-block;font:700 11px/1.4 var(--f-sans);padding:1px 7px;border:1px solid currentColor;border-radius:2px;margin-right:6px;vertical-align:1px}
+.chip-b{background:var(--co-f);color:var(--co)}
+.chip-p{background:var(--pu-f);color:var(--pu)}
+.chip-s{background:var(--ve-f);color:var(--ve)}
+.chip-fr{background:var(--am-f);color:var(--am)}
+mark.mk-b,mark.mk-p,mark.mk-s,mark.mk-fr{color:var(--ink);padding:0 2px;border-bottom:2px solid;border-radius:2px 2px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.mk-b{background:var(--co-f);border-bottom-color:var(--co)}
+mark.mk-p{background:var(--pu-f);border-bottom-color:var(--pu)}
+mark.mk-s{background:var(--ve-f);border-bottom-color:var(--ve)}
+mark.mk-fr{background:var(--am-f);border-bottom-color:var(--am)}
+.pid{display:inline-block;font:600 11.5px/1.4 var(--f-mono);padding:0 6px;border:1px solid var(--ink-3);border-radius:var(--r);background:var(--paper);color:var(--ink-2);margin-right:6px;vertical-align:1px;white-space:nowrap}
+.pbg{border-left:3px solid var(--ink-3);padding:2px 0 2px 12px;margin:22px 0}
+.pbg.b{border-left-color:var(--co)}
+.pbg.p{border-left-color:var(--pu)}
+.pbg.s{border-left-color:var(--ve)}
+.pbg.fr{border-left-color:var(--am)}
+.pbg-t{font:600 16px/1.35 var(--f-serif);margin:0 0 8px;color:var(--ink)}
+.pbg.b>.pbg-t{color:var(--co)}
+.pbg.p>.pbg-t{color:var(--pu)}
+.pbg.s>.pbg-t{color:var(--ve)}
+.pbg.fr>.pbg-t{color:var(--am)}
+ol.rank{list-style:none;counter-reset:rk;margin:14px 0;padding:0}
+ol.rank>li{counter-increment:rk;position:relative;margin:0 0 10px;padding:10px 12px 10px 60px;min-height:52px;background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--ink-3);border-radius:var(--r);font-size:14.5px;line-height:1.55}
+ol.rank>li::before{content:counter(rk);position:absolute;left:10px;top:6px;width:40px;text-align:center;font:600 28px/1.2 var(--f-serif);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+ol.rank>li.g1{border-left-color:var(--ro)}
+ol.rank>li.g2{border-left-color:var(--co)}
+ol.rank>li.g3{border-left-color:var(--am)}
+ol.rank>li.g4{border-left-color:var(--ve)}
+ol.rank>li.g1::before{color:var(--ro)}
+ol.rank>li.g2::before{color:var(--co)}
+ol.rank>li.g3::before{color:var(--am)}
+ol.rank>li.g4::before{color:var(--ve)}
+/* diagramas HTML/CSS */
+.dg{margin:16px 0;padding:12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);max-width:100%;overflow-wrap:anywhere}
+.dg-t{font:600 15px/1.35 var(--f-serif);margin:0 0 10px}
+.dg figcaption{margin-top:10px}
+.dg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0}
+.dg-col{display:flex;flex-direction:column;gap:6px;flex:0 1 220px;min-width:0}
+.dg-n{border:1px solid var(--ink-3);border-radius:var(--r);background:var(--paper);color:var(--ink);padding:7px 10px;font-size:13.5px;line-height:1.4;min-width:0;max-width:100%}
+.dg-row>.dg-n{flex:0 1 220px}
+.dg-n.b{background:var(--co-f);border-color:var(--co);color:var(--co)}
+.dg-n.p{background:var(--pu-f);border-color:var(--pu);color:var(--pu)}
+.dg-n.s{background:var(--ve-f);border-color:var(--ve);color:var(--ve)}
+.dg-n.fr{background:var(--am-f);border-color:var(--am);color:var(--am)}
+.dg-n.ac{background:var(--accent-field);border-color:var(--accent);color:var(--accent-ink)}
+.dg-n.ro{background:var(--ro-f);border-color:var(--ro);color:var(--ro)}
+.dg-ar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:28px;color:var(--ink-3)}
+.dg-ar::before{content:"→";order:2;font:400 22px/1 var(--f-sans);color:var(--ink-3)}
+.dg-lab{order:1;font-size:11.5px;line-height:1.3;color:var(--ink-3);text-align:center}
+@media (max-width:599px){
+.dg-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.dg-col,.dg-row>.dg-n{flex:0 0 auto;width:100%}
+.dg-ar{flex-direction:row;align-self:center;gap:6px}
+.dg-ar::before{content:"↓";order:0}
+.dg-lab{order:1}
+.dg-row+.dg-row{border-top:1px dashed var(--ink-3);padding-top:12px;margin-top:12px}
+.dg-row>.dg-col+.dg-col{border-top:1px dashed var(--ink-3);padding-top:10px;margin-top:6px}
+}
+@media (min-width:700px){body{font-size:15.5px}.wrap{padding:22px 24px 64px}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- /APERTURA_HEAD -->
+<h1>Apertura · Elevación de azoados</h1>
+<p class="mini">Sesión de apertura del ABP, caso de Carola (Caso 1 del sílabo de la segunda rotación): términos desconocidos, problemas, jerarquización e hipótesis. No resuelve el caso.</p>
+<nav class="tabs">
+<button class="tb active" onclick="show('c0',this)">Caso</button>
+<button class="tb" onclick="show('t1',this)">Centro tipo C</button>
+<button class="tb" onclick="show('t2',this)">ETA</button>
+<button class="tb" onclick="show('t3',this)">Diarrea aguda</button>
+<button class="tb" onclick="show('t4',this)">Hipovolemia</button>
+<button class="tb" onclick="show('t5',this)">Ortostatismo</button>
+<button class="tb" onclick="show('t6',this)">Calambres</button>
+<button class="tb" onclick="show('t7',this)">Oliguria</button>
+<button class="tb" onclick="show('t8',this)">Azoados</button>
+<button class="tb" onclick="show('t9',this)">Inyectables</button>
+<button class="tb" onclick="show('pb',this)">Problemas</button>
+<button class="tb" onclick="show('jq',this)">Jerarquización</button>
+<button class="tb" onclick="show('hx',this)">Hipótesis</button>
+<button class="tb" onclick="show('tg',this)">Repaso global</button>
+</nav>
+<section class="tab active" id="c0">
+<h2>Caso de Carola</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Mujer de 58 años que, tras 48 horas de vómitos y diarrea por un ceviche, llega mareada, débil, con calambres y sin orinar.</p></div>
+
+<p class="ley">Marcas de color según el eje al que pertenece cada dato: <span class="chip-b">Biológico</span> <span class="chip-p">Psicológico</span> <span class="chip-s">Social</span> <span class="chip-fr">Factor de riesgo</span></p>
+
+<div class="card caso"><div class="card-t">Caso transcrito</div>
+
+<h3>Contexto y motivo de consulta</h3>
+<p>Usted se encuentra atendiendo en el servicio de emergencias de un centro de salud tipo C, en la ciudad de Quito. Durante su jornada, acude Carola, una paciente de <mark class="mk-fr">58 años</mark>, <mark class="mk-p">preocupada</mark> por presentar <mark class="mk-b">debilidad generalizada y sensación de mareo</mark>, a pesar de que las molestias gastrointestinales que presentó durante los días anteriores han disminuido considerablemente. «<mark class="mk-p">Me siento decaída y mareada</mark>».</p>
+<p>Carola refiere que <mark class="mk-b">hace aproximadamente 48 horas</mark>, luego de consumir <mark class="mk-fr">un ceviche en un mercado de la ciudad</mark>, inició un cuadro clínico caracterizado por <mark class="mk-b">vómitos y deposiciones diarreicas de elevada frecuencia, presentando al menos diez episodios durante la primera noche</mark>.</p>
+
+<h3>Enfermedad actual</h3>
+<p>Ante la persistencia de las molestias, <mark class="mk-s">acudió a una farmacia</mark>, donde recibió <mark class="mk-b">medicamentos por vía inyectable</mark>, <mark class="mk-s">cuyos nombres no precisa</mark>. Posteriormente, tanto los vómitos como las deposiciones diarreicas fueron disminuyendo progresivamente. Su <mark class="mk-b">última deposición diarreica ocurrió hace aproximadamente 12 horas</mark>.</p>
+<p>Sin embargo, a pesar de la mejoría de los síntomas gastrointestinales, persiste una considerable <mark class="mk-b">debilidad generalizada</mark>, acompañada de <mark class="mk-b">sensación de mareo al incorporarse y ponerse de pie</mark>, lo que motivó su asistencia al servicio de emergencias.</p>
+
+<h3>Interrogatorio dirigido</h3>
+<p>Durante el interrogatorio dirigido, refiere que desde la noche anterior ha presentado <mark class="mk-b">calambres en ambos miembros inferiores</mark>. Al preguntarle sobre sus características y frecuencia urinaria, manifiesta que <mark class="mk-b">no recuerda cuándo fue la última vez que orinó</mark>.</p>
+<p>No refiere haber presentado <mark class="mk-b">alza térmica</mark> durante la evolución del cuadro clínico.</p>
+</div>
+
+<p class="mini">Transcripción fiel del caso entregado. Las marcas no son diagnóstico: señalan datos que originan problemas en la pestaña Problemas.</p>
+
+<div class="mini am"><p><b>Datos blandos e incongruencias.</b> «No precisa» los nombres de los inyectables: no se puede saber si hubo antiinflamatorios, antieméticos o antiespasmódicos. «No recuerda cuándo orinó» es un dato blando: no equivale a anuria medida, solo obliga a buscarla. El caso no consigna antecedentes patológicos; la edad de 58 años sin antecedentes escritos no significa ausencia de hipertensión, diabetes, enfermedad renal ni fármacos crónicos.</p><p>Los «al menos diez episodios» suman vómito y diarrea sin separarlos. El ceviche no precisa el tipo de pescado o marisco ni si otras personas enfermaron. La farmacia aparece «ante la persistencia de las molestias», sin decir a las cuántas horas. Los calambres arrancan «la noche anterior», es decir, unas 24 horas después del inicio.</p></div>
+
+<div class="card"><div class="card-t">Datos que faltan para la apertura</div>
+<ul>
+<li>Signos vitales (presión arterial, frecuencia cardiaca, temperatura, saturación) y ortostatismo medido: no consignados.</li>
+<li>Peso actual y habitual; mucosas, turgencia, llenado capilar, venas yugulares: no consignados.</li>
+<li>Diuresis medida o globo vesical: no consignados.</li>
+<li>Antecedentes de hipertensión, diabetes y enfermedad renal crónica, y fármacos crónicos (IECA, ARA II, diuréticos, otros): no consignados.</li>
+<li>Nombres y número de los inyectables de la farmacia: no precisados.</li>
+<li>Qué bebió o comió durante el cuadro (agua sola, sueros, nada): no consignado.</li>
+<li>BUN o urea, y creatinina actual y basal: no consignados.</li>
+<li>Sodio, potasio, cloro y magnesio: no consignados.</li>
+<li>Gasometría y bicarbonato: no consignados.</li>
+<li>Glucemia: no consignada.</li>
+<li>Examen elemental y microscópico de orina (EMO) y sodio urinario o fracción excretada de sodio: no consignados.</li>
+<li>Creatina cinasa (CK): no consignada.</li>
+<li>Electrocardiograma (ECG): no consignado.</li>
+<li>Características de las heces (sangre, moco) y si otras personas enfermaron tras el mismo ceviche: no consignadas.</li>
+</ul></div>
+
+<p class="gloss">Siglas: BUN, nitrógeno ureico en sangre; ARA II, antagonista del receptor de angiotensina II; IECA, inhibidor de la enzima convertidora de angiotensina; EMO, examen elemental y microscópico de orina; CK, creatina cinasa; ECG, electrocardiograma.</p>
+</section>
+<section class="tab" id="t1">
+<h2>Centro de salud tipo C</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Establecimiento del primer nivel del MSP con emergencia y componente materno-infantil: resuelve lo inicial y define cuándo hay que referir.</p></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Sin prerrequisito morfofuncional: es un término de organización sanitaria. Lo que Carola necesita estudiar (volumen, orina y azoados) se desarrolla en t4, t7 y t8.</p>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>En la tipología del MSP (Acuerdo Ministerial 5212, 2015), el «Centro de salud C – Materno infantil y emergencia» es un establecimiento del primer nivel de atención, de complejidad I-5, el más alto de los centros de salud ambulatorios. El Reglamento de tipología de 2020 es la norma posterior sobre la clasificación.</p>
+<p><span class="badge b-pu">MSP 2015 [1]</span><span class="badge b-pu">MSP 2020 [2]</span></p>
+<p class="mini">La denominación oficial incluye los dos servicios que lo distinguen: emergencia y atención materno-infantil, con parto.</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>El sistema de salud se ordena por escalones. En el primero están los centros que atienden a la comunidad cerca de casa. El tipo C es el escalón más completo de ese primer nivel: además de consulta, recibe urgencias y partos. Si el problema supera lo que allí se puede estudiar o vigilar, el paciente se refiere a un hospital, que es el siguiente escalón.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Un centro tipo C de Quito presentó, tras su renovación, emergencia, laboratorio, rayos X y sala de partos [3]. Es un establecimiento donde un médico puede tomar signos vitales, examinar y pedir estudios básicos.</p>
+<p class="mini am">El horario varía por establecimiento: el MSP publica fichas de centros tipo C con atención de lunes a domingo, 24 horas [4]. No se asume; se confirma en cada centro.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p>Carola consulta en la emergencia de un tipo C, a las 48 h del inicio <span class="pid">S2</span>. Allí pueden documentarse signos de hipovolemia <span class="pid">B1</span> y pedirse creatinina y electrolitos <span class="pid">B2</span> <span class="pid">B3</span>. Si el cuadro excede esa capacidad, la decisión es de referencia al segundo nivel.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Centro de salud A o B</b></td><td>También son del primer nivel y ambulatorios, pero de menor complejidad; la emergencia y el componente materno-infantil con parto son lo que da nombre al tipo C [1].</td></tr>
+<tr><td><b>Hospital básico o general</b></td><td>Pertenece al segundo nivel e incluye hospitalización y especialidades básicas; el centro tipo C es el escalón anterior, desde donde se refiere [1].</td></tr>
+<tr><td><b>Servicio de emergencia hospitalario</b></td><td>El tipo C estabiliza y orienta; la capacidad de internar, vigilar de forma continua y resolver complicaciones es del hospital.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t1"><div class="rc-t">Simulador · Recall de centro de salud tipo C</div><div class="rc-count" id="rc-t1-n"></div><div class="rc-card" id="rc-t1-c"></div><div class="rc-btns" id="rc-t1-b"></div><div id="rc-t1-e"></div></div>
+
+<p class="gloss">Siglas: MSP, Ministerio de Salud Pública del Ecuador; I-5, nivel de complejidad 5 del primer nivel de atención.</p>
+</section>
+<section class="tab" id="t2">
+<h2>Enfermedad transmitida por alimentos (ETA)</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Enfermedad por ingerir un alimento contaminado; el ceviche es vehículo posible porque el pescado crudo no se cocina y el limón no esteriliza.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Toxina preformada frente a infección: qué cambia en el tiempo</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Contaminación.</b> el alimento recibe microorganismos del agua, del animal, del ambiente o de la persona que lo manipula.</li>
+<li><b>Toxina preformada.</b> si la bacteria se multiplica en el alimento y libera toxina allí, la persona ingiere la toxina ya hecha: actúa en el estómago y el intestino sin esperar a que el germen se multiplique.</li>
+<li><b>Infección.</b> si lo que se ingiere es el microorganismo vivo (virus, bacterias), debe llegar al intestino, adherirse o replicarse y recién entonces producir síntomas.</li>
+<li><b>Resultado.</b> la toxina preformada da cuadros de inicio rápido y predominio de vómito; la infección necesita más tiempo.</li>
+</ol><p><b>Ventana de normalidad.</b> En brotes de Estados Unidos, la mediana de incubación fue de 4 a 10 h para S. aureus, B. cereus y C. perfringens (toxinas preformadas), 17 h para V. parahaemolyticus y 32 a 45 h para norovirus, Salmonella y Shigella [5].</p>
+<p><b>Qué lo rompe.</b> El tiempo es una pista, no una prueba: varía entre personas y con la dosis ingerida, y se solapa entre agentes.</p>
+<p><b>Correlato clínico.</b> Preguntar cuántas horas pasaron entre la comida y el primer síntoma acota los agentes posibles antes de cualquier examen.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Chai 2019 [5]</span> Incubación mediana por agente en brotes alimentarios. <span class="badge b-pu">Argudín 2010 [6]</span> Enterotoxinas de S. aureus, inicio rápido con vómito.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Enfermedad producida por consumir alimentos o agua contaminados con microorganismos, toxinas o sustancias químicas. Se habla de brote cuando dos o más personas presentan una enfermedad similar tras ingerir un mismo alimento.</p>
+<p><span class="badge b-pu">CDC 2018 [7]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Un alimento puede enfermar por dos caminos. En uno, el germen ya produjo su veneno en el plato, y el veneno actúa pronto. En el otro, uno traga los gérmenes vivos y estos tardan en instalarse. El ceviche usa pescado crudo; el limón lo «cocina» solo en apariencia, porque el ácido cambia el aspecto de la proteína pero no elimina de forma fiable los gérmenes.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Alguien come ceviche de un puesto y esa noche empieza con vómito y diarrea; se pregunta si otras personas que comieron lo mismo también enfermaron y a qué hora empezó cada una. Dos o más con cuadro similar sugieren un brote y orientan hacia el alimento común.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p>El ceviche del mercado es el antecedente alimentario <span class="pid">FR1</span> que ordena la gastroenteritis <span class="pid">B4</span>. El caso no dice a qué hora empezó el cuadro tras la comida ni si otros comensales enfermaron: son datos que acotarían el agente. Esa gastroenteritis es el origen de las pérdidas <span class="pid">B1</span>.</p></div>
+
+<div class="card"><div class="card-t">Agentes que explican un cuadro tras pescado o marisco crudo</div>
+<div class="tw"><table><thead><tr><th>Agente</th><th>Cómo llega al ceviche</th><th>Tipo y pista de tiempo</th></tr></thead><tbody>
+<tr><td><b>Norovirus</b></td><td>Manipulador enfermo o marisco de aguas contaminadas</td><td>Infección viral; incubación mediana de 1,2 días en una revisión sistemática [8]; vómito y diarrea sin sangre [9]</td></tr>
+<tr><td><b>Vibrio parahaemolyticus</b></td><td>Marisco crudo o poco cocido de aguas cálidas</td><td>Infección bacteriana; causa de gastroenteritis por mariscos, habitualmente leve y autolimitada [10] [11]; mediana de 17 h [5]</td></tr>
+<tr><td><b>Vibrio cholerae</b></td><td>Agua o alimento contaminados con heces</td><td>Infección con enterotoxina; diarrea intensa que puede ser rápidamente mortal si no se trata [11]</td></tr>
+<tr><td><b>S. aureus</b></td><td>Manipulación y conservación a temperatura inadecuada</td><td>Toxina preformada; inicio rápido con náusea y vómito intenso [6]; mediana de 4 a 10 h [5]</td></tr>
+<tr><td><b>B. cereus (tipo emético)</b></td><td>Alimento contaminado dejado a temperatura ambiente</td><td>Toxina preformada (cereulida); predomina el vómito [12]; mediana de 4 a 10 h [5]</td></tr>
+</tbody></table></div>
+<p class="mini">En vigilancia de Estados Unidos, el pescado fue la categoría de alimento más implicada en brotes con alimento identificado, y el norovirus la causa más frecuente [7].</p></div>
+
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span>Mecanismo mínimo: por qué el limón no esteriliza</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Marinado.</b> el ácido baja el pH y desnaturaliza la superficie de la proteína, lo que cambia el color y la textura.</li>
+<li><b>Tiempo corto.</b> la exposición habitual es breve para que el pescado no se endurezca.</li>
+<li><b>Supervivencia.</b> en un estudio de laboratorio, tras preparar ceviche la reducción de bacterias viables no superó 10 % en la mayoría de las especies y con jugo de lima quedó viable 97 % [13].</li>
+</ol><p><b>Correlato clínico.</b> «Se curó en limón» no equivale a «cocido»: un ceviche contaminado puede enfermar igual.</p>
+</div></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Intoxicación alimentaria</b></td><td>Es la ETA por toxina ya formada en el alimento; la ETA incluye además las infecciones por microorganismos vivos.</td></tr>
+<tr><td><b>Gastroenteritis aguda</b></td><td>Es el síndrome (vómito y diarrea); la ETA nombra el origen alimentario del síndrome. Se desarrolla en la pestaña de diarrea aguda.</td></tr>
+<tr><td><b>Brote frente a caso esporádico</b></td><td>Brote: dos o más personas con cuadro similar tras un alimento común [7]; un solo enfermo es un caso.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t2"><div class="rc-t">Simulador · Recall de enfermedad transmitida por alimentos</div><div class="rc-count" id="rc-t2-n"></div><div class="rc-card" id="rc-t2-c"></div><div class="rc-btns" id="rc-t2-b"></div><div id="rc-t2-e"></div></div>
+
+<p class="gloss">Siglas: ETA, enfermedad transmitida por alimentos; CDC, Centros para el Control y la Prevención de Enfermedades; pH, potencial de hidrógeno (acidez); S. aureus, Staphylococcus aureus; B. cereus, Bacillus cereus; C. perfringens, Clostridium perfringens; V. parahaemolyticus, Vibrio parahaemolyticus; V. cholerae, Vibrio cholerae.</p>
+</section>
+<section class="tab" id="t3">
+<h2>Diarrea aguda del adulto</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Heces más frecuentes o líquidas durante menos de 14 días; si es acuosa y sin fiebre, se pierden agua y sales sin invasión mucosa.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Manejo normal del agua y los electrolitos en el intestino</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Entrada.</b> cada día llegan al intestino delgado unos 9 L: cerca de 2 L ingeridos y el resto, secreciones del estómago, el páncreas, la bilis y la propia mucosa [14].</li>
+<li><b>Absorción.</b> el delgado absorbe la mayor parte; el sodio entra acoplado a glucosa y aminoácidos o por intercambio, y el agua lo sigue por ósmosis.</li>
+<li><b>Colon.</b> absorbe sodio y agua del remanente y secreta potasio y bicarbonato; las heces se forman al final de ese recorrido.</li>
+<li><b>Salida.</b> en condiciones normales se eliminan solo del orden de 100 a 200 mL de agua al día en las heces [14].</li>
+</ol><p><b>Ventana de normalidad.</b> La reserva absortiva es grande: el intestino tolera un aumento considerable de líquido antes de que aparezca diarrea.</p>
+<p><b>Qué lo rompe.</b> Dos vías: más secreción (una toxina que activa la secreción de la célula intestinal) o menos absorción (daño de la mucosa por virus o por invasión bacteriana). En ambas, el líquido supera la capacidad del colon.</p>
+<p><b>Correlato clínico.</b> Heces líquidas y abundantes que arrastran agua, sodio, potasio y bicarbonato. Esa pérdida es lo que, sostenida, contrae el volumen circulante: ↪ el volumen extracelular y su regulación se desarrollan en «Hipovolemia» (t4).</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Guyton y Hall 2021 [14]</span> Tratado de fisiología médica, 14.ª edición, secciones de transporte gastrointestinal.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Pasaje de tres o más deposiciones blandas o líquidas en 24 horas, o más frecuentes de lo habitual para la persona, con duración menor de 14 días. Más allá de 14 días se habla de diarrea persistente.</p>
+<p><span class="badge b-pu">OMS [15]</span><span class="badge b-pu">ACG 2016 [16]</span><span class="badge b-pu">WGO 2013 [17]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>El intestino recibe unos nueve litros al día y casi todo vuelve al cuerpo. En la diarrea aguda esa recuperación falla: por una toxina que lo hace secretar de más, por un virus que daña las células que absorben, o por una bacteria que invade la pared. Si no hay invasión, no suele haber fiebre ni sangre; el problema es el agua y las sales que se van.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Una persona de 40 años tiene diez deposiciones líquidas en una noche, con vómito, sin sangre ni fiebre, y a las 48 h las deposiciones ya son pocas. Cumple la definición de diarrea aguda y su patrón es acuoso, no disentérico. El estado de hidratación se explora aparte, con signos clínicos.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p>Carola tuvo al menos diez episodios en la primera noche tras el ceviche <span class="pid">B4</span> <span class="pid">FR1</span>. La ausencia de fiebre orienta a un cuadro no invasivo, aunque no lo prueba. Un gran volumen perdido en poco tiempo <span class="pid">FR2</span> es el puente hacia la hipovolemia <span class="pid">B1</span> y los calambres <span class="pid">B3</span>.</p></div>
+
+<div class="card"><div class="card-t">Diarrea acuosa frente a inflamatoria o disentérica</div>
+<div class="tw"><table><thead><tr><th>Rasgo</th><th>Acuosa (no invasiva)</th><th>Inflamatoria o disentérica (invasiva)</th></tr></thead><tbody>
+<tr><td><b>Mecanismo</b></td><td>Secreción por toxina o malabsorción por daño viral; la mucosa no se invade</td><td>Invasión o citotoxina que daña la mucosa del colon</td></tr>
+<tr><td><b>Heces</b></td><td>Líquidas, abundantes, sin sangre</td><td>Pequeñas y frecuentes, con sangre o moco</td></tr>
+<tr><td><b>Fiebre</b></td><td>Ausente o leve</td><td>Frecuente</td></tr>
+<tr><td><b>Agentes típicos</b></td><td>Norovirus, V. cholerae, E. coli enterotoxigénica</td><td>Shigella, Campylobacter, Salmonella, E. coli productora de toxina Shiga</td></tr>
+</tbody></table></div>
+<p class="mini">La fiebre y la sangre en las heces son los datos que las guías usan para señalar diarrea invasiva [16] [18]. La ausencia de fiebre orienta a no invasiva, pero no excluye: el norovirus puede cursar con fiebre baja [9].</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Gastroenteritis aguda</b></td><td>Síndrome de vómito, diarrea o ambos por inflamación o disfunción del tubo digestivo; la diarrea aguda es su manifestación intestinal.</td></tr>
+<tr><td><b>Disentería</b></td><td>Diarrea con sangre visible y moco, signo de daño de la mucosa; no toda diarrea aguda es disentérica.</td></tr>
+<tr><td><b>Diarrea persistente o crónica</b></td><td>Se define por el tiempo: 14 días o más; la aguda dura menos de 14 días [16].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t3"><div class="rc-t">Simulador · Recall de diarrea aguda</div><div class="rc-count" id="rc-t3-n"></div><div class="rc-card" id="rc-t3-c"></div><div class="rc-btns" id="rc-t3-b"></div><div id="rc-t3-e"></div></div>
+
+<p class="gloss">Siglas: OMS, Organización Mundial de la Salud; ACG, Colegio Americano de Gastroenterología; WGO, Organización Mundial de Gastroenterología; IDSA, Sociedad Americana de Enfermedades Infecciosas; V. cholerae, Vibrio cholerae; E. coli, Escherichia coli; mL, mililitros; L, litros.</p>
+</section>
+<section class="tab" id="t4">
+<h2>Hipovolemia frente a deshidratación</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Hipovolemia es perder sal y agua extracelular y cae la perfusión; deshidratación es perder agua libre y sube la osmolaridad. Carola sugiere hipovolemia.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Compartimentos de líquido corporal y osmolaridad</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Compartimento</th><th>Proporción del peso (adulto)</th><th>Soluto que lo define</th><th>Qué lo mueve</th></tr></thead><tbody>
+<tr><td><b>Intracelular</b></td><td>≈ 40 %</td><td>Potasio y fosfatos</td><td>Agua según la osmolaridad del extracelular</td></tr>
+<tr><td><b>Intersticial</b></td><td>≈ 15 %</td><td>Sodio y cloro</td><td>Presiones de Starling con el plasma</td></tr>
+<tr><td><b>Plasma</b></td><td>≈ 5 %</td><td>Sodio, cloro y proteínas</td><td>Presión hidrostática y oncótica en el capilar</td></tr>
+</tbody></table></div>
+<ol class="tl">
+<li><b>Sodio.</b> es el soluto que define el volumen extracelular: donde va el sodio, va el agua. El contenido total de sodio determina cuánto líquido hay fuera de la célula.</li>
+<li><b>Osmolaridad.</b> la membrana celular deja pasar el agua libremente; el agua se reparte hasta igualar la osmolaridad dentro y fuera. La concentración de sodio en plasma refleja, sobre todo, la proporción entre agua y sodio, no el volumen.</li>
+<li><b>Dos preguntas distintas.</b> «¿cuánto volumen hay?» depende del sodio total; «¿cuán concentrado está?» depende del agua. El cuerpo las regula con sistemas diferentes.</li>
+</ol><p><b>Ventana de normalidad.</b> El agua corporal total es cerca del 60 % del peso en el adulto joven; es menor en la mujer y en el adulto mayor por la mayor proporción de grasa [14].</p>
+<p><b>Qué lo rompe.</b> Pérdida de líquido con sodio (diarrea, vómito, diuresis) contrae el extracelular; pérdida de agua sin sodio, o falta de ingesta con sed ausente, sube la osmolaridad y saca agua de la célula.</p>
+<p><b>Correlato clínico.</b> El volumen se examina en la cama (presión, pulso, mucosas); la osmolaridad se mide con el sodio sérico, que en el caso de Carola no consta.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Regulación del volumen extracelular y SRAA</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Sensores.</b> los barorreceptores del seno carotídeo y del arco aórtico, y los receptores de volumen de las aurículas, detectan la caída de la presión y del llenado; el aparato yuxtaglomerular detecta menor perfusión y menos sodio en el túbulo.</li>
+<li><b>Respuesta rápida (segundos).</b> el centro vasomotor del tronco encefálico reduce el tono vagal y aumenta el simpático: sube la frecuencia cardiaca y la contractilidad, y se contraen arteriolas y venas, que devuelven sangre al corazón.</li>
+<li><b>Respuesta renal (minutos a horas).</b> las células yuxtaglomerulares liberan renina; esta corta el angiotensinógeno hepático en angiotensina I y la enzima convertidora de angiotensina la transforma en angiotensina II.</li>
+<li><b>Angiotensina II.</b> contrae la arteriola eferente y las arteriolas sistémicas, estimula la sed, aumenta la reabsorción de sodio en el túbulo proximal y libera aldosterona de la corteza suprarrenal.</li>
+<li><b>Aldosterona.</b> en el túbulo distal y colector retiene sodio (y con él agua) y excreta potasio e hidrógeno.</li>
+<li><b>ADH.</b> la caída marcada del volumen estimula su liberación aunque la osmolaridad sea normal o baja; en el colector inserta acuaporinas y la orina se vuelve concentrada y escasa.</li>
+</ol><p><b>Ventana de normalidad.</b> Con volumen normal estos sistemas están en reposo y la renina se libera poco; se activan sobre todo cuando cae la perfusión efectiva [14].</p>
+<p><b>Qué lo rompe.</b> El sistema compensa mientras el volumen perdido no supere la capacidad de vasoconstricción y retención; más allá, la presión cae y la perfusión de los órganos falla. Los fármacos que bloquean el SRAA o aumentan la pérdida de sal limitan la compensación.</p>
+<p><b>Correlato clínico.</b> Orina escasa y concentrada, sed, taquicardia y sodio urinario bajo son la huella de esta respuesta; la presión puede estar normal sentado y caer solo al ponerse de pie.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Guyton y Hall 2021 [14]</span> Compartimentos, osmolaridad y control del volumen. <span class="badge b-pu">Harrison 2025 [19]</span> Respuesta neurohumoral a la hipovolemia.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p><b>Hipovolemia (depleción de volumen):</b> déficit del volumen del líquido extracelular, por pérdida de sodio y agua. Contrae el plasma y el intersticio; el compartimento intracelular casi no cambia.</p>
+<p><b>Deshidratación (en sentido estricto):</b> pérdida de agua corporal total con hipertonicidad, es decir, con sodio y osmolaridad elevados; encoge la célula. Las revisiones proponen reservar el término «deshidratación» para este cuadro y llamar «depleción de volumen» al déficit extracelular, aunque en la práctica se usan como sinónimos [20].</p>
+<p><span class="badge b-pu">Bhave y Neilson 2011 [20]</span><span class="badge b-pu">Harrison 2025 [19]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Piensa en dos fugas distintas. En una se pierde caldo (agua con sal): el «tanque» de la sangre y de los espacios entre células baja y el cuerpo aprieta las arterias y retiene sal para no quedarse sin presión. En la otra se pierde solo agua: el líquido que queda se vuelve muy salado y saca agua de dentro de las células. Vómito y diarrea pierden caldo, así que lo primero que falla es el volumen de sangre.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Carola perdió líquido por vómito y diarrea durante dos días: pérdida de sodio y agua juntos. Por eso al levantarse siente mareo (menos volumen circulante) y no recuerda cuándo orinó (el riñón retiene). Si además bebió solo agua, el sodio podría estar bajo; si bebió poco, podría estar alto. El sodio sérico decide cuál de las dos situaciones se suma, y no consta.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p><span class="pid">B1</span> Es el problema central: pérdidas digestivas contraen el extracelular y explican mareo y debilidad. <span class="pid">B2</span> La respuesta de SRAA, simpático y ADH reduce la perfusión renal y la orina. <span class="pid">B3</span> La retención de sodio con pérdida de potasio explica parte de los calambres. <span class="pid">FR2</span> Importa la magnitud y velocidad de la pérdida.</p></div>
+
+<div class="card"><div class="card-t">Cómo distinguirlas junto a la cama</div>
+<div class="tw"><table><thead><tr><th>Rasgo</th><th>Hipovolemia (depleción de volumen)</th><th>Deshidratación hipertónica (agua libre)</th></tr></thead><tbody>
+<tr><td><b>Qué se pierde</b></td><td>Sodio y agua, en proporción (diarrea, vómito, diuresis, sangrado)</td><td>Más agua que sodio (fiebre, ingesta insuficiente, diabetes insípida)</td></tr>
+<tr><td><b>Compartimento afectado</b></td><td>Extracelular: plasma e intersticio</td><td>Todos, con salida de agua de la célula</td></tr>
+<tr><td><b>Sodio sérico</b></td><td>Variable: normal, bajo o alto según qué se repuso</td><td>Elevado</td></tr>
+<tr><td><b>Signos dominantes</b></td><td>Hipotensión ortostática, taquicardia, venas yugulares planas, mucosas secas, axila seca, oliguria</td><td>Sed intensa, mucosas secas y síntomas neurológicos (irritabilidad, confusión) por contracción celular cerebral</td></tr>
+<tr><td><b>Sistema que responde</b></td><td>Barorreceptores, simpático, SRAA, ADH</td><td>Osmorreceptores hipotalámicos: sed y ADH</td></tr>
+</tbody></table></div>
+<p class="mini">En pacientes con vómito, diarrea o poca ingesta, pocos signos aislados tienen valor probado; el mareo postural intenso y el aumento del pulso al pararse orientan, pero la sequedad de mucosas y el examen de la piel son poco fiables, y el laboratorio completa la valoración [21].</p></div>
+
+<div class="card"><div class="card-t">Signos clínicos de la hipovolemia (qué se busca y por qué)</div>
+<div class="tw"><table><thead><tr><th>Signo</th><th>Mecanismo</th></tr></thead><tbody>
+<tr><td><b>Mareo al pararse, hipotensión ortostática</b></td><td>La gravedad desplaza sangre a las piernas; con poca precarga el reflejo no alcanza. Se desarrolla en «Hipotensión ortostática».</td></tr>
+<tr><td><b>Taquicardia en reposo o al pararse</b></td><td>Respuesta simpática a la caída del volumen circulante.</td></tr>
+<tr><td><b>Venas yugulares planas, extremidades frías</b></td><td>Poco retorno venoso y vasoconstricción periférica.</td></tr>
+<tr><td><b>Sed, mucosas secas, axila seca</b></td><td>Angiotensina II y osmolaridad estimulan la sed; menos secreciones y menos líquido en el intersticio.</td></tr>
+<tr><td><b>Orina escasa y concentrada</b></td><td>Menor perfusión renal, aldosterona y ADH. Se desarrolla en «Oliguria y anuria».</td></tr>
+<tr><td><b>Debilidad, calambres</b></td><td>Menos perfusión muscular y trastornos de potasio, magnesio y sodio. Se desarrolla en «Calambre muscular».</td></tr>
+</tbody></table></div>
+<p class="mini am">En Carola solo constan mareo al incorporarse, debilidad, calambres y falta de recuerdo de la última micción. No constan presión arterial, frecuencia cardiaca, estado de las mucosas, peso ni sodio sérico: son datos faltantes.</p></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ El cálculo de urea, creatinina y su cociente se desarrolla en «Azoados y azotemia»; aquí solo importa que la hipovolemia reduce la filtración y aumenta la reabsorción de urea.</p>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Shock hipovolémico</b></td><td>Es la hipovolemia con hipoperfusión de órganos y presión sostenidamente baja; la hipovolemia puede existir con presión normal en reposo.</td></tr>
+<tr><td><b>Hipervolemia con edema</b></td><td>Exceso de sodio y agua en el extracelular; aquí el problema opuesto es el déficit.</td></tr>
+<tr><td><b>Hiponatremia</b></td><td>Es un trastorno de la concentración de sodio (exceso relativo de agua), no del volumen; puede coexistir con hipovolemia.</td></tr>
+<tr><td><b>Hipovolemia efectiva</b></td><td>El volumen arterial efectivo es bajo aunque el total sea normal o alto (insuficiencia cardiaca, cirrosis); no es el caso por pérdida digestiva.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t4"><div class="rc-t">Simulador · Recall de hipovolemia frente a deshidratación</div><div class="rc-count" id="rc-t4-n"></div><div class="rc-card" id="rc-t4-c"></div><div class="rc-btns" id="rc-t4-b"></div><div id="rc-t4-e"></div></div>
+
+<p class="gloss">Siglas: SRAA, sistema renina-angiotensina-aldosterona; ADH, hormona antidiurética; ECA, enzima convertidora de angiotensina.</p>
+</section>
+<section class="tab" id="t5">
+<h2>Hipotensión ortostática</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Caída de la presión arterial al ponerse de pie porque el reflejo compensador no alcanza: así la hipovolemia de Carola se vuelve mareo.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Hemodinamia de la bipedestación y perfusión cerebral</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Gravedad.</b> al pasar de acostado a de pie, la presión hidrostática en las piernas y el abdomen aumenta y las venas, muy distensibles, retienen sangre.</li>
+<li><b>Precarga.</b> menos sangre vuelve al corazón, el llenado ventricular cae y con él el volumen sistólico.</li>
+<li><b>Presión arterial.</b> es el producto del gasto cardiaco por la resistencia periférica; si el gasto cae y la resistencia no sube, cae la presión a nivel del corazón y, más aún, de la cabeza.</li>
+<li><b>Cerebro.</b> la perfusión cerebral se mantiene constante dentro de un rango de presión (autorregulación); por debajo del límite inferior de ese rango, falta flujo y aparecen mareo, visión borrosa o pérdida de conciencia.</li>
+<li><b>Compensación.</b> el reflejo barorreceptor corrige en segundos el tono vascular y la frecuencia cardiaca.</li>
+</ol><p><b>Ventana de normalidad.</b> En la persona sana, al ponerse de pie la presión sistólica baja poco o se mantiene, la diastólica sube ligeramente y la frecuencia cardiaca aumenta unos latidos [19].</p>
+<p><b>Qué lo rompe.</b> Falta de volumen (menos sangre que desplazar), falla del reflejo (neuropatía autonómica, fármacos) o venas que retienen más sangre.</p>
+<p><b>Correlato clínico.</b> El mareo al incorporarse es la sensación de la perfusión cerebral insuficiente durante unos segundos.</p>
+</div></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Prerrequisito ya desarrollado en «Hipovolemia frente a deshidratación»: reflejo barorreceptor, simpático y SRAA. Son los mecanismos que mantienen la presión al ponerse de pie.</p>
+
+<p class="mini"><span class="badge b-pu">Harrison 2025 [19]</span> Fisiología de la bipedestación y su alteración autonómica.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Descenso sostenido de la presión arterial sistólica de al menos 20 mmHg o de la diastólica de al menos 10 mmHg dentro de los 3 minutos siguientes a la bipedestación o a la inclinación en mesa basculante a 60° o más [22].</p>
+<p><span class="badge b-pu">Freeman 2011 [22]</span></p>
+<p class="mini">La definición se basa en la medición, no en el síntoma: se puede tener hipotensión ortostática sin mareo, y mareo sin cumplir el criterio.</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Al pararte, la sangre «baja» a las piernas y llega menos al corazón y a la cabeza. Normalmente tus arterias se aprietan y tu corazón late más rápido en segundos y tú ni lo notas. Si hay poca sangre en el sistema (por diarrea y vómito, por ejemplo), ese ajuste no basta: la presión cae y el cerebro recibe menos riego unos instantes, lo que se siente como mareo o ganas de sentarse.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Carola siente mareo «al incorporarse y ponerse de pie» y nada más estando acostada. Ese patrón es el típico de la falta de volumen. Para confirmarlo hay que medir: presión y pulso acostada, luego de pie, dentro de los tres primeros minutos. Esa prueba no consta en el caso.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p><span class="pid">B1</span> El mareo ortostático es la manifestación clínica de la hipovolemia: muestra que la compensación ya no basta. <span class="pid">FR3</span> Si Carola toma antihipertensivos o diuréticos no consignados, se suma al efecto. <span class="pid">B5</span> Algunos inyectables pueden agravarlo. <span class="pid">P1</span> Explica su malestar subjetivo.</p></div>
+
+<div class="card"><div class="card-t">Cómo leer la respuesta de la frecuencia cardiaca</div>
+<div class="tw"><table><thead><tr><th>Situación</th><th>Presión al pararse</th><th>Frecuencia cardiaca al pararse</th><th>Qué sugiere</th></tr></thead><tbody>
+<tr><td><b>Hipovolemia con reflejo intacto</b></td><td>Cae o se sostiene a costa de compensar</td><td>Aumenta de forma marcada: el simpático compensa</td><td>Falta de volumen: es lo esperado en Carola</td></tr>
+<tr><td><b>Falla autonómica (neurogénica)</b></td><td>Cae</td><td>Aumenta poco o nada: el reflejo no responde</td><td>Neuropatía autonómica, por ejemplo diabética; otro grupo de causas</td></tr>
+<tr><td><b>Fármacos</b></td><td>Cae</td><td>Variable: el betabloqueador la frena; el anticolinérgico la aumenta</td><td>Vasodilatadores, diuréticos, antihipertensivos y anticolinérgicos pueden contribuir</td></tr>
+</tbody></table></div>
+<p class="mini">El aumento marcado del pulso al ponerse de pie y el mareo postural intenso orientan hacia hipovolemia; sin embargo, la presión y el pulso en decúbito pueden ser normales aun con pérdida importante, y en vómito y diarrea pocos hallazgos aislados tienen valor probado [21].</p></div>
+
+<div class="card"><div class="card-t">Distinguirlo de otras causas de «mareo»</div>
+<div class="tw"><table><thead><tr><th>Tipo de mareo</th><th>Cómo lo describe el paciente</th><th>Desencadenante</th><th>Origen</th></tr></thead><tbody>
+<tr><td><b>Presíncope ortostático</b></td><td>«Se me va la cabeza», visión oscura o borrosa, ganas de sentarse</td><td>Ponerse de pie o incorporarse</td><td>Perfusión cerebral transitoria insuficiente</td></tr>
+<tr><td><b>Vértigo</b></td><td>Sensación de giro propio o del entorno</td><td>Movimiento de la cabeza, sin relación con la presión</td><td>Oído interno o vías vestibulares</td></tr>
+<tr><td><b>Desequilibrio</b></td><td>Inestabilidad al caminar, sin giro</td><td>Marcha, en la oscuridad</td><td>Neuropatía, cerebelo, visión</td></tr>
+<tr><td><b>Mareo inespecífico</b></td><td>Cabeza «vacía» o «rara», sin patrón</td><td>Ansiedad, hiperventilación, hipoglucemia</td><td>Múltiple</td></tr>
+</tbody></table></div>
+<p class="mini am">Carola dice «mareada» y «mareo al incorporarse». Falta preguntarle si es giro, visión oscura o inestabilidad; la prueba de ortostatismo, la presión y el pulso no constan.</p></div>
+
+<div class="card"><div class="card-t">Qué la hace cumplir o no el criterio</div>
+<div class="tw"><table><thead><tr><th>Parámetro</th><th>Criterio del consenso</th><th>Observación para el caso</th></tr></thead><tbody>
+<tr><td><b>Descenso sistólico</b></td><td>≥ 20 mmHg</td><td>Basta uno de los dos descensos</td></tr>
+<tr><td><b>Descenso diastólico</b></td><td>≥ 10 mmHg</td><td>Puede ser el único que se cumpla</td></tr>
+<tr><td><b>Tiempo</b></td><td>Dentro de los 3 min de pie</td><td>Medir de pie dentro de ese lapso</td></tr>
+<tr><td><b>Síntomas</b></td><td>No son requisito</td><td>Se pueden tener sin cumplir el criterio</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Síncope vasovagal</b></td><td>Pérdida breve de conciencia por reflejo, a menudo con dolor, calor o emoción; la hipotensión ortostática se debe a la falla de la compensación al ponerse de pie.</td></tr>
+<tr><td><b>Síndrome de taquicardia postural</b></td><td>Aumento marcado de la frecuencia cardiaca al ponerse de pie con síntomas y sin caída de presión que cumpla el criterio [22]; Carola aún no tiene medición para ubicarse aquí.</td></tr>
+<tr><td><b>Vértigo</b></td><td>Es sensación de giro; no depende de la presión ni de la postura de forma tan directa.</td></tr>
+<tr><td><b>Hipotensión en decúbito</b></td><td>Presión baja ya acostado; en la ortostática la caída aparece al incorporarse.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t5"><div class="rc-t">Simulador · Recall de hipotensión ortostática</div><div class="rc-count" id="rc-t5-n"></div><div class="rc-card" id="rc-t5-c"></div><div class="rc-btns" id="rc-t5-b"></div><div id="rc-t5-e"></div></div>
+
+<p class="gloss">Siglas: SRAA, sistema renina-angiotensina-aldosterona; mmHg, milímetros de mercurio.</p>
+</section>
+<section class="tab" id="t6">
+<h2>Calambre muscular</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Contracción dolorosa, involuntaria y breve de un músculo; tras vómito y diarrea obliga a pensar en potasio, magnesio, calcio y sodio.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Excitabilidad de la membrana y contracción muscular</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Potencial de reposo.</b> la bomba Na-K ATPasa mantiene potasio alto dentro de la célula y sodio alto fuera; como la membrana en reposo es mucho más permeable al potasio, el interior queda negativo (cerca de −90 mV en el músculo esquelético).</li>
+<li><b>Potasio extracelular.</b> la relación entre el potasio de dentro y el de fuera fija el potencial de reposo: con menos potasio fuera, el interior se hace más negativo y se necesita un estímulo mayor para disparar un potencial de acción (más difícil de excitar); con más potasio fuera ocurre lo contrario.</li>
+<li><b>Calcio extracelular.</b> el calcio ionizado se une a la superficie de la membrana y estabiliza los canales de sodio; con menos calcio ionizado el umbral se acerca al reposo y la membrana dispara con más facilidad (hiperexcitabilidad).</li>
+<li><b>Magnesio.</b> es cofactor de la bomba Na-K ATPasa y de la bomba de calcio del retículo; compite con el calcio en la terminal nerviosa y estabiliza la membrana. Su déficit favorece la hiperexcitabilidad y la pérdida de potasio.</li>
+<li><b>Placa motora y contracción.</b> el potencial de acción del axón libera acetilcolina; el potencial de acción muscular entra por los túbulos T y libera calcio del retículo sarcoplásmico, y el calcio se une a la troponina para iniciar la contracción.</li>
+<li><b>Relajación.</b> exige que el calcio vuelva al retículo mediante una bomba que gasta ATP; sin ese proceso el músculo sigue contraído.</li>
+</ol><p><b>Ventana de normalidad.</b> Un potasio, calcio y magnesio dentro de rango mantienen la excitabilidad estable; el músculo se contrae solo cuando el nervio motor lo ordena [14].</p>
+<p><b>Qué lo rompe.</b> Un cambio en la concentración extracelular de potasio, calcio o magnesio desplaza el umbral o el potencial de reposo del nervio y del músculo y altera la descarga de la neurona motora.</p>
+<p><b>Correlato clínico.</b> La hipopotasemia da sobre todo debilidad (hiperpolarización); la hipocalcemia y la hipomagnesemia dan hiperexcitabilidad (calambres, parestesias, tetania) [19].</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Guyton y Hall 2021 [14]</span> Potencial de reposo, umbral y acoplamiento excitación-contracción. <span class="badge b-pu">Harrison 2025 [19]</span> Efectos clínicos de los trastornos de K, Ca y Mg.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Contracción súbita, involuntaria y dolorosa de un músculo esquelético, de segundos a minutos de duración, generalmente autolimitada, con el músculo palpable duro y a veces visible. Suele ocurrir en la pantorrilla y en el pie, a menudo en reposo o de noche. Puede formar parte de la fisiología normal o asociarse a causas adquiridas o hereditarias [23].</p>
+<p><span class="badge b-pu">Dijkstra 2023 [23]</span><span class="badge b-pu">Allen y Kirby 2012 [24]</span></p>
+<p class="mini">El mecanismo exacto no está resuelto. Las revisiones lo vinculan con fatiga y disfunción nerviosa, más que con una alteración electrolítica demostrable en la mayoría de los casos [24]; en cuadros agudos con pérdida de líquidos las alteraciones de electrolitos son una causa a descartar.</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Un músculo se contrae cuando el nervio le «dispara» una señal eléctrica, y se relaja cuando termina la señal y el calcio vuelve a su sitio. Los minerales de la sangre (potasio, calcio, magnesio, sodio) afinan cuán fácil es disparar esa señal. Si el equilibrio se desajusta, el nervio y el músculo se vuelven demasiado irritables o no logran apagar la contracción: el músculo se agarrota y duele.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Carola tuvo vómito y diarrea durante dos días, perdió líquido con potasio y probablemente magnesio, y desde la noche anterior tiene calambres en ambas piernas. Que el cuadro sea simétrico y que aparezca tras pérdidas importantes apunta a una causa sistémica y no a un esfuerzo muscular local. Las concentraciones de potasio, magnesio, calcio y sodio no constan.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p><span class="pid">B3</span> Los calambres bilaterales con debilidad orientan a un trastorno hidroelectrolítico. <span class="pid">B1</span> La contracción del extracelular se asocia a calambres. <span class="pid">FR2</span> La magnitud de la pérdida explica el desbalance. <span class="pid">B2</span> Si hubiera daño muscular, la mioglobina se sumaría al riesgo renal.</p></div>
+
+<div class="card"><div class="card-t">Causas que se buscan en este caso</div>
+<div class="tw"><table><thead><tr><th>Causa</th><th>Por qué podría estar en Carola</th><th>Cómo se relaciona con la excitabilidad</th></tr></thead><tbody>
+<tr><td><b>Contracción del extracelular (hipovolemia)</b></td><td>Pérdida de líquido por vómito y diarrea</td><td>Menor perfusión muscular y alteración de la señal nerviosa; los calambres pueden acompañar a las pérdidas de volumen [19]</td></tr>
+<tr><td><b>Hipopotasemia</b></td><td>Pérdida de potasio en heces y orina (aldosterona aumentada por la hipovolemia)</td><td>Hiperpolarización: debilidad y a veces calambres; la pérdida de potasio no es la única explicación posible</td></tr>
+<tr><td><b>Hipomagnesemia</b></td><td>Pérdida digestiva de magnesio</td><td>Menos estabilidad de la membrana y de la bomba Na-K; suele acompañar a la hipopotasemia y a la hipocalcemia</td></tr>
+<tr><td><b>Hiponatremia</b></td><td>Si repuso solo con agua tras perder sal</td><td>Edema celular y trastornos neuromusculares inespecíficos</td></tr>
+<tr><td><b>Hipocalcemia</b></td><td>Menos probable; el vómito puede causar alcalosis, que baja el calcio ionizado</td><td>Mayor excitabilidad: calambres, parestesias, tetania</td></tr>
+</tbody></table></div>
+<p class="mini am">En el caso no constan potasio, magnesio, calcio, sodio, pH ni creatina cinasa. Sin estos datos el trastorno electrolítico es una hipótesis, no un hallazgo.</p></div>
+
+<div class="card"><div class="card-t">Distinguir el calambre de cuadros vecinos</div>
+<div class="tw"><table><thead><tr><th>Cuadro</th><th>Cómo se presenta</th><th>Qué lo separa del calambre</th></tr></thead><tbody>
+<tr><td><b>Calambre</b></td><td>Un músculo duro y doloroso, minutos, bilateral o no</td><td>Es local y se resuelve solo; sin hormigueo alrededor de la boca ni espasmo de manos</td></tr>
+<tr><td><b>Tetania</b></td><td>Espasmo de manos y pies, hormigueo alrededor de la boca, signos de Chvostek y Trousseau</td><td>Es generalizada, afecta a mano y cara, y se asocia a hipocalcemia, hipomagnesemia o alcalosis</td></tr>
+<tr><td><b>Mialgia</b></td><td>Dolor muscular sin contracción visible</td><td>No hay músculo duro; puede acompañar a infecciones y fármacos</td></tr>
+<tr><td><b>Rabdomiólisis</b></td><td>Dolor y debilidad con necrosis muscular, orina oscura, aumento de creatina cinasa</td><td>Hay daño de fibra muscular y liberación de mioglobina, que puede lesionar el riñón</td></tr>
+<tr><td><b>Contractura</b></td><td>Músculo que no se relaja, sin actividad eléctrica</td><td>Es de origen muscular (energético) y no del nervio [23]</td></tr>
+</tbody></table></div>
+</div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ La pérdida de volumen que acompaña a estos calambres se desarrolló en «Hipovolemia frente a deshidratación»; la medida de daño renal asociado, en «Azoados y azotemia».</p>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Calambre frente a espasmo</b></td><td>El calambre es breve y doloroso, con actividad eléctrica de la unidad motora; el espasmo puede ser prolongado y de otro origen (lesión, dolor local).</td></tr>
+<tr><td><b>Calambre frente a síndrome de piernas inquietas</b></td><td>En piernas inquietas hay necesidad de mover las piernas en reposo y se alivia al caminar; en el calambre el músculo se endurece [24].</td></tr>
+<tr><td><b>Calambre frente a claudicación</b></td><td>La claudicación es dolor al caminar por falta de riego arterial y cede en reposo.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t6"><div class="rc-t">Simulador · Recall de calambre muscular</div><div class="rc-count" id="rc-t6-n"></div><div class="rc-card" id="rc-t6-c"></div><div class="rc-btns" id="rc-t6-b"></div><div id="rc-t6-e"></div></div>
+
+<p class="gloss">Siglas: Na-K ATPasa, bomba de sodio y potasio dependiente de ATP; ATP, adenosina trifosfato; K, potasio; Ca, calcio; Mg, magnesio; mV, milivoltios.</p>
+</section>
+<section class="tab" id="t7">
+<h2>Oliguria y anuria</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Diuresis menor que la necesaria para eliminar los solutos del día; puede ser respuesta normal a la hipovolemia, daño tubular u obstrucción.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Formación de orina: filtración, reabsorción y concentración por ADH</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Filtración.</b> el glomérulo filtra plasma sin proteínas, alrededor de 180 L al día en el adulto; la diuresis final es una fracción mínima de ese volumen.</li>
+<li><b>Reabsorción tubular.</b> el túbulo proximal recupera la mayor parte del sodio y del agua filtrados, y el asa de Henle genera una médula hiperosmolar.</li>
+<li><b>Concentración por ADH.</b> la hormona antidiurética abre acuaporinas en el túbulo colector: el agua sale hacia la médula hiperosmolar y la orina sale escasa y concentrada; sin ADH sale abundante y diluida.</li>
+<li><b>Volumen obligatorio.</b> el riñón debe excretar unos 600 mOsm de desechos al día y concentra como máximo cerca de 1200 mOsm/L, de modo que el mínimo obligatorio ronda 0,5 L diarios.</li>
+<li><b>Control.</b> la pérdida de volumen estimula ADH y aldosterona, que retienen agua y sodio.</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La diuresis habitual del adulto es del orden de 1 a 2 L al día y varía con la ingesta [14].</p>
+<p><b>Qué lo rompe.</b> Menos flujo hacia el glomérulo (causa prerrenal), daño del glomérulo o del túbulo (causa renal) u obstrucción de la vía urinaria (causa posrenal): en cualquiera cae el volumen de orina.</p>
+<p><b>Correlato clínico.</b> Cuando la diuresis cae por debajo del mínimo obligatorio aparece la oliguria. Se explora con el registro de la diuresis horaria y con la palpación y percusión suprapúbicas.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Vaciamiento vesical</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Llenado.</b> la orina baja por los uréteres y la vejiga se distiende con poca elevación de presión.</li>
+<li><b>Señal.</b> la distensión activa fibras aferentes y el reflejo miccional sacro.</li>
+<li><b>Contracción.</b> la acetilcolina del parasimpático actúa sobre receptores muscarínicos del detrusor y lo contrae.</li>
+<li><b>Vaciado.</b> el esfínter uretral se relaja y la orina sale por la uretra.</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La vejiga tolera varios cientos de mililitros antes de generar urgencia intensa [14].</p>
+<p><b>Qué lo rompe.</b> Una obstrucción del cuello vesical o de la uretra, o la pérdida de la contracción del detrusor, por ejemplo por bloqueo muscarínico.</p>
+<p><b>Correlato clínico.</b> Se produce orina, pero no sale: globo vesical, con masa suprapúbica mate a la percusión y dolorosa. No es oliguria verdadera.</p>
+</div></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ El sistema renina-angiotensina-aldosterona y la regulación del volumen extracelular se desarrollaron en «Hipovolemia» (t4); la autorregulación del filtrado glomerular se desarrolla en «Azoados» (t8).</p>
+
+<p class="mini"><span class="badge b-pu">Guyton y Hall 2021 [14]</span> Tratado de fisiología médica, 14.ª edición.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Oliguria: diuresis por debajo de unos 400 a 500 mL al día en el adulto; en la lesión renal aguda, KDIGO usa menos de 0,5 mL/kg/h durante 6 h o más. Anuria: ausencia casi total de orina.</p>
+<p><span class="badge b-pu">KDIGO 2012 [25]</span><span class="badge b-pu">StatPearls [26]</span><span class="badge b-pu">Manual MSD [27]</span></p>
+<p class="mini">El corte en mL/día varía entre fuentes (400 mL en una, 500 mL en otra); la diuresis horaria por kilo es el criterio operativo en la lesión renal aguda. Oliguria y azotemia pueden ser respuestas normales del riñón a la pérdida de volumen, y los cambios de diuresis no son necesarios ni suficientes para diagnosticar daño renal [28].</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>El riñón es una planta potabilizadora: filtra una cantidad enorme de líquido cada día y devuelve casi todo. Si el cuerpo pierde agua, la planta recupera aún más y bota muy poca orina oscura: eso es oliguria fisiológica. Si la planta se daña o la salida se tapa, también sale poca orina, pero por otra razón. Contar mililitros dice que sale poco, no por qué.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Carola dice que no recuerda cuándo orinó (dato del caso). Ese relato sugiere diuresis baja, pero no la mide: para llamarlo oliguria faltaría el volumen por hora (diuresis medida, con el peso), la búsqueda de globo vesical por palpación y percusión suprapúbicas y, si se requiere medir con exactitud, una sonda vesical.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p><span class="pid">B2</span> «No recuerda cuándo orinó» es el dato que apunta a hipoperfusión renal tras las pérdidas digestivas <span class="pid">B1</span>. Sin diuresis medida no se sabe si hay oliguria. Los inyectables de farmacia pudieron retener orina (anticolinérgicos) o dañar el riñón (AINE) <span class="pid">B5</span>: otras causas de poca orina.</p></div>
+
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span>Mecanismo mínimo: tres caminos hacia la poca orina</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Camino</th><th>Qué ocurre</th><th>Cómo sale la orina</th></tr></thead><tbody>
+<tr><td><b>Prerrenal («apropiada»)</b></td><td>Riñón sano con poco flujo: ADH y aldosterona retienen agua y sodio.</td><td>Escasa y concentrada.</td></tr>
+<tr><td><b>Renal por NTA</b></td><td>El epitelio tubular lesionado no reabsorbe ni concentra bien.</td><td>Escasa y poco concentrada.</td></tr>
+<tr><td><b>Posrenal obstructiva</b></td><td>La orina se filtra, pero no puede salir; la presión sube hacia atrás.</td><td>Muy baja o variable; anuria si la obstrucción es completa.</td></tr>
+</tbody></table></div>
+<p><b>Correlato clínico.</b> Distinguir los tres caminos exige datos que el relato no da: diuresis medida, sedimento y electrolitos urinarios, y búsqueda de obstrucción [14][28].</p>
+</div></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Retención urinaria</b></td><td>El riñón produce orina, pero la vejiga no la vacía; hay globo vesical. La oliguria verdadera es producción baja.</td></tr>
+<tr><td><b>Anuria</b></td><td>Ausencia casi total de orina; en la oliguria aún sale algo.</td></tr>
+<tr><td><b>Lesión renal aguda no oligúrica</b></td><td>La función cae con diuresis conservada: oliguria y lesión renal no son sinónimos [28].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t7"><div class="rc-t">Simulador · Recall de oliguria y anuria</div><div class="rc-count" id="rc-t7-n"></div><div class="rc-card" id="rc-t7-c"></div><div class="rc-btns" id="rc-t7-b"></div><div id="rc-t7-e"></div></div>
+
+<p class="gloss">Siglas: ADH, hormona antidiurética; KDIGO, Kidney Disease: Improving Global Outcomes; NTA, necrosis tubular aguda; AINE, antiinflamatorio no esteroideo; mOsm, miliosmoles; mL/kg/h, mililitros por kilo por hora; MSD, Merck Sharp &amp; Dohme (manual de referencia).</p>
+</section>
+<section class="tab" id="t8">
+<h2>Azoados y azotemia</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Urea y creatinina se acumulan en la sangre cuando el riñón filtra menos; el valor dice que algo falla, no dónde.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Urea y creatinina: origen y manejo renal</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Urea.</b> el hígado convierte el amonio que sale de la degradación de proteínas en urea; su producción sube con la ingesta proteica y el catabolismo.</li>
+<li><b>Creatinina.</b> proviene de la creatina del músculo a un ritmo bastante constante, proporcional a la masa muscular.</li>
+<li><b>Filtración.</b> ambas pasan libremente al filtrado glomerular.</li>
+<li><b>Urea reabsorbida.</b> parte vuelve a la sangre de forma pasiva, arrastrada con el agua; con ADH, el transportador UT-A1 del colector medular reabsorbe más [29]. Con flujo tubular bajo y ADH alta, más urea regresa a la sangre.</li>
+<li><b>Creatinina no reabsorbida.</b> casi no se reabsorbe y se secreta un poco en el túbulo, por eso su nivel sigue más de cerca la tasa de filtración que el de la urea.</li>
+</ol>
+<p><b>Ventana de normalidad.</b> Los valores de referencia dependen del laboratorio, la dieta y la masa muscular; se juzgan contra el valor basal del propio paciente [14].</p>
+<p><b>Qué lo rompe.</b> Si cae la tasa de filtración glomerular (TFG), ambas se acumulan; el flujo tubular bajo con ADH alta eleva la urea más que la creatinina.</p>
+<p><b>Correlato clínico.</b> La acumulación es la azotemia: se detecta en sangre (BUN y creatinina) y por sí misma no da un síntoma específico.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Autorregulación de la TFG: arteriola aferente y eferente</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Determinante.</b> la TFG depende de la presión hidrostática dentro del glomérulo, que se ajusta con el tono de la arteriola aferente (entrada) y de la eferente (salida).</li>
+<li><b>Si baja la presión de perfusión.</b> la aferente se dilata por reflejo miogénico, retroalimentación tubuloglomerular y prostaglandinas vasodilatadoras.</li>
+<li><b>Angiotensina II.</b> constriñe más la eferente y sostiene la presión dentro del glomérulo.</li>
+<li><b>Resultado.</b> la TFG se mantiene casi estable en un rango amplio de presión arterial.</li>
+<li><b>Límite.</b> con pérdida intensa de volumen, el simpático y la angiotensina II también constriñen la aferente y la TFG cae.</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La autorregulación protege la TFG dentro de un rango amplio de presión arterial media; fuera de él, la filtración sigue a la presión [14].</p>
+<p><b>Qué lo rompe.</b> Los AINE suprimen la vasodilatación aferente por prostaglandinas [30]; los inhibidores del sistema renina-angiotensina reducen la presión intraglomerular al relajar la eferente [31]. En hipovolemia, ambos quitan la compensación y el filtrado cae.</p>
+<p><b>Correlato clínico.</b> Sube la creatinina y baja la diuresis con el parénquima aún intacto: es la base funcional de la azotemia prerrenal.</p>
+</div></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ La concentración de la orina por ADH y el filtrado se desarrollaron en «Oliguria» (t7); el sistema renina-angiotensina-aldosterona y la regulación del volumen, en «Hipovolemia» (t4).</p>
+
+<p class="mini"><span class="badge b-pu">Guyton y Hall 2021 [14]</span><span class="badge b-pu">Bankir 2000 [29]</span><span class="badge b-pu">Lucas 2019 [30]</span><span class="badge b-pu">Kalantar-Zadeh 2021 [31]</span> Fisiología de la TFG, transporte de urea y hemodinámica renal.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Azotemia: aumento de urea (nitrógeno ureico, BUN) y de creatinina séricas por menor eliminación renal; según el sitio de la falla es prerrenal, renal o posrenal. KDIGO define la lesión renal aguda por creatinina que sube 0,3 mg/dL o más en 48 h, o 1,5 veces la basal en 7 días, o por oliguria de 6 h o más.</p>
+<p><span class="badge b-pu">KDIGO 2012 [25]</span><span class="badge b-pu">Abdelhafez 2022 [32]</span></p>
+<p class="mini">El criterio de diuresis es menos de 0,5 mL/kg/h durante 6 h [25]. La creatinina tarda horas a días en reflejar una caída del filtrado, por lo que un valor normal inicial no la descarta.</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>El riñón es un colador que saca basura de la sangre. Urea y creatinina son esa basura: si el colador filtra menos, se acumula y se mide. Eso es azotemia. Puede ser porque llega poca sangre al colador (prerrenal), porque el colador está dañado (renal) o porque la salida está tapada (posrenal). Es un resultado de laboratorio, no un diagnóstico.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Se reconoce con dos resultados de laboratorio por encima del valor basal del paciente. Carola no tiene urea, creatinina ni valor basal en el caso (dato faltante): sin ellos solo cabe sospechar azotemia, no afirmarla.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p><span class="pid">B2</span> Carola tiene pérdidas digestivas <span class="pid">B1</span> y oliguria referida: el escenario en que se sospecha azotemia prerrenal. Los AINE inyectados <span class="pid">B5</span> y los antihipertensivos o diuréticos no consignados <span class="pid">FR3</span> quitan la compensación de la TFG, y una enfermedad renal previa cambiaría la lectura.</p></div>
+
+<div class="card"><div class="card-t">Tres tipos de azotemia</div>
+<div class="tw"><table><thead><tr><th>Tipo</th><th>Mecanismo</th><th>Ejemplos</th><th>Orientación</th></tr></thead><tbody>
+<tr><td><b>Prerrenal</b></td><td>Menor perfusión renal con el parénquima intacto.</td><td>Hipovolemia, bajo gasto cardiaco, vasodilatación, fármacos que alteran la autorregulación.</td><td>BUN/Cr alto y FENa baja; revierte al recuperarse la perfusión.</td></tr>
+<tr><td><b>Renal (intrínseca)</b></td><td>Lesión del parénquima renal.</td><td>Necrosis tubular aguda isquémica o tóxica, nefritis intersticial aguda (por ejemplo, por fármacos), enfermedad glomerular [30][33].</td><td>Orina poco concentrada y FENa mayor.</td></tr>
+<tr><td><b>Posrenal</b></td><td>Obstrucción del flujo de salida de la orina.</td><td>Obstrucción prostática, litiasis, retención por fármacos.</td><td>Dilatación de la vía urinaria en la imagen.</td></tr>
+</tbody></table></div>
+<p class="mini">La lesión renal aguda se clasifica en prerrenal, intrínseca y posrenal [32].</p></div>
+
+<div class="card"><div class="card-t">Cómo se leen el cociente BUN/Cr y la FENa, y sus límites</div>
+<p><b>BUN/Cr mayor de 20</b> (ambos en mg/dL): la urea sube más que la creatinina cuando el flujo tubular es bajo y la ADH alta, por eso orienta a causa prerrenal. Límites: cerca de la mitad de los pacientes con lesión renal aguda lo supera, y los datos no lo sostienen como marcador de causa prerrenal [34]; no debe usarse para clasificar la lesión en pacientes críticos, y la urea también refleja la edad y la gravedad de la enfermedad [35].</p>
+<p><b>FENa menor de 1 %</b>: es el porcentaje del sodio filtrado que se excreta, (Na urinario × creatinina plasmática) / (Na plasmático × creatinina urinaria) × 100. Un valor bajo orienta a un riñón que retiene sodio. Su utilidad es limitada con enfermedad renal crónica o diuréticos y mayor con oliguria [32].</p></div>
+
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span>Mecanismo mínimo: de la hipovolemia a la azotemia prerrenal</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Compensación.</b> con poca perfusión, la aferente se dilata y la angiotensina II constriñe la eferente hasta donde alcanza.</li>
+<li><b>Fallo de la compensación.</b> la TFG cae, la creatinina se acumula y, con ADH alta y flujo tubular bajo, más urea vuelve a la sangre.</li>
+<li><b>Lectura.</b> BUN/Cr alto y orina escasa y concentrada; si la isquemia se prolonga, el túbulo puede lesionarse [28].</li>
+</ol>
+<p><b>Correlato clínico.</b> La azotemia prerrenal es funcional mientras el túbulo no se lesione; sus efectos no siempre son benignos [28].</p>
+</div></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Uremia</b></td><td>Síndrome clínico por retención de solutos con afectación de varios sistemas en la falla renal avanzada; azotemia es solo el valor de laboratorio [36].</td></tr>
+<tr><td><b>Elevación crónica (enfermedad renal crónica)</b></td><td>Se distingue de la aguda por valores previos y duración, no por un solo resultado; la lesión aguda se define en 48 h a 7 días [25].</td></tr>
+<tr><td><b>Urea alta sin caída del filtrado</b></td><td>La urea depende también de su producción y de la gravedad de la enfermedad; la creatinina refleja mejor la TFG [35].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t8"><div class="rc-t">Simulador · Recall de azoados y azotemia</div><div class="rc-count" id="rc-t8-n"></div><div class="rc-card" id="rc-t8-c"></div><div class="rc-btns" id="rc-t8-b"></div><div id="rc-t8-e"></div></div>
+
+<p class="gloss">Siglas: BUN, nitrógeno ureico sanguíneo; Cr, creatinina; TFG, tasa de filtración glomerular; ADH, hormona antidiurética; UT-A1, transportador de urea tipo A1; AINE, antiinflamatorio no esteroideo; FENa, fracción excretada de sodio; KDIGO, Kidney Disease: Improving Global Outcomes; Na, sodio; mg/dL, miligramos por decilitro.</p>
+</section>
+<section class="tab" id="t9">
+<h2>Automedicación y fármacos inyectables de farmacia en la gastroenteritis</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Inyectables aplicados sin receta para el vómito o el cólico: calman síntomas, pero varios pueden dañar el riñón o el corazón en hipovolemia.</p></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Prerrequisito ya desarrollado en «Azoados» (t8): autorregulación de la TFG. Las prostaglandinas dilatan la arteriola aferente y la angiotensina II constriñe la eferente.</p>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Prerrequisito ya desarrollado en «Oliguria» (t7): vaciamiento vesical. La acetilcolina contrae el detrusor por receptores muscarínicos.</p>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>Automedicación: uso de medicamentos por decisión propia o de un tercero, sin prescripción de un profesional. En la gastroenteritis pueden aplicarse en farmacia inyectables de tres grupos: antieméticos, antiespasmódicos anticolinérgicos y antiinflamatorios no esteroideos (AINE); a veces antibióticos o antidiarreicos.</p>
+<p><span class="badge b-pu">Torres 2021 [37]</span><span class="badge b-pu">Goodman y Gilman 2023 [38]</span></p>
+<p class="mini">Las farmacias figuran entre las principales fuentes de antibióticos sin prescripción en países de ingresos bajos y medios [37]. El caso no precisa qué se aplicó.</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Una inyección de farmacia junta varias ideas: apagar el vómito, relajar el cólico y bajar el dolor. Cada idea actúa sobre un receptor distinto y cada una tiene su costo: el antivómito puede mover los músculos sin querer o alterar el ritmo del corazón, el relajante puede impedir vaciar la vejiga y el antiinflamatorio quita al riñón su freno de emergencia cuando más lo necesita.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>En la consulta, el paciente dice «me pusieron unas inyecciones» sin nombre ni caja. Carola no sabe qué recibió (dato del caso). Faltaría preguntar el nombre, el número de dosis, las horas, quién las aplicó y qué otros fármacos toma de forma habitual.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div>
+<p><span class="pid">S1</span> Sin el nombre del fármaco no se puede ponderar el riesgo. Si hubo AINE, en hipovolemia pudieron sumar a la caída de la TFG <span class="pid">B2</span>; un anticolinérgico, retener orina; un antiemético, causar síntomas neurológicos o del ritmo <span class="pid">B5</span>. Son hipótesis para interrogar, no hechos.</p></div>
+
+<div class="card"><div class="card-t">Grupos, mecanismo de acción y riesgo en hipovolemia</div>
+<div class="tw"><table><thead><tr><th>Grupo y ejemplos</th><th>Mecanismo de acción</th><th>Riesgo relevante en hipovolemia</th></tr></thead><tbody>
+<tr><td><b>Antiemético procinético</b>: metoclopramida</td><td>Antagonista de receptores dopaminérgicos D2 y agonista 5-HT4: actúa en la zona gatillo quimiorreceptora y acelera el vaciamiento gástrico [38].</td><td>Extrapiramidalismo: distonía aguda y acatisia [39].</td></tr>
+<tr><td><b>Antiemético antagonista 5-HT3</b>: ondansetrón</td><td>Bloquea receptores 5-HT3 vagales y de la zona gatillo [38].</td><td>Prolongación del QT; hay advertencia de la FDA de 2011 y un caso comunicado de torsades con dosis bajas en un paciente con hipopotasemia e hipomagnesemia [40].</td></tr>
+<tr><td><b>Antiespasmódico anticolinérgico</b>: butilescopolamina</td><td>Antagonista muscarínico: relaja el músculo liso digestivo [38].</td><td>Retención urinaria por inhibición del detrusor y taquicardia, efectos antimuscarínicos clásicos [38].</td></tr>
+<tr><td><b>AINE</b>: diclofenaco, ketorolaco</td><td>Inhiben la ciclooxigenasa y reducen la síntesis de prostaglandinas [30].</td><td>Sin prostaglandinas se pierde la vasodilatación aferente: cae la TFG; también nefritis intersticial aguda [30][41].</td></tr>
+<tr><td><b>Antibióticos y antidiarreicos</b> (si se aplicaron)</td><td>Según la clase: el antibiótico altera una función bacteriana; el antidiarreico opioide reduce la motilidad intestinal [38].</td><td>Algunos antimicrobianos son nefrotóxicos; el riesgo lo decide la clase [42].</td></tr>
+</tbody></table></div></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Prescripción médica</b></td><td>Decisión de un profesional con indicación, registro y seguimiento; la automedicación carece de ellos y deja al clínico sin dato de qué recibió el paciente.</td></tr>
+<tr><td><b>Lesión renal hemodinámica por AINE</b></td><td>Es la forma principal: el AINE quita la vasodilatación aferente y baja la perfusión glomerular [30].</td></tr>
+<tr><td><b>Nefritis intersticial aguda por AINE</b></td><td>Es la segunda forma de lesión renal por AINE: compromiso del intersticio, no solo de la perfusión [30].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t9"><div class="rc-t">Simulador · Recall de automedicación e inyectables</div><div class="rc-count" id="rc-t9-n"></div><div class="rc-card" id="rc-t9-c"></div><div class="rc-btns" id="rc-t9-b"></div><div id="rc-t9-e"></div></div>
+
+<p class="gloss">Siglas: AINE, antiinflamatorio no esteroideo; TFG, tasa de filtración glomerular; D2, receptor dopaminérgico tipo 2; 5-HT3 y 5-HT4, receptores de serotonina tipos 3 y 4; QT, intervalo del electrocardiograma desde el inicio del QRS hasta el final de la onda T; FDA, Food and Drug Administration.</p>
+</section>
+<section class="tab" id="pb">
+<h2>Problemas</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Cada problema se explica por su mecanismo: del dato del caso a la causa, el proceso y la consecuencia en Carola. Los prerrequisitos viven en las pestañas de términos y aquí solo se remite a ellos.</p></div>
+
+<figure class="dg">
+<div class="dg-t">Mapa biopsicosocial de Carola</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n b">Hipovolemia por vómitos y diarrea de 48 h</div><div class="dg-n b">Oliguria referida, sospecha de lesión renal prerrenal</div><div class="dg-n b">Calambres y debilidad, probable trastorno electrolítico</div><div class="dg-n b">Inyectables sin identificar</div></div>
+<div class="dg-col"><div class="dg-n p">Preocupación y malestar subjetivo</div></div>
+<div class="dg-col"><div class="dg-n s">Automedicación en farmacia</div><div class="dg-n s">Consulta a las 48 h</div></div>
+<div class="dg-col"><div class="dg-n fr">Ceviche de mercado</div><div class="dg-n fr">Pérdidas rápidas y de gran volumen</div><div class="dg-n fr">Edad de 58 años y antecedentes desconocidos</div></div>
+</div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">convergen en</span></div></div>
+<div class="dg-row"><div class="dg-n ro">Hipovolemia con sospecha de lesión renal aguda prerrenal</div></div>
+<figcaption class="mini">Los cuatro ejes apuntan al mismo problema central; los factores de riesgo explican por qué ocurrió y los problemas sociales, por qué llega con el cuadro ya instalado.</figcaption>
+</figure>
+
+<p class="mini">Los problemas B abren por defecto; los demás ejes están cerrados. Lo que el caso no dice se declara «no consignado»: ningún dato se supone.</p>
+
+<figure class="dg">
+<div class="dg-t">Fisiopatología: de la hipovolemia a la lesión renal prerrenal</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n b">Pérdida de agua y sodio por vómito y diarrea</div><div class="dg-n b">Menor volumen circulante efectivo</div></div>
+<div class="dg-ar"><span class="dg-lab">activa</span></div>
+<div class="dg-col"><div class="dg-n ac">Sistema simpático</div><div class="dg-n ac">Sistema renina-angiotensina-aldosterona</div><div class="dg-n ac">Hormona antidiurética</div></div>
+<div class="dg-ar"><span class="dg-lab">y si la perfusión no alcanza</span></div>
+<div class="dg-col"><div class="dg-n ro">Cae la tasa de filtración glomerular</div><div class="dg-n b">Oliguria y azoados altos</div></div>
+</div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">si la isquemia se prolonga</span></div></div>
+<div class="dg-row"><div class="dg-n fr">Riesgo de necrosis tubular aguda</div></div>
+<figcaption class="mini">La respuesta neurohormonal protege la presión y la perfusión central, pero a costa del filtrado renal; mientras no hay daño tubular, el cuadro se llama prerrenal [43] [44].</figcaption>
+</figure>
+
+<figure class="dg">
+<div class="dg-t">Pérdidas digestivas, electrolitos y calambres</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n b">Vómito: pérdida de ácido gástrico y cloro</div><div class="dg-n b">Diarrea: pérdida de potasio y bicarbonato</div></div>
+<div class="dg-ar"><span class="dg-lab">más aldosterona</span></div>
+<div class="dg-col"><div class="dg-n ac">Potasio bajo</div><div class="dg-n ac">Sodio alterado según lo que beba</div><div class="dg-n ac">Magnesio posiblemente bajo</div><div class="dg-n ac">Alcalosis o acidosis metabólica</div></div>
+<div class="dg-ar"><span class="dg-lab">se manifiestan como</span></div>
+<div class="dg-col"><div class="dg-n p">Debilidad generalizada</div><div class="dg-n p">Calambres en ambas piernas</div></div>
+</div>
+<figcaption class="mini">Ninguno de estos electrolitos está medido en el caso: el diagrama muestra lo que los mecanismos predicen, no lo que se sabe [45] [46] [47].</figcaption>
+</figure>
+
+<div class="pbg b"><div class="pbg-t">Biológicos</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B1</span> Hipovolemia por pérdidas digestivas, con mareo ortostático y debilidad</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Vómitos y diarrea «de elevada frecuencia», «al menos diez episodios durante la primera noche», 48 horas de evolución; persiste «considerable debilidad generalizada» y «mareo al incorporarse y ponerse de pie».</p>
+<p><b>Fisiopatología.</b> Vómito y diarrea sacan del cuerpo agua y sodio más rápido de lo que se repone, y el volumen circulante efectivo cae. La evaluación del estado de hidratación es parte de la valoración inicial de la diarrea aguda del adulto [18] [16].</p>
+<ol class="tl">
+<li><b>Pérdida.</b> Más de diez episodios en una noche, sin dato de ingesta oral en las horas siguientes, dejan un déficit de agua y sodio.</li>
+<li><b>Contracción.</b> Baja el volumen extracelular y con él el retorno venoso y el gasto cardiaco.</li>
+<li><b>Compensación.</b> El sistema simpático acelera el corazón y contrae los vasos; en reposo la presión se sostiene.</li>
+<li><b>Descompensación al pararse.</b> Al ponerse de pie la sangre se acumula en las piernas y la compensación no alcanza: hipoperfusión cerebral postural, el mareo del caso. La definición de hipotensión ortostática es una caída sostenida de al menos 20 mmHg de la sistólica o 10 mmHg de la diastólica dentro de los 3 minutos de pie <span class="badge b-pu">Fuente 2011 [22]</span>; en Carola no se midió.</li>
+<li><b>Debilidad.</b> Menor perfusión muscular y, probablemente, electrolitos alterados (B3).</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Prerrequisitos: contracción del volumen extracelular y SRAA en t4; mareo ortostático en t5. No se repiten aquí.</p>
+<p><b>Por qué importa.</b> Es el problema que sostiene a los demás: sin reconocer el déficit de volumen se pasa por alto la hipoperfusión del riñón (B2), y el hecho de que la diarrea haya cedido no significa que el déficit se haya corregido.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B2</span> Oliguria referida y sospecha de lesión renal aguda prerrenal</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «No recuerda cuándo fue la última vez que orinó.» Dato blando: no hay diuresis medida, ni creatinina, ni BUN.</p>
+<p><b>Fisiopatología.</b> La lesión renal aguda se define como un aumento de la creatinina sérica de al menos 0,3 mg/dL en 48 horas o de 1,5 veces la basal en 7 días, o una diuresis menor de 0,5 mL/kg/h durante 6 horas <span class="badge b-pu">Fuente 2012 [48]</span>. En Carola ninguno de los criterios está medido: B2 es una sospecha, no un diagnóstico [49].</p>
+<ol class="tl">
+<li><b>Hipoperfusión renal.</b> La hipovolemia reduce el flujo sanguíneo y la presión de filtración del glomérulo.</li>
+<li><b>Respuesta neurohormonal.</b> Simpático, angiotensina II, aldosterona y hormona antidiurética retienen sodio y agua; la orina baja y se concentra.</li>
+<li><b>Caída del filtrado.</b> Cuando la caída de presión supera la autorregulación, la tasa de filtración glomerular desciende y se retienen urea y creatinina.</li>
+<li><b>Azoados altos.</b> La urea sube con frecuencia más que la creatinina porque la reabsorción tubular de sodio y agua arrastra urea; el cociente BUN/creatinina ayuda a orientar, sin ser prueba definitiva.</li>
+<li><b>Frontera con el daño.</b> Si la isquemia persiste, la célula tubular, muy dependiente de energía, se lesiona y pasa de prerrenal a necrosis tubular aguda [44] [43].</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Formación de orina y oliguria en t7; filtración, autorregulación y azoados en t8.</p>
+<p><b>Por qué importa.</b> Es la ventana reversible del riñón: lo prerrenal se describe como reversible al restablecerse la perfusión, mientras que la necrosis tubular no lo es de inmediato [43]. Los azoados altos con diuresis baja marcan el lugar donde esperar en esta paciente.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B3</span> Calambres en ambos miembros inferiores y debilidad: probable trastorno hidroelectrolítico</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Desde la noche anterior ha presentado calambres en ambos miembros inferiores»; debilidad generalizada. No se consignan potasio, sodio, magnesio, cloro ni bicarbonato.</p>
+<p><b>Fisiopatología.</b> Los calambres verdaderos se originan en el nervio periférico y, entre las causas que se buscan con la historia y un tamizaje de laboratorio, figuran las alteraciones electrolíticas [50]. En una paciente con pérdidas digestivas y volumen bajo, los candidatos son los siguientes.</p>
+<ol class="tl">
+<li><b>Potasio.</b> Se pierde por heces y, con la aldosterona alta, también por la orina; las pérdidas digestivas figuran entre las causas de hipopotasemia [45].</li>
+<li><b>Ácido-base.</b> El vómito pierde ácido y cloro y favorece alcalosis metabólica con depleción de potasio [46]; la diarrea pierde bicarbonato y favorece acidosis con anión gap normal [47]. El resultado depende del cuadro que predomine.</li>
+<li><b>Sodio.</b> Si bebió agua sola en vez de soluciones con sales, puede haber hiponatremia (sodio menor de 135 mmol/L) <span class="badge b-pu">Fuente 2014 [51]</span>. Qué bebió no consta en el caso.</li>
+<li><b>Magnesio.</b> Posible pérdida digestiva; sin dato.</li>
+<li><b>Manifestación.</b> Debilidad y calambres por excitabilidad alterada del músculo y su nervio.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Excitabilidad neuromuscular y calambres en t6.</p>
+<p><b>Por qué importa.</b> Un potasio bajo puede alterar el ritmo cardiaco sin avisar; el ECG y los electrolitos son datos faltantes que cambian el riesgo y que ningún síntoma sustituye.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B4</span> Gastroenteritis aguda de probable origen alimentario, en resolución y sin fiebre</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Cuadro tras un ceviche; los vómitos y la diarrea «fueron disminuyendo»; última deposición diarreica hace unas 12 horas; «no refiere alza térmica».</p>
+<p><b>Fisiopatología.</b> Una diarrea aguda con vómitos tras un alimento sugiere una infección o una toxina ingeridas; la ausencia de fiebre y la mejoría progresiva orientan a un cuadro no invasivo, aunque el caso no consigna sangre ni moco en las heces ni estudios microbiológicos [18] [16].</p>
+<ol class="tl">
+<li><b>Exposición.</b> Alimento posiblemente contaminado (FR1).</li>
+<li><b>Efecto intestinal.</b> El agente o su toxina alteran la absorción y la secreción de la mucosa y estimulan el vómito.</li>
+<li><b>Consecuencia.</b> Pérdida de volumen y electrolitos (B1, B3).</li>
+<li><b>Resolución.</b> La mejoría digestiva no corrige por sí sola el déficit ya instalado.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Enfermedad transmitida por alimentos en t2; diarrea aguda en t3.</p>
+<p><b>Por qué importa.</b> Ya no es el problema principal, pero es la causa de los demás y el motivo por el que se puede subestimar el riesgo renal: la paciente «ya está mejor del estómago».</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B5</span> Exposición a inyectables no identificados</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Recibió medicamentos por vía inyectable, cuyos nombres no precisa.»</p>
+<p><b>Fisiopatología.</b> Sin nombre no se puede atribuir ni descartar un efecto: B5 es un riesgo por clase, no un hallazgo. El que más interesa a la apertura es el antiinflamatorio no esteroideo, porque en la hipovolemia el riñón depende de las prostaglandinas vasodilatadoras para mantener la perfusión.</p>
+<ol class="tl">
+<li><b>Hipovolemia.</b> Angiotensina II y simpático contraen la arteriola eferente y aferente; las prostaglandinas mantienen abierta la aferente.</li>
+<li><b>Bloqueo.</b> Un antiinflamatorio inhibe la síntesis de prostaglandinas y deja sin ese freno a la vasoconstricción aferente.</li>
+<li><b>Resultado.</b> Cae la perfusión glomerular y la lesión prerrenal se agrava; el riesgo aumenta con la edad, la hipovolemia por diuréticos, la diabetes y la insuficiencia cardiaca <span class="badge b-pu">Fuente 2011 [52]</span>.</li>
+<li><b>Otras clases.</b> Antieméticos y antiespasmódicos tienen sus propios efectos; además pueden aliviar los síntomas sin corregir la pérdida de volumen.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Clases de fármacos y mecanismos en t9.</p>
+<p><b>Por qué importa.</b> Es el dato que más fácil se obtiene y más fácil se pierde: sin saber qué se inyectó no se puede decir si el riñón recibió, además de la hipovolemia, un fármaco que la empeora.</p>
+</div></div>
+</div>
+
+<div class="pbg p"><div class="pbg-t">Psicológicos</div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">P1</span> Preocupación y malestar subjetivo</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Acude «preocupada» por la debilidad y el mareo pese a la mejoría digestiva: «me siento decaída y mareada».</p>
+<p><b>Fisiopatología.</b> La vivencia del síntoma, la preocupación y la decisión de consultar forman una cadena: el malestar físico se interpreta como señal de que algo persiste y motiva la consulta.</p>
+<ol class="tl">
+<li><b>Síntoma.</b> Mareo y debilidad que no ceden con la mejoría del intestino.</li>
+<li><b>Interpretación.</b> «Algo no está bien»: la preocupación.</li>
+<li><b>Conducta.</b> Consulta a emergencias. Aquí la preocupación es un recurso que lleva a la paciente al servicio.</li>
+</ol>
+<p><b>Por qué importa.</b> «Decaída» describe aquí una debilidad física; no se interpreta como estado de ánimo bajo sin explorarlo. El ánimo no está evaluado en el caso.</p>
+</div></div>
+</div>
+
+<div class="pbg s"><div class="pbg-t">Sociales</div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">S1</span> Automedicación en farmacia, sin prescripción ni registro</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Acudió a una farmacia, donde recibió medicamentos por vía inyectable, cuyos nombres no precisa.»</p>
+<p><b>Fisiopatología.</b> Es un problema de acceso y de información, no de órgano; actúa sobre el diagnóstico y el riesgo.</p>
+<ol class="tl">
+<li><b>Acceso inmediato.</b> La farmacia es la primera puerta ante los síntomas; el caso no dice por qué se eligió esa vía.</li>
+<li><b>Sin prescripción.</b> No hay indicación documentada ni historia previa.</li>
+<li><b>Sin registro.</b> La paciente no conserva los nombres.</li>
+<li><b>Barrera clínica.</b> El médico no puede evaluar si hubo nefrotoxicidad (B5).</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Fármacos de farmacia frecuentes en la t9.</p>
+<p><b>Por qué importa.</b> Interrumpe la cadena de información que el clínico necesita para decidir si el riñón fue expuesto a un fármaco que lo empeora.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">S2</span> Consulta a las 48 horas y signos de alarma no reconocidos</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Consulta tras unas 48 horas de evolución y después de pasar por la farmacia; no recuerda cuándo orinó.</p>
+<p><b>Fisiopatología.</b> No se sabe por qué esperó: puede deberse a la mejoría aparente, al acceso o a la información. Lo que el caso permite afirmar es que la baja diuresis no se vigiló.</p>
+<ol class="tl">
+<li><b>Mejoría aparente.</b> Los síntomas digestivos ceden y parece que todo va bien.</li>
+<li><b>Signos silenciosos.</b> Poca orina y mareo al pararse no se asocian con gravedad.</li>
+<li><b>Tiempo.</b> Cada hora con hipoperfusión renal acerca la lesión al daño tubular (B2).</li>
+</ol>
+<p><b>Por qué importa.</b> El tiempo hasta la consulta define cuánto déficit y cuánta isquemia renal se acumularon antes de que alguien los viera.</p>
+</div></div>
+</div>
+
+<div class="pbg fr"><div class="pbg-t">Factores de riesgo</div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">FR1</span> Consumo de ceviche en un mercado</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Luego de consumir un ceviche en un mercado de la ciudad», con inicio hacia las 48 horas previas.</p>
+<p><b>Fisiopatología.</b> Es el precipitante del cuadro digestivo.</p>
+<ol class="tl">
+<li><b>Alimento.</b> Pescado o marisco poco procesados, con cadena de frío y manipulación desconocidas; el caso no precisa el tipo.</li>
+<li><b>Agente.</b> Bacterias, toxinas o virus ingeridos.</li>
+<li><b>Efecto.</b> Gastroenteritis (B4) y pérdidas de volumen (B1).</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Enfermedades transmitidas por alimentos en t2.</p>
+<p><b>Por qué importa.</b> Sostiene la hipótesis de gastroenteritis alimentaria; el dato faltante es si otras personas enfermaron.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">FR2</span> Pérdidas de alto volumen en poco tiempo</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Al menos diez episodios de vómito y diarrea en la primera noche; 48 horas de evolución.</p>
+<p><b>Fisiopatología.</b> La velocidad del déficit pesa tanto como su cuantía.</p>
+<ol class="tl">
+<li><b>Ritmo.</b> Las pérdidas superan lo que se bebe y se retiene, sobre todo con vómito.</li>
+<li><b>Ingesta.</b> No consta cuánto bebió.</li>
+<li><b>Resultado.</b> Déficit rápido que supera la compensación (B1, B2).</li>
+</ol>
+<p><b>Por qué importa.</b> Explica por qué el riñón se hipoperfundió en solo dos días, incluso si la diarrea ya cedió.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">FR3</span> Edad de 58 años y antecedentes desconocidos</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> 58 años; no se consignan antecedentes ni fármacos crónicos.</p>
+<p><b>Fisiopatología.</b> La enfermedad renal crónica previa, la diabetes y algunos fármacos son factores de riesgo reconocidos de lesión renal aguda <span class="badge b-pu">Fuente 2012 [48]</span>.</p>
+<ol class="tl">
+<li><b>Reserva.</b> Con menos nefronas funcionantes, un insulto menor basta para elevar los azoados.</li>
+<li><b>Fármacos crónicos.</b> Los que modifican la hemodinámica glomerular (inhibidores del sistema renina-angiotensina, diuréticos) quitan margen a la autorregulación; farmacología en el trabajo autónomo del sílabo.</li>
+<li><b>Desconocimiento.</b> El caso no dice si existe alguno: es un dato faltante que se pregunta, no se supone.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>Autorregulación y azoados en t8.</p>
+<p><b>Por qué importa.</b> Separa una lesión nueva de una enfermedad crónica agudizada: cambia la interpretación de la creatinina.</p>
+</div></div>
+</div>
+
+<div class="rc" id="rc-pb"><div class="rc-t">Simulador · Recall de problemas</div><div class="rc-count" id="rc-pb-n"></div><div class="rc-card" id="rc-pb-c"></div><div class="rc-btns" id="rc-pb-b"></div><div id="rc-pb-e"></div></div>
+
+<p class="gloss">Siglas: B, P, S y FR, ejes de problema (biológico, psicológico, social, factor de riesgo); BUN, nitrógeno ureico en sangre; ECG, electrocardiograma; SRAA, sistema renina-angiotensina-aldosterona; t4 a t9, pestañas de términos.</p>
+</section>
+<section class="tab" id="jq">
+<h2>Jerarquización</h2>
+<div class="hb"><div class="hb-t">Criterio</div><p>Se ordena por el mayor riesgo de morbimortalidad para Carola: primero lo que puede dañarla de forma grave o irreversible en horas, sobre todo si todavía es reversible a tiempo.</p></div>
+
+<div class="card"><div class="card-t">Cómo se jerarquiza</div>
+<ol class="tl">
+<li><b>Amenaza vital inmediata.</b> Qué problema puede causar un colapso hemodinámico, una arritmia o un daño de órgano en horas o días si nadie lo reconoce.</li>
+<li><b>Tiempo-dependencia y reversibilidad.</b> Qué pierde posibilidad de corregirse con cada hora de retraso: el riñón prerrenal es reversible; la necrosis tubular, no de inmediato [43].</li>
+<li><b>Riesgo de daño o dependencia funcional.</b> Qué puede dejar una lesión renal persistente o una enfermedad renal crónica posterior.</li>
+<li><b>Impacto en la familia.</b> En el caso no hay datos de familia ni de cuidador; este criterio no se aplica y se declara.</li>
+</ol>
+<p class="mini">Los factores de riesgo (FR1 a FR3) no se jerarquizan: se citan como argumento de la gravedad de cada problema.</p></div>
+
+<div class="card"><div class="card-t">Criterios aplicados a los problemas</div>
+<div class="tw"><table><thead><tr><th>Problema</th><th>Amenaza vital</th><th>Tiempo-dependiente</th><th>Reversible</th><th>Riesgo de discapacidad</th></tr></thead><tbody>
+<tr><td><b>B1</b> Hipovolemia</td><td>Alto</td><td>Alto</td><td>Alto</td><td>Bajo</td></tr>
+<tr><td><b>B2</b> Oliguria y sospecha de lesión renal prerrenal</td><td>Alto</td><td>Alto</td><td>Alto</td><td>Medio</td></tr>
+<tr><td><b>B3</b> Calambres y probable trastorno hidroelectrolítico</td><td>Medio</td><td>Alto</td><td>Alto</td><td>Bajo</td></tr>
+<tr><td><b>B5</b> Inyectables no identificados</td><td>Medio</td><td>Medio</td><td>Medio</td><td>Medio</td></tr>
+<tr><td><b>B4</b> Gastroenteritis en resolución</td><td>Bajo</td><td>Bajo</td><td>Alto</td><td>Bajo</td></tr>
+<tr><td><b>S1</b> Automedicación</td><td>Bajo</td><td>Medio</td><td>Alto</td><td>Bajo</td></tr>
+<tr><td><b>S2</b> Consulta a las 48 h</td><td>Bajo</td><td>Medio</td><td>Alto</td><td>Bajo</td></tr>
+<tr><td><b>P1</b> Preocupación</td><td>Bajo</td><td>Bajo</td><td>Alto</td><td>Bajo</td></tr>
+</tbody></table></div>
+<p class="mini">Valores cualitativos del razonamiento del caso, no puntajes validados.</p></div>
+
+<figure class="dg">
+<div class="dg-t">Escalera de gravedad</div>
+<div class="dg-row">
+<div class="dg-n ro">g1 Riesgo vital: B1, B2</div>
+<div class="dg-ar"><span class="dg-lab">luego</span></div>
+<div class="dg-n fr">g2 Alto: B3</div>
+<div class="dg-ar"><span class="dg-lab">luego</span></div>
+<div class="dg-n ac">g3 Moderado: B5, B4, S1</div>
+<div class="dg-ar"><span class="dg-lab">luego</span></div>
+<div class="dg-n s">g4 Bajo: S2, P1</div>
+</div>
+<figcaption class="mini">Se lee de izquierda a derecha, o de arriba abajo en móvil: del que no puede esperar al que puede esperar.</figcaption>
+</figure>
+
+<div class="card"><div class="card-t">Por qué la hipovolemia y el riñón van primero</div>
+<p>La hipovolemia (B1) es la causa común y la lesión renal sospechada (B2) es su consecuencia más grave; ambas son tiempo-dependientes y todavía reversibles. El riñón prerrenal se recupera al restablecerse la perfusión, pero si la isquemia se prolonga puede pasar a necrosis tubular aguda <span class="badge b-pu">Fuente 2012 [44]</span>.</p>
+<p>No se jerarquiza por lo cronológico: la gastroenteritis (B4) fue lo primero y ya está en resolución, de modo que queda más abajo aunque todo empezara por ella. La preocupación (P1) es un recurso que llevó a la consulta y por sí misma no daña.</p>
+<p class="mini">Las remisiones y la fisiopatología de cada problema están en la pestaña Problemas, por su código.</p></div>
+
+<ol class="rank">
+<li class="g1"><span class="pid">B1</span> <b>Hipovolemia por pérdidas digestivas</b> <span class="badge b-ro">Riesgo vital</span><p>Más de diez episodios en una noche y mareo al pararse. Sostiene todo lo demás y sigue instalada aunque la diarrea haya cedido; es tiempo-dependiente y reversible.</p></li>
+<li class="g1"><span class="pid">B2</span> <b>Oliguria y sospecha de lesión renal aguda prerrenal</b> <span class="badge b-ro">Riesgo vital</span><p>No recuerda cuándo orinó. Es la ventana reversible del riñón; si la isquemia se prolonga puede pasar a daño tubular [44]. Faltan creatinina y diuresis medida.</p></li>
+<li class="g2"><span class="pid">B3</span> <b>Calambres y probable trastorno hidroelectrolítico</b> <span class="badge b-co">Alto</span><p>Potasio, sodio, magnesio y equilibrio ácido-base no medidos. El potasio puede alterar el ritmo sin avisar y el ECG no consta; es reversible si se reconoce.</p></li>
+<li class="g3"><span class="pid">B5</span> <b>Inyectables no identificados</b> <span class="badge b-am">Moderado</span><p>Un antiinflamatorio inyectado en hipovolemia agravaría la lesión renal [52]. El riesgo es posible, no probado; el nombre del fármaco decide su lugar.</p></li>
+<li class="g3"><span class="pid">B4</span> <b>Gastroenteritis aguda en resolución, sin fiebre</b> <span class="badge b-am">Moderado</span><p>Ya cede y no es la amenaza de hoy, pero es la causa de B1, B2 y B3 y define qué más se busca en la historia.</p></li>
+<li class="g3"><span class="pid">S1</span> <b>Automedicación en farmacia sin registro</b> <span class="badge b-am">Moderado</span><p>No daña por sí misma, pero oculta qué fármaco recibió el riñón (B5) y puede haber aliviado síntomas sin corregir la pérdida.</p></li>
+<li class="g4"><span class="pid">S2</span> <b>Consulta a las 48 horas</b> <span class="badge b-ve">Bajo</span><p>Condiciona cuánto déficit acumuló la paciente; ya ocurrió y se modifica con educación, no es una amenaza actual.</p></li>
+<li class="g4"><span class="pid">P1</span> <b>Preocupación y malestar subjetivo</b> <span class="badge b-ve">Bajo</span><p>Llevó a la paciente al servicio; no es un problema que amenace la vida ni la función. El ánimo no está evaluado.</p></li>
+</ol>
+
+<div class="rc" id="rc-jq"><div class="rc-t">Simulador · Recall de jerarquización</div><div class="rc-count" id="rc-jq-n"></div><div class="rc-card" id="rc-jq-c"></div><div class="rc-btns" id="rc-jq-b"></div><div id="rc-jq-e"></div></div>
+
+<p class="gloss">Siglas: B, P, S y FR, ejes de problema (biológico, psicológico, social, factor de riesgo); g1 a g4, niveles de gravedad; ECG, electrocardiograma.</p>
+</section>
+<section class="tab" id="hx">
+<h2>Hipótesis</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Una paciente con pérdidas digestivas rápidas y un riñón posiblemente hipoperfundido: la primera hipótesis es prerrenal; la progresión a daño tubular se vigila.</p></div>
+
+<figure class="dg">
+<div class="dg-t">Modelo multifactorial: de la exposición a la lesión renal</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n fr">Predisponentes (FR3)</div><div class="dg-n fr">Edad de 58 años</div><div class="dg-n fr">Antecedentes y fármacos crónicos desconocidos</div></div>
+<div class="dg-ar"><span class="dg-lab">quitan reserva</span></div>
+<div class="dg-col"><div class="dg-n fr">Precipitantes (FR1, FR2)</div><div class="dg-n fr">Ceviche de mercado</div><div class="dg-n fr">Pérdidas de alto volumen en poco tiempo</div><div class="dg-n b">Inyectables sin identificar (B5)</div></div>
+<div class="dg-ar"><span class="dg-lab">desencadenan</span></div>
+<div class="dg-col"><div class="dg-n b">Hipovolemia (B1)</div><div class="dg-n ro">Lesión renal prerrenal (H1)</div><div class="dg-n ac">Trastorno hidroelectrolítico (H2)</div></div>
+<div class="dg-ar"><span class="dg-lab">si persiste la isquemia</span></div>
+<div class="dg-n fr">Necrosis tubular aguda (H3)</div>
+</div>
+<figcaption class="mini">Cuanto menos reserva renal y más rápida la pérdida, menos hipoperfusión hace falta para elevar los azoados [48] [49].</figcaption>
+</figure>
+
+<div class="card hx"><div class="card-t"><span class="pid">H1</span> Azotemia prerrenal por hipovolemia secundaria a gastroenteritis aguda</div>
+<span class="badge b-ro">Probabilidad alta</span>
+<p class="mini">Explica: <span class="pid">B1</span> <span class="pid">B2</span> <span class="pid">B4</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Al menos diez episodios de vómito y diarrea en una noche y 48 horas de evolución.</td><td>Faltan BUN y creatinina, actuales y basales.</td></tr>
+<tr><td>Mareo al incorporarse y debilidad persistentes pese a la mejoría digestiva.</td><td>Ortostatismo y signos vitales no medidos.</td></tr>
+<tr><td>No recuerda cuándo orinó.</td><td>Dato blando: sin diuresis medida ni globo vesical descartado.</td></tr>
+<tr><td>Sin fiebre y con diarrea ya en resolución.</td><td>Antecedentes renales y fármacos crónicos desconocidos; inyectables sin nombre.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Que se cumpla un criterio KDIGO de lesión renal aguda, por creatinina o por diuresis <span class="badge b-pu">Fuente 2012 [48]</span>; signos de hipovolemia al examen; estudios de orina compatibles con avidez tubular por sodio y agua; y que la función renal recupere su valor basal al corregirse la causa, que es lo que define el carácter prerrenal [43].</p></div>
+
+<div class="card hx"><div class="card-t"><span class="pid">H2</span> Deshidratación con trastorno hidroelectrolítico y ácido-base</div>
+<span class="badge b-ro">Probabilidad alta</span>
+<p class="mini">Explica: <span class="pid">B1</span> <span class="pid">B3</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Calambres en ambas piernas desde la noche anterior y debilidad generalizada.</td><td>No hay potasio, sodio, magnesio, cloro ni bicarbonato.</td></tr>
+<tr><td>Pérdidas digestivas de alto volumen por vómito y diarrea.</td><td>No se sabe qué bebió ni si repuso con agua sola.</td></tr>
+<tr><td>Probable activación de aldosterona por hipovolemia (ver B2).</td><td>El sentido del trastorno ácido-base (alcalosis por vómito o acidosis por diarrea) depende de cuál predomine y no está medido.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Potasio bajo y otros electrolitos alterados en sangre [45]; gasometría con bicarbonato que muestre alcalosis o acidosis metabólica y su anión gap [46] [47]; sodio sérico por debajo de 135 mmol/L si hubo reposición con agua sola <span class="badge b-pu">Fuente 2014 [51]</span>; y un ECG sin cambios o con ellos.</p></div>
+
+<div class="card hx"><div class="card-t"><span class="pid">H3</span> Progresión a azotemia renal intrínseca: necrosis tubular aguda isquémica</div>
+<span class="badge b-am">Probabilidad media</span>
+<p class="mini">Explica: <span class="pid">B2</span> <span class="pid">B1</span> · Apoyada por <span class="pid">FR2</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Dos días de pérdidas intensas, con posible hipoperfusión sostenida.</td><td>La presión arterial no está documentada: no se sabe si hubo hipotensión mantenida.</td></tr>
+<tr><td>Refiere no recordar cuándo orinó (dato blando).</td><td>Mejoría digestiva y consulta temprana, que dan margen a la reversibilidad.</td></tr>
+<tr><td>Posibles nefrotóxicos agregados (B5).</td><td>Falta el sedimento urinario y la evolución de la creatinina.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Una elevación que persiste pese a restablecerse la perfusión, junto con evidencia urinaria de daño tubular en el sedimento, frente a lo prerrenal que se corrige al reponer el volumen [43] [44].</p></div>
+
+<div class="card hx"><div class="card-t"><span class="pid">H4</span> Lesión renal por fármacos: efecto hemodinámico de un antiinflamatorio o nefritis intersticial aguda</div>
+<span class="badge b-ve">Probabilidad baja</span>
+<p class="mini">Explica: <span class="pid">B5</span> <span class="pid">B2</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Recibió inyectables en una farmacia, sin nombres.</td><td>No se sabe si alguno era un antiinflamatorio u otro nefrotóxico.</td></tr>
+<tr><td>Un antiinflamatorio en hipovolemia compromete la perfusión renal <span class="badge b-pu">Fuente 2011 [52]</span>.</td><td>Sin exposición documentada, sin dato de erupción, fiebre ni eosinofilia; la hipovolemia ya explica la elevación.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> La identificación del fármaco inyectado y su cronología respecto al deterioro; sin esa exposición documentada no se sostiene [48].</p></div>
+
+<div class="card"><div class="card-t">Diagnóstico diferencial</div>
+<div class="tw"><table><thead><tr><th>Hipótesis alternativa</th><th>Dato que la acerca</th><th>Dato que la aleja</th></tr></thead><tbody>
+<tr><td><b>Enfermedad renal crónica previa agudizada</b></td><td>Antecedentes y fármacos crónicos no consignados.</td><td>Sin antecedentes escritos; falta creatinina basal.</td></tr>
+<tr><td><b>Rabdomiólisis</b></td><td>Calambres y debilidad con hipovolemia; puede causar lesión renal [53].</td><td>No se describe dolor muscular intenso ni orina oscura; falta CK.</td></tr>
+<tr><td><b>Obstrucción o retención urinaria por fármaco</b></td><td>No recuerda cuándo orinó; la obstrucción es una de las causas de lesión renal [49].</td><td>No hay dolor suprapúbico ni dato de globo vesical; falta la exploración.</td></tr>
+<tr><td><b>Diarrea por Vibrio, tipo cólera</b></td><td>Pérdidas de gran volumen tras un alimento marino.</td><td>Características de las heces no consignadas; la diarrea ya cede.</td></tr>
+<tr><td><b>Insuficiencia suprarrenal</b></td><td>Debilidad y mareo ortostático con pérdidas.</td><td>Ninguna historia endocrina ni de corticoides consignada.</td></tr>
+<tr><td><b>Hipoglucemia</b></td><td>Debilidad y mareo; la ingesta durante el cuadro no está documentada.</td><td>Glucemia no consignada; no se describen sudoración ni confusión.</td></tr>
+</tbody></table></div>
+<p class="mini">Cada fila nombra el dato que falta para aceptarla o descartarla; ninguna se resuelve solo con el relato.</p></div>
+
+<div class="card"><div class="card-t">Prerrenal frente a renal intrínseca en Carola</div>
+<div class="tw"><table><thead><tr><th>Rasgo</th><th>Prerrenal (H1)</th><th>Renal intrínseca: NTA (H3)</th><th>Dato de Carola</th></tr></thead><tbody>
+<tr><td><b>Mecanismo</b></td><td>Hipoperfusión sin daño tubular.</td><td>Isquemia que lesiona la célula tubular.</td><td>Hipoperfusión probable, daño no evaluado.</td></tr>
+<tr><td><b>Recuperación</b></td><td>Al restablecerse la perfusión.</td><td>Persiste aunque se restablezca.</td><td>Evolución de la creatinina no disponible.</td></tr>
+<tr><td><b>Orina</b></td><td>Avidez por sodio y agua.</td><td>Sedimento con daño tubular.</td><td>EMO y sodio urinario no consignados.</td></tr>
+</tbody></table></div>
+<p class="mini">Es una frontera de tiempo y de duración de la isquemia: lo prerrenal puede evolucionar a lo intrínseco [43] [44].</p></div>
+
+<div class="card"><div class="card-t">Necesidades de aprendizaje</div>
+<p>Contenidos del Caso 1 del sílabo de la segunda rotación que esta apertura deja abiertos <span class="badge b-pu">Fuente 2012 [48]</span>.</p>
+<ul>
+<li>Elevación de azoados aguda y crónica: definición, criterios y clasificación.</li>
+<li>Azotemia prerrenal y azotemia renal: diferencias clínicas y de laboratorio.</li>
+<li>Necrosis tubular aguda y nefritis intersticial: mecanismo, causas y evolución.</li>
+<li>Azotemia crónica secundaria a diabetes mellitus, hipertensión arterial y glomerulonefritis.</li>
+<li>Trabajo autónomo: anatomía macroscópica y microscópica del riñón; fisiología renal (filtración, transporte tubular, balance glomérulo-tubular, sistema renina-angiotensina-aldosterona, concentración y dilución urinaria, manejo renal del calcio, función endocrina); farmacología de los IECA, los calcioantagonistas y los diuréticos.</li>
+</ul></div>
+
+<div class="rc" id="rc-hx"><div class="rc-t">Simulador · Recall de hipótesis</div><div class="rc-count" id="rc-hx-n"></div><div class="rc-card" id="rc-hx-c"></div><div class="rc-btns" id="rc-hx-b"></div><div id="rc-hx-e"></div></div>
+
+<p class="gloss">Siglas: H, hipótesis; B, P, S y FR, ejes de problema; BUN, nitrógeno ureico en sangre; CK, creatina cinasa; ECG, electrocardiograma; EMO, examen elemental y microscópico de orina; IECA, inhibidor de la enzima convertidora de angiotensina; KDIGO, Kidney Disease: Improving Global Outcomes; NTA, necrosis tubular aguda.</p>
+</section>
+<section class="tab" id="tg">
+<h2>Repaso global</h2>
+<p class="mini">Mazo mixto con todas las tarjetas de los nueve términos, los problemas, la jerarquización y las hipótesis, barajadas e intercaladas. Al terminar verás los aciertos al primer intento por pestaña.</p>
+
+<div class="rc" id="rc-tg"><div class="rc-t">Simulador · Repaso global de la apertura</div><div class="rc-count" id="rc-tg-n"></div><div class="rc-card" id="rc-tg-c"></div><div class="rc-btns" id="rc-tg-b"></div><div id="rc-tg-e"></div></div>
+
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span>Referencias</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="vanc">
+<li>Ministerio de Salud Pública del Ecuador. Acuerdo Ministerial 5212: Tipología de establecimientos de salud por nivel de atención. Registro Oficial, Suplemento No. 428, 30 de enero de 2015 (reformado por Acuerdo 0220-2018, Registro Oficial 258, 8 de junio de 2018). Disponible en: http://www.acess.gob.ec/wp-content/uploads/2019/02/ACUERDO-MINISTERIAL-5212-_-TIPOLOGIA-ESTABLECIMIENTOS-DE-SALUD-POR-NIVEL-DE-ATENCION.pdf</li>
+<li>Ministerio de Salud Pública del Ecuador. Acuerdo Ministerial 00030-2020: Reglamento para establecer la tipología de los establecimientos de salud del Sistema Nacional de Salud. Registro Oficial No. 248, 17 de julio de 2020. Disponible en: https://www.gob.ec/regulaciones/acuerdo-00030-2020-reglamento-establecer-tipologia-establecimientos-salud-sistema-nacional-salud</li>
+<li>Ministerio de Salud Pública del Ecuador. Más de 35.000 habitantes se benefician del renovado Centro de Salud Tipo C Chimbacalle [Internet]. Quito: MSP; 2023. Disponible en: https://www.salud.gob.ec/?p=84974</li>
+<li>Ministerio de Salud Pública del Ecuador. Centro de Salud Tipo C Guamaní [Internet]. Quito: MSP. Disponible en: https://www.salud.gob.ec/?p=34952</li>
+<li>Chai SJ, Gu W, O'Connor KA, Richardson LC, Tauxe RV. Incubation periods of enteric illnesses in foodborne outbreaks, United States, 1998-2013. Epidemiol Infect. 2019;147:e285. doi:10.1017/S0950268819001651</li>
+<li>Argudín MA, Mendoza MC, Rodicio MR. Food poisoning and Staphylococcus aureus enterotoxins. Toxins (Basel). 2010;2(7):1751-73. doi:10.3390/toxins2071751</li>
+<li>Dewey-Mattia D, Manikonda K, Hall AJ, Wise ME, Crowe SJ. Surveillance for foodborne disease outbreaks - United States, 2009-2015. MMWR Surveill Summ. 2018;67(10):1-11. doi:10.15585/mmwr.ss6710a1</li>
+<li>Lee RM, Lessler J, Lee RA, Rudolph KE, Reich NG, Perl TM, et al. Incubation periods of viral gastroenteritis: a systematic review. BMC Infect Dis. 2013;13:446. doi:10.1186/1471-2334-13-446</li>
+<li>Robilotti E, Deresinski S, Pinsky BA. Norovirus. Clin Microbiol Rev. 2015;28(1):134-64. doi:10.1128/CMR.00075-14</li>
+<li>McLaughlin JB, DePaola A, Bopp CA, Martinek KA, Napolilli NP, Allison CG, et al. Outbreak of Vibrio parahaemolyticus gastroenteritis associated with Alaskan oysters. N Engl J Med. 2005;353(14):1463-70. doi:10.1056/NEJMoa051594</li>
+<li>Baker-Austin C, Oliver JD, Alam M, Ali A, Waldor MK, Qadri F, et al. Vibrio spp. infections. Nat Rev Dis Primers. 2018;4(1):8. doi:10.1038/s41572-018-0005-8</li>
+<li>Dietrich R, Jessberger N, Ehling-Schulz M, Märtlbauer E, Granum PE. The food poisoning toxins of Bacillus cereus. Toxins (Basel). 2021;13(2):98. doi:10.3390/toxins13020098</li>
+<li>Zakrzewski AJ, Chajęcka-Wierzchowska W, Zadernowska A. Ceviche-natural preservative: possibility of microbiota survival and effect on L. monocytogenes. Foods. 2022;11(6):860. doi:10.3390/foods11060860</li>
+<li>Hall JE, Hall ME. Guyton y Hall. Tratado de fisiología médica. 14.ª ed. Barcelona: Elsevier; 2021.</li>
+<li>Organización Mundial de la Salud. Enfermedades diarreicas [Internet]. Ginebra: OMS; 2024. Disponible en: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease</li>
+<li>Riddle MS, DuPont HL, Connor BA. ACG clinical guideline: diagnosis, treatment, and prevention of acute diarrheal infections in adults. Am J Gastroenterol. 2016;111(5):602-22. doi:10.1038/ajg.2016.126</li>
+<li>Farthing M, Salam MA, Lindberg G, Dite P, Khalif I, Salazar-Lindo E, et al. Acute diarrhea in adults and children: a global perspective. J Clin Gastroenterol. 2013;47(1):12-20. doi:10.1097/MCG.0b013e31826df662</li>
+<li>Shane AL, Mody RK, Crump JA, Tarr PI, Steiner TS, Kotloff K, et al. 2017 Infectious Diseases Society of America clinical practice guidelines for the diagnosis and management of infectious diarrhea. Clin Infect Dis. 2017;65(12):e45-80. doi:10.1093/cid/cix669</li>
+<li>Loscalzo J, Fauci AS, Kasper DL, Hauser SL, Longo DL, Jameson JL, editors. Harrison's Principles of Internal Medicine. 22nd ed. New York: McGraw-Hill Education; 2025. https://accessmedicine.mhmedical.com/</li>
+<li>Bhave G, Neilson EG. Volume depletion versus dehydration: how understanding the difference can guide therapy. Am J Kidney Dis. 2011;58(2):302-9. doi:10.1053/j.ajkd.2011.02.395. PMID 21705120.</li>
+<li>McGee S, Abernethy WB 3rd, Simel DL. The rational clinical examination. Is this patient hypovolemic? JAMA. 1999;281(11):1022-9. doi:10.1001/jama.281.11.1022. PMID 10086438.</li>
+<li>Freeman R, Wieling W, Axelrod FB, Benditt DG, Benarroch E, Biaggioni I, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. Clin Auton Res. 2011;21(2):69-72. doi:10.1007/s10286-011-0119-5. PMID 21431947.</li>
+<li>Dijkstra JN, Boon E, Kruijt N, Brusse E, Ramdas S, Jungbluth H, et al. Muscle cramps and contractures: causes and treatment. Pract Neurol. 2023;23(1):23-34. doi:10.1136/pn-2022-003574. PMID 36522175.</li>
+<li>Allen RE, Kirby KA. Nocturnal leg cramps. Am Fam Physician. 2012;86(4):350-5. PMID 22963024. https://pubmed.ncbi.nlm.nih.gov/22963024/</li>
+<li>Khwaja A. KDIGO clinical practice guidelines for acute kidney injury. Nephron Clin Pract. 2012;120(4):c179-84. PMID 22890468. DOI 10.1159/000339789.</li>
+<li>Oliguria. En: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; [citado 2026 dic 2]. Disponible en: https://www.ncbi.nlm.nih.gov/books/NBK560738/</li>
+<li>Oliguria. En: Manual MSD, versión para profesionales [Internet]. Rahway (NJ): Merck & Co.; [citado 2026 dic 2]. Disponible en: https://www.merckmanuals.com/professional/critical-care-medicine/approach-to-the-critically-ill-patient/oliguria</li>
+<li>Kellum JA. Acute kidney injury. Crit Care Med. 2008;36(4 Suppl):S141-5. PMID 18382185. DOI 10.1097/CCM.0b013e318168c4a4.</li>
+<li>Bankir L, Trinh-Trang-Tan MM. Renal urea transporters. Direct and indirect regulation by vasopressin. Exp Physiol. 2000;85 Spec No:243S-52S. PMID 10795928. DOI 10.1111/j.1469-445x.2000.tb00029.x.</li>
+<li>Lucas GNC, Leitão ACC, Alencar RL, Xavier RMF, Daher EF, Silva Junior GB. Pathophysiological aspects of nephropathy caused by non-steroidal anti-inflammatory drugs. J Bras Nefrol. 2019;41(1):124-30. PMID 30281062. DOI 10.1590/2175-8239-JBN-2018-0107.</li>
+<li>Kalantar-Zadeh K, Jafar TH, Nitsch D, Neuen BL, Perkovic V. Chronic kidney disease. Lancet. 2021;398(10302):786-802. PMID 34175022. DOI 10.1016/S0140-6736(21)00519-5.</li>
+<li>Abdelhafez M, Nayfeh T, Atieh A, AbuShamma O, Babaa B, Baniowda M, et al. Diagnostic performance of fractional excretion of sodium for the differential diagnosis of acute kidney injury: a systematic review and meta-analysis. Clin J Am Soc Nephrol. 2022;17(6):785-97. PMID 35545442. DOI 10.2215/CJN.14561121.</li>
+<li>Esson ML, Schrier RW. Diagnosis and treatment of acute tubular necrosis. Ann Intern Med. 2002;137(9):744-52. PMID 12416948. DOI 10.7326/0003-4819-137-9-200211050-00010.</li>
+<li>Uchino S, Bellomo R, Goldsmith D. The meaning of the blood urea nitrogen/creatinine ratio in acute kidney injury. Clin Kidney J. 2012;5(2):187-91. PMID 29497527. DOI 10.1093/ckj/sfs013.</li>
+<li>Rachoin JS, Daher R, Moussallem C, Milcarek B, Hunter K, Schorr C, et al. The fallacy of the BUN:creatinine ratio in critically ill patients. Nephrol Dial Transplant. 2012;27(6):2248-54. PMID 22207331. DOI 10.1093/ndt/gfr705.</li>
+<li>Meyer TW, Hostetter TH. Uremia. N Engl J Med. 2007;357(13):1316-25. PMID 17898101. DOI 10.1056/NEJMra071313.</li>
+<li>Torres NF, Chibi B, Kuupiel D, Solomon VP, Mashamba-Thompson TP, Middleton LE. The use of non-prescribed antibiotics; prevalence estimates in low-and-middle-income countries. A systematic review and meta-analysis. Arch Public Health. 2021;79(1):2. PMID 33390176. DOI 10.1186/s13690-020-00517-9.</li>
+<li>Brunton LL, Knollmann BC, editores. Goodman & Gilman's the pharmacological basis of therapeutics. 14th ed. New York: McGraw Hill; 2023.</li>
+<li>Aggarwal A, Bhatt M. Commonly used gastrointestinal drugs. Handb Clin Neurol. 2014;120:633-43. PMID 24365343. DOI 10.1016/B978-0-7020-4087-0.00043-7.</li>
+<li>Orozco BS, Lee SC, Fuchs RT, Fushianes GD, Cole JB. QT prolongation, torsades des pointes, and cardiac arrest after 4 mg of IV ondansetron. Am J Emerg Med. 2023;68:214.e3-6. PMID 37085406. DOI 10.1016/j.ajem.2023.04.003.</li>
+<li>House AA, Silva Oliveira S, Ronco C. Anti-inflammatory drugs and the kidney. Int J Artif Organs. 2007;30(12):1042-6. PMID 18203065. DOI 10.1177/039139880703001203.</li>
+<li>Faught LN, Greff MJE, Rieder MJ, Koren G. Drug-induced acute kidney injury in children. Br J Clin Pharmacol. 2015;80(4):901-9. PMID 25395343. DOI 10.1111/bcp.12554.</li>
+<li>Makris K, Spanou L. Acute kidney injury: definition, pathophysiology and clinical phenotypes. Clin Biochem Rev. 2016;37(2):85-98. PMID:28303073. https://pmc.ncbi.nlm.nih.gov/articles/PMC5198510/</li>
+<li>Basile DP, Anderson MD, Sutton TA. Pathophysiology of acute kidney injury. Compr Physiol. 2012;2(2):1303-53. doi:10.1002/cphy.c110041</li>
+<li>Kardalas E, Paschou SA, Anagnostis P, Muscogiuri G, Siasos G, Vryonidou A. Hypokalemia: a clinical update. Endocr Connect. 2018;7(4):R135-46. doi:10.1530/EC-18-0109</li>
+<li>Galla JH. Metabolic alkalosis. J Am Soc Nephrol. 2000;11(2):369-75. doi:10.1681/ASN.V112369</li>
+<li>Kraut JA, Madias NE. Metabolic acidosis: pathophysiology, diagnosis and management. Nat Rev Nephrol. 2010;6(5):274-85. doi:10.1038/nrneph.2010.33</li>
+<li>Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. KDIGO clinical practice guideline for acute kidney injury. Kidney Int Suppl. 2012;2(1):1-138. doi:10.1038/kisup.2012.1</li>
+<li>Ronco C, Bellomo R, Kellum JA. Acute kidney injury. Lancet. 2019;394(10212):1949-64. doi:10.1016/S0140-6736(19)32563-2</li>
+<li>Miller TM, Layzer RB. Muscle cramps. Muscle Nerve. 2005;32(4):431-42. doi:10.1002/mus.20341</li>
+<li>Spasovski G, Vanholder R, Allolio B, Annane D, Ball S, Bichet D, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Nephrol Dial Transplant. 2014;29 Suppl 2:i1-39. doi:10.1093/ndt/gfu040</li>
+<li>Musu M, Finco G, Antonucci R, Polati E, Sanna D, Evangelista M, et al. Acute nephrotoxicity of NSAID from the foetus to the adult. Eur Rev Med Pharmacol Sci. 2011;15(12):1461-72. PMID:22288307. https://pubmed.ncbi.nlm.nih.gov/22288307/</li>
+<li>Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72. doi:10.1056/NEJMra0801327</li>
+</ol>
+</div></div>
+<p class="gloss">Siglas: ninguna.</p>
+</section>
+<script>
+const TERMS={"t1": "Centro tipo C", "t2": "ETA", "t3": "Diarrea aguda", "t4": "Hipovolemia", "t5": "Ortostatismo", "t6": "Calambres", "t7": "Oliguria", "t8": "Azoados", "t9": "Inyectables", "pb": "Problemas", "jq": "Jerarquización", "hx": "Hipótesis"};
+const DECKS={
+t1:[
+{q:"Un centro de salud tipo C pertenece a un nivel de atención. ¿A cuál, y qué dos componentes lo distinguen de un tipo A o B?",a:"Primer nivel; la emergencia y la atención materno-infantil con parto (denominación «Centro de salud C – Materno infantil y emergencia»).",h:"Mira el nombre oficial completo."},
+{q:"Un paciente llega a un tipo C con un cuadro que exige vigilancia hospitalaria continua. ¿Cuál es el escalón siguiente y qué proceso lo conecta?",a:"El segundo nivel (hospital básico o general), mediante la referencia.",h:"Es el siguiente escalón de la red."},
+{q:"El horario de 24 horas, ¿se asume en todo centro tipo C?",a:"No: varía por establecimiento; se confirma en cada centro.",h:"El MSP publica fichas con horarios distintos."},
+{q:"Carola consulta en la emergencia de un tipo C a las 48 h del inicio del cuadro. ¿Qué datos objetivos podrían obtenerse allí que orienten el problema renal y electrolítico?",a:"Signos vitales y ortostatismo, y estudios básicos de laboratorio (creatinina, electrolitos); si el cuadro excede esa capacidad, se refiere.",h:"Piensa en laboratorio y exploración."},
+{q:"Frente a un hospital básico, el centro tipo C es el escalón {{previo}}: estabiliza y orienta, y la capacidad de internar y vigilar de forma continua es del {{hospital}}.",a:"previo; hospital",h:"Orden de la red de servicios."}
+],
+t2:[
+{q:"Si la bacteria produce la toxina en el alimento antes de ser ingerida, ¿cuál es la consecuencia sobre el tiempo de inicio de los síntomas, y por qué?",a:"Inicio en pocas horas (mediana 4 a 10 h), porque se ingiere la toxina ya hecha y no hay que esperar a que el germen se multiplique en el intestino.",h:"Compara con un virus vivo."},
+{q:"¿Cuántas personas se necesitan, como mínimo, para hablar de brote de ETA?",a:"Dos o más con enfermedad similar tras un alimento común.",h:"Un enfermo solo es un caso."},
+{q:"Un ceviche se prepara con limón y se deja unos minutos. ¿Por qué no se puede asumir que está libre de gérmenes?",a:"El ácido cambia el aspecto de la proteína, pero el tiempo es corto y la reducción de bacterias viables es pequeña; no equivale a cocción.",h:"Piensa en tiempo de exposición."},
+{q:"Discriminación: ¿en qué se diferencian S. aureus y norovirus como causa de ETA según el tiempo de incubación?",a:"S. aureus (toxina preformada) enferma en horas con vómito predominante; el norovirus (infección) tarda alrededor de uno a dos días.",h:"Toxina contra virus vivo."},
+{q:"En Carola, ¿qué dos datos del antecedente alimentario faltan para acotar el agente de la ETA?",a:"Horas entre el ceviche y el primer síntoma, y si otros comensales enfermaron.",h:"Tiempo y brote."}
+],
+t3:[
+{q:"Defina diarrea aguda del adulto con el número de deposiciones y la duración.",a:"Tres o más deposiciones blandas o líquidas en 24 h (o más frecuentes de lo habitual), durante menos de 14 días.",h:"Más de 14 días cambia el nombre."},
+{q:"El intestino delgado recibe cada día unos {{9 L}} de líquido y las heces normales eliminan solo del orden de {{100 a 200 mL}}. ¿Qué indica esa diferencia sobre la diarrea?",a:"Que la absorción es casi total y que una falla modesta de ella basta para producir una pérdida de agua grande; los volúmenes son 9 L y 100 a 200 mL.",h:"Casi todo se reabsorbe."},
+{q:"Discriminación: ¿qué dos datos clínicos señalan una diarrea inflamatoria o invasiva frente a una acuosa?",a:"Fiebre y sangre (o moco) en las heces.",h:"Dato de mucosa dañada."},
+{q:"¿Qué electrolitos y base arrastran las heces diarreicas, y qué efecto tiene su pérdida sostenida sobre el volumen circulante?",a:"Sodio, potasio y bicarbonato junto con agua; la pérdida sostenida contrae el volumen circulante (hipovolemia).",h:"Puente al tema de hipovolemia."},
+{q:"Carola no tuvo fiebre. ¿Qué orienta eso y qué límite tiene?",a:"Orienta a una diarrea no invasiva (toxina o virus), pero no excluye una invasiva ni un virus con fiebre baja.",h:"Orienta, no prueba."}
+],
+t4:[
+{q:"Si una persona pierde líquido por vómito y diarrea (sodio y agua juntos), ¿qué compartimento se contrae primero y qué casi no cambia?",a:"Se contrae el extracelular (plasma e intersticio); el intracelular casi no cambia porque la osmolaridad del extracelular sigue igual.",h:"Pérdida isotónica"},
+{q:"¿Qué diferencia a la deshidratación estricta de la hipovolemia?",a:"La deshidratación es pérdida de agua libre con hipertonicidad (sodio y osmolaridad altos) y encoge la célula; la hipovolemia es déficit de volumen extracelular por pérdida de sodio y agua.",h:"Agua libre vs sal y agua"},
+{q:"Cuando cae el volumen circulante, los barorreceptores reducen el tono {{vagal}} y aumentan el tono {{simpático}}; ¿qué ocurre con la frecuencia cardiaca y el tono venoso?",a:"La frecuencia y la contractilidad aumentan y las arteriolas y venas se contraen, con lo que vuelve más sangre al corazón.",h:"Reflejo barorreceptor"},
+{q:"La hipovolemia estimula la liberación de renina. Sigue la cadena hasta la acción renal final.",a:"Renina corta angiotensinógeno en angiotensina I; la ECA la convierte en angiotensina II, que contrae la arteriola eferente, estimula la sed y libera aldosterona; la aldosterona retiene sodio y excreta potasio.",h:"SRAA"},
+{q:"¿Por qué la ADH puede liberarse en la hipovolemia aunque la osmolaridad sea normal o baja, y qué hace en el riñón?",a:"La caída marcada del volumen es un estímulo no osmótico; la ADH inserta acuaporinas en el colector y la orina se concentra y disminuye de volumen.",h:"ADH no osmótica"},
+{q:"Carola tiene vómito y diarrea de 48 h, mareo al pararse y no recuerda cuándo orinó. ¿Cómo explica la fisiología hipovolémica esos tres datos?",a:"Menos volumen circulante y menos precarga explican el mareo; la activación de SRAA, simpático y ADH reduce la perfusión renal y retiene sodio y agua, de modo que la orina es escasa.",h:"Aplicación a Carola"}
+],
+t5:[
+{q:"Según el consenso, ¿qué descenso de presión al ponerse de pie define la hipotensión ortostática y en qué tiempo?",a:"Descenso sostenido de al menos 20 mmHg en la sistólica o 10 mmHg en la diastólica dentro de los 3 minutos de bipedestación (o de inclinación a 60° o más).",h:"Criterio de Freeman 2011"},
+{q:"Al pasar de acostado a de pie, ¿qué ocurre con la sangre y con la precarga, y qué función cumple el reflejo barorreceptor?",a:"La sangre se acumula en piernas y abdomen, el retorno venoso y el volumen sistólico caen; el reflejo sube el tono vascular y la frecuencia cardiaca para sostener la presión.",h:"Hemodinamia de la bipedestación"},
+{q:"En la hipovolemia con reflejo intacto, la frecuencia cardiaca al ponerse de pie {{aumenta}}; en la falla autonómica {{aumenta poco o nada}}. ¿Qué dato clínico se usa para separarlas?",a:"El comportamiento del pulso al pararse: aumento marcado en hipovolemia, respuesta escasa si el reflejo autonómico no funciona.",h:"Taquicardia postural"},
+{q:"¿Cómo se distingue el presíncope ortostático del vértigo?",a:"El presíncope es visión oscura o sensación de desvanecimiento al incorporarse (poca perfusión cerebral); el vértigo es sensación de giro y no depende de la presión.",h:"Mareo vs vértigo"},
+{q:"¿Se necesita tener síntomas para cumplir la definición de hipotensión ortostática?",a:"No: la definición es por medición; hay pacientes con el criterio sin síntomas y otros con mareo que no lo cumplen.",h:"Definición por medida"},
+{q:"Carola siente mareo al incorporarse. ¿Qué dato falta en el caso para confirmar hipotensión ortostática?",a:"La presión y el pulso acostada y de pie dentro de los 3 primeros minutos (prueba de ortostatismo); no constan.",h:"Dato faltante en Carola"}
+],
+t6:[
+{q:"La hipopotasemia hiperpolariza la membrana del músculo: el interior se hace {{más negativo}} y la fibra es {{más difícil de excitar}}. ¿Qué síntoma predomina?",a:"Debilidad muscular (a veces calambres), porque hace falta un estímulo mayor para llegar al umbral.",h:"Potasio y potencial de reposo"},
+{q:"¿Por qué la hipocalcemia produce hiperexcitabilidad (tetania, parestesias, calambres)?",a:"Con menos calcio ionizado en la superficie de la membrana, los canales de sodio se abren con menos estímulo y el umbral se acerca al potencial de reposo.",h:"Calcio y umbral"},
+{q:"¿Por qué el magnesio bajo se asocia a calambres y a hipopotasemia que no corrige?",a:"El magnesio es cofactor de la bomba Na-K ATPasa y estabiliza la membrana; su déficit aumenta la excitabilidad y favorece la pérdida renal de potasio.",h:"Papel del magnesio"},
+{q:"¿Qué separa un calambre de una tetania?",a:"El calambre es una contracción dolorosa y local de un músculo; la tetania es un espasmo generalizado de manos y pies con hormigueo perioral y signos de Chvostek o Trousseau, por hipocalcemia, hipomagnesemia o alcalosis.",h:"Calambre vs tetania"},
+{q:"¿Cómo se distingue el calambre de la rabdomiólisis?",a:"En la rabdomiólisis hay necrosis muscular con aumento de creatina cinasa y orina oscura por mioglobina, que puede dañar el riñón; el calambre es una contracción breve sin necrosis.",h:"Calambre vs rabdomiólisis"},
+{q:"Carola tiene calambres bilaterales en las piernas tras vómito y diarrea. ¿Qué cuatro iones se piensan y qué dato falta?",a:"Potasio, magnesio, sodio y calcio; faltan los electrolitos séricos (no constan en el caso).",h:"Aplicación a Carola"}
+],
+t7:[
+{q:"El riñón debe excretar unos 600 mOsm de desechos al día y concentra la orina como máximo a cerca de 1200 mOsm/L. ¿Qué diuresis mínima obligatoria resulta y por qué importa para definir oliguria?",a:"Cerca de 0,5 L al día: por debajo de ese volumen el riñón no puede eliminar los solutos diarios, de ahí el corte de oliguria.",h:"Divide los desechos entre la concentración máxima."},
+{q:"¿Qué hace la ADH en el túbulo colector y qué orina sale cuando el cuerpo ha perdido volumen?",a:"Abre acuaporinas: el agua sale hacia la médula hiperosmolar y la orina sale escasa y concentrada.",h:"Más ADH, más agua recuperada."},
+{q:"¿Cuál es el criterio de diuresis de KDIGO para la lesión renal aguda?",a:"Menos de 0,5 mL/kg/h durante 6 h o más.",h:"Se mide por hora y por kilo."},
+{q:"¿Cómo se distingue la oliguria verdadera de la retención urinaria?",a:"En la oliguria el riñón produce poca orina y la vejiga está vacía; en la retención se produce orina pero no sale, y hay globo vesical suprapúbico.",h:"Dónde está la orina: en el riñón o en la vejiga."},
+{q:"¿Por qué la oliguria de un riñón sano con hipovolemia se llama «apropiada» y en qué se diferencia la de la necrosis tubular?",a:"Es respuesta normal: ADH y aldosterona retienen agua y sodio, y la orina es escasa y concentrada. En la necrosis tubular el túbulo lesionado no concentra bien.",h:"Piensa en la concentración de la orina."},
+{q:"Carola no recuerda cuándo orinó. ¿Qué datos faltan para afirmar que tiene oliguria?",a:"La diuresis medida por hora y por kilo y la búsqueda de globo vesical por palpación y percusión suprapúbicas; con sonda vesical se puede medir con exactitud.",h:"Un relato no es una medición."}
+],
+t8:[
+{q:"¿Por qué con flujo tubular bajo y ADH alta sube más la urea que la creatinina?",a:"La urea se reabsorbe pasivamente y con ADH más aún (UT-A1 en el colector medular), mientras la creatinina casi no se reabsorbe.",h:"Una vuelve a la sangre; la otra casi no."},
+{q:"En hipovolemia, ¿qué hacen las arteriolas aferente y eferente para sostener la TFG y quién las controla?",a:"La aferente se dilata (reflejo miogénico, retroalimentación tubuloglomerular y prostaglandinas) y la eferente se constriñe por angiotensina II, lo que mantiene la presión intraglomerular.",h:"Entrada abierta, salida cerrada."},
+{q:"¿Qué dos grupos de fármacos quitan la compensación de la TFG en hipovolemia y por qué vía?",a:"Los AINE, al suprimir la vasodilatación aferente por prostaglandinas, y los inhibidores del sistema renina-angiotensina, al relajar la eferente.",h:"Cada uno quita una de las dos mitades."},
+{q:"¿Qué define KDIGO como lesión renal aguda por creatinina?",a:"Aumento de 0,3 mg/dL o más en 48 h, o de 1,5 veces la basal en 7 días (además del criterio de diuresis).",h:"Dos ventanas de tiempo distintas."},
+{q:"¿En qué se diferencian azotemia y uremia?",a:"La azotemia es el aumento de urea y creatinina en la sangre (un valor de laboratorio); la uremia es el síndrome clínico por retención de solutos en la falla renal avanzada.",h:"Número frente a síndrome."},
+{q:"El caso de Carola no trae urea ni creatinina. ¿Qué dato adicional haría más interpretable el BUN/Cr y qué limita su valor?",a:"Un valor basal de creatinina y la situación clínica; el cociente mayor de 20 orienta a causa prerrenal pero no la prueba, porque cerca de la mitad de las lesiones renales agudas lo supera.",h:"Orientador, no diagnóstico."}
+],
+t9:[
+{q:"¿Qué mecanismo explica la lesión renal hemodinámica por AINE en un paciente con hipovolemia?",a:"Inhiben la ciclooxigenasa y reducen las prostaglandinas, por lo que se pierde la vasodilatación de la arteriola aferente y cae la TFG.",h:"El freno de emergencia del riñón."},
+{q:"¿Qué riesgo urinario produce un antiespasmódico anticolinérgico como la butilescopolamina y por qué?",a:"Retención urinaria: al bloquear los receptores muscarínicos se inhibe la contracción del detrusor.",h:"La acetilcolina contrae la vejiga."},
+{q:"¿Qué efecto adverso neurológico es característico de la metoclopramida y qué receptor lo explica?",a:"Extrapiramidalismo (distonía aguda, acatisia), por antagonismo de receptores dopaminérgicos D2.",h:"Piensa en los ganglios basales."},
+{q:"¿Qué riesgo cardiaco tiene el ondansetrón y qué datos de Carola harían relevante preguntarlo?",a:"Prolongación del QT con riesgo de arritmia; los calambres sugieren posibles alteraciones electrolíticas no medidas, y se comunicó un caso con hipopotasemia e hipomagnesemia.",h:"Intervalo del electrocardiograma."},
+{q:"¿Por qué importa en el caso que Carola no sepa qué le inyectaron?",a:"Porque sin el nombre del fármaco no se puede ponderar el riesgo de AINE, anticolinérgico o antiemético, y es una barrera de información para el clínico.",h:"Qué se pregunta en la consulta."},
+{q:"¿En qué se diferencian las dos formas de lesión renal por AINE?",a:"La principal es hemodinámica (menos prostaglandinas, menos perfusión glomerular); la segunda es la nefritis intersticial aguda, que compromete el intersticio.",h:"Perfusión frente a intersticio."}
+],
+pb:[
+{q:"B1: ¿Por qué Carola se marea al ponerse de pie aunque la diarrea ya cedió?",a:"Porque el déficit de agua y sodio persiste: baja el volumen circulante efectivo y, de pie, la sangre se acumula en las piernas y la compensación simpática no alcanza; hay hipoperfusión cerebral postural.",h:"Piensa en volumen, retorno venoso y posición."},
+{q:"B2: ¿Qué criterios definen la lesión renal aguda y cuáles tiene Carola medidos?",a:"Aumento de creatinina de al menos 0,3 mg/dL en 48 h o 1,5 veces la basal en 7 días, o diuresis menor de 0,5 mL/kg/h por 6 h. Ninguno está medido; B2 es solo una sospecha.",h:"Dos de creatinina y uno de diuresis."},
+{q:"B2: Describe en pasos cómo la hipovolemia eleva los azoados.",a:"Hipoperfusión renal, activación de simpático, SRAA y ADH, caída de la tasa de filtración y reabsorción ávida de sodio, agua y urea: urea y creatinina suben y la diuresis baja.",h:"Perfusión, hormonas, filtración, retención."},
+{q:"B3: ¿Cómo producen vómito y diarrea alteraciones electrolíticas distintas?",a:"El vómito pierde ácido y cloro y favorece alcalosis con pérdida de potasio; la diarrea pierde potasio y bicarbonato y favorece acidosis con anión gap normal. Ningún valor está medido en el caso.",h:"Estómago frente a intestino."},
+{q:"B5: ¿Por qué un antiinflamatorio inyectado sería peligroso en Carola?",a:"En hipovolemia el riñón depende de prostaglandinas para mantener la perfusión; un antiinflamatorio las bloquea y agrava la caída del filtrado. Es un riesgo posible: los nombres no constan.",h:"Prostaglandinas y arteriola aferente."},
+{q:"S1 y FR3: ¿Qué dos datos faltantes impiden interpretar la creatinina de Carola?",a:"Los fármacos inyectados no identificados y los antecedentes y fármacos crónicos (enfermedad renal, diabetes, IECA, diuréticos), además de la creatinina basal.",h:"Un dato del pasado y uno de la farmacia."}
+],
+jq:[
+{q:"¿Qué criterio guía la jerarquización de Carola?",a:"El mayor riesgo de morbimortalidad: amenaza vital inmediata, tiempo-dependencia y reversibilidad, riesgo de discapacidad; el impacto familiar no aplica por falta de datos.",h:"Cuatro criterios, uno sin dato."},
+{q:"¿Por qué B2 va antes que B3?",a:"El riñón es tiempo-dependiente: la lesión prerrenal es reversible, pero si la isquemia se prolonga puede pasar a daño tubular; B3 es reversible y su riesgo mayor, la arritmia, no está evaluado.",h:"Ventana reversible del riñón."},
+{q:"¿Por qué B4 (gastroenteritis) queda por debajo de B1 y B2 aunque empezó todo?",a:"Porque ya cede y no es la amenaza actual; la jerarquía no es cronológica, sino por riesgo.",h:"Causa frente a amenaza."},
+{q:"¿Dónde ubicas B5 y por qué?",a:"En g3: el riesgo es posible, pero no hay nombre del fármaco; un antiinflamatorio en hipovolemia lo subiría.",h:"Riesgo sin confirmar."},
+{q:"¿Por qué los factores de riesgo no se jerarquizan?",a:"Porque no son problemas a resolver: son argumentos que explican y sostienen las hipótesis.",h:"Predisponentes y precipitantes."}
+],
+hx:[
+{q:"¿Cuál es la hipótesis principal y qué problemas explica?",a:"H1: azotemia o lesión renal prerrenal por hipovolemia secundaria a gastroenteritis; explica B1, B2 y B4.",h:"Probabilidad alta."},
+{q:"¿Qué confirmaría H1 sin hablar de tratamiento?",a:"Un criterio KDIGO de lesión renal aguda, signos de hipovolemia, estudios de orina de avidez tubular y recuperación de la función al corregirse la causa.",h:"Creatinina o diuresis, y reversibilidad."},
+{q:"¿Qué diferencia H3 (NTA) de H1?",a:"La NTA persiste aunque se restablezca la perfusión y deja daño tubular en el sedimento; lo prerrenal se corrige al reponer volumen.",h:"Reversibilidad y sedimento."},
+{q:"¿Qué dato falta para aceptar o descartar H4 (fármacos)?",a:"El nombre del inyectable y su cronología respecto al deterioro; sin exposición documentada no se sostiene.",h:"Qué se inyectó y cuándo."},
+{q:"¿Qué examen o dato acerca la rabdomiólisis y qué la aleja?",a:"La acerca el cuadro de calambres con hipovolemia y una CK elevada; la aleja la ausencia de dolor muscular intenso u orina oscura.",h:"Músculo y creatina cinasa."}
+],
+};
+DECKS.tg=[].concat.apply([],Object.keys(TERMS).map(function(k){return DECKS[k].map(function(c){return {q:c.q,a:c.a,h:c.h,t:k};});}));
+const RC={};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function el(k,s){return document.getElementById('rc-'+k+'-'+s);}
+function isCloze(c){return c.q.indexOf('{{')>=0;}
+function front(c){return esc(c.q).replace(/\{\{[^}]*\}\}/g,'[ ? ]');}
+function back(c){return esc(c.q).replace(/\{\{([^}]*)\}\}/g,'<b>$1</b>');}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function show(id,btn){
+  document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('active',b===btn);});
+  try{btn.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+}
+function tog(b){b.parentElement.classList.toggle('op');}
+function rc_reset(k){
+  var n=DECKS[k].length,idx=[];
+  for(var i=0;i<n;i++)idx.push(i);
+  RC[k]={queue:shuffle(idx),first:{},fails:{},shown:false,done:0,n:n};
+  if(el(k,'e'))el(k,'e').innerHTML='';
+  rc_render(k);
+}
+function rc_render(k){
+  var s=RC[k],card=el(k,'c');
+  if(!card)return;
+  if(!s.queue.length){rc_end(k);return;}
+  var c=DECKS[k][s.queue[0]],f=s.fails[s.queue[0]]||0;
+  el(k,'n').textContent='Tarjeta '+(s.done+1)+' de '+s.n+(k==='tg'&&s.shown?' · '+TERMS[c.t]:'');
+  var h='<p class="rc-q">'+(s.shown&&isCloze(c)?back(c):front(c))+'</p>';
+  if(s.shown&&!isCloze(c))h+='<p class="rc-a"><b>Respuesta.</b> '+esc(c.a)+'</p>';
+  if(!s.shown&&f>=2)h+='<p class="rc-hint">Pista: '+esc(c.h)+'</p>';
+  card.innerHTML=h;
+  var b='';
+  if(!s.shown){b+='<button class="go" onclick="rc_show(\''+k+'\')">Mostrar respuesta</button>';}
+  else{
+    b+='<button class="gr ok" onclick="rc_grade(\''+k+'\',\'ok\')">La sabía</button>';
+    b+='<button class="gr mid" onclick="rc_grade(\''+k+'\',\'mid\')">A medias</button>';
+    b+='<button class="gr ko" onclick="rc_grade(\''+k+'\',\'ko\')">No la sabía</button>';
+  }
+  b+='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  el(k,'b').innerHTML=b;
+}
+function rc_show(k){RC[k].shown=true;rc_render(k);}
+function rc_grade(k,g){
+  var s=RC[k],i=s.queue.shift();
+  if(s.first[i]===undefined)s.first[i]=(g==='ok');
+  if(g==='ok'){s.done++;}
+  else{s.fails[i]=(s.fails[i]||0)+1;s.queue.push(i);}
+  s.shown=false;
+  rc_render(k);
+}
+function rc_verdict(p){return p>=80?['ok','Término consolidado']:['rep','Repasar hoy'];}
+function rc_end(k){
+  var s=RC[k],ok=0,i,rows='';
+  for(i=0;i<s.n;i++)if(s.first[i])ok++;
+  var p=Math.round(100*ok/s.n),v=rc_verdict(p);
+  el(k,'n').textContent='Mazo completado';
+  el(k,'c').innerHTML='<p class="rc-q">Cola agotada: todas las tarjetas se resolvieron.</p>';
+  el(k,'b').innerHTML='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  var h='<div class="rc-end '+v[0]+'">Aciertos al primer intento: '+ok+' de '+s.n+' ('+p+' %). <b>'+v[1]+'</b>.</div>';
+  if(k==='tg'){
+    Object.keys(TERMS).forEach(function(t){
+      var tot=0,hit=0;
+      for(i=0;i<s.n;i++){if(DECKS.tg[i].t===t){tot++;if(s.first[i])hit++;}}
+      var pp=Math.round(100*hit/tot),vv=rc_verdict(pp);
+      rows+='<tr><td>'+esc(TERMS[t])+'</td><td>'+hit+' de '+tot+' ('+pp+' %)</td><td>'+vv[1]+'</td></tr>';
+    });
+    h+='<div class="tw"><table><thead><tr><th>Término</th><th>Aciertos 1er intento</th><th>Veredicto</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  el(k,'e').innerHTML=h;
+}
+Object.keys(DECKS).forEach(rc_reset);
+</script>
+</div></body></html>

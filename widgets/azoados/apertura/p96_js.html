@@ -1,0 +1,168 @@
+<script>
+const TERMS={"t1": "Centro tipo C", "t2": "ETA", "t3": "Diarrea aguda", "t4": "Hipovolemia", "t5": "Ortostatismo", "t6": "Calambres", "t7": "Oliguria", "t8": "Azoados", "t9": "Inyectables", "pb": "Problemas", "jq": "Jerarquización", "hx": "Hipótesis"};
+const DECKS={
+t1:[
+{q:"Un centro de salud tipo C pertenece a un nivel de atención. ¿A cuál, y qué dos componentes lo distinguen de un tipo A o B?",a:"Primer nivel; la emergencia y la atención materno-infantil con parto (denominación «Centro de salud C – Materno infantil y emergencia»).",h:"Mira el nombre oficial completo."},
+{q:"Un paciente llega a un tipo C con un cuadro que exige vigilancia hospitalaria continua. ¿Cuál es el escalón siguiente y qué proceso lo conecta?",a:"El segundo nivel (hospital básico o general), mediante la referencia.",h:"Es el siguiente escalón de la red."},
+{q:"El horario de 24 horas, ¿se asume en todo centro tipo C?",a:"No: varía por establecimiento; se confirma en cada centro.",h:"El MSP publica fichas con horarios distintos."},
+{q:"Carola consulta en la emergencia de un tipo C a las 48 h del inicio del cuadro. ¿Qué datos objetivos podrían obtenerse allí que orienten el problema renal y electrolítico?",a:"Signos vitales y ortostatismo, y estudios básicos de laboratorio (creatinina, electrolitos); si el cuadro excede esa capacidad, se refiere.",h:"Piensa en laboratorio y exploración."},
+{q:"Frente a un hospital básico, el centro tipo C es el escalón {{previo}}: estabiliza y orienta, y la capacidad de internar y vigilar de forma continua es del {{hospital}}.",a:"previo; hospital",h:"Orden de la red de servicios."}
+],
+t2:[
+{q:"Si la bacteria produce la toxina en el alimento antes de ser ingerida, ¿cuál es la consecuencia sobre el tiempo de inicio de los síntomas, y por qué?",a:"Inicio en pocas horas (mediana 4 a 10 h), porque se ingiere la toxina ya hecha y no hay que esperar a que el germen se multiplique en el intestino.",h:"Compara con un virus vivo."},
+{q:"¿Cuántas personas se necesitan, como mínimo, para hablar de brote de ETA?",a:"Dos o más con enfermedad similar tras un alimento común.",h:"Un enfermo solo es un caso."},
+{q:"Un ceviche se prepara con limón y se deja unos minutos. ¿Por qué no se puede asumir que está libre de gérmenes?",a:"El ácido cambia el aspecto de la proteína, pero el tiempo es corto y la reducción de bacterias viables es pequeña; no equivale a cocción.",h:"Piensa en tiempo de exposición."},
+{q:"Discriminación: ¿en qué se diferencian S. aureus y norovirus como causa de ETA según el tiempo de incubación?",a:"S. aureus (toxina preformada) enferma en horas con vómito predominante; el norovirus (infección) tarda alrededor de uno a dos días.",h:"Toxina contra virus vivo."},
+{q:"En Carola, ¿qué dos datos del antecedente alimentario faltan para acotar el agente de la ETA?",a:"Horas entre el ceviche y el primer síntoma, y si otros comensales enfermaron.",h:"Tiempo y brote."}
+],
+t3:[
+{q:"Defina diarrea aguda del adulto con el número de deposiciones y la duración.",a:"Tres o más deposiciones blandas o líquidas en 24 h (o más frecuentes de lo habitual), durante menos de 14 días.",h:"Más de 14 días cambia el nombre."},
+{q:"El intestino delgado recibe cada día unos {{9 L}} de líquido y las heces normales eliminan solo del orden de {{100 a 200 mL}}. ¿Qué indica esa diferencia sobre la diarrea?",a:"Que la absorción es casi total y que una falla modesta de ella basta para producir una pérdida de agua grande; los volúmenes son 9 L y 100 a 200 mL.",h:"Casi todo se reabsorbe."},
+{q:"Discriminación: ¿qué dos datos clínicos señalan una diarrea inflamatoria o invasiva frente a una acuosa?",a:"Fiebre y sangre (o moco) en las heces.",h:"Dato de mucosa dañada."},
+{q:"¿Qué electrolitos y base arrastran las heces diarreicas, y qué efecto tiene su pérdida sostenida sobre el volumen circulante?",a:"Sodio, potasio y bicarbonato junto con agua; la pérdida sostenida contrae el volumen circulante (hipovolemia).",h:"Puente al tema de hipovolemia."},
+{q:"Carola no tuvo fiebre. ¿Qué orienta eso y qué límite tiene?",a:"Orienta a una diarrea no invasiva (toxina o virus), pero no excluye una invasiva ni un virus con fiebre baja.",h:"Orienta, no prueba."}
+],
+t4:[
+{q:"Si una persona pierde líquido por vómito y diarrea (sodio y agua juntos), ¿qué compartimento se contrae primero y qué casi no cambia?",a:"Se contrae el extracelular (plasma e intersticio); el intracelular casi no cambia porque la osmolaridad del extracelular sigue igual.",h:"Pérdida isotónica"},
+{q:"¿Qué diferencia a la deshidratación estricta de la hipovolemia?",a:"La deshidratación es pérdida de agua libre con hipertonicidad (sodio y osmolaridad altos) y encoge la célula; la hipovolemia es déficit de volumen extracelular por pérdida de sodio y agua.",h:"Agua libre vs sal y agua"},
+{q:"Cuando cae el volumen circulante, los barorreceptores reducen el tono {{vagal}} y aumentan el tono {{simpático}}; ¿qué ocurre con la frecuencia cardiaca y el tono venoso?",a:"La frecuencia y la contractilidad aumentan y las arteriolas y venas se contraen, con lo que vuelve más sangre al corazón.",h:"Reflejo barorreceptor"},
+{q:"La hipovolemia estimula la liberación de renina. Sigue la cadena hasta la acción renal final.",a:"Renina corta angiotensinógeno en angiotensina I; la ECA la convierte en angiotensina II, que contrae la arteriola eferente, estimula la sed y libera aldosterona; la aldosterona retiene sodio y excreta potasio.",h:"SRAA"},
+{q:"¿Por qué la ADH puede liberarse en la hipovolemia aunque la osmolaridad sea normal o baja, y qué hace en el riñón?",a:"La caída marcada del volumen es un estímulo no osmótico; la ADH inserta acuaporinas en el colector y la orina se concentra y disminuye de volumen.",h:"ADH no osmótica"},
+{q:"Carola tiene vómito y diarrea de 48 h, mareo al pararse y no recuerda cuándo orinó. ¿Cómo explica la fisiología hipovolémica esos tres datos?",a:"Menos volumen circulante y menos precarga explican el mareo; la activación de SRAA, simpático y ADH reduce la perfusión renal y retiene sodio y agua, de modo que la orina es escasa.",h:"Aplicación a Carola"}
+],
+t5:[
+{q:"Según el consenso, ¿qué descenso de presión al ponerse de pie define la hipotensión ortostática y en qué tiempo?",a:"Descenso sostenido de al menos 20 mmHg en la sistólica o 10 mmHg en la diastólica dentro de los 3 minutos de bipedestación (o de inclinación a 60° o más).",h:"Criterio de Freeman 2011"},
+{q:"Al pasar de acostado a de pie, ¿qué ocurre con la sangre y con la precarga, y qué función cumple el reflejo barorreceptor?",a:"La sangre se acumula en piernas y abdomen, el retorno venoso y el volumen sistólico caen; el reflejo sube el tono vascular y la frecuencia cardiaca para sostener la presión.",h:"Hemodinamia de la bipedestación"},
+{q:"En la hipovolemia con reflejo intacto, la frecuencia cardiaca al ponerse de pie {{aumenta}}; en la falla autonómica {{aumenta poco o nada}}. ¿Qué dato clínico se usa para separarlas?",a:"El comportamiento del pulso al pararse: aumento marcado en hipovolemia, respuesta escasa si el reflejo autonómico no funciona.",h:"Taquicardia postural"},
+{q:"¿Cómo se distingue el presíncope ortostático del vértigo?",a:"El presíncope es visión oscura o sensación de desvanecimiento al incorporarse (poca perfusión cerebral); el vértigo es sensación de giro y no depende de la presión.",h:"Mareo vs vértigo"},
+{q:"¿Se necesita tener síntomas para cumplir la definición de hipotensión ortostática?",a:"No: la definición es por medición; hay pacientes con el criterio sin síntomas y otros con mareo que no lo cumplen.",h:"Definición por medida"},
+{q:"Carola siente mareo al incorporarse. ¿Qué dato falta en el caso para confirmar hipotensión ortostática?",a:"La presión y el pulso acostada y de pie dentro de los 3 primeros minutos (prueba de ortostatismo); no constan.",h:"Dato faltante en Carola"}
+],
+t6:[
+{q:"La hipopotasemia hiperpolariza la membrana del músculo: el interior se hace {{más negativo}} y la fibra es {{más difícil de excitar}}. ¿Qué síntoma predomina?",a:"Debilidad muscular (a veces calambres), porque hace falta un estímulo mayor para llegar al umbral.",h:"Potasio y potencial de reposo"},
+{q:"¿Por qué la hipocalcemia produce hiperexcitabilidad (tetania, parestesias, calambres)?",a:"Con menos calcio ionizado en la superficie de la membrana, los canales de sodio se abren con menos estímulo y el umbral se acerca al potencial de reposo.",h:"Calcio y umbral"},
+{q:"¿Por qué el magnesio bajo se asocia a calambres y a hipopotasemia que no corrige?",a:"El magnesio es cofactor de la bomba Na-K ATPasa y estabiliza la membrana; su déficit aumenta la excitabilidad y favorece la pérdida renal de potasio.",h:"Papel del magnesio"},
+{q:"¿Qué separa un calambre de una tetania?",a:"El calambre es una contracción dolorosa y local de un músculo; la tetania es un espasmo generalizado de manos y pies con hormigueo perioral y signos de Chvostek o Trousseau, por hipocalcemia, hipomagnesemia o alcalosis.",h:"Calambre vs tetania"},
+{q:"¿Cómo se distingue el calambre de la rabdomiólisis?",a:"En la rabdomiólisis hay necrosis muscular con aumento de creatina cinasa y orina oscura por mioglobina, que puede dañar el riñón; el calambre es una contracción breve sin necrosis.",h:"Calambre vs rabdomiólisis"},
+{q:"Carola tiene calambres bilaterales en las piernas tras vómito y diarrea. ¿Qué cuatro iones se piensan y qué dato falta?",a:"Potasio, magnesio, sodio y calcio; faltan los electrolitos séricos (no constan en el caso).",h:"Aplicación a Carola"}
+],
+t7:[
+{q:"El riñón debe excretar unos 600 mOsm de desechos al día y concentra la orina como máximo a cerca de 1200 mOsm/L. ¿Qué diuresis mínima obligatoria resulta y por qué importa para definir oliguria?",a:"Cerca de 0,5 L al día: por debajo de ese volumen el riñón no puede eliminar los solutos diarios, de ahí el corte de oliguria.",h:"Divide los desechos entre la concentración máxima."},
+{q:"¿Qué hace la ADH en el túbulo colector y qué orina sale cuando el cuerpo ha perdido volumen?",a:"Abre acuaporinas: el agua sale hacia la médula hiperosmolar y la orina sale escasa y concentrada.",h:"Más ADH, más agua recuperada."},
+{q:"¿Cuál es el criterio de diuresis de KDIGO para la lesión renal aguda?",a:"Menos de 0,5 mL/kg/h durante 6 h o más.",h:"Se mide por hora y por kilo."},
+{q:"¿Cómo se distingue la oliguria verdadera de la retención urinaria?",a:"En la oliguria el riñón produce poca orina y la vejiga está vacía; en la retención se produce orina pero no sale, y hay globo vesical suprapúbico.",h:"Dónde está la orina: en el riñón o en la vejiga."},
+{q:"¿Por qué la oliguria de un riñón sano con hipovolemia se llama «apropiada» y en qué se diferencia la de la necrosis tubular?",a:"Es respuesta normal: ADH y aldosterona retienen agua y sodio, y la orina es escasa y concentrada. En la necrosis tubular el túbulo lesionado no concentra bien.",h:"Piensa en la concentración de la orina."},
+{q:"Carola no recuerda cuándo orinó. ¿Qué datos faltan para afirmar que tiene oliguria?",a:"La diuresis medida por hora y por kilo y la búsqueda de globo vesical por palpación y percusión suprapúbicas; con sonda vesical se puede medir con exactitud.",h:"Un relato no es una medición."}
+],
+t8:[
+{q:"¿Por qué con flujo tubular bajo y ADH alta sube más la urea que la creatinina?",a:"La urea se reabsorbe pasivamente y con ADH más aún (UT-A1 en el colector medular), mientras la creatinina casi no se reabsorbe.",h:"Una vuelve a la sangre; la otra casi no."},
+{q:"En hipovolemia, ¿qué hacen las arteriolas aferente y eferente para sostener la TFG y quién las controla?",a:"La aferente se dilata (reflejo miogénico, retroalimentación tubuloglomerular y prostaglandinas) y la eferente se constriñe por angiotensina II, lo que mantiene la presión intraglomerular.",h:"Entrada abierta, salida cerrada."},
+{q:"¿Qué dos grupos de fármacos quitan la compensación de la TFG en hipovolemia y por qué vía?",a:"Los AINE, al suprimir la vasodilatación aferente por prostaglandinas, y los inhibidores del sistema renina-angiotensina, al relajar la eferente.",h:"Cada uno quita una de las dos mitades."},
+{q:"¿Qué define KDIGO como lesión renal aguda por creatinina?",a:"Aumento de 0,3 mg/dL o más en 48 h, o de 1,5 veces la basal en 7 días (además del criterio de diuresis).",h:"Dos ventanas de tiempo distintas."},
+{q:"¿En qué se diferencian azotemia y uremia?",a:"La azotemia es el aumento de urea y creatinina en la sangre (un valor de laboratorio); la uremia es el síndrome clínico por retención de solutos en la falla renal avanzada.",h:"Número frente a síndrome."},
+{q:"El caso de Carola no trae urea ni creatinina. ¿Qué dato adicional haría más interpretable el BUN/Cr y qué limita su valor?",a:"Un valor basal de creatinina y la situación clínica; el cociente mayor de 20 orienta a causa prerrenal pero no la prueba, porque cerca de la mitad de las lesiones renales agudas lo supera.",h:"Orientador, no diagnóstico."}
+],
+t9:[
+{q:"¿Qué mecanismo explica la lesión renal hemodinámica por AINE en un paciente con hipovolemia?",a:"Inhiben la ciclooxigenasa y reducen las prostaglandinas, por lo que se pierde la vasodilatación de la arteriola aferente y cae la TFG.",h:"El freno de emergencia del riñón."},
+{q:"¿Qué riesgo urinario produce un antiespasmódico anticolinérgico como la butilescopolamina y por qué?",a:"Retención urinaria: al bloquear los receptores muscarínicos se inhibe la contracción del detrusor.",h:"La acetilcolina contrae la vejiga."},
+{q:"¿Qué efecto adverso neurológico es característico de la metoclopramida y qué receptor lo explica?",a:"Extrapiramidalismo (distonía aguda, acatisia), por antagonismo de receptores dopaminérgicos D2.",h:"Piensa en los ganglios basales."},
+{q:"¿Qué riesgo cardiaco tiene el ondansetrón y qué datos de Carola harían relevante preguntarlo?",a:"Prolongación del QT con riesgo de arritmia; los calambres sugieren posibles alteraciones electrolíticas no medidas, y se comunicó un caso con hipopotasemia e hipomagnesemia.",h:"Intervalo del electrocardiograma."},
+{q:"¿Por qué importa en el caso que Carola no sepa qué le inyectaron?",a:"Porque sin el nombre del fármaco no se puede ponderar el riesgo de AINE, anticolinérgico o antiemético, y es una barrera de información para el clínico.",h:"Qué se pregunta en la consulta."},
+{q:"¿En qué se diferencian las dos formas de lesión renal por AINE?",a:"La principal es hemodinámica (menos prostaglandinas, menos perfusión glomerular); la segunda es la nefritis intersticial aguda, que compromete el intersticio.",h:"Perfusión frente a intersticio."}
+],
+pb:[
+{q:"B1: ¿Por qué Carola se marea al ponerse de pie aunque la diarrea ya cedió?",a:"Porque el déficit de agua y sodio persiste: baja el volumen circulante efectivo y, de pie, la sangre se acumula en las piernas y la compensación simpática no alcanza; hay hipoperfusión cerebral postural.",h:"Piensa en volumen, retorno venoso y posición."},
+{q:"B2: ¿Qué criterios definen la lesión renal aguda y cuáles tiene Carola medidos?",a:"Aumento de creatinina de al menos 0,3 mg/dL en 48 h o 1,5 veces la basal en 7 días, o diuresis menor de 0,5 mL/kg/h por 6 h. Ninguno está medido; B2 es solo una sospecha.",h:"Dos de creatinina y uno de diuresis."},
+{q:"B2: Describe en pasos cómo la hipovolemia eleva los azoados.",a:"Hipoperfusión renal, activación de simpático, SRAA y ADH, caída de la tasa de filtración y reabsorción ávida de sodio, agua y urea: urea y creatinina suben y la diuresis baja.",h:"Perfusión, hormonas, filtración, retención."},
+{q:"B3: ¿Cómo producen vómito y diarrea alteraciones electrolíticas distintas?",a:"El vómito pierde ácido y cloro y favorece alcalosis con pérdida de potasio; la diarrea pierde potasio y bicarbonato y favorece acidosis con anión gap normal. Ningún valor está medido en el caso.",h:"Estómago frente a intestino."},
+{q:"B5: ¿Por qué un antiinflamatorio inyectado sería peligroso en Carola?",a:"En hipovolemia el riñón depende de prostaglandinas para mantener la perfusión; un antiinflamatorio las bloquea y agrava la caída del filtrado. Es un riesgo posible: los nombres no constan.",h:"Prostaglandinas y arteriola aferente."},
+{q:"S1 y FR3: ¿Qué dos datos faltantes impiden interpretar la creatinina de Carola?",a:"Los fármacos inyectados no identificados y los antecedentes y fármacos crónicos (enfermedad renal, diabetes, IECA, diuréticos), además de la creatinina basal.",h:"Un dato del pasado y uno de la farmacia."}
+],
+jq:[
+{q:"¿Qué criterio guía la jerarquización de Carola?",a:"El mayor riesgo de morbimortalidad: amenaza vital inmediata, tiempo-dependencia y reversibilidad, riesgo de discapacidad; el impacto familiar no aplica por falta de datos.",h:"Cuatro criterios, uno sin dato."},
+{q:"¿Por qué B2 va antes que B3?",a:"El riñón es tiempo-dependiente: la lesión prerrenal es reversible, pero si la isquemia se prolonga puede pasar a daño tubular; B3 es reversible y su riesgo mayor, la arritmia, no está evaluado.",h:"Ventana reversible del riñón."},
+{q:"¿Por qué B4 (gastroenteritis) queda por debajo de B1 y B2 aunque empezó todo?",a:"Porque ya cede y no es la amenaza actual; la jerarquía no es cronológica, sino por riesgo.",h:"Causa frente a amenaza."},
+{q:"¿Dónde ubicas B5 y por qué?",a:"En g3: el riesgo es posible, pero no hay nombre del fármaco; un antiinflamatorio en hipovolemia lo subiría.",h:"Riesgo sin confirmar."},
+{q:"¿Por qué los factores de riesgo no se jerarquizan?",a:"Porque no son problemas a resolver: son argumentos que explican y sostienen las hipótesis.",h:"Predisponentes y precipitantes."}
+],
+hx:[
+{q:"¿Cuál es la hipótesis principal y qué problemas explica?",a:"H1: azotemia o lesión renal prerrenal por hipovolemia secundaria a gastroenteritis; explica B1, B2 y B4.",h:"Probabilidad alta."},
+{q:"¿Qué confirmaría H1 sin hablar de tratamiento?",a:"Un criterio KDIGO de lesión renal aguda, signos de hipovolemia, estudios de orina de avidez tubular y recuperación de la función al corregirse la causa.",h:"Creatinina o diuresis, y reversibilidad."},
+{q:"¿Qué diferencia H3 (NTA) de H1?",a:"La NTA persiste aunque se restablezca la perfusión y deja daño tubular en el sedimento; lo prerrenal se corrige al reponer volumen.",h:"Reversibilidad y sedimento."},
+{q:"¿Qué dato falta para aceptar o descartar H4 (fármacos)?",a:"El nombre del inyectable y su cronología respecto al deterioro; sin exposición documentada no se sostiene.",h:"Qué se inyectó y cuándo."},
+{q:"¿Qué examen o dato acerca la rabdomiólisis y qué la aleja?",a:"La acerca el cuadro de calambres con hipovolemia y una CK elevada; la aleja la ausencia de dolor muscular intenso u orina oscura.",h:"Músculo y creatina cinasa."}
+],
+};
+DECKS.tg=[].concat.apply([],Object.keys(TERMS).map(function(k){return DECKS[k].map(function(c){return {q:c.q,a:c.a,h:c.h,t:k};});}));
+const RC={};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function el(k,s){return document.getElementById('rc-'+k+'-'+s);}
+function isCloze(c){return c.q.indexOf('{{')>=0;}
+function front(c){return esc(c.q).replace(/\{\{[^}]*\}\}/g,'[ ? ]');}
+function back(c){return esc(c.q).replace(/\{\{([^}]*)\}\}/g,'<b>$1</b>');}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function show(id,btn){
+  document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('active',b===btn);});
+  try{btn.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+}
+function tog(b){b.parentElement.classList.toggle('op');}
+function rc_reset(k){
+  var n=DECKS[k].length,idx=[];
+  for(var i=0;i<n;i++)idx.push(i);
+  RC[k]={queue:shuffle(idx),first:{},fails:{},shown:false,done:0,n:n};
+  if(el(k,'e'))el(k,'e').innerHTML='';
+  rc_render(k);
+}
+function rc_render(k){
+  var s=RC[k],card=el(k,'c');
+  if(!card)return;
+  if(!s.queue.length){rc_end(k);return;}
+  var c=DECKS[k][s.queue[0]],f=s.fails[s.queue[0]]||0;
+  el(k,'n').textContent='Tarjeta '+(s.done+1)+' de '+s.n+(k==='tg'&&s.shown?' · '+TERMS[c.t]:'');
+  var h='<p class="rc-q">'+(s.shown&&isCloze(c)?back(c):front(c))+'</p>';
+  if(s.shown&&!isCloze(c))h+='<p class="rc-a"><b>Respuesta.</b> '+esc(c.a)+'</p>';
+  if(!s.shown&&f>=2)h+='<p class="rc-hint">Pista: '+esc(c.h)+'</p>';
+  card.innerHTML=h;
+  var b='';
+  if(!s.shown){b+='<button class="go" onclick="rc_show(\''+k+'\')">Mostrar respuesta</button>';}
+  else{
+    b+='<button class="gr ok" onclick="rc_grade(\''+k+'\',\'ok\')">La sabía</button>';
+    b+='<button class="gr mid" onclick="rc_grade(\''+k+'\',\'mid\')">A medias</button>';
+    b+='<button class="gr ko" onclick="rc_grade(\''+k+'\',\'ko\')">No la sabía</button>';
+  }
+  b+='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  el(k,'b').innerHTML=b;
+}
+function rc_show(k){RC[k].shown=true;rc_render(k);}
+function rc_grade(k,g){
+  var s=RC[k],i=s.queue.shift();
+  if(s.first[i]===undefined)s.first[i]=(g==='ok');
+  if(g==='ok'){s.done++;}
+  else{s.fails[i]=(s.fails[i]||0)+1;s.queue.push(i);}
+  s.shown=false;
+  rc_render(k);
+}
+function rc_verdict(p){return p>=80?['ok','Término consolidado']:['rep','Repasar hoy'];}
+function rc_end(k){
+  var s=RC[k],ok=0,i,rows='';
+  for(i=0;i<s.n;i++)if(s.first[i])ok++;
+  var p=Math.round(100*ok/s.n),v=rc_verdict(p);
+  el(k,'n').textContent='Mazo completado';
+  el(k,'c').innerHTML='<p class="rc-q">Cola agotada: todas las tarjetas se resolvieron.</p>';
+  el(k,'b').innerHTML='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  var h='<div class="rc-end '+v[0]+'">Aciertos al primer intento: '+ok+' de '+s.n+' ('+p+' %). <b>'+v[1]+'</b>.</div>';
+  if(k==='tg'){
+    Object.keys(TERMS).forEach(function(t){
+      var tot=0,hit=0;
+      for(i=0;i<s.n;i++){if(DECKS.tg[i].t===t){tot++;if(s.first[i])hit++;}}
+      var pp=Math.round(100*hit/tot),vv=rc_verdict(pp);
+      rows+='<tr><td>'+esc(TERMS[t])+'</td><td>'+hit+' de '+tot+' ('+pp+' %)</td><td>'+vv[1]+'</td></tr>';
+    });
+    h+='<div class="tw"><table><thead><tr><th>Término</th><th>Aciertos 1er intento</th><th>Veredicto</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  el(k,'e').innerHTML=h;
+}
+Object.keys(DECKS).forEach(rc_reset);
+</script>
+</div></body></html>
