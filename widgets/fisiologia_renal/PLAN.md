@@ -152,5 +152,6 @@ cada cifra clínica lleva `[n]` de `fuentes.md`; los valores del modelo se rotul
 | E2 | hecho (modelo con tono Ang II separado; 12 pruebas) |
 | E5 | hecho (contenido.js) |
 | E1 | hecho (§4) |
-| E3 | en curso (sonnet) |
-| E4, E6–E9 | pendiente (E4 tras E2+E3) |
+| E3 | hecho (ui.html, ui.js, estilos.css) |
+| E4 | en curso (sonnet): interaccion.js, referencias.js, fix patron |
+| E6–E9 | pendiente |
