@@ -139,7 +139,7 @@
       k: kAlto ? 'alto' : 'normal',
       patron: nta ? 'fallo de perfusión/posible NTA (sin umbral)'
             : (prerrenal ? 'prerrenal (FENa < 1 %)' : 'normal'),
-      raEf: raEf, reEf: reEf, alertas: alertas
+      raEf: raEf, reEf: reEf, pamEf: pam, alertas: alertas
     };
   }
 

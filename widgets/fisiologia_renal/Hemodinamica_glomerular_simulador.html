@@ -1,0 +1,1494 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hemodinámica glomerular · simulador</title><style>/* Hemodinámica glomerular · simulador — tokens de docs/DESIGN.md */
+:root{
+  --bg:#FFFFFF; --bg-2:#F5F5F7; --ink:#1D1D1F; --ink-2:#4A4A50; --ink-3:#6E6E73; --line:#E3E3E8;
+  --accent:#2F5BD3; --accent-t:rgba(47,91,211,.10); --alarm:#C0362C; --caution:#8A5A00; --ok:#2E7D32;
+  --sangre:#C0362C; --sangre-t:#E8A29B; --filtrado:#B7791F; --plasma:#2F5BD3; --tubulo:#EFE7D6; --tubulo-l:#D9C9A3;
+  --radio:14px; --fuente:-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --bg-2:#1C1C1E; --ink:#F5F5F7; --ink-2:#C7C7CC; --ink-3:#9A9AA0; --line:#2C2C2E;
+    --accent:#7C9BFF; --accent-t:rgba(124,155,255,.16); --alarm:#FF6B5E; --caution:#E0A93B; --ok:#66BB6A;
+    --sangre:#E5584C; --sangre-t:#7A2E29; --filtrado:#E0A93B; --plasma:#7C9BFF; --tubulo:#2A2519; --tubulo-l:#5A4E30;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-2);color:var(--ink);font-family:var(--fuente);font-size:16px;line-height:1.5}
+.app{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.05rem;font-weight:650}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:999px;background:var(--accent-t);color:var(--accent);font-size:.85rem;font-weight:600}
+.sub{color:var(--ink-3);font-size:.9rem;margin:2px 0 0}
+/* pestañas */
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radio);margin-bottom:14px;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--bg-2)}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#000}}
+.panel[hidden]{display:none}
+/* tarjetas */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radio);padding:14px 16px}
+.card>h2{margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.col{display:grid;gap:14px;min-width:0}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+/* zona de soltar / nefrona */
+#zona-soltar{position:relative;padding:8px;border:2px dashed transparent;border-radius:var(--radio);background:var(--bg);transition:border-color .2s,background .2s}
+#zona-soltar.sobre{border-color:var(--accent);background:var(--accent-t)}
+#zona-soltar .hint{margin:4px 8px 0;font-size:.82rem;color:var(--ink-3)}
+#svg-nefrona{display:block;width:100%;height:auto}
+#svg-nefrona text{font-family:var(--fuente);font-size:13px;fill:var(--ink-2)}
+#svg-nefrona .eti-t{font-weight:600;fill:var(--ink)}
+#svg-nefrona .flecha{font-size:15px;font-weight:700;fill:var(--accent)}
+#svg-nefrona .flecha.igual{fill:var(--ink-3)}
+.v-arteria,.v-aferente,.v-eferente,.v-perit{fill:none;stroke:var(--sangre);stroke-linecap:round;stroke-linejoin:round}
+.v-perit{stroke:var(--sangre-t)}
+.tub-o{fill:none;stroke:var(--tubulo-l);stroke-linecap:round;stroke-linejoin:round}
+.tub-i{fill:none;stroke:var(--tubulo);stroke-linecap:round;stroke-linejoin:round}
+#capsula{fill:var(--filtrado);stroke:var(--tubulo-l);stroke-width:3}
+#ovillo{stroke:var(--sangre);stroke-width:2}
+#ovillo-rizos path{fill:none;stroke:var(--sangre);stroke-width:2;opacity:.55}
+#macula{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+#particulas circle{fill:var(--sangre)}
+#gotas circle{fill:var(--filtrado);stroke:var(--bg);stroke-width:.8}
+.ret-ej{stroke:var(--line);stroke-width:1}
+@media (max-width:520px){#svg-nefrona .sec{display:none}#svg-nefrona text{font-size:17px}#svg-nefrona .flecha{font-size:20px}}
+/* medidores */
+.meds{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));margin:0}
+.med{background:var(--bg-2);border-radius:12px;padding:8px 10px;min-height:76px}
+.med dt{font-size:.8rem;color:var(--ink-3);font-weight:600;margin:0}
+.med dd{margin:0}
+.med .v{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.med .u{font-size:.75rem;font-weight:500;color:var(--ink-3);margin-left:3px}
+.med .d{display:block;font-size:.78rem;color:var(--ink-2);font-variant-numeric:tabular-nums;min-height:1.1em}
+.med .bar{position:relative;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.med .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px;transition:width .25s}
+.med .bar b{position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;background:var(--ink-3)}
+.labs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.lab{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.lab.alerta{border-color:var(--alarm);color:var(--alarm);font-weight:600}
+.alertas{margin:10px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--caution)}
+.alertas li{margin:2px 0}
+.alertas li::before{content:"\26A0\FE0E  "}
+/* gráfica */
+#grafica{width:100%;height:auto;display:block}
+#grafica text{font-family:var(--fuente);font-size:10px;fill:var(--ink-3)}
+#grafica .g-leyenda{font-size:10.5px;fill:var(--ink-2);font-weight:600}
+#grafica .ejes{stroke:var(--ink-3);stroke-width:1}
+#grafica .rej{stroke:var(--line);stroke-width:1}
+#grafica .banda{fill:var(--accent-t)}
+#grafica .l-fsr{fill:none;stroke:var(--plasma);stroke-width:2.2}
+#grafica .l-tfg{fill:none;stroke:var(--filtrado);stroke-width:2.2;stroke-dasharray:6 3}
+#grafica .p-fsr{fill:var(--plasma);stroke:var(--bg);stroke-width:2}
+#grafica .p-tfg{fill:var(--filtrado);stroke:var(--bg);stroke-width:2}
+#grafica .p-pam{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 3}
+/* controles */
+.sliders{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accent);background:transparent;cursor:pointer}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:600;font-size:.92rem;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{min-height:40px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.prim{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.prim{color:#000}}
+/* bandeja y panel */
+#bandeja-tarjetas{display:flex;flex-wrap:wrap;gap:8px;min-height:24px}
+#tarjetas-activas{display:flex;flex-wrap:wrap;gap:6px;min-height:24px;margin-top:8px}
+.sub-t{font-size:.8rem;font-weight:650;color:var(--ink-3);text-transform:none;margin:10px 0 4px}
+#que-paso{font-size:.98rem;color:var(--ink);min-height:3em}
+#que-paso:empty::before{content:"Mueve un control o aplica una tarjeta: aquí se explica la cadena causal.";color:var(--ink-3)}
+/* foco y movimiento */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---------- interacción ---------- */
+.sep{margin-top:14px}
+.pred-sw{margin:0 0 8px}
+.grupo-tj{margin-top:6px}
+.lista-tj{display:flex;flex-wrap:wrap;gap:8px}
+.tj{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);position:relative}
+.tj.estado{border-style:dashed}
+.tj.activa{border-color:var(--accent);background:var(--accent-t)}
+.tj.arrastrando{z-index:10;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.92;cursor:grabbing}
+.tj-arr{display:inline-flex;align-items:center;gap:6px;min-height:36px;min-width:44px;padding:4px 8px;border-radius:8px;cursor:grab;touch-action:none;user-select:none;font-weight:600;font-size:.92rem}
+.agarre{color:var(--ink-3);font-size:1.1rem;line-height:1}
+.tj-ap{min-height:36px;padding:4px 12px}
+.tj-ap:disabled{opacity:.7;cursor:default;border-color:transparent}
+.chip-act{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 4px 2px 12px;border-radius:999px;background:var(--accent-t);color:var(--ink);border:1px solid var(--accent);font-size:.88rem;font-weight:600}
+.chip-act.estado{border-style:dashed}
+.chip-act .x{min-width:28px;min-height:28px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.chip-act .x:hover{background:var(--line)}
+.chip-act:not(:has(.x)){padding-right:12px}
+.vacio{color:var(--ink-3);font-size:.9rem}
+#zona-soltar.sobre::after{content:"Suelta para aplicar";position:absolute;top:10px;right:14px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.82rem;font-weight:600;pointer-events:none}
+@media (prefers-color-scheme:dark){#zona-soltar.sobre::after{color:#000}}
+/* predice y comprueba */
+.pred-box,.pred-res{margin:8px 0;padding:10px 12px;border:1px solid var(--accent);border-radius:12px;background:var(--bg-2)}
+.dir-fila{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0}
+.dir-g{display:inline-flex;align-items:center;gap:4px}
+.dir-n{min-width:34px;font-weight:700;font-size:.9rem}
+.dir{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.dir[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.dir[aria-pressed="true"]{color:#000}}
+.res-lista{margin:6px 0;padding-left:18px}
+.acierto,.res-lista .acierto{color:var(--ok)}
+.fallo,.res-lista .fallo{color:var(--alarm)}
+.marca{font-weight:700;font-size:.85rem;white-space:nowrap}
+/* panel ¿Qué pasó? */
+#que-paso p{margin:0 0 6px}
+.deltas{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:6px 0 0;padding:0}
+.dl{padding:2px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:.88rem;font-variant-numeric:tabular-nums}
+.dl-n{font-weight:700}.dl-f{font-weight:700}
+.dl.sube .dl-f{color:var(--ok)}.dl.baja .dl-f{color:var(--alarm)}
+.cita{font-size:.7em;color:var(--accent);font-weight:600}
+/* recorrido */
+#recorrido .texto p{margin:6px 0 10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 12px}
+.mini-i{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.mini-i dt{font-size:.8rem;color:var(--ink-3);font-weight:600}
+.mini-i dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#svg-nefrona .resalta{filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 2px var(--accent));stroke:var(--accent)}
+#svg-nefrona #capsula.resalta,#svg-nefrona #macula.resalta,#svg-nefrona #ovillo.resalta{stroke-width:4}
+#svg-nefrona g.resalta path{stroke:var(--accent)}
+/* casos */
+.casos-g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:10px}
+.caso-btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:80px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radio);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.caso-btn:hover{border-color:var(--accent)}
+.caso-t{font-weight:650}
+.enunciado{margin:8px 0}
+.caso-res{margin-top:12px}
+.perla{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg-2);border-radius:0 10px 10px 0}
+.chip.ex{min-height:24px;padding:0 10px;font-size:.78rem;vertical-align:baseline}
+.perlas{list-style:none;margin:0;padding:0}
+/* tablas */
+.tabla-wrap{overflow-x:auto;max-width:100%}
+.tabla-f,.tabla-res{border-collapse:collapse;width:100%;font-size:.9rem}
+.tabla-f{min-width:760px}
+.tabla-f th,.tabla-f td,.tabla-res th,.tabla-res td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tabla-f thead th,.tabla-res thead th{font-size:.8rem;color:var(--ink-3);font-weight:700;white-space:nowrap}
+.tabla-res caption{text-align:left;color:var(--ink-3);font-size:.85rem;padding-bottom:4px}
+/* ordenar */
+.ordenar-l{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.paso{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);position:relative}
+.paso.arrastrando{z-index:10;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.paso.ok{border-color:var(--ok)}.paso.ok .marca{color:var(--ok)}
+.paso.mal{border-color:var(--alarm)}.paso.mal .marca{color:var(--alarm)}
+.asa{cursor:grab;color:var(--ink-3);padding:4px 6px;font-size:1.1rem;touch-action:none;min-width:24px;text-align:center}
+.paso-t{flex:1;min-width:0}
+.paso-b{display:inline-flex;gap:4px}
+.mov{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mov:hover{border-color:var(--accent)}
+/* fuentes */
+.refs{padding-left:24px;margin:8px 0}.refs li{margin:4px 0;font-size:.9rem}
+.nota{color:var(--ink-3);font-size:.88rem}
+.tabla-wrap:focus-visible{outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.tj.arrastrando{box-shadow:none}}
+</style></head><body><div class="app" id="app-hemodinamica">
+  <header class="cab">
+    <div>
+      <h1>Hemodinámica glomerular · simulador</h1>
+      <p class="sub">Dos grifos en serie, presión de filtración y autorregulación. Valores aproximados y didácticos.</p>
+    </div>
+    <span class="chip">Caso 1 · Elevación de azoados</span>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Secciones del simulador" id="tablist">
+    <button class="tab" role="tab" id="tab-simulador" aria-controls="p-simulador" aria-selected="true" tabindex="0">Simulador</button>
+    <button class="tab" role="tab" id="tab-recorrido" aria-controls="p-recorrido" aria-selected="false" tabindex="-1">Recorrido</button>
+    <button class="tab" role="tab" id="tab-casos" aria-controls="p-casos" aria-selected="false" tabindex="-1">Casos</button>
+    <button class="tab" role="tab" id="tab-farmacos" aria-controls="p-farmacos" aria-selected="false" tabindex="-1">Fármacos y perlas</button>
+    <button class="tab" role="tab" id="tab-fuentes" aria-controls="p-fuentes" aria-selected="false" tabindex="-1">Fuentes</button>
+  </div>
+
+  <section class="panel" id="p-simulador" role="tabpanel" aria-labelledby="tab-simulador">
+    <div class="grid">
+      <div class="col">
+        <div id="zona-soltar" class="card-zona">
+          <svg id="svg-nefrona" viewBox="0 0 560 370" role="img" aria-labelledby="nef-t nef-d">
+            <title id="nef-t">Esquema de una nefrona: arteriola aferente, ovillo glomerular, arteriola eferente y capilares peritubulares</title>
+            <desc id="nef-d">El grosor de cada arteriola es inversamente proporcional a su resistencia. Las partículas rojas representan la sangre y su velocidad sigue al flujo sanguíneo renal. Las gotas ámbar son el filtrado y su número sigue a la tasa de filtración glomerular.</desc>
+            <!-- túbulo -->
+            <g id="tubulo">
+              <path class="tub-o" d="M230,265 L230,335 L430,335" stroke-width="20"/>
+              <path class="tub-i" d="M230,265 L230,335 L430,335" stroke-width="14"/>
+              <path class="tub-o" d="M230,8 L230,108" stroke-width="20"/>
+              <path class="tub-i" d="M230,8 L230,108" stroke-width="14"/>
+            </g>
+            <!-- capilares peritubulares (decorativo) -->
+            <g id="peritubulares">
+              <path class="v-perit" d="M400,92 C470,120 525,200 505,262 C495,300 450,312 405,312 L232,312" stroke-width="5"/>
+              <path class="v-perit" d="M470,150 C440,170 450,230 480,260" stroke-width="3"/>
+            </g>
+            <!-- cápsula y ovillo -->
+            <circle id="capsula" cx="230" cy="195" r="70" fill-opacity=".18"/>
+            <circle id="ovillo" cx="230" cy="195" r="48" fill="rgba(192,54,44,.4)"/>
+            <g id="ovillo-rizos"><path d="M205,170 C225,150 255,160 250,185 C245,205 210,205 215,225 C222,240 250,236 255,215"/><path d="M200,200 C195,225 215,240 235,240"/><path d="M262,200 C268,175 245,172 238,190"/></g>
+            <!-- arteriolas -->
+            <path id="arteria" class="v-arteria" d="M20,50 L150,50" stroke-width="16"/>
+            <path id="aferente" class="v-aferente" d="M150,50 C190,50 202,85 208,128" stroke-width="11"/>
+            <path id="eferente" class="v-eferente" d="M252,128 C258,80 330,60 400,92" stroke-width="11"/>
+            <ellipse id="macula" cx="230" cy="108" rx="11" ry="7"><title>Mácula densa</title></ellipse>
+            <!-- ruta invisible de la sangre y partículas -->
+            <path id="ruta" d="M20,50 L150,50 C190,50 202,85 208,128 C190,170 190,235 230,243 C270,235 270,170 252,128 C258,80 330,60 400,92 C470,120 525,200 505,262 C495,300 450,312 405,312 L232,312" fill="none" stroke="none"/>
+            <g id="particulas"></g>
+            <g id="gotas"></g>
+            <!-- flechas respecto de basal -->
+            <text id="flecha-aferente" class="flecha" x="100" y="126" text-anchor="middle">R =</text>
+            <text id="flecha-eferente" class="flecha" x="318" y="132" text-anchor="middle">R =</text>
+            <!-- etiquetas -->
+            <text class="eti-t" x="20" y="30">Arteria</text>
+            <text x="100" y="108" text-anchor="middle">Aferente</text>
+            <text x="318" y="116" text-anchor="middle">Eferente</text>
+            <text class="eti-t" x="304" y="198">Cápsula de Bowman</text>
+            <text x="252" y="22" class="sec">Túbulo distal</text>
+            <text x="252" y="64" class="eti-t">Mácula densa</text>
+            <line class="ret-ej" x1="244" y1="104" x2="250" y2="70"/>
+            <text x="345" y="146" class="sec">Capilares</text>
+            <text x="345" y="162" class="sec">peritubulares</text>
+            <text x="300" y="362" class="sec">Túbulo proximal</text>
+            <text x="230" y="198" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--ink)">Ovillo</text>
+          </svg>
+          <p class="hint">Suelta aquí una tarjeta sobre el riñón, o usa su botón «Aplicar».</p>
+        </div>
+
+        <div class="card" id="controles">
+          <h2>Controles</h2>
+          <div class="sliders">
+      <div class="sl"><label for="sl-pam"><span>Presión arterial media (PAM)</span><output id="out-pam" for="sl-pam"></output></label>
+        <input type="range" id="sl-pam" data-clave="pam" min="40" max="200" step="1" value="93" aria-label="Presión arterial media"></div>
+      <div class="sl"><label for="sl-ra"><span>Resistencia aferente</span><output id="out-ra" for="sl-ra"></output></label>
+        <input type="range" id="sl-ra" data-clave="ra" min="0.15" max="1.2" step="0.01" value="0.43" aria-label="Resistencia de la arteriola aferente"></div>
+      <div class="sl"><label for="sl-re"><span>Resistencia eferente</span><output id="out-re" for="sl-re"></output></label>
+        <input type="range" id="sl-re" data-clave="re" min="0.15" max="1.4" step="0.01" value="0.45" aria-label="Resistencia de la arteriola eferente"></div>
+      <div class="sl"><label for="sl-kf"><span>Kf (permeabilidad del filtro)</span><output id="out-kf" for="sl-kf"></output></label>
+        <input type="range" id="sl-kf" data-clave="kf" min="2" max="20" step="0.1" value="10.5" aria-label="Coeficiente de ultrafiltración Kf"></div>
+      <div class="sl"><label for="sl-pbs"><span>Presión en el espacio de Bowman (PBS)</span><output id="out-pbs" for="sl-pbs"></output></label>
+        <input type="range" id="sl-pbs" data-clave="pbs" min="5" max="40" step="1" value="15" aria-label="Presión en el espacio de Bowman"></div>
+      <div class="sl"><label for="sl-nefronas"><span>Nefronas funcionantes</span><output id="out-nefronas" for="sl-nefronas"></output></label>
+        <input type="range" id="sl-nefronas" data-clave="nefronas" min="0.1" max="1" step="0.01" value="1" aria-label="Fracción de nefronas funcionantes"></div>
+          </div>
+          <div class="fila">
+            <label class="sw"><input type="checkbox" role="switch" id="autorreg" checked aria-label="Autorregulación renal"> Autorregulación (PAM 80–180 mmHg)</label>
+            <button type="button" class="btn" id="btn-restablecer">Restablecer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card" id="panel-medidores">
+          <h2>Medidores</h2>
+          <dl class="meds">
+        <div class="med" id="med-fsr"><dt>Flujo sanguíneo renal (FSR)</dt><dd><span class="v" id="m-fsr-v">–</span><span class="u">mL/min</span><span class="d" id="m-fsr-d"></span><span class="bar" aria-hidden="true"><i id="m-fsr-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-fpr"><dt>Flujo plasmático renal (FPR)</dt><dd><span class="v" id="m-fpr-v">–</span><span class="u">mL/min</span><span class="d" id="m-fpr-d"></span><span class="bar" aria-hidden="true"><i id="m-fpr-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-pgc"><dt>Presión capilar glomerular (PGC)</dt><dd><span class="v" id="m-pgc-v">–</span><span class="u">mmHg</span><span class="d" id="m-pgc-d"></span><span class="bar" aria-hidden="true"><i id="m-pgc-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-tfg"><dt>Tasa de filtración glomerular (TFG)</dt><dd><span class="v" id="m-tfg-v">–</span><span class="u">mL/min</span><span class="d" id="m-tfg-d"></span><span class="bar" aria-hidden="true"><i id="m-tfg-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-ff"><dt>Fracción de filtración (FF)</dt><dd><span class="v" id="m-ff-v">–</span><span class="u">%</span><span class="d" id="m-ff-d"></span><span class="bar" aria-hidden="true"><i id="m-ff-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-creat"><dt>Creatinina sérica (estado estable)</dt><dd><span class="v" id="m-creat-v">–</span><span class="u">mg/dL</span><span class="d" id="m-creat-d"></span><span class="bar" aria-hidden="true"><i id="m-creat-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-prot"><dt>Índice de proteinuria (cualitativo, 0–10)</dt><dd><span class="v" id="m-prot-v">–</span><span class="u"></span><span class="d" id="m-prot-d"></span><span class="bar" aria-hidden="true"><i id="m-prot-b"></i><b></b></span></dd></div>
+          </dl>
+          <div class="labs" id="labs" aria-label="Pistas de laboratorio"></div>
+          <ul class="alertas" id="alertas-modelo"></ul>
+        </div>
+
+        <figure class="card" id="card-grafica" style="margin:0">
+          <h2>Autorregulación</h2>
+          <svg id="grafica" viewBox="0 0 330 190" role="img" aria-labelledby="gr-t"><title id="gr-t">FSR y TFG según la PAM, como porcentaje del valor basal</title>
+            <g id="gr-fondo"></g><g id="gr-curvas"></g><g id="gr-punto"></g>
+          </svg>
+          <figcaption class="sub" id="gr-cap" aria-live="off">FSR (línea continua) y TFG (discontinua) frente a la PAM; banda sombreada = rango autorregulado (80–180 mmHg).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="panel-tarjetas">
+      <h2>Tarjetas: fármacos y estados</h2>
+      <div id="bandeja-tarjetas"></div>
+      <h3 class="sub-t">Activas</h3>
+      <div id="tarjetas-activas"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>¿Qué pasó?</h2>
+      <div id="que-paso" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-recorrido" role="tabpanel" aria-labelledby="tab-recorrido" hidden><div id="recorrido"></div></section>
+  <section class="panel" id="p-casos" role="tabpanel" aria-labelledby="tab-casos" hidden><div id="casos"></div></section>
+  <section class="panel" id="p-farmacos" role="tabpanel" aria-labelledby="tab-farmacos" hidden><div id="farmacos"></div></section>
+  <section class="panel" id="p-fuentes" role="tabpanel" aria-labelledby="tab-fuentes" hidden><div id="fuentes"></div></section>
+</div>
+<script>/* Modelo de hemodinámica glomerular (didáctico, sin DOM). Contrato: PLAN.md §3. */
+(function () {
+  'use strict';
+
+  // Entrada basal (resistencias normalizadas, suma = 1)
+  var BASAL = {
+    pam: 93, pVen: 4, hct: 0.45, ra: 0.43, re: 0.45, rv: 0.12,
+    kf: 10.5, pbs: 15, piA: 25, nefronas: 1.0, autorreg: true, modificadores: []
+  };
+  var GRAD_BASAL = BASAL.pam - BASAL.pVen;   // 89
+  var K_FSR = 1100 / GRAD_BASAL;             // mL/min por unidad de gradiente / resistencia
+  var RE_ANGII_BASAL = 1.1;                  // tono basal de Ang II, ya incluido en re basal
+  var CREAT_K = 0.9 * 125;                   // creat = CREAT_K / (TFG total)
+
+  // Tarjetas. Campos de efecto: ra, re, kf (multiplicadores), pam (multiplicador),
+  // pamAbs (valor absoluto), nefronas (valor), sinAutorreg, raPG (dilatación por PG
+  // que el AINE anula), pgDep (estado que recluta PG), anulaPG (AINE), k, nta,
+  // reAngII (multiplicador de la eferente por Ang II del estado), bloqueaAngII (IECA/ARA2).
+  var TARJETAS = [
+    { id: 'ieca', nombre: 'IECA', tipo: 'farmaco', bloqueaAngII: true, k: true,
+      explicacion: 'Menos angiotensina II: se dilata la arteriola eferente, cae la presión glomerular y la TFG. Además sube la bradicinina (tos, angioedema).' },
+    { id: 'ara2', nombre: 'ARA2', tipo: 'farmaco', bloqueaAngII: true, k: true,
+      explicacion: 'Bloquea el receptor AT1: dilata la eferente igual que el IECA, sin acumular bradicinina.' },
+    { id: 'aine', nombre: 'AINE', tipo: 'farmaco', anulaPG: true,
+      explicacion: 'Inhibe las prostaglandinas que dilatan la aferente. Sin estado que las reclute casi no cambia nada; en hipovolemia o ICC retira la compensación.' },
+    { id: 'isglt2', nombre: 'iSGLT2', tipo: 'farmaco', ra: 1.25,
+      explicacion: 'Más sodio llega a la mácula densa y la retroalimentación tubuloglomerular constriñe la aferente: baja la hiperfiltración.' },
+    { id: 'diuretico', nombre: 'Diurético', tipo: 'farmaco', pam: 0.97,
+      explicacion: 'Contrae el volumen circulante y baja algo la presión de perfusión renal.' },
+    { id: 'cadhp', nombre: 'Calcioantagonista dihidropiridínico', tipo: 'farmaco', ra: 0.8,
+      explicacion: 'Contraste: dilata la aferente, lo que transmite más presión al glomérulo en vez de protegerlo.' },
+    { id: 'hipovolemia', nombre: 'Hipovolemia / deshidratación', tipo: 'estado',
+      pam: 0.85, reAngII: 1.4, ra: 1.05, raPG: 0.92, pgDep: true,
+      explicacion: 'Cae la perfusión; la angiotensina II constriñe la eferente y las prostaglandinas dilatan la aferente para sostener la TFG.' },
+    { id: 'choque', nombre: 'Choque', tipo: 'estado', pamAbs: 62, reAngII: 1.5, sinAutorreg: true, nta: true,
+      explicacion: 'La presión queda bajo el rango de autorregulación: el flujo renal sigue a la presión y puede evolucionar a NTA.' },
+    { id: 'estenosis', nombre: 'Estenosis bilateral de a. renal', tipo: 'estado', pam: 0.82, reAngII: 1.3,
+      explicacion: 'Presión de perfusión renal baja; la TFG se sostiene solo por la constricción eferente de angiotensina II.' },
+    { id: 'icc', nombre: 'ICC / cirrosis', tipo: 'estado', pam: 0.85, reAngII: 1.4, ra: 1.1, raPG: 0.92, pgDep: true,
+      explicacion: 'Volumen circulante efectivo bajo: el eje renina-angiotensina y las prostaglandinas sostienen la TFG.' },
+    { id: 'diabetes', nombre: 'Diabetes (hiperfiltración)', tipo: 'estado', ra: 0.7, kf: 1.1, reAngII: 1.3,
+      explicacion: 'Aferente dilatada y más superficie: sube la presión glomerular, con proteinuria y esclerosis a largo plazo.' },
+    { id: 'remanentes', nombre: 'Nefronas remanentes', tipo: 'estado', nefronas: 0.4, ra: 0.65,
+      explicacion: 'Pocas nefronas hiperfiltran para compensar: más presión glomerular por nefrona.' }
+  ];
+
+  function resolver(ids) {
+    return TARJETAS.filter(function (t) { return (ids || []).indexOf(t.id) >= 0; });
+  }
+
+  // Flujo (mL/min) y presión glomerular dadas las resistencias efectivas
+  function hemodinamia(pam, pVen, ra, re, rv) {
+    var rTot = ra + re + rv;
+    return { rTot: rTot, fsr: (pam - pVen) / rTot * K_FSR,
+             pgc: pVen + (pam - pVen) * (re + rv) / rTot };
+  }
+
+  // TFG por nefrona (iteración de punto fijo: la presión oncótica depende de FF)
+  function filtrar(pgc, fpr, kf, pbs, piA) {
+    var tfg = 100, eq = false, i, ff, piE, piMed, nueva;
+    for (i = 0; i < 50; i++) {
+      ff = Math.min(tfg / fpr, 0.95);
+      piE = piA / (1 - ff);
+      piMed = (piA + piE) / 2;
+      nueva = kf * Math.max(0, pgc - pbs - piMed);
+      eq = (pgc - pbs - piE) < 0;
+      if (Math.abs(nueva - tfg) < 0.01) { tfg = nueva; break; }
+      tfg = 0.5 * tfg + 0.5 * nueva; // amortiguado para converger
+    }
+    // Con equilibrio de filtración la fórmula lineal deja de valer: la filtración
+    // se detiene cuando πE = PGC − PBS, es decir FF = 1 − πA/(PGC − PBS).
+    if (eq) tfg = fpr * Math.max(0, 1 - piA / Math.max(pgc - pbs, piA));
+    return { tfg: tfg, eq: eq };
+  }
+
+  function calcular(entrada, idsTarjetasActivas) {
+    var e = {}, k;
+    for (k in BASAL) e[k] = BASAL[k];
+    for (k in entrada) if (entrada[k] !== undefined) e[k] = entrada[k];
+
+    var mods = (e.modificadores || []).concat(resolver(idsTarjetasActivas));
+    var pgDep = mods.some(function (m) { return m.pgDep; });
+    var anulaPG = mods.some(function (m) { return m.anulaPG; });
+    var ra = e.ra, re = e.re, kf = e.kf, pam = e.pam, nef = e.nefronas;
+    var autorreg = e.autorreg, kAlto = false, nta = false;
+    var angII = RE_ANGII_BASAL, bloqueo = false;
+
+    mods.forEach(function (m) {
+      if (m.ra) ra *= m.ra;
+      if (m.raPG && !anulaPG) ra *= m.raPG;      // el AINE retira la dilatación por PG
+      if (m.anulaPG && pgDep) ra *= 1.0;          // solo se retira la dilatación por PG (raPG)
+      if (m.re) re *= m.re;
+      if (m.reAngII) angII *= m.reAngII;
+      if (m.bloqueaAngII) bloqueo = true;
+      if (m.kf) kf *= m.kf;
+      if (m.pam) pam *= m.pam;
+      if (m.pamAbs !== undefined) pam = m.pamAbs;
+      if (m.nefronas !== undefined) nef = m.nefronas;
+      if (m.sinAutorreg) autorreg = false;
+      if (m.k) kAlto = true;
+      if (m.nta) nta = true;
+    });
+
+    // Eferente: re basal incluye el tono basal de Ang II; IECA/ARA2 retiran todo el componente.
+    re = re / RE_ANGII_BASAL * (bloqueo ? 1 : angII);
+
+    var alertas = [];
+    var raEf = ra, reEf = re;
+
+    // Autorregulación (solo frente a la presión): el flujo se mantiene en el valor
+    // que tendría con la PAM basal y las mismas resistencias.
+    if (autorreg && pam >= 80 && pam <= 180) {
+      var obj = hemodinamia(BASAL.pam, e.pVen, ra, re, e.rv).fsr;
+      var rObj = (pam - e.pVen) * K_FSR / obj;
+      raEf = Math.min(3, Math.max(0.15, rObj - re - e.rv));
+    } else if (autorreg) {
+      alertas.push('PAM fuera de 80-180 mmHg: sin autorregulación, el flujo sigue a la presión.');
+    }
+
+    var h = hemodinamia(pam, e.pVen, raEf, reEf, e.rv);
+    var fpr = h.fsr * (1 - e.hct);
+    var f = filtrar(h.pgc, fpr, kf, e.pbs, e.piA);
+    var tfg = f.tfg;
+    var ff = tfg / fpr;
+    var piE = e.piA / (1 - Math.min(ff, 0.95));
+    if (f.eq) alertas.push('Equilibrio de filtración: la presión oncótica iguala a la hidrostática antes del final del capilar.');
+    if (raEf >= 3 || raEf <= 0.15) alertas.push('Autorregulación agotada: la aferente llegó a su límite.');
+
+    var tfgTotal = tfg * nef;
+    var creat = tfgTotal > 0 ? CREAT_K / tfgTotal : Infinity;
+    var prerrenal = h.fsr < 0.85 * 1100;
+    if (tfgTotal < 0.75 * 125 * 1.0 && nef >= 1) alertas.push('TFG total reducida respecto al basal.');
+
+    return {
+      fsr: h.fsr, fpr: fpr, pgc: h.pgc, tfg: tfg, tfgTotal: tfgTotal, ff: ff, piE: piE,
+      pnfMedia: h.pgc - e.pbs - (e.piA + piE) / 2,
+      creat: creat, snTFG: tfg,
+      indiceProteinuria: Math.min(10, Math.max(0, h.pgc - 55)),
+      k: kAlto ? 'alto' : 'normal',
+      patron: nta ? 'fallo de perfusión/posible NTA (sin umbral)'
+            : (prerrenal ? 'prerrenal (FENa < 1 %)' : 'normal'),
+      raEf: raEf, reEf: reEf, alertas: alertas
+    };
+  }
+
+  var Modelo = { BASAL: BASAL, TARJETAS: TARJETAS, calcular: calcular };
+  if (typeof module !== 'undefined') module.exports = Modelo; else window.Modelo = Modelo;
+})();
+</script><script>/* Contenido didáctico del simulador de hemodinámica glomerular. Solo datos.
+   Citas {{ref:N}} = numeración de fuentes.md. Valores del modelo: aproximados y didácticos. */
+const Contenido = {
+  recorrido: [
+    { titulo: '1. La arteriola aferente: la entrada',
+      texto: 'La arteriola aferente lleva la sangre al ovillo. Su tono depende de la respuesta miogénica, de la retroalimentación tubuloglomerular, del simpático y de las prostaglandinas {{ref:1}}{{ref:2}}. Si se contrae, entra menos flujo plasmático (FPR) y la presión del capilar glomerular (PGC) baja; si se dilata, ocurre lo contrario.',
+      resaltar: 'aferente', ajustes: { ra: 1.5 } },
+    { titulo: '2. La presión del capilar glomerular (PGC)',
+      texto: 'La PGC es la fuerza que empuja el plasma hacia la cápsula. Depende del reparto de resistencias: en este modelo, cuanto mayor es la resistencia posterior al ovillo respecto de la anterior, más alta es la PGC. Es la variable que explica casi todo lo que sigue {{ref:1}}.',
+      resaltar: 'glomerulo', ajustes: { ra: 1.0 } },
+    { titulo: '3. Starling en el capilar glomerular',
+      texto: 'La filtración sigue el equilibrio de fuerzas de Starling: TFG = Kf × [(PGC − PBS) − (presión oncótica del capilar)] {{ref:30}}. A medida que el plasma pierde agua, las proteínas se concentran y la presión oncótica sube a lo largo del capilar. Si el FPR cae, la fracción filtrada aumenta y la oncótica sube más rápido; el filtrado se frena.',
+      resaltar: 'capsula', ajustes: { kf: 10.5 } },
+    { titulo: '4. La arteriola eferente: la salida',
+      texto: 'La angiotensina II contrae mucho más la eferente que la aferente {{ref:3}}{{ref:4}}. Al estrechar la salida, la PGC sube y la TFG se sostiene aunque caiga la perfusión. Al dilatarla (IECA, ARA2), la PGC baja y la fracción filtrada disminuye.',
+      resaltar: 'eferente', ajustes: { re: 0.65 } },
+    { titulo: '5. Mácula densa y retroalimentación tubuloglomerular',
+      texto: 'La mácula densa detecta la carga tubular que llega al túbulo distal y, si es alta, libera señales (adenosina) que contraen la aferente del mismo nefrón, lo que reduce PGC y TFG {{ref:2}}. Los iSGLT2 aumentan el aporte distal de sodio y, por este mecanismo, constriñen la aferente {{ref:20}}{{ref:21}}.',
+      resaltar: 'macula', ajustes: { ra: 1.25 } },
+    { titulo: '6. SRAA y prostaglandinas: dos sostenes de la TFG',
+      texto: 'Cuando cae la perfusión renal, la angiotensina II contrae la eferente y las prostaglandinas dilatan la aferente; ambas preservan la TFG {{ref:5}}{{ref:6}}. Por eso los IECA/ARA2 (quitan el sostén eferente) y los AINE (quitan el sostén aferente) son peligrosos en estados de hipoperfusión.',
+      resaltar: 'peritubular', ajustes: { tarjetas: ['hipovolemia'] } },
+    { titulo: '7. Autorregulación',
+      texto: 'Entre aproximadamente 80 y 180 mmHg de presión de perfusión, el flujo y la TFG se mantienen casi constantes por la respuesta miogénica y la retroalimentación tubuloglomerular {{ref:2}}. Fuera de ese rango, el flujo sigue a la presión, como ocurre en el choque.',
+      resaltar: 'aferente', ajustes: { autorreg: true } },
+    { titulo: '8. Integración: IECA/ARA2 en ERC frente a LRA',
+      texto: 'En ERC con proteinuria e hiperfiltración, bajar la PGC protege a largo plazo {{ref:9}}{{ref:10}}{{ref:19}}; un aumento de creatinina de hasta 30 % que se estabiliza en los primeros 2 meses se asocia a preservación renal {{ref:24}}. En estados dependientes de angiotensina II (hipovolemia, estenosis bilateral, insuficiencia cardiaca), la misma maniobra tumba la TFG y produce LRA prerrenal hemodinámica {{ref:5}}.',
+      resaltar: 'eferente', ajustes: { tarjetas: ['diabetes', 'ieca'] } }
+  ],
+
+  casos: [
+    { id: 'caso-erc-ieca',
+      titulo: 'Diabético con ERC y proteinuria que inicia IECA',
+      enunciado: 'Hombre de 58 años con diabetes tipo 2, enfermedad renal crónica y proteinuria. Se inicia un IECA. A las dos semanas la creatinina sube cerca de 20 % respecto de la basal y el potasio es normal. El residente propone suspender el fármaco.',
+      tarjetas: ['diabetes', 'remanentes', 'ieca'],
+      ajustes: {},
+      predicciones: [
+        { variable: 'fpr', esperado: '↑' },
+        { variable: 'pgc', esperado: '↓' },
+        { variable: 'tfg', esperado: '↓' },
+        { variable: 'ff', esperado: '↓' }
+      ],
+      explicacion: 'La hiperfiltración diabética mantiene una PGC alta. El IECA dilata la eferente: baja la PGC, la fracción filtrada y la TFG por nefrona, y la creatinina sube de forma moderada. Ese descenso hemodinámico inicial es esperable. Un aumento de creatinina de hasta 30 % que se estabiliza en los primeros 2 meses se asocia a preservación renal a largo plazo; se suspende si sube más de 30 % o si el potasio llega a 5,6 mmol/L o más {{ref:24}}. La protección frente a la progresión está demostrada en nefropatía diabética {{ref:9}}{{ref:10}}{{ref:27}}, y suspender el bloqueo del SRAA en ERC avanzada no mejoró la TFG a 3 años {{ref:13}}.',
+      perla: { examen: 'USMLE 2', texto: 'Tras iniciar un IECA/ARA2 en ERC, una subida de creatinina de hasta 30 % que se estabiliza no es motivo para suspender: controlar creatinina y potasio en las primeras semanas {{ref:24}}.' } },
+
+    { id: 'caso-triple',
+      titulo: 'Adulto mayor deshidratado con IECA + diurético + AINE',
+      enunciado: 'Mujer de 76 años con hipertensión tratada con IECA y diurético. Por una lumbalgia toma un AINE varios días, con diarrea y poca ingesta de líquidos. Llega con hipotensión, oliguria y creatinina elevada.',
+      tarjetas: ['hipovolemia', 'diuretico', 'ieca', 'aine'],
+      ajustes: {},
+      predicciones: [
+        { variable: 'pgc', esperado: '↓' },
+        { variable: 'tfg', esperado: '↓' }
+      ],
+      explicacion: 'La contracción de volumen baja la perfusión y activa la angiotensina II y las prostaglandinas, que sostienen la TFG. El IECA quita la contracción eferente y el AINE quita la dilatación aferente: se pierden los dos sostenes a la vez y la PGC cae. La asociación de diurético, bloqueo del SRAA y AINE se conoce como «triple whammy» y se asocia a mayor riesgo de LRA {{ref:7}}{{ref:8}}. Cuadro hemodinámico prerrenal: suele revertir al suspender los fármacos y reponer volumen.',
+      perla: { examen: 'MIR', texto: 'Ante LRA con diurético + IECA/ARA2 + AINE, el primer paso es suspender los tres y reponer volumen; el AINE retira la vasodilatación aferente protectora {{ref:5}}{{ref:7}}.' } },
+
+    { id: 'caso-estenosis',
+      titulo: 'Hipertenso con estenosis bilateral que inicia ARA2',
+      enunciado: 'Hombre de 67 años con hipertensión de difícil control y aterosclerosis difusa. Se diagnostica estenosis bilateral de arteria renal y se inicia un ARA2. A los pocos días la creatinina se eleva de forma marcada.',
+      tarjetas: ['estenosis', 'ara2'],
+      ajustes: {},
+      predicciones: [
+        { variable: 'pgc', esperado: '↓' },
+        { variable: 'tfg', esperado: '↓' }
+      ],
+      explicacion: 'Con estenosis bilateral la presión de perfusión posestenótica es baja y la TFG depende de la contracción eferente por angiotensina II {{ref:3}}{{ref:5}}. Al bloquear el receptor AT1 se dilata la eferente, la PGC cae por debajo de lo que sostiene la filtración y la TFG disminuye. Es el prototipo de estado dependiente de angiotensina II.',
+      perla: { examen: 'ENARM', texto: 'Una elevación brusca de creatinina tras iniciar IECA/ARA2 sugiere estenosis bilateral de arteria renal (o riñón único con estenosis): la TFG dependía de la angiotensina II {{ref:5}}.' } },
+
+    { id: 'caso-choque',
+      titulo: 'Choque séptico fuera del rango de autorregulación',
+      enunciado: 'Mujer de 45 años con sepsis de foco abdominal, presión arterial media de 62 mmHg y oliguria. La creatinina sube durante las siguientes horas.',
+      tarjetas: ['choque'],
+      ajustes: {},
+      predicciones: [
+        { variable: 'fpr', esperado: '↓' },
+        { variable: 'pgc', esperado: '↓' },
+        { variable: 'tfg', esperado: '↓' }
+      ],
+      explicacion: 'La autorregulación mantiene el flujo y la TFG solo dentro de un rango de presión de perfusión {{ref:2}}. Por debajo de ese rango el flujo sigue a la presión: cae el FPR, cae la PGC y la filtración se reduce. El tratamiento es restaurar la perfusión; en este escenario no conviene añadir fármacos que quiten los sostenes de la TFG {{ref:5}}.',
+      perla: { examen: 'USMLE 1', texto: 'Con presión arterial media por debajo del límite inferior de autorregulación, la TFG pasa a depender de la presión de perfusión {{ref:2}}.' } }
+  ],
+
+  farmacos: [
+    { farmaco: 'IECA',
+      mecanismo: 'Inhibe la enzima convertidora: baja la angiotensina II y aumenta la bradicinina.',
+      aferente: 'Sin cambio directo',
+      eferente: 'Dilata',
+      tfg: 'Baja la PGC; descenso hemodinámico inicial de la TFG {{ref:24}}',
+      precauciones: 'Hiperpotasemia {{ref:25}}{{ref:26}}; LRA en estados dependientes de angiotensina II {{ref:5}}; tos y angioedema por bradicinina.' },
+    { farmaco: 'ARA2',
+      mecanismo: 'Bloquea el receptor AT1 de la angiotensina II.',
+      aferente: 'Sin cambio directo',
+      eferente: 'Dilata',
+      tfg: 'Baja la PGC; descenso hemodinámico inicial de la TFG {{ref:24}}',
+      precauciones: 'Hiperpotasemia {{ref:25}}{{ref:26}}; LRA en estenosis bilateral o hipovolemia {{ref:5}}; sin tos por bradicinina.' },
+    { farmaco: 'AINE',
+      mecanismo: 'Inhibe la ciclooxigenasa y reduce las prostaglandinas vasodilatadoras.',
+      aferente: 'Contrae (quita la dilatación por prostaglandinas) {{ref:4}}',
+      eferente: 'Sin cambio directo',
+      tfg: 'Baja la PGC y la TFG si la aferente dependía de prostaglandinas {{ref:5}}',
+      precauciones: 'Riesgo de LRA con diurético y bloqueo del SRAA («triple whammy») {{ref:7}}; evitar en hipovolemia, ICC y ERC.' },
+    { farmaco: 'iSGLT2',
+      mecanismo: 'Inhibe el cotransportador sodio-glucosa 2 proximal: aumenta el sodio que llega a la mácula densa.',
+      aferente: 'Contrae por retroalimentación tubuloglomerular {{ref:20}}',
+      eferente: 'Sin cambio directo',
+      tfg: 'Baja la hiperfiltración; en hiperfiltración diabética la TFG descendió de 172 a 139 mL/min/1,73 m² {{ref:20}}',
+      precauciones: 'Descenso inicial esperado de la TFG; el riesgo de hiperpotasemia fue menor que con IECA/ARA2 + antagonista mineralocorticoide {{ref:25}}.' },
+    { farmaco: 'Diurético de asa / tiazida',
+      mecanismo: 'Bloquea el cotransportador Na-K-2Cl (asa) o Na-Cl (tiazida) y favorece la natriuresis.',
+      aferente: 'Indirecto: contracción de volumen activa simpático y angiotensina II',
+      eferente: 'Indirecto: la angiotensina II la contrae',
+      tfg: 'Puede bajar la perfusión y la TFG por contracción de volumen {{ref:5}}',
+      precauciones: 'Con IECA/ARA2 y AINE aumenta el riesgo de LRA {{ref:7}}; con diuréticos, el FENa pierde especificidad {{ref:23}}.' },
+    { farmaco: 'Calcioantagonista dihidropiridínico',
+      mecanismo: 'Bloquea los canales de calcio tipo L del músculo liso arteriolar.',
+      aferente: 'Dilata (bloquea la respuesta miogénica) {{ref:2}}',
+      eferente: 'Poco efecto',
+      tfg: 'Transmite más presión al ovillo: puede aumentar la PGC si no hay dilatación eferente',
+      precauciones: 'Menor protección frente a la progresión de la nefropatía diabética que el bloqueo del SRAA {{ref:27}}.' }
+  ],
+
+  perlas: [
+    { examen: 'PUCE', texto: 'La TFG depende del balance entre la presión hidrostática del capilar glomerular y la presión oncótica; las dos arteriolas controlan esa presión {{ref:1}}{{ref:30}}.' },
+    { examen: 'CACES', texto: 'IECA y ARA2 dilatan la arteriola eferente, bajan la PGC y producen un descenso inicial esperable de la TFG {{ref:3}}{{ref:24}}.' },
+    { examen: 'USMLE 1', texto: 'La angiotensina II contrae mucho más la eferente que la aferente; las prostaglandinas y el óxido nítrico atenúan su efecto en la aferente {{ref:3}}{{ref:4}}.' },
+    { examen: 'USMLE 2', texto: 'Tras iniciar IECA/ARA2, una subida de creatinina de hasta 30 % que se estabiliza en los primeros 2 meses se asocia a preservación renal; suspender si sube más de 30 % o si el potasio es 5,6 mmol/L o más {{ref:24}}.' },
+    { examen: 'MIR', texto: 'Diurético + IECA/ARA2 + AINE («triple whammy») se asocia a mayor riesgo de LRA {{ref:7}}.' },
+    { examen: 'ENARM', texto: 'En estenosis bilateral de arteria renal, un IECA/ARA2 puede precipitar LRA porque la TFG depende de la contracción eferente por angiotensina II {{ref:5}}.' },
+    { examen: 'PUCE', texto: 'En nefropatía diabética el bloqueo del SRAA reduce la progresión: captopril en DM1 {{ref:9}}, losartán {{ref:10}} e irbesartán {{ref:27}} en DM2.' },
+    { examen: 'USMLE 1', texto: 'Hiperfiltración: el aumento de PGC y del flujo por nefrona en nefronas remanentes o en diabetes precede a la esclerosis; el IECA baja la PGC {{ref:18}}{{ref:19}}.' },
+    { examen: 'CACES', texto: 'Los iSGLT2 contraen la aferente por retroalimentación tubuloglomerular y reducen la hiperfiltración {{ref:20}}{{ref:21}}.' },
+    { examen: 'MIR', texto: 'FENa menor de 1 % orienta a causa prerrenal, pero con diuréticos pierde especificidad {{ref:23}}; la relación urea/creatinina distingue mal la azoemia prerrenal {{ref:29}}.' },
+    { examen: 'USMLE 2', texto: 'Suspender el bloqueo del SRAA en ERC con TFGe menor de 30 no mejoró la TFG a 3 años {{ref:13}}.' },
+    { examen: 'ENARM', texto: 'IECA/ARA2 y antagonista mineralocorticoide juntos elevan la incidencia de hiperpotasemia en ERC o insuficiencia cardiaca {{ref:25}}.' }
+  ],
+
+  ordenar: {
+    titulo: 'Cadena de la LRA por triple whammy',
+    pasos: [
+      'El diurético y la pérdida de líquidos reducen el volumen circulante efectivo y la perfusión renal.',
+      'Se activan la angiotensina II y las prostaglandinas, que sostienen la TFG {{ref:5}}{{ref:6}}.',
+      'El IECA o ARA2 dilata la eferente y la PGC cae {{ref:3}}.',
+      'El AINE bloquea las prostaglandinas y la aferente se contrae {{ref:4}}.',
+      'La PGC cae por debajo de lo necesario para filtrar y la TFG disminuye.',
+      'La creatinina sube: LRA prerrenal hemodinámica {{ref:7}}.'
+    ]
+  },
+
+  explicaciones: {
+    ieca: 'El IECA baja la angiotensina II, así que la eferente se dilata. Con menos resistencia a la salida, la PGC y la fracción filtrada bajan y la TFG por nefrona disminuye. En ERC con hiperfiltración este descenso es el mecanismo de la nefroprotección {{ref:19}}; en estados dependientes de angiotensina II puede causar LRA {{ref:5}}.',
+    ara2: 'El ARA2 bloquea el receptor AT1 y obtiene el mismo efecto hemodinámico que el IECA: dilata la eferente, baja la PGC y la TFG. No aumenta la bradicinina, por eso no produce tos.',
+    aine: 'El AINE inhibe las prostaglandinas, que dilatan la aferente {{ref:4}}. Al contraerse la aferente entra menos plasma, cae la PGC y baja la TFG. El efecto es marcado si la aferente dependía de prostaglandinas, como en hipovolemia o insuficiencia cardiaca {{ref:5}}.',
+    isglt2: 'El iSGLT2 aumenta el sodio que llega a la mácula densa, que contrae la aferente por retroalimentación tubuloglomerular {{ref:20}}. Baja la PGC y reduce la hiperfiltración.',
+    diuretico: 'El diurético reduce el volumen circulante y la presión de perfusión. Activa angiotensina II y simpático, y la TFG queda más dependiente de esos sostenes {{ref:5}}.',
+    cadhp: 'El calcioantagonista dihidropiridínico dilata la aferente al bloquear la respuesta miogénica {{ref:2}}. Entra más flujo y se transmite más presión al ovillo, por eso protege menos que el bloqueo del SRAA {{ref:27}}.',
+    hipovolemia: 'La pérdida de volumen baja la presión de perfusión y activa la angiotensina II (contrae la eferente), el simpático (contrae la aferente) y las prostaglandinas (dilatan la aferente) {{ref:5}}{{ref:6}}. Es un estado compensado que depende de esos mecanismos.',
+    choque: 'En el choque la presión de perfusión cae por debajo del rango de autorregulación y el flujo sigue a la presión {{ref:2}}. Disminuyen el FPR, la PGC y la TFG.',
+    estenosis: 'La estenosis bilateral reduce la presión de perfusión del ovillo y la TFG queda sostenida por la contracción eferente por angiotensina II {{ref:5}}. Bloquear ese sostén es peligroso.',
+    icc: 'La insuficiencia cardiaca o la cirrosis reducen el volumen circulante efectivo. El riñón responde con angiotensina II y prostaglandinas para preservar la TFG {{ref:5}}; IECA/ARA2 y AINE alteran ese equilibrio.',
+    diabetes: 'En la diabetes la aferente se dilata y aumenta la PGC: hiperfiltración, proteinuria y esclerosis a largo plazo {{ref:18}}{{ref:19}}. Es el contexto donde bajar la PGC protege {{ref:9}}{{ref:10}}.',
+    remanentes: 'Con pérdida de nefronas, las que quedan se dilatan y filtran más cada una: aumentan la PGC y el flujo por nefrona, lo que acelera la esclerosis {{ref:18}}{{ref:19}}.'
+  }
+};
+
+if (typeof module !== 'undefined') module.exports = Contenido; else window.Contenido = Contenido;
+</script><script>/* Referencias Vancouver (copiadas de fuentes.md); índice = número de referencia. */
+const Referencias = [
+ "",
+ "Ito S, Abe K. Clin Exp Pharmacol Physiol. 1997;24(7):532-5. PMID 9248673.",
+ "Carlström M, Wilcox CS, Arendshorst WJ. Physiol Rev. 2015;95(2):405-511. PMID 25834230.",
+ "Arima S. Clin Exp Nephrol. 2003;7(3):172-8. PMID 14586712.",
+ "Heller J, Horácek V. Ren Physiol. 1986;9(6):357-65. PMID 3037655.",
+ "Packer M. Circulation. 1988;77(6 Pt 2):I64-73. PMID 2967129.",
+ "Sraer JD, et al. J Cardiovasc Pharmacol. 1989;14 Suppl 4:S21-5. PMID 2483424.",
+ "Calvo DM, et al. Br J Clin Pharmacol. 2025;91(11):3031-41. PMID 40876867.",
+ "Leete J, et al. Math Biosci. 2022;347:108809. PMID 35390421.",
+ "Lewis EJ, et al. N Engl J Med. 1993;329(20):1456-62. PMID 8413456.",
+ "Brenner BM, et al. N Engl J Med. 2001;345(12):861-9. PMID 11565518.",
+ "GISEN Group. Lancet. 1997;349(9069):1857-63. PMID 9217756.",
+ "Ruggenenti P, et al. Kidney Int Suppl. 1997;63:S54-7. PMID 9407422.",
+ "Bhandari S, et al. N Engl J Med. 2022;387(22):2021-32. PMID 36326117.",
+ "KDIGO CKD Work Group. Kidney Int. 2024;105(4S):S117-314. PMID 38490803.",
+ "Levin A, et al. Kidney Int. 2024;105(4):684-701. PMID 38519239.",
+ "Kellum JA, Lameire N. Crit Care. 2013;17(1):204. PMID 23394211.",
+ "Khwaja A. Nephron Clin Pract. 2012;120(4):c179-84. PMID 22890468.",
+ "Anderson S, Brenner BM. J Hypertens Suppl. 1986;4(5):S236-8. PMID 3033176.",
+ "Brenner BM. Am J Physiol. 1985;249(3 Pt 2):F324-37. PMID 3898871.",
+ "Cherney DZI, et al. Circulation. 2014;129(5):587-97. PMID 24334175.",
+ "Cherney DZI, Perkins BA. Can J Diabetes. 2014;38(5):356-63. PMID 25192954.",
+ "Miller TR, et al. Ann Intern Med. 1978;89(1):47-50. PMID 666184.",
+ "Abdelhafez M, et al. Clin J Am Soc Nephrol. 2022;17(6):785-97. PMID 35545442.",
+ "Bakris GL, Weir MR. Arch Intern Med. 2000;160(5):685-93. PMID 10724055.",
+ "Huang N, et al. Drugs. 2025;85(8):1013-31. PMID 40542996.",
+ "Na Takuathung M, et al. Int J Environ Res Public Health. 2022;19(14):8373. PMID 35886227.",
+ "Lewis EJ, et al. N Engl J Med. 2001;345(12):851-60. PMID 11565517.",
+ "Oken DE. Am J Med. 1981;71(6):916-20. PMID 7315854.",
+ "Chen JJ, et al. Clinics (Sao Paulo). 2026;81:101098. PMID 42710362.",
+ "Deen WM, Robertson CR, Brenner BM. A model of glomerular ultrafiltration in the rat. Am J Physiol. 1972;223(5):1178-83. PMID 4654350. doi:10.1152/ajplegacy.1972.223.5.1178"
+];
+if (typeof module !== 'undefined') module.exports = Referencias; else window.Referencias = Referencias;
+</script><script>/* Hemodinámica glomerular · interfaz. Requiere el global Modelo (calcular, BASAL, TARJETAS). Sin red ni almacenamiento. */
+var UI = (function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var CLAVES = ['pam', 'ra', 're', 'kf', 'pbs', 'nefronas'];
+  var FIJOS = { pVen: 4, hct: 0.45, rv: 0.12, piA: 25 };
+  var UNID = { pam: ' mmHg', kf: ' mL/min/mmHg', pbs: ' mmHg' };
+  var DEC = { pam: 0, ra: 2, re: 2, kf: 1, pbs: 0, nefronas: 2 };
+  var MEDS = [
+    { id: 'fsr', dec: 0, f: function (s) { return s.fsr; } },
+    { id: 'fpr', dec: 0, f: function (s) { return s.fpr; } },
+    { id: 'pgc', dec: 0, f: function (s) { return s.pgc; } },
+    { id: 'tfg', dec: 0, f: function (s, e) { return s.tfg * e.nefronas; } },
+    { id: 'ff', dec: 0, f: function (s) { return s.ff * 100; } },
+    { id: 'creat', dec: 2, f: function (s) { return s.creat; } },
+    { id: 'prot', dec: 1, f: function (s) { return s.indiceProteinuria; } }
+  ];
+  var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var listoInit = false, rutaLen = 0, parts = [], gotas = [], ultimaT = 0, rafId = 0;
+  var vel = { fsr: 1100, tfg: 125 };
+  var oyentes = [];
+
+  var api = {
+    estado: { entrada: null, ids: [] },
+    basal: null, basalEntrada: null, salida: null,
+    alCambiar: function (fn) { oyentes.push(fn); }
+  };
+
+  function nf(n, d) { return Number(n).toLocaleString('es-EC', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function lim(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function sl(c) { return $('sl-' + c); }
+
+  function leerEntrada() {
+    var e = { pVen: FIJOS.pVen, hct: FIJOS.hct, rv: FIJOS.rv, piA: FIJOS.piA };
+    CLAVES.forEach(function (c) { e[c] = parseFloat(sl(c).value); });
+    e.autorreg = $('autorreg').checked;
+    return e;
+  }
+
+  function textoSlider(c, v, b) {
+    var base = Math.abs(v - b) < 1e-9;
+    var t = nf(v, DEC[c]) + (UNID[c] || '');
+    if (c === 'nefronas') t = nf(v * 100, 0) + ' % de las nefronas';
+    else if (c === 'ra' || c === 're') t = nf(v, 2) + ' unidades relativas';
+    return base ? t + ' (basal)' : t + ', ' + nf(v / b, 2) + ' veces el basal';
+  }
+  function pintarSliders() {
+    CLAVES.forEach(function (c) {
+      var el = sl(c), v = parseFloat(el.value), b = api.basalEntrada[c];
+      var corto = (c === 'nefronas') ? nf(v * 100, 0) + ' %' : nf(v, DEC[c]) + (UNID[c] || '');
+      $('out-' + c).textContent = corto;
+      el.setAttribute('aria-valuetext', textoSlider(c, v, b));
+    });
+  }
+
+  function calc(e, ids) { return Modelo.calcular(e, ids); }
+
+  /* ---------- medidores ---------- */
+  function pintarMedidores(s, e) {
+    MEDS.forEach(function (m) {
+      var v = m.f(s, e), b = m.f(api.basal, api.basalEntrada), dv = v - b;
+      var pct = b > 0 ? dv / b * 100 : 0;
+      $('m-' + m.id + '-v').textContent = nf(v, m.dec);
+      var txt;
+      var peq = Math.pow(10, -m.dec) / 2;
+      if (Math.abs(dv) < peq || (b > 0 && Math.abs(pct) < 1)) txt = '= basal';
+      else txt = (dv > 0 ? '▲ +' : '▼ −') + nf(Math.abs(dv), m.dec) + (b > 0 ? ' (' + (pct > 0 ? '+' : '−') + nf(Math.abs(pct), 0) + ' %)' : '') + ' vs basal';
+      $('m-' + m.id + '-d').textContent = txt;
+      var w = b > 0 ? lim(v / b / 2, 0, 1) : lim(v / 10, 0, 1);
+      $('m-' + m.id + '-b').style.width = (w * 100).toFixed(1) + '%';
+    });
+    var labs = [];
+    if (s.k) labs.push({ t: 'K⁺ ' + s.k, a: s.k === 'alto' });
+    if (s.patron) labs.push({ t: 'Patrón: ' + s.patron, a: s.patron !== 'normal' });
+    $('labs').innerHTML = '';
+    labs.forEach(function (l) {
+      var sp = document.createElement('span');
+      sp.className = 'lab' + (l.a ? ' alerta' : ''); sp.textContent = l.t; $('labs').appendChild(sp);
+    });
+    var ul = $('alertas-modelo'); ul.innerHTML = '';
+    (s.alertas || []).forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = typeof a === 'string' ? a : (a.texto || a.msg || JSON.stringify(a));
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- nefrona ---------- */
+  function flecha(id, R, Rb) {
+    var el = $(id), r = R / Rb, t;
+    if (r > 1.03) { t = 'R ↑'; el.setAttribute('class', 'flecha'); }
+    else if (r < 0.97) { t = 'R ↓'; el.setAttribute('class', 'flecha'); }
+    else { t = 'R ='; el.setAttribute('class', 'flecha igual'); }
+    el.textContent = t;
+  }
+  function pintarSvg(s, e) {
+    var Ra = s.raEf || e.ra, Re = s.reEf || e.re;
+    var Rab = api.basal.raEf || api.basalEntrada.ra, Reb = api.basal.reEf || api.basalEntrada.re;
+    $('aferente').setAttribute('stroke-width', lim(11 * Rab / Ra, 2.5, 28).toFixed(1));
+    $('eferente').setAttribute('stroke-width', lim(11 * Reb / Re, 2.5, 28).toFixed(1));
+    flecha('flecha-aferente', Ra, Rab); flecha('flecha-eferente', Re, Reb);
+    var a = lim((s.pgc - 25) / 60, 0, 1);
+    $('ovillo').setAttribute('fill', 'rgba(192,54,44,' + (0.12 + 0.62 * a).toFixed(2) + ')');
+    var tb = api.basal.tfg * api.basalEntrada.nefronas;
+    $('capsula').setAttribute('fill-opacity', (0.06 + 0.3 * lim(s.tfg * e.nefronas / tb / 1.5, 0, 1)).toFixed(2));
+    vel.fsr = s.fsr; vel.tfg = s.tfg * e.nefronas;
+    var nG = Math.round(lim(vel.tfg / tb * 7, 0, gotas.length));
+    if (vel.tfg > 0 && nG === 0) nG = 1;
+    gotas.forEach(function (g, i) { g.el.style.display = i < nG ? '' : 'none'; });
+    if (reducir) cuadroEstatico();
+  }
+
+  function construirParticulas() {
+    var ruta = $('ruta'); rutaLen = ruta.getTotalLength();
+    var g = $('particulas'), N = 26;
+    for (var i = 0; i < N; i++) {
+      var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.2'); g.appendChild(c);
+      parts.push({ el: c, off: i / N * rutaLen });
+    }
+    var gg = $('gotas'), M = 14;
+    for (var j = 0; j < M; j++) {
+      var d = document.createElementNS(NS, 'circle'); d.setAttribute('r', '3'); gg.appendChild(d);
+      var ang = (12 + j * (156 / (M - 1))) * Math.PI / 180;
+      var pts = [[230 + 49 * Math.cos(ang), 195 + 49 * Math.sin(ang)], [230 + 63 * Math.cos(ang), 195 + 63 * Math.sin(ang)], [230, 262], [230, 335], [420, 335]];
+      var L = 0, seg = [];
+      for (var k = 1; k < pts.length; k++) { var dl = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(dl); L += dl; }
+      gotas.push({ el: d, pts: pts, seg: seg, L: L, off: j / M * L });
+    }
+  }
+  function posGota(g, dist) {
+    var d = ((dist % g.L) + g.L) % g.L, k = 0;
+    while (k < g.seg.length - 1 && d > g.seg[k]) { d -= g.seg[k]; k++; }
+    var t = g.seg[k] ? d / g.seg[k] : 0, p = g.pts[k], q = g.pts[k + 1];
+    g.el.setAttribute('cx', (p[0] + (q[0] - p[0]) * t).toFixed(1));
+    g.el.setAttribute('cy', (p[1] + (q[1] - p[1]) * t).toFixed(1));
+    g.el.setAttribute('opacity', Math.min(1, ((((dist % g.L) + g.L) % g.L) / g.L) * 8, (1 - ((((dist % g.L) + g.L) % g.L) / g.L)) * 6).toFixed(2));
+  }
+  function posParticula(p, dist) {
+    var d = ((dist % rutaLen) + rutaLen) % rutaLen, pt = $('ruta').getPointAtLength(d);
+    p.el.setAttribute('cx', pt.x.toFixed(1)); p.el.setAttribute('cy', pt.y.toFixed(1));
+  }
+  function cuadroEstatico() {
+    parts.forEach(function (p) { posParticula(p, p.off); });
+    gotas.forEach(function (g) { posGota(g, g.off + g.L * 0.2); });
+  }
+  var rec = { p: 0, g: 0 };
+  function bucle(t) {
+    rafId = requestAnimationFrame(bucle);
+    var dt = Math.min(0.05, (t - ultimaT) / 1000 || 0); ultimaT = t;
+    if (document.hidden || $('p-simulador').hidden) return;
+    var vp = 150 * (vel.fsr / 1100), vg = 70 * (vel.tfg / 125);
+    rec.p += vp * dt; rec.g += vg * dt;
+    parts.forEach(function (p) { posParticula(p, p.off + rec.p); });
+    gotas.forEach(function (g) { posGota(g, g.off + rec.g); });
+  }
+
+  /* ---------- gráfica de autorregulación ---------- */
+  var G = { x0: 40, x1: 318, y0: 30, y1: 152, pmin: 40, pmax: 200, ymax: 150 };
+  function gx(p) { return G.x0 + (p - G.pmin) / (G.pmax - G.pmin) * (G.x1 - G.x0); }
+  function gy(v) { return G.y1 - lim(v, 0, G.ymax) / G.ymax * (G.y1 - G.y0); }
+  function el(tag, attrs, txt) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (txt != null) n.textContent = txt; return n;
+  }
+  function fondoGrafica() {
+    var f = $('gr-fondo'); f.innerHTML = '';
+    f.appendChild(el('rect', { class: 'banda', x: gx(80), y: G.y0, width: gx(180) - gx(80), height: G.y1 - G.y0 }));
+    [0, 50, 100, 150].forEach(function (v) {
+      f.appendChild(el('line', { class: v === 0 ? 'ejes' : 'rej', x1: G.x0, x2: G.x1, y1: gy(v), y2: gy(v) }));
+      f.appendChild(el('text', { x: G.x0 - 5, y: gy(v) + 3.5, 'text-anchor': 'end' }, v + ' %'));
+    });
+    [40, 80, 120, 160, 200].forEach(function (p) {
+      f.appendChild(el('text', { x: gx(p), y: G.y1 + 14, 'text-anchor': 'middle' }, String(p)));
+    });
+    f.appendChild(el('line', { class: 'ejes', x1: G.x0, x2: G.x0, y1: G.y0, y2: G.y1 }));
+    f.appendChild(el('text', { x: (G.x0 + G.x1) / 2, y: G.y1 + 29, 'text-anchor': 'middle' }, 'PAM (mmHg)'));
+    f.appendChild(el('text', { class: 'g-leyenda', x: 4, y: 12 }, '% del valor basal'));
+  }
+  function pintarGrafica(s, e) {
+    var fb = api.basal.fsr, tb = api.basal.tfg * api.basalEntrada.nefronas;
+    var pf = [], pt = [];
+    for (var p = G.pmin; p <= G.pmax; p += 4) {
+      var o = calc(Object.assign({}, e, { pam: p }), api.estado.ids);
+      pf.push(gx(p).toFixed(1) + ',' + gy(o.fsr / fb * 100).toFixed(1));
+      pt.push(gx(p).toFixed(1) + ',' + gy(o.tfg * e.nefronas / tb * 100).toFixed(1));
+    }
+    var c = $('gr-curvas'); c.innerHTML = '';
+    c.appendChild(el('polyline', { class: 'l-fsr', points: pf.join(' ') }));
+    c.appendChild(el('polyline', { class: 'l-tfg', points: pt.join(' ') }));
+    var fv = s.fsr / fb * 100, tv = s.tfg * e.nefronas / tb * 100;
+    var q = $('gr-punto'); q.innerHTML = '';
+    q.appendChild(el('line', { class: 'p-pam', x1: gx(e.pam), x2: gx(e.pam), y1: G.y0, y2: G.y1 }));
+    q.appendChild(el('circle', { class: 'p-tfg', cx: gx(e.pam), cy: gy(tv), r: 5 }));
+    q.appendChild(el('circle', { class: 'p-fsr', cx: gx(e.pam), cy: gy(fv), r: 5 }));
+    var lg = $('gr-curvas');
+    lg.appendChild(el('text', { class: 'g-leyenda', x: G.x1, y: 12, 'text-anchor': 'end' }, '—— FSR    - - - TFG'));
+    $('grafica').setAttribute('aria-label', 'Con PAM ' + nf(e.pam) + ' mmHg: FSR ' + nf(fv) + ' % y TFG ' + nf(tv) + ' % del valor basal.');
+  }
+
+  /* ---------- API ---------- */
+  function render(s, e) {
+    e = e || api.estado.entrada || leerEntrada();
+    pintarSliders(); pintarMedidores(s, e); pintarSvg(s, e); pintarGrafica(s, e);
+  }
+  function actualizar() {
+    var e = leerEntrada();
+    api.estado.entrada = e;
+    var s = calc(e, api.estado.ids);
+    api.salida = s;
+    render(s, e);
+    oyentes.forEach(function (f) { try { f(s, e); } catch (x) { console.error(x); } });
+    return s;
+  }
+  function fijar(parcial) {
+    for (var k in parcial) {
+      if (k === 'autorreg') $('autorreg').checked = !!parcial[k];
+      else if (sl(k)) sl(k).value = parcial[k];
+    }
+    return actualizar();
+  }
+  function restablecer() {
+    CLAVES.forEach(function (c) { sl(c).value = api.basalEntrada[c]; });
+    $('autorreg').checked = true;
+    api.estado.ids = [];
+    var s = actualizar();
+    document.dispatchEvent(new CustomEvent('ui:restablecer'));
+    return s;
+  }
+
+  /* ---------- pestañas ---------- */
+  function iniciarTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('#tablist [role=tab]'));
+    function sel(t, foco) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (foco) t.focus();
+      document.dispatchEvent(new CustomEvent('ui:pestana', { detail: t.id.replace('tab-', '') }));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { sel(t); });
+      t.addEventListener('keydown', function (ev) {
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+        if (n == null) return; ev.preventDefault(); sel(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    api.irAPestana = function (nombre) { var t = $('tab-' + nombre); if (t) sel(t); };
+  }
+
+  function init() {
+    if (listoInit) return; listoInit = true;
+    api.basalEntrada = leerEntrada();
+    api.estado.entrada = api.basalEntrada;
+    api.basal = calc(api.basalEntrada, []);
+    iniciarTabs(); fondoGrafica(); construirParticulas();
+    CLAVES.forEach(function (c) { sl(c).addEventListener('input', actualizar); });
+    $('autorreg').addEventListener('change', actualizar);
+    $('btn-restablecer').addEventListener('click', restablecer);
+    actualizar();
+    if (reducir) cuadroEstatico(); else rafId = requestAnimationFrame(bucle);
+  }
+
+  api.init = init; api.render = render; api.actualizar = actualizar; api.fijar = fijar; api.restablecer = restablecer;
+  api.leerEntrada = leerEntrada;
+  return api;
+})();
+</script><script>/* Hemodinámica glomerular · interacción. Requiere Modelo, Contenido, Referencias y UI.
+   Tarjetas, predice y comprueba, «¿Qué pasó?», recorrido, casos, fármacos y perlas, ordenar, citas. Sin red ni almacenamiento. */
+var Interaccion = (function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var C = Contenido;
+  var VARS = [['fpr', 'FPR'], ['pgc', 'PGC'], ['tfg', 'TFG'], ['ff', 'FF']];
+  var NOMBRE_VAR = { fpr: 'FPR', pgc: 'PGC', tfg: 'TFG', ff: 'FF' };
+  var UMBRAL = 0.03;
+  var DIR_TXT = { '↑': 'sube', '↓': 'baja', '=': 'sin cambio' };
+  var RESALTE = { aferente: 'aferente', eferente: 'eferente', macula: 'macula', capsula: 'capsula', glomerulo: 'ovillo', peritubular: 'peritubulares' };
+
+  var prev = null;            // métricas del estado anterior
+  var enLote = false, pend = null;
+  var manualAntes = null, manualT = 0;
+  var pred = null;            // diálogo de predicción abierto {id, sel}
+  var pasoActual = 0, casoAbierto = null, mantenerResalte = false;
+  var cita = { map: {}, orden: [] };
+
+  /* ---------- utilidades ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function nf(n, d) { return Number(n).toLocaleString('es-EC', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function h(tag, attrs, html) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function mets(s, e) { return { fpr: s.fpr, pgc: s.pgc, tfg: s.tfg * e.nefronas, ff: s.ff }; }
+  function dir(a, b) {
+    if (!(a > 0)) return b > 0 ? '↑' : '=';
+    var r = (b - a) / a;
+    return Math.abs(r) <= UMBRAL ? '=' : (r > 0 ? '↑' : '↓');
+  }
+  function pct(a, b) {
+    if (!(a > 0)) return '';
+    var r = (b - a) / a * 100;
+    return (r >= 0 ? '+' : '−') + nf(Math.abs(r), 0) + ' %';
+  }
+  function actual() { return mets(UI.salida, UI.estado.entrada); }
+  function basalM() { return mets(UI.basal, UI.basalEntrada); }
+  function tarjeta(id) { return Modelo.TARJETAS.filter(function (t) { return t.id === id; })[0]; }
+
+  /* ---------- citas Vancouver por primera aparición ---------- */
+  function escanear(txt) {
+    String(txt || '').replace(/\{\{ref:(\d+)\}\}/g, function (m, n) {
+      if (!cita.map[n]) { cita.orden.push(+n); cita.map[n] = cita.orden.length; }
+      return m;
+    });
+  }
+  function numerarCitas() {
+    C.recorrido.forEach(function (p) { escanear(p.texto); });
+    C.casos.forEach(function (c) { escanear(c.enunciado); escanear(c.explicacion); escanear(c.perla && c.perla.texto); });
+    C.farmacos.forEach(function (f) { ['mecanismo', 'aferente', 'eferente', 'tfg', 'precauciones'].forEach(function (k) { escanear(f[k]); }); });
+    C.perlas.forEach(function (p) { escanear(p.texto); });
+    C.ordenar.pasos.forEach(escanear);
+    for (var k in C.explicaciones) escanear(C.explicaciones[k]);
+    escanear('{{ref:30}}');
+  }
+  function cit(txt) {
+    return esc(txt).replace(/\{\{ref:(\d+)\}\}/g, function (m, n) { return '<sup class="cita">[' + (cita.map[n] || '?') + ']</sup>'; });
+  }
+
+  /* ---------- deltas y panel «¿Qué pasó?» ---------- */
+  function deltasHtml(a, b) {
+    var li = VARS.map(function (v) {
+      var d = dir(a[v[0]], b[v[0]]), p = pct(a[v[0]], b[v[0]]);
+      var cls = d === '↑' ? 'sube' : (d === '↓' ? 'baja' : 'igual');
+      return '<li class="dl ' + cls + '"><span class="dl-n">' + v[1] + '</span> <span class="dl-f" aria-hidden="true">' + d + '</span><span class="sr">' + DIR_TXT[d] + '</span> <span class="dl-p">' + (d === '=' ? '(±3 %)' : p) + '</span></li>';
+    }).join('');
+    return '<ul class="deltas" aria-label="Cambios frente al estado anterior">' + li + '</ul>';
+  }
+  function mostrarQuePaso(textoHtml, a, b) {
+    $('que-paso').innerHTML = '<p>' + textoHtml + '</p>' + deltasHtml(a, b);
+  }
+  function lote(fn, base) {
+    var antes = base || prev;
+    enLote = true;
+    try { fn(); } finally { enLote = false; }
+    prev = actual();
+    return antes;
+  }
+
+  /* ---------- bandeja de tarjetas ---------- */
+  function construirBandeja() {
+    var b = $('bandeja-tarjetas'); b.innerHTML = '';
+    var fila = h('div', { class: 'fila pred-sw' });
+    fila.appendChild(h('label', { class: 'sw' }, '<input type="checkbox" role="switch" id="sw-predice"> Predice y comprueba'));
+    fila.appendChild(h('span', { class: 'sub' }, 'Antes de aplicar una tarjeta, anticipa qué hará.'));
+    b.appendChild(fila);
+    b.appendChild(h('div', { id: 'predice-caja' }));
+    b.appendChild(h('div', { id: 'predice-res', role: 'status' }));
+    [['farmaco', 'Fármacos'], ['estado', 'Estados']].forEach(function (g) {
+      var sec = h('div', { class: 'grupo-tj' });
+      sec.appendChild(h('h3', { class: 'sub-t' }, g[1]));
+      var lista = h('div', { class: 'lista-tj' });
+      Modelo.TARJETAS.filter(function (t) { return t.tipo === g[0]; }).forEach(function (t) { lista.appendChild(crearTarjeta(t)); });
+      sec.appendChild(lista); b.appendChild(sec);
+    });
+    $('sw-predice').addEventListener('change', function () { if (!this.checked) cerrarPredice(); });
+  }
+  function crearTarjeta(t) {
+    var d = h('div', { class: 'tj ' + t.tipo, 'data-id': t.id });
+    var arr = h('div', { class: 'tj-arr', tabindex: '0', role: 'button', 'aria-label': 'Aplicar ' + t.nombre + '. También se puede arrastrar al riñón.' },
+      '<span class="agarre" aria-hidden="true">⠿</span><span class="tj-n">' + esc(t.nombre) + '</span>');
+    var btn = h('button', { type: 'button', class: 'btn tj-ap', 'aria-label': 'Aplicar ' + t.nombre }, 'Aplicar');
+    btn.addEventListener('click', function () { solicitar(t.id); });
+    arr.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); solicitar(t.id); }
+    });
+    habilitarArrastre(arr, d, t.id);
+    d.appendChild(arr); d.appendChild(btn);
+    return d;
+  }
+  function habilitarArrastre(asa, tj, id) {
+    var st = null, zona = $('zona-soltar');
+    function dentro(x, y) { var r = zona.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
+    asa.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== undefined && ev.button > 0) return;
+      st = { x: ev.clientX, y: ev.clientY, mov: false, id: ev.pointerId };
+      try { asa.setPointerCapture(ev.pointerId); } catch (x) { /* ignorar */ }
+    });
+    asa.addEventListener('pointermove', function (ev) {
+      if (!st || ev.pointerId !== st.id) return;
+      var dx = ev.clientX - st.x, dy = ev.clientY - st.y;
+      if (!st.mov && Math.hypot(dx, dy) > 6) { st.mov = true; tj.classList.add('arrastrando'); }
+      if (st.mov) {
+        tj.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        zona.classList.toggle('sobre', dentro(ev.clientX, ev.clientY));
+      }
+    });
+    function fin(ev, cancel) {
+      if (!st || ev.pointerId !== st.id) return;
+      var s = st; st = null;
+      try { asa.releasePointerCapture(ev.pointerId); } catch (x) { /* ignorar */ }
+      tj.classList.remove('arrastrando'); tj.style.transform = ''; zona.classList.remove('sobre');
+      if (s.mov) { if (!cancel && dentro(ev.clientX, ev.clientY)) solicitar(id); }
+      else if (!cancel) solicitar(id);
+    }
+    asa.addEventListener('pointerup', function (ev) { fin(ev, false); });
+    asa.addEventListener('pointercancel', function (ev) { fin(ev, true); });
+  }
+  function pintarEstadoTarjetas() {
+    var ids = UI.estado.ids;
+    Array.prototype.forEach.call(document.querySelectorAll('.tj'), function (d) {
+      var on = ids.indexOf(d.getAttribute('data-id')) >= 0, btn = d.querySelector('.tj-ap');
+      d.classList.toggle('activa', on);
+      btn.disabled = on; btn.textContent = on ? 'Activa' : 'Aplicar';
+    });
+    var a = $('tarjetas-activas'); a.innerHTML = '';
+    if (!ids.length) { a.appendChild(h('span', { class: 'vacio' }, 'Ninguna: estado basal')); return; }
+    ids.forEach(function (id) {
+      var t = tarjeta(id);
+      var c = h('span', { class: 'chip-act ' + t.tipo }, '<span>' + esc(t.nombre) + '</span>');
+      var x = h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + t.nombre }, '✕');
+      x.addEventListener('click', function () { quitar(id); });
+      c.appendChild(x); a.appendChild(c);
+    });
+  }
+
+  function aplicarId(id) {
+    var antes = prev;
+    pend = C.explicaciones[id] || tarjeta(id).explicacion;
+    UI.estado.ids.push(id);
+    UI.actualizar();
+    pend = null;
+    return antes;
+  }
+  function quitar(id) {
+    var i = UI.estado.ids.indexOf(id); if (i < 0) return;
+    var antes = prev;
+    UI.estado.ids.splice(i, 1);
+    pend = '__quitar__' + tarjeta(id).nombre;
+    UI.actualizar(); pend = null;
+    void antes;
+  }
+  function solicitar(id) {
+    if (UI.estado.ids.indexOf(id) >= 0) return;
+    if ($('sw-predice') && $('sw-predice').checked) abrirPredice(id);
+    else { $('predice-res').innerHTML = ''; aplicarId(id); }
+  }
+
+  /* ---------- predice y comprueba ---------- */
+  function grupoDir(clave, etiqueta, onSel, sel) {
+    var g = h('div', { class: 'dir-g', role: 'group', 'aria-label': 'Predicción de ' + etiqueta });
+    g.appendChild(h('span', { class: 'dir-n' }, etiqueta));
+    ['↑', '↓', '='].forEach(function (d) {
+      var b = h('button', { type: 'button', class: 'dir', 'aria-pressed': sel === d ? 'true' : 'false', 'aria-label': etiqueta + ' ' + DIR_TXT[d] }, d);
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(g.querySelectorAll('.dir'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        onSel(clave, d);
+      });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function abrirPredice(id) {
+    var t = tarjeta(id);
+    pred = { id: id, sel: {} };
+    $('predice-res').innerHTML = '';
+    var caja = $('predice-caja'); caja.innerHTML = '';
+    var box = h('div', { class: 'pred-box', role: 'group', 'aria-labelledby': 'pred-t' });
+    box.appendChild(h('h3', { id: 'pred-t', class: 'sub-t' }, 'Predice: ¿qué hace «' + esc(t.nombre) + '» frente al estado actual?'));
+    var dirs = h('div', { class: 'dir-fila' });
+    VARS.forEach(function (v) { dirs.appendChild(grupoDir(v[0], v[1], function (k, d) { pred.sel[k] = d; }, null)); });
+    box.appendChild(dirs);
+    var fila = h('div', { class: 'fila' });
+    var ok = h('button', { type: 'button', class: 'btn prim' }, 'Confirmar y aplicar');
+    var no = h('button', { type: 'button', class: 'btn' }, 'Cancelar');
+    ok.addEventListener('click', confirmarPredice); no.addEventListener('click', cerrarPredice);
+    fila.appendChild(ok); fila.appendChild(no); box.appendChild(fila);
+    caja.appendChild(box);
+    var primero = box.querySelector('.dir'); if (primero) primero.focus();
+  }
+  function cerrarPredice() { pred = null; $('predice-caja').innerHTML = ''; }
+  function confirmarPredice() {
+    if (!pred) return;
+    var p = pred, antes = actual();
+    cerrarPredice();
+    aplicarId(p.id);
+    var despues = actual(), aciertos = 0, filas = '';
+    VARS.forEach(function (v) {
+      var real = dir(antes[v[0]], despues[v[0]]), mia = p.sel[v[0]], ok = mia === real;
+      if (ok) aciertos++;
+      filas += '<li class="' + (ok ? 'acierto' : 'fallo') + '"><strong>' + v[1] + '</strong>: ' + (mia ? 'predijiste ' + mia : 'sin predicción') +
+        '; resultado ' + real + (real === '=' ? '' : ' (' + pct(antes[v[0]], despues[v[0]]) + ')') + ' <span class="marca">' + (ok ? '✓ acierto' : '✗ fallo') + '</span></li>';
+    });
+    var r = $('predice-res');
+    r.innerHTML = '<div class="pred-res"><p><strong>Aciertos: ' + aciertos + ' de ' + VARS.length + '.</strong> Umbral: variación de ±3 % cuenta como «=».</p><ul class="res-lista">' + filas +
+      '</ul><p>' + cit(C.explicaciones[p.id] || tarjeta(p.id).explicacion) + '</p></div>';
+  }
+
+  /* ---------- oyente del modelo ---------- */
+  function alCambiar() {
+    var ahora = actual();
+    pintarEstadoTarjetas();
+    pintarMini();
+    if (enLote) return;
+    var antes = prev || ahora;
+    if (pend && pend.indexOf('__quitar__') === 0) {
+      mostrarQuePaso('Se quitó «' + esc(pend.slice(10)) + '»: el estado se acerca de nuevo al equilibrio anterior.', antes, ahora);
+    } else if (pend) {
+      mostrarQuePaso(cit(pend), antes, ahora);
+    } else {
+      if (!manualAntes) manualAntes = antes;
+      clearTimeout(manualT);
+      manualT = setTimeout(function () {
+        mostrarQuePaso('Ajuste manual de los controles.', manualAntes, actual()); manualAntes = null;
+      }, 350);
+    }
+    prev = ahora;
+  }
+
+  /* ---------- recorrido ---------- */
+  function limpiarResalte() {
+    Array.prototype.forEach.call(document.querySelectorAll('#svg-nefrona .resalta'), function (n) { n.classList.remove('resalta'); });
+  }
+  function resaltar(clave) {
+    limpiarResalte();
+    var n = $(RESALTE[clave] || clave); if (n) n.classList.add('resalta');
+  }
+  function construirRecorrido() {
+    var r = $('recorrido'); r.innerHTML = '';
+    var card = h('div', { class: 'card' });
+    card.appendChild(h('p', { class: 'sub', id: 'rec-prog' }));
+    card.appendChild(h('h2', { id: 'rec-t' }));
+    card.appendChild(h('div', { id: 'rec-txt', class: 'texto', 'aria-live': 'polite' }));
+    card.appendChild(h('dl', { class: 'mini', id: 'rec-mini', 'aria-label': 'Mini simulador: valores frente a basal' }));
+    var fila = h('div', { class: 'fila' });
+    var a = h('button', { type: 'button', class: 'btn', id: 'rec-ant' }, '← Anterior');
+    var s = h('button', { type: 'button', class: 'btn prim', id: 'rec-sig' }, 'Siguiente →');
+    var v = h('button', { type: 'button', class: 'btn', id: 'rec-ver' }, 'Ver en el simulador');
+    a.addEventListener('click', function () { irPaso(pasoActual - 1); });
+    s.addEventListener('click', function () { irPaso(pasoActual + 1); });
+    v.addEventListener('click', function () { mantenerResalte = true; UI.irAPestana('simulador'); $('zona-soltar').scrollIntoView({ block: 'nearest' }); });
+    fila.appendChild(a); fila.appendChild(s); fila.appendChild(v);
+    card.appendChild(fila);
+    r.appendChild(card);
+    pintarPasoTexto();
+  }
+  function pintarPasoTexto() {
+    var p = C.recorrido[pasoActual], n = C.recorrido.length;
+    $('rec-prog').textContent = 'Paso ' + (pasoActual + 1) + ' de ' + n;
+    $('rec-t').textContent = p.titulo;
+    $('rec-txt').innerHTML = '<p>' + cit(p.texto) + '</p>';
+    $('rec-ant').disabled = pasoActual === 0;
+    $('rec-sig').disabled = pasoActual === n - 1;
+    pintarMini();
+  }
+  function pintarMini() {
+    var m = $('rec-mini'); if (!m || !UI.salida) return;
+    var a = basalM(), b = actual();
+    m.innerHTML = VARS.map(function (v) {
+      var d = dir(a[v[0]], b[v[0]]);
+      var val = v[0] === 'ff' ? nf(b.ff * 100, 0) + ' %' : nf(b[v[0]], 0) + (v[0] === 'pgc' ? ' mmHg' : ' mL/min');
+      return '<div class="mini-i"><dt>' + v[1] + '</dt><dd>' + val + ' <span class="dl-f" aria-hidden="true">' + d + '</span><span class="sr">' + DIR_TXT[d] + ' frente a basal</span></dd></div>';
+    }).join('');
+  }
+  function irPaso(i) {
+    var n = C.recorrido.length;
+    pasoActual = Math.max(0, Math.min(n - 1, i));
+    var p = C.recorrido[pasoActual], aj = p.ajustes || {};
+    pintarPasoTexto();
+    lote(function () {
+      UI.restablecer();
+      UI.estado.ids = (aj.tarjetas || []).slice();
+      var f = {};
+      for (var k in aj) {
+        if (k === 'tarjetas') continue;
+        f[k] = (k === 'ra' || k === 're') ? UI.basalEntrada[k] * aj[k] : aj[k];   // ra y re: multiplicador del basal
+      }
+      UI.fijar(f);
+    });
+    mostrarQuePaso('<strong>Recorrido, ' + esc(p.titulo) + '.</strong> ' + cit(p.texto), basalM(), actual());
+    resaltar(p.resaltar);
+    mantenerResalte = false;
+    pintarMini();
+  }
+
+  /* ---------- casos ---------- */
+  function construirCasos() {
+    var c = $('casos'); c.innerHTML = '';
+    var lista = h('div', { id: 'casos-lista' });
+    lista.appendChild(h('p', { class: 'sub' }, 'Elige un caso: lee el enunciado, predice y simula.'));
+    var g = h('div', { class: 'casos-g' });
+    C.casos.forEach(function (cs, i) {
+      var b = h('button', { type: 'button', class: 'caso-btn' }, '<span class="chip">Caso ' + (i + 1) + '</span><span class="caso-t">' + esc(cs.titulo) + '</span>');
+      b.addEventListener('click', function () { abrirCaso(i); });
+      g.appendChild(b);
+    });
+    lista.appendChild(g); c.appendChild(lista);
+    c.appendChild(h('div', { id: 'caso-det', hidden: '' }));
+  }
+  function abrirCaso(i) {
+    var cs = C.casos[i]; casoAbierto = i;
+    $('casos-lista').hidden = true;
+    var d = $('caso-det'); d.hidden = false; d.innerHTML = '';
+    var card = h('div', { class: 'card' });
+    var volver = h('button', { type: 'button', class: 'btn' }, '← Todos los casos');
+    volver.addEventListener('click', function () { d.hidden = true; $('casos-lista').hidden = false; casoAbierto = null; });
+    card.appendChild(volver);
+    card.appendChild(h('h2', { class: 'caso-h' }, 'Caso ' + (i + 1) + ' · ' + esc(cs.titulo)));
+    card.appendChild(h('p', { class: 'enunciado' }, cit(cs.enunciado)));
+    card.appendChild(h('h3', { class: 'sub-t' }, 'Predice el efecto de la maniobra del caso (↑ sube, ↓ baja, = sin cambio)'));
+    var sel = {}, dirs = h('div', { class: 'dir-fila' });
+    cs.predicciones.forEach(function (p) {
+      dirs.appendChild(grupoDir(p.variable, NOMBRE_VAR[p.variable], function (k, v) { sel[k] = v; }, null));
+    });
+    card.appendChild(dirs);
+    var fila = h('div', { class: 'fila' });
+    var sim = h('button', { type: 'button', class: 'btn prim' }, 'Simular');
+    fila.appendChild(sim); card.appendChild(fila);
+    var res = h('div', { class: 'caso-res', role: 'status' });
+    card.appendChild(res); d.appendChild(card);
+    sim.addEventListener('click', function () { simularCaso(cs, sel, res); });
+    volver.focus();
+  }
+  function simularCaso(cs, sel, res) {
+    // Referencia: estado previo al fármaco (estados + ajustes del caso); sin fármacos, el basal.
+    var base = basalM(), conFarmaco = cs.tarjetas.some(function (id) { return tarjeta(id).tipo === 'farmaco'; });
+    var estados = cs.tarjetas.filter(function (id) { return tarjeta(id).tipo === 'estado'; });
+    var aj = cs.ajustes || {};
+    lote(function () {
+      UI.restablecer();
+      UI.estado.ids = (conFarmaco ? estados : cs.tarjetas).slice();
+      UI.fijar(aj);
+      if (conFarmaco) base = actual();
+      UI.estado.ids = cs.tarjetas.slice();
+      UI.fijar(aj);
+    });
+    var refTxt = conFarmaco && estados.length ? 'estado previo al fármaco (' + estados.map(function (id) { return tarjeta(id).nombre; }).join(' + ') + ')' : 'estado basal';
+    var ahora = actual(), ac = 0, filas = '';
+    cs.predicciones.forEach(function (p) {
+      var real = dir(base[p.variable], ahora[p.variable]), mia = sel[p.variable], ok = mia === real;
+      if (ok) ac++;
+      filas += '<tr><th scope="row">' + NOMBRE_VAR[p.variable] + '</th><td>' + (mia || '—') + '</td><td>' + real + (real === '=' ? '' : ' (' + pct(base[p.variable], ahora[p.variable]) + ')') +
+        '</td><td class="' + (ok ? 'acierto' : 'fallo') + '">' + (ok ? '✓ acierto' : '✗ fallo') + '</td></tr>';
+    });
+    res.innerHTML = '<h3 class="sub-t">Resultado de la simulación</h3>' +
+      '<p>Tarjetas aplicadas: ' + cs.tarjetas.map(function (id) { return '<span class="chip-act ' + tarjeta(id).tipo + '">' + esc(tarjeta(id).nombre) + '</span>'; }).join(' ') + '</p>' +
+      '<div class="tabla-wrap"><table class="tabla-res"><caption>Tu predicción frente al resultado del modelo, frente a ' + esc(refTxt) + ' (±3 % cuenta como «=»)</caption><thead><tr><th scope="col">Variable</th><th scope="col">Tu predicción</th><th scope="col">Resultado</th><th scope="col">Acierto</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<p><strong>Aciertos: ' + ac + ' de ' + cs.predicciones.length + '.</strong></p>' +
+      '<h3 class="sub-t">Explicación</h3><p>' + cit(cs.explicacion) + '</p>' +
+      '<div class="perla"><span class="chip ex">' + esc(cs.perla.examen) + '</span> <span class="perla-t">' + cit(cs.perla.texto) + '</span></div>' +
+      '<div class="fila"><button type="button" class="btn" id="caso-ver">Ver en el simulador</button></div>';
+    $('caso-ver').addEventListener('click', function () { UI.irAPestana('simulador'); });
+    mostrarQuePaso('<strong>Caso:</strong> ' + esc(cs.titulo) + '.', base, ahora);
+  }
+
+  /* ---------- fármacos, perlas, ordenar ---------- */
+  function construirFarmacos() {
+    var f = $('farmacos'); f.innerHTML = '';
+    var card = h('div', { class: 'card' });
+    card.appendChild(h('h2', null, 'Fármacos que modifican la hemodinámica glomerular'));
+    var cols = ['Fármaco', 'Mecanismo de acción', 'Aferente', 'Eferente', 'TFG', 'Precauciones'];
+    var claves = ['farmaco', 'mecanismo', 'aferente', 'eferente', 'tfg', 'precauciones'];
+    var t = '<div class="tabla-wrap" role="region" tabindex="0" aria-label="Tabla de fármacos (desplazable)"><table class="tabla-f"><caption class="sr">Fármacos, mecanismo de acción y efecto sobre las arteriolas y la TFG</caption><thead><tr>' +
+      cols.map(function (c) { return '<th scope="col">' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    C.farmacos.forEach(function (r) {
+      t += '<tr>' + claves.map(function (k, i) { return i === 0 ? '<th scope="row">' + cit(r[k]) + '</th>' : '<td>' + cit(r[k]) + '</td>'; }).join('') + '</tr>';
+    });
+    t += '</tbody></table></div>';
+    card.appendChild(h('div', null, t));
+    f.appendChild(card);
+
+    var pc = h('div', { class: 'card sep' });
+    pc.appendChild(h('h2', null, 'Perlas de examen'));
+    var ul = h('ul', { class: 'perlas' });
+    C.perlas.forEach(function (p) { ul.appendChild(h('li', { class: 'perla' }, '<span class="chip ex">' + esc(p.examen) + '</span> <span class="perla-t">' + cit(p.texto) + '</span>')); });
+    pc.appendChild(ul); f.appendChild(pc);
+
+    f.appendChild(construirOrdenar());
+  }
+  function barajar(a) {
+    var b = a.slice(), i, j, t, igual = true, intentos = 0;
+    while (igual && intentos++ < 20) {
+      for (i = b.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; }
+      igual = b.every(function (x, k) { return x === a[k]; });
+    }
+    return b;
+  }
+  function construirOrdenar() {
+    var o = C.ordenar, card = h('div', { class: 'card sep', id: 'ordenar' });
+    card.appendChild(h('h2', null, 'Ordenar: ' + esc(o.titulo)));
+    card.appendChild(h('p', { class: 'sub' }, 'Ordena la cadena causal. Usa los botones ↑ y ↓ o arrastra el asa.'));
+    var ol = h('ol', { class: 'ordenar-l', id: 'ordenar-lista' });
+    barajar(o.pasos.map(function (_, i) { return i; })).forEach(function (i) { ol.appendChild(crearPaso(i, o.pasos[i])); });
+    card.appendChild(ol);
+    var fila = h('div', { class: 'fila' });
+    var ck = h('button', { type: 'button', class: 'btn prim' }, 'Comprobar');
+    var rb = h('button', { type: 'button', class: 'btn' }, 'Barajar de nuevo');
+    fila.appendChild(ck); fila.appendChild(rb); card.appendChild(fila);
+    card.appendChild(h('p', { id: 'ord-estado', role: 'status' }));
+    ck.addEventListener('click', comprobarOrden);
+    rb.addEventListener('click', function () {
+      var l = $('ordenar-lista'); l.innerHTML = '';
+      barajar(o.pasos.map(function (_, i) { return i; })).forEach(function (i) { l.appendChild(crearPaso(i, o.pasos[i])); });
+      $('ord-estado').textContent = '';
+    });
+    return card;
+  }
+  function crearPaso(i, texto) {
+    var li = h('li', { 'data-paso': String(i + 1), class: 'paso' });
+    var asa = h('span', { class: 'asa', 'aria-hidden': 'true', title: 'Arrastrar' }, '⠿');
+    var tx = h('span', { class: 'paso-t' }, cit(texto));
+    var bs = h('span', { class: 'paso-b' });
+    var su = h('button', { type: 'button', class: 'mov', 'aria-label': 'Subir este paso' }, '↑');
+    var ba = h('button', { type: 'button', class: 'mov', 'aria-label': 'Bajar este paso' }, '↓');
+    var mk = h('span', { class: 'marca' });
+    su.addEventListener('click', function () { mover(li, -1, su); });
+    ba.addEventListener('click', function () { mover(li, 1, ba); });
+    bs.appendChild(su); bs.appendChild(ba);
+    li.appendChild(asa); li.appendChild(tx); li.appendChild(bs); li.appendChild(mk);
+    arrastrarPaso(li, asa);
+    return li;
+  }
+  function limpiarMarcas() {
+    Array.prototype.forEach.call(document.querySelectorAll('#ordenar-lista li'), function (li) {
+      li.classList.remove('ok', 'mal'); li.querySelector('.marca').textContent = '';
+    });
+  }
+  function mover(li, d, btn) {
+    var l = li.parentNode, hs = Array.prototype.slice.call(l.children), i = hs.indexOf(li), j = i + d;
+    if (j < 0 || j >= hs.length) { $('ord-estado').textContent = 'Ya está en el ' + (d < 0 ? 'primer' : 'último') + ' lugar.'; return; }
+    if (d < 0) l.insertBefore(li, hs[j]); else l.insertBefore(hs[j], li);
+    limpiarMarcas();
+    $('ord-estado').textContent = 'Paso movido a la posición ' + (j + 1) + ' de ' + hs.length + '.';
+    btn.focus();
+  }
+  function arrastrarPaso(li, asa) {
+    var st = null;
+    asa.style.touchAction = 'none';
+    asa.addEventListener('pointerdown', function (ev) {
+      st = { y: ev.clientY, id: ev.pointerId };
+      try { asa.setPointerCapture(ev.pointerId); } catch (x) { /* ignorar */ }
+      li.classList.add('arrastrando');
+    });
+    asa.addEventListener('pointermove', function (ev) {
+      if (!st || ev.pointerId !== st.id) return;
+      li.style.transform = 'translateY(' + (ev.clientY - st.y) + 'px)';
+    });
+    function fin(ev, cancel) {
+      if (!st || ev.pointerId !== st.id) return;
+      st = null;
+      try { asa.releasePointerCapture(ev.pointerId); } catch (x) { /* ignorar */ }
+      li.classList.remove('arrastrando'); li.style.transform = '';
+      if (cancel) return;
+      var l = li.parentNode, otros = Array.prototype.slice.call(l.children).filter(function (x) { return x !== li; });
+      var destino = null;
+      for (var k = 0; k < otros.length; k++) {
+        var r = otros[k].getBoundingClientRect();
+        if (ev.clientY < r.top + r.height / 2) { destino = otros[k]; break; }
+      }
+      l.insertBefore(li, destino);
+      limpiarMarcas();
+      $('ord-estado').textContent = 'Paso movido a la posición ' + (Array.prototype.indexOf.call(l.children, li) + 1) + ' de ' + l.children.length + '.';
+    }
+    asa.addEventListener('pointerup', function (ev) { fin(ev, false); });
+    asa.addEventListener('pointercancel', function (ev) { fin(ev, true); });
+  }
+  function comprobarOrden() {
+    var hs = Array.prototype.slice.call(document.querySelectorAll('#ordenar-lista li')), bien = 0;
+    hs.forEach(function (li, i) {
+      var ok = parseInt(li.getAttribute('data-paso'), 10) === i + 1;
+      if (ok) bien++;
+      li.classList.toggle('ok', ok); li.classList.toggle('mal', !ok);
+      li.querySelector('.marca').textContent = ok ? '✓ correcto' : '✗ incorrecto';
+    });
+    $('ord-estado').textContent = bien === hs.length ? 'Orden correcto: ' + bien + ' de ' + hs.length + '.' : bien + ' de ' + hs.length + ' en su lugar; corrige los marcados.';
+  }
+
+  /* ---------- fuentes ---------- */
+  function construirFuentes() {
+    var f = $('fuentes'); f.innerHTML = '';
+    var card = h('div', { class: 'card' });
+    card.appendChild(h('h2', null, 'Fuentes citadas'));
+    var ol = h('ol', { class: 'refs' });
+    cita.orden.forEach(function (n) { ol.appendChild(h('li', null, esc(Referencias[n] || ''))); });
+    card.appendChild(ol);
+    card.appendChild(h('p', { class: 'nota' }, 'Valores numéricos del modelo: aproximados y didácticos (marco de Starling <sup class="cita">[' + cita.map[30] + ']</sup>).'));
+    f.appendChild(card);
+  }
+
+  /* ---------- init ---------- */
+  var listo = false;
+  function init() {
+    if (listo) return; listo = true;
+    UI.init();
+    numerarCitas();
+    construirBandeja(); construirRecorrido(); construirCasos(); construirFarmacos(); construirFuentes();
+    prev = actual();
+    UI.alCambiar(alCambiar);
+    document.addEventListener('ui:restablecer', function () {
+      pintarEstadoTarjetas();
+      if (!enLote) { prev = actual(); $('que-paso').innerHTML = '<p>Estado basal restablecido.</p>'; $('predice-res').innerHTML = ''; limpiarResalte(); }
+    });
+    document.addEventListener('ui:pestana', function (ev) {
+      var n = ev.detail;
+      if (n === 'recorrido') irPaso(pasoActual);
+      else if (n === 'simulador' && mantenerResalte) mantenerResalte = false;
+      else limpiarResalte();
+    });
+    pintarEstadoTarjetas(); pintarMini();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  return { init: init, aplicar: solicitar, quitar: quitar, irPaso: irPaso, abrirCaso: abrirCaso };
+})();
+</script></body></html>
