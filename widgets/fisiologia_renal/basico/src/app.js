@@ -474,7 +474,7 @@ function l5() {
   m += '<rect x="10" y="144" width="540" height="112" rx="12" fill="var(--sangre)" fill-opacity=".16"/>';
   m += '<line x1="10" y1="137" x2="550" y2="137" stroke="var(--ink-3)" stroke-width="3" stroke-dasharray="8 6"/>';
   m += txt(20, 34, 'Cápsula (espacio de Bowman)', 'eti-t') + txt(138, 172, 'Capilar', 'eti-t');
-  [[50, 200], [70, 238], [300, 205], [330, 238], [450, 232], [250, 240], [470, 200]].forEach(function (d) { m += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="5" fill="var(--ink-3)"/>'; });
+  [[50, 200], [70, 238], [300, 205], [330, 238], [450, 232], [250, 240], [495, 240]].forEach(function (d) { m += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="5" fill="var(--ink-3)"/>'; });
   m += '<g id="n5-g"></g>';
   m += txt(126, 208, 'Presión de', 'eti-t') + txt(126, 230, 'la sangre', 'eti-t');
   m += txt(306, 84, 'Presión de la cápsula', 'eti-t');

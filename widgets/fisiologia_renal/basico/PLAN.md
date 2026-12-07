@@ -44,6 +44,6 @@ Cierre: pantalla «Lo que ya sabes» (8 frases, una por lección) + **glosario**
 | Paso | Ejecutor | Estado |
 |---|---|---|
 | E0c Verificar cifras básicas → `fuentes_basico.md` | sonnet | hecho (TFG 125, FF 23±5 %, ~1 millón de nefronas, 180 L/d vs 1–2 L/d) |
-| B1 Construir la lección completa (src + ensamblador + HTML) | sonnet | en curso |
-| B2 Prueba en navegador y capturas | haiku | pendiente |
-| B3 Revisión didáctica del orquestador, commit, publicar artefacto | opus | pendiente |
+| B1 Construir la lección completa (src + ensamblador + HTML) | sonnet | hecho (+ arreglo SVG lección 5 y chip móvil) |
+| B2 Prueba en navegador y capturas | sonnet (dentro de B1) | hecho: 0 errores, 8 comprobaciones |
+| B3 Revisión didáctica del orquestador, commit, publicar artefacto | opus | hecho: artefacto privado slug ccfa7746-d581-4e13-89ad-01b01beb74b2, https://claude.ai/artifact/SK5EnZnLUE12kX3ts4kgru |
