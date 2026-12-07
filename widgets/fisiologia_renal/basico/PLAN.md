@@ -43,7 +43,7 @@ Cierre: pantalla «Lo que ya sabes» (8 frases, una por lección) + **glosario**
 
 | Paso | Ejecutor | Estado |
 |---|---|---|
-| E0c Verificar cifras básicas → `fuentes_basico.md` | sonnet | en curso |
-| B1 Construir la lección completa (src + ensamblador + HTML) | sonnet | pendiente (tras E0c) |
+| E0c Verificar cifras básicas → `fuentes_basico.md` | sonnet | hecho (TFG 125, FF 23±5 %, ~1 millón de nefronas, 180 L/d vs 1–2 L/d) |
+| B1 Construir la lección completa (src + ensamblador + HTML) | sonnet | en curso |
 | B2 Prueba en navegador y capturas | haiku | pendiente |
 | B3 Revisión didáctica del orquestador, commit, publicar artefacto | opus | pendiente |
