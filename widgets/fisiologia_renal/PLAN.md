@@ -136,13 +136,21 @@ Salida: { fsr, fpr, pgc, tfg, ff, piE, pnfMedia, creat, snTFG, indiceProteinuria
 Reglas para todo ejecutor: leer este PLAN y `docs/DESIGN.md`; no leer `kit/`; no inventar cifras ni citas;
 cada cifra clínica lleva `[n]` de `fuentes.md`; los valores del modelo se rotulan «aproximados/didácticos».
 
+## 5b. Decisiones tras E0b (orquestador)
+
+- Cifras normales humanas sin fuente → el simulador las muestra solo como **«valores del modelo (aproximados, didácticos)»**, nunca como dato clínico citado. Marco de cálculo citado: Deen WM, Robertson CR, Brenner BM. A model of glomerular ultrafiltration in the rat. Am J Physiol. 1972;223(5):1178-83. PMID 4654350 (añadir a fuentes como ref. 30).
+- Efecto bifásico de la eferente: **no se enseña como hecho**; el slider existe, y el panel solo explica la lógica de Starling (↑π a lo largo del capilar cuando cae el FPR) sin afirmar la curva.
+- Se eliminan FENa > 2 % y BUN/Cr > 20; se usa FENa < 1 % (refs 23, 28) y la baja precisión de urea/creatinina (ref. 29).
+- Citas en `src/contenido.js` como `{{ref:N}}` con la numeración de `fuentes.md`; E6 las renumera por primera aparición (Vancouver).
+
 ## 6. Estado
 
 | Paso | Estado |
 |---|---|
 | E0 | hecho → `fuentes.md` (23 refs con PMID) |
-| E0b | en curso (sonnet) |
+| E0b | hecho (refs 24–29; ver §5b) |
+| E5 | en curso (sonnet) |
 | E1 | hecho (§4) |
 | E2 | en curso (sonnet) |
 | E3 | en curso (sonnet) |
-| E4–E9 | pendiente (E4 tras E2+E3; E5 tras E0b) |
+| E4, E6–E9 | pendiente (E4 tras E2+E3) |

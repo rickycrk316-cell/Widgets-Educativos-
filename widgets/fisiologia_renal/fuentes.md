@@ -26,15 +26,19 @@ Lo de la sección «Pendiente» se confirma en E0b o **se elimina** del simulado
 | Empagliflozina en DM1 hiperfiltrante: TFG 172 → 139 mL/min/1,73 m², ↑resistencia vascular renal, atribuido a RTG; sin cambio en normofiltradores | 20, 21 |
 | Índices urinarios: prerrenal Na_u < 20, osm > 500; NTA Na_u > 40, osm < 350 | 22 |
 | FENa umbral 1 %: S 90 %, E 82 %; con diuréticos E 54 % | 23 |
+| Tras iniciar IECA/ARA2 en ERC, un aumento de creatinina de hasta 30 % que se estabiliza en los primeros 2 meses se asocia a preservación renal a largo plazo; suspender solo si la creatinina sube > 30 % sobre la basal en los primeros 2 meses o si K⁺ ≥ 5,6 mmol/L | 24 |
+| Hiperpotasemia con RAASi (CKD o IC): incidencia agrupada 10,7 % (cualquier criterio); 24,4 % con IECA/ARA2/ARNI + ARM, 2,2 % con IECA/ARA2/ARNI + iSGLT2; IECA vs placebo en ECA: RR 1,24 (IC 95 % 1,01–1,52) | 25, 26 |
+| IDNT (irbesartán, DM2 con nefropatía, n = 1715, seguimiento 2,6 años): desenlace primario −20 % vs placebo y −23 % vs amlodipino; duplicación de creatinina −33 % vs placebo y −37 % vs amlodipino; ERT RR −23 % (P = 0,07); protección independiente de la PA | 27 |
+| FENa < 1 % descarta necrosis vasomotora; 1–3 % es indeterminado (Miller) o sugiere NTA (Espinel y Gregory) | 28 |
+| Cociente urea/creatinina sérica: precisión limitada para distinguir azoemia prerrenal (S 0,74; E 0,52; AUC 0,69; certeza baja a muy baja) | 29 |
 
 ## Pendiente (E0b: confirmar o eliminar)
 
-1. Cifras normales humanas de flujo, filtración y presiones glomerulares (el modelo las usa como valores didácticos).
-2. Efecto bifásico de la constricción eferente intensa.
-3. Umbral de aumento aceptable de creatinina al iniciar IECA/ARA2.
-4. Hiperpotasemia con IECA/ARA2 (frecuencia/factores).
-5. Umbrales FENa > 2 % y BUN/Cr > 20.
-6. IDNT (irbesartán) como estudio primario.
+E0b (PubMed + Consensus, 2026-12-07) confirmó los puntos 3, 4 y 6 (tabla de arriba) y el caveat de BUN/Cr del punto 5. Sigue sin confirmar:
+
+1. Cifras normales humanas de flujo, filtración y presiones glomerulares (el modelo las usa como valores didácticos). No confirmado: se elimina del simulador (o se presentan solo como «valores didácticos» sin cita ni cifra de PGC humana).
+2. Efecto bifásico de la constricción eferente intensa. No confirmado: se elimina del simulador (la búsqueda solo halló TGF no lineal en rata, PMID 4693650, que no respalda la afirmación).
+3. Umbrales FENa > 2 % y BUN/Cr > 20. No confirmado: se elimina del simulador. Solo se mantienen FENa < 1 % (ref. 22, 23) y la nota de que 1–3 % es indeterminado (ref. 28).
 
 ## Referencias (Vancouver)
 
@@ -61,3 +65,10 @@ Lo de la sección «Pendiente» se confirma en E0b o **se elimina** del simulado
 21. Cherney DZI, Perkins BA. Can J Diabetes. 2014;38(5):356-63. PMID 25192954.
 22. Miller TR, et al. Ann Intern Med. 1978;89(1):47-50. PMID 666184.
 23. Abdelhafez M, et al. Clin J Am Soc Nephrol. 2022;17(6):785-97. PMID 35545442.
+24. Bakris GL, Weir MR. Arch Intern Med. 2000;160(5):685-93. PMID 10724055.
+25. Huang N, et al. Drugs. 2025;85(8):1013-31. PMID 40542996.
+26. Na Takuathung M, et al. Int J Environ Res Public Health. 2022;19(14):8373. PMID 35886227.
+27. Lewis EJ, et al. N Engl J Med. 2001;345(12):851-60. PMID 11565517.
+28. Oken DE. Am J Med. 1981;71(6):916-20. PMID 7315854.
+29. Chen JJ, et al. Clinics (Sao Paulo). 2026;81:101098. PMID 42710362.
+30. Deen WM, Robertson CR, Brenner BM. A model of glomerular ultrafiltration in the rat. Am J Physiol. 1972;223(5):1178-83. PMID 4654350. doi:10.1152/ajplegacy.1972.223.5.1178
