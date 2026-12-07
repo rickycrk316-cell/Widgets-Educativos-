@@ -141,6 +141,8 @@ cada cifra clínica lleva `[n]` de `fuentes.md`; los valores del modelo se rotul
 | Paso | Estado |
 |---|---|
 | E0 | hecho → `fuentes.md` (23 refs con PMID) |
-| E0b | pendiente: cerrar los 6 huecos de `fuentes.md` §Pendiente (confirmar o eliminar) |
+| E0b | en curso (sonnet) |
 | E1 | hecho (§4) |
-| E2–E9 | pendiente; arrancar tras aprobación del usuario |
+| E2 | en curso (sonnet) |
+| E3 | en curso (sonnet) |
+| E4–E9 | pendiente (E4 tras E2+E3; E5 tras E0b) |
