@@ -25,15 +25,18 @@ prueba('meseta de FSR con PAM 80-180 y autorregulación; fuera del rango sigue a
   assert.ok(calc({ pam: 120, autorreg: false }).fsr > 1.2 * base, 'sin autorregulación sigue a la presión');
 });
 
-prueba('IECA: PGC↓, TFG↓, FPR↑, FF↓, K alto', () => {
+prueba('IECA: PGC↓, TFG↓ 5-15 %, creatinina < +30 %, FPR↑, FF↓, K alto', () => {
   const b = calc({}), r = calc({}, ['ieca']);
+  const caida = 1 - r.tfg / b.tfg;
+  assert.ok(caida >= 0.05 && caida <= 0.15, 'caída TFG ' + (caida * 100).toFixed(1) + ' %');
+  assert.ok(r.creat < 1.3 * b.creat, 'creatinina < +30 %');
   assert.ok(r.pgc < b.pgc && r.tfg < b.tfg && r.fpr > b.fpr && r.ff < b.ff);
   assert.strictEqual(r.k, 'alto');
   const a = calc({}, ['ara2']);
   assert.ok(a.pgc < b.pgc && a.tfg < b.tfg && a.k === 'alto');
 });
 
-prueba('eferente: re ×1,5 → TFG↑ y re ×3 → TFG↓ (bifásico); FF sube', () => {
+prueba('eferente (comportamiento del modelo, no afirmación clínica): re ×1,5 → TFG↑ y re ×3 pasa el máximo', () => {
   const b = calc({}), re = M.BASAL.re;
   const m = calc({ re: re * 1.5 }), p = calc({ re: re * 2 }), g = calc({ re: re * 6 });
   assert.ok(m.tfg > b.tfg, 'leve: TFG sube');
@@ -43,15 +46,26 @@ prueba('eferente: re ×1,5 → TFG↑ y re ×3 → TFG↓ (bifásico); FF sube',
   assert.ok(m.fpr < b.fpr);
 });
 
-prueba('hipovolemia + IECA: TFG cae > 25 % y + AINE cae más', () => {
-  const h = calc({}, ['hipovolemia']);
+prueba('hipovolemia + IECA: TFG cae > 40 %; + AINE cae más pero > 0', () => {
+  const b = calc({}), h = calc({}, ['hipovolemia']);
   const hi = calc({}, ['hipovolemia', 'ieca']);
   const hia = calc({}, ['hipovolemia', 'ieca', 'aine']);
-  assert.ok(hi.tfg < 0.75 * h.tfg, 'IECA sobre hipovolemia');
-  assert.ok(hi.tfg < 0.75 * calc({}).tfg, 'y respecto al basal');
+  assert.ok(hi.tfg < 0.6 * b.tfg && hi.tfg < 0.6 * h.tfg, 'IECA en hipovolemia > 40 %');
   assert.ok(hia.tfg < hi.tfg, 'AINE agrega caída');
+  assert.ok(hia.tfg >= 10 && hia.tfg <= 30, 'TFG 10-30: ' + hia.tfg.toFixed(1));
   assert.ok(calc({}, ['hipovolemia', 'aine']).tfg < h.tfg, 'AINE solo en hipovolemia también');
-  assert.strictEqual(h.fena, '<1 %'); assert.strictEqual(h.bunCr, '>20');
+  assert.strictEqual(h.patron, 'prerrenal (FENa < 1 %)');
+  assert.ok(!('bunCr' in h) && !('fena' in h));
+});
+
+prueba('estenosis bilateral + IECA: cae fuerte', () => {
+  const e = calc({}, ['estenosis']), ei = calc({}, ['estenosis', 'ieca']);
+  assert.ok(ei.tfg < 0.5 * e.tfg, 'caída fuerte');
+});
+
+prueba('diabetes: hiperfiltración; IECA baja la PGC hacia lo normal', () => {
+  const d = calc({}, ['diabetes']), di = calc({}, ['diabetes', 'ieca']);
+  assert.ok(d.pgc > 60 && di.pgc < d.pgc - 3 && di.pgc > 55, 'PGC ' + di.pgc.toFixed(1));
 });
 
 prueba('iSGLT2 en hiperfiltración: PGC↓ (y TFG↓)', () => {
@@ -66,9 +80,9 @@ prueba('AINE sin estado casi no cambia; Ca-antagonista dilata aferente (PGC↑)'
   assert.ok(calc({}, ['cadhp']).pgc > b.pgc);
 });
 
-prueba('choque: sin autorregulación, TFG ≈ 0, FENa > 2 %; creatinina ∝ 1/TFG', () => {
+prueba('choque: sin autorregulación, TFG ≈ 0, patrón NTA; creatinina ∝ 1/TFG', () => {
   const c = calc({}, ['choque']);
-  assert.ok(c.tfg < 20 && c.fena === '>2 %' && c.alertas.length > 0);
+  assert.ok(c.tfg < 20 && /NTA/.test(c.patron) && c.alertas.length > 0);
   const r = calc({}, ['isglt2']), b = calc({});
   cerca(r.creat * r.tfgTotal, b.creat * b.tfgTotal, 0.001, 'Cr × TFG constante');
 });
@@ -78,8 +92,7 @@ prueba('nefronas remanentes: TFG por nefrona ↑ y total menor', () => {
   assert.ok(r.snTFG > b.snTFG && r.tfgTotal < b.tfgTotal && r.creat > b.creat);
 });
 
-prueba('estenosis + IECA: TFG cae; todas las tarjetas tienen explicación', () => {
-  assert.ok(calc({}, ['estenosis', 'ieca']).tfg < 0.75 * calc({}, ['estenosis']).tfg);
+prueba('todas las tarjetas tienen explicación', () => {
   M.TARJETAS.forEach(t => {
     assert.ok(t.id && t.nombre && /^(farmaco|estado)$/.test(t.tipo) && t.explicacion, t.id);
     const r = calc({}, [t.id]);

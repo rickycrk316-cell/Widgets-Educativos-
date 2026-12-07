@@ -9,15 +9,17 @@
   };
   var GRAD_BASAL = BASAL.pam - BASAL.pVen;   // 89
   var K_FSR = 1100 / GRAD_BASAL;             // mL/min por unidad de gradiente / resistencia
+  var RE_ANGII_BASAL = 1.1;                  // tono basal de Ang II, ya incluido en re basal
   var CREAT_K = 0.9 * 125;                   // creat = CREAT_K / (TFG total)
 
   // Tarjetas. Campos de efecto: ra, re, kf (multiplicadores), pam (multiplicador),
   // pamAbs (valor absoluto), nefronas (valor), sinAutorreg, raPG (dilatación por PG
-  // que el AINE anula), pgDep (estado que recluta PG), anulaPG (AINE), k, nta.
+  // que el AINE anula), pgDep (estado que recluta PG), anulaPG (AINE), k, nta,
+  // reAngII (multiplicador de la eferente por Ang II del estado), bloqueaAngII (IECA/ARA2).
   var TARJETAS = [
-    { id: 'ieca', nombre: 'IECA', tipo: 'farmaco', re: 0.65, k: true,
+    { id: 'ieca', nombre: 'IECA', tipo: 'farmaco', bloqueaAngII: true, k: true,
       explicacion: 'Menos angiotensina II: se dilata la arteriola eferente, cae la presión glomerular y la TFG. Además sube la bradicinina (tos, angioedema).' },
-    { id: 'ara2', nombre: 'ARA2', tipo: 'farmaco', re: 0.65, k: true,
+    { id: 'ara2', nombre: 'ARA2', tipo: 'farmaco', bloqueaAngII: true, k: true,
       explicacion: 'Bloquea el receptor AT1: dilata la eferente igual que el IECA, sin acumular bradicinina.' },
     { id: 'aine', nombre: 'AINE', tipo: 'farmaco', anulaPG: true,
       explicacion: 'Inhibe las prostaglandinas que dilatan la aferente. Sin estado que las reclute casi no cambia nada; en hipovolemia o ICC retira la compensación.' },
@@ -28,15 +30,15 @@
     { id: 'cadhp', nombre: 'Calcioantagonista dihidropiridínico', tipo: 'farmaco', ra: 0.8,
       explicacion: 'Contraste: dilata la aferente, lo que transmite más presión al glomérulo en vez de protegerlo.' },
     { id: 'hipovolemia', nombre: 'Hipovolemia / deshidratación', tipo: 'estado',
-      pam: 0.8, re: 1.4, ra: 1.15, raPG: 0.85, pgDep: true,
+      pam: 0.8, reAngII: 1.4, ra: 1.05, raPG: 0.92, pgDep: true,
       explicacion: 'Cae la perfusión; la angiotensina II constriñe la eferente y las prostaglandinas dilatan la aferente para sostener la TFG.' },
-    { id: 'choque', nombre: 'Choque', tipo: 'estado', pamAbs: 55, sinAutorreg: true, nta: true,
+    { id: 'choque', nombre: 'Choque', tipo: 'estado', pamAbs: 55, reAngII: 1.5, sinAutorreg: true, nta: true,
       explicacion: 'La presión queda bajo el rango de autorregulación: el flujo renal sigue a la presión y puede evolucionar a NTA.' },
-    { id: 'estenosis', nombre: 'Estenosis bilateral de a. renal', tipo: 'estado', pam: 0.75, re: 1.6,
+    { id: 'estenosis', nombre: 'Estenosis bilateral de a. renal', tipo: 'estado', pam: 0.82, reAngII: 1.3,
       explicacion: 'Presión de perfusión renal baja; la TFG se sostiene solo por la constricción eferente de angiotensina II.' },
-    { id: 'icc', nombre: 'ICC / cirrosis', tipo: 'estado', pam: 0.85, re: 1.4, ra: 1.1, pgDep: true,
+    { id: 'icc', nombre: 'ICC / cirrosis', tipo: 'estado', pam: 0.85, reAngII: 1.4, ra: 1.1, raPG: 0.92, pgDep: true,
       explicacion: 'Volumen circulante efectivo bajo: el eje renina-angiotensina y las prostaglandinas sostienen la TFG.' },
-    { id: 'diabetes', nombre: 'Diabetes (hiperfiltración)', tipo: 'estado', ra: 0.7, kf: 1.1,
+    { id: 'diabetes', nombre: 'Diabetes (hiperfiltración)', tipo: 'estado', ra: 0.7, kf: 1.1, reAngII: 1.3,
       explicacion: 'Aferente dilatada y más superficie: sube la presión glomerular, con proteinuria y esclerosis a largo plazo.' },
     { id: 'remanentes', nombre: 'Nefronas remanentes', tipo: 'estado', nefronas: 0.4, ra: 0.65,
       explicacion: 'Pocas nefronas hiperfiltran para compensar: más presión glomerular por nefrona.' }
@@ -81,12 +83,15 @@
     var anulaPG = mods.some(function (m) { return m.anulaPG; });
     var ra = e.ra, re = e.re, kf = e.kf, pam = e.pam, nef = e.nefronas;
     var autorreg = e.autorreg, kAlto = false, nta = false;
+    var angII = RE_ANGII_BASAL, bloqueo = false;
 
     mods.forEach(function (m) {
       if (m.ra) ra *= m.ra;
       if (m.raPG && !anulaPG) ra *= m.raPG;      // el AINE retira la dilatación por PG
-      if (m.anulaPG && pgDep) ra *= 1.15;         // sin PG el estado dependiente constriñe más (ajuste: PLAN decía ×1,5)
+      if (m.anulaPG && pgDep) ra *= 1.0;          // solo se retira la dilatación por PG (raPG)
       if (m.re) re *= m.re;
+      if (m.reAngII) angII *= m.reAngII;
+      if (m.bloqueaAngII) bloqueo = true;
       if (m.kf) kf *= m.kf;
       if (m.pam) pam *= m.pam;
       if (m.pamAbs !== undefined) pam = m.pamAbs;
@@ -95,6 +100,9 @@
       if (m.k) kAlto = true;
       if (m.nta) nta = true;
     });
+
+    // Eferente: re basal incluye el tono basal de Ang II; IECA/ARA2 retiran todo el componente.
+    re = re / RE_ANGII_BASAL * (bloqueo ? 1 : angII);
 
     var alertas = [];
     var raEf = ra, reEf = re;
@@ -129,8 +137,8 @@
       creat: creat, snTFG: tfg,
       indiceProteinuria: Math.min(10, Math.max(0, h.pgc - 55)),
       k: kAlto ? 'alto' : 'normal',
-      bunCr: (prerrenal || nta) ? '>20' : '<20',
-      fena: nta ? '>2 %' : (prerrenal ? '<1 %' : '—'),
+      patron: nta ? 'fallo de perfusión/posible NTA (sin umbral)'
+            : (prerrenal ? 'prerrenal (FENa < 1 %)' : 'normal'),
       raEf: raEf, reEf: reEf, alertas: alertas
     };
   }

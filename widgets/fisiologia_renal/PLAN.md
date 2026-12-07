@@ -149,8 +149,8 @@ cada cifra clínica lleva `[n]` de `fuentes.md`; los valores del modelo se rotul
 |---|---|
 | E0 | hecho → `fuentes.md` (23 refs con PMID) |
 | E0b | hecho (refs 24–29; ver §5b) |
-| E5 | en curso (sonnet) |
+| E2 | hecho (modelo con tono Ang II separado; 12 pruebas) |
+| E5 | hecho (contenido.js) |
 | E1 | hecho (§4) |
-| E2 | en curso (sonnet) |
 | E3 | en curso (sonnet) |
 | E4, E6–E9 | pendiente (E4 tras E2+E3) |
