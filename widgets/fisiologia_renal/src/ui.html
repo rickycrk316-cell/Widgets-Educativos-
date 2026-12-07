@@ -1,0 +1,139 @@
+<div class="app" id="app-hemodinamica">
+  <header class="cab">
+    <div>
+      <h1>Hemodinámica glomerular · simulador</h1>
+      <p class="sub">Dos grifos en serie, presión de filtración y autorregulación. Valores aproximados y didácticos.</p>
+    </div>
+    <span class="chip">Caso 1 · Elevación de azoados</span>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Secciones del simulador" id="tablist">
+    <button class="tab" role="tab" id="tab-simulador" aria-controls="p-simulador" aria-selected="true" tabindex="0">Simulador</button>
+    <button class="tab" role="tab" id="tab-recorrido" aria-controls="p-recorrido" aria-selected="false" tabindex="-1">Recorrido</button>
+    <button class="tab" role="tab" id="tab-casos" aria-controls="p-casos" aria-selected="false" tabindex="-1">Casos</button>
+    <button class="tab" role="tab" id="tab-farmacos" aria-controls="p-farmacos" aria-selected="false" tabindex="-1">Fármacos y perlas</button>
+    <button class="tab" role="tab" id="tab-fuentes" aria-controls="p-fuentes" aria-selected="false" tabindex="-1">Fuentes</button>
+  </div>
+
+  <section class="panel" id="p-simulador" role="tabpanel" aria-labelledby="tab-simulador">
+    <div class="grid">
+      <div class="col">
+        <div id="zona-soltar" class="card-zona">
+          <svg id="svg-nefrona" viewBox="0 0 560 370" role="img" aria-labelledby="nef-t nef-d">
+            <title id="nef-t">Esquema de una nefrona: arteriola aferente, ovillo glomerular, arteriola eferente y capilares peritubulares</title>
+            <desc id="nef-d">El grosor de cada arteriola es inversamente proporcional a su resistencia. Las partículas rojas representan la sangre y su velocidad sigue al flujo sanguíneo renal. Las gotas ámbar son el filtrado y su número sigue a la tasa de filtración glomerular.</desc>
+            <!-- túbulo -->
+            <g id="tubulo">
+              <path class="tub-o" d="M230,265 L230,335 L430,335" stroke-width="20"/>
+              <path class="tub-i" d="M230,265 L230,335 L430,335" stroke-width="14"/>
+              <path class="tub-o" d="M230,8 L230,108" stroke-width="20"/>
+              <path class="tub-i" d="M230,8 L230,108" stroke-width="14"/>
+            </g>
+            <!-- capilares peritubulares (decorativo) -->
+            <g id="peritubulares">
+              <path class="v-perit" d="M400,92 C470,120 525,200 505,262 C495,300 450,312 405,312 L232,312" stroke-width="5"/>
+              <path class="v-perit" d="M505,262 C470,275 450,355 400,357 L232,357" stroke-width="4"/>
+              <path class="v-perit" d="M470,150 C440,170 450,230 480,260" stroke-width="3"/>
+            </g>
+            <!-- cápsula y ovillo -->
+            <circle id="capsula" cx="230" cy="195" r="70" fill-opacity=".18"/>
+            <circle id="ovillo" cx="230" cy="195" r="48" fill="rgba(192,54,44,.4)"/>
+            <g id="ovillo-rizos"><path d="M205,170 C225,150 255,160 250,185 C245,205 210,205 215,225 C222,240 250,236 255,215"/><path d="M200,200 C195,225 215,240 235,240"/><path d="M262,200 C268,175 245,172 238,190"/></g>
+            <!-- arteriolas -->
+            <path id="arteria" class="v-arteria" d="M20,50 L150,50" stroke-width="16"/>
+            <path id="aferente" class="v-aferente" d="M150,50 C190,50 202,85 208,128" stroke-width="11"/>
+            <path id="eferente" class="v-eferente" d="M252,128 C258,80 330,60 400,92" stroke-width="11"/>
+            <ellipse id="macula" cx="230" cy="108" rx="11" ry="7"><title>Mácula densa</title></ellipse>
+            <!-- ruta invisible de la sangre y partículas -->
+            <path id="ruta" d="M20,50 L150,50 C190,50 202,85 208,128 C190,170 190,235 230,243 C270,235 270,170 252,128 C258,80 330,60 400,92 C470,120 525,200 505,262 C495,300 450,312 405,312 L232,312" fill="none" stroke="none"/>
+            <g id="particulas"></g>
+            <g id="gotas"></g>
+            <!-- flechas respecto de basal -->
+            <text id="flecha-aferente" class="flecha" x="118" y="92" text-anchor="middle">R =</text>
+            <text id="flecha-eferente" class="flecha" x="318" y="108" text-anchor="middle">R =</text>
+            <!-- etiquetas -->
+            <text class="eti-t" x="20" y="30">Arteria</text>
+            <text x="100" y="124" text-anchor="middle">Aferente</text>
+            <text x="318" y="128" text-anchor="middle">Eferente</text>
+            <text class="eti-t" x="304" y="198">Cápsula de Bowman</text>
+            <text class="eti-t" x="304" y="216" id="eti-ovillo-x"></text>
+            <text x="230" y="199" text-anchor="middle" class="sec" fill="#fff" style="display:none"></text>
+            <text x="252" y="22" class="sec">Túbulo distal</text>
+            <text x="252" y="64" class="eti-t">Mácula densa</text>
+            <line class="ret-ej" x1="244" y1="104" x2="250" y2="70"/>
+            <text x="470" y="140" class="sec" text-anchor="start">Capilares</text>
+            <text x="470" y="156" class="sec" text-anchor="start">peritubulares</text>
+            <text x="440" y="326" class="sec">Túbulo proximal</text>
+            <text x="304" y="214" class="sec" style="display:none"></text>
+            <text x="230" y="198" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--ink)">Ovillo</text>
+          </svg>
+          <p class="hint">Suelta aquí una tarjeta sobre el riñón, o usa su botón «Aplicar».</p>
+        </div>
+
+        <div class="card" id="controles">
+          <h2>Controles</h2>
+          <div class="sliders">
+      <div class="sl"><label for="sl-pam"><span>Presión arterial media (PAM)</span><output id="out-pam" for="sl-pam"></output></label>
+        <input type="range" id="sl-pam" data-clave="pam" min="40" max="200" step="1" value="93" aria-label="Presión arterial media"></div>
+      <div class="sl"><label for="sl-ra"><span>Resistencia aferente</span><output id="out-ra" for="sl-ra"></output></label>
+        <input type="range" id="sl-ra" data-clave="ra" min="0.15" max="1.2" step="0.01" value="0.43" aria-label="Resistencia de la arteriola aferente"></div>
+      <div class="sl"><label for="sl-re"><span>Resistencia eferente</span><output id="out-re" for="sl-re"></output></label>
+        <input type="range" id="sl-re" data-clave="re" min="0.15" max="1.4" step="0.01" value="0.45" aria-label="Resistencia de la arteriola eferente"></div>
+      <div class="sl"><label for="sl-kf"><span>Kf (permeabilidad del filtro)</span><output id="out-kf" for="sl-kf"></output></label>
+        <input type="range" id="sl-kf" data-clave="kf" min="2" max="20" step="0.1" value="10.5" aria-label="Coeficiente de ultrafiltración Kf"></div>
+      <div class="sl"><label for="sl-pbs"><span>Presión en el espacio de Bowman (PBS)</span><output id="out-pbs" for="sl-pbs"></output></label>
+        <input type="range" id="sl-pbs" data-clave="pbs" min="5" max="40" step="1" value="15" aria-label="Presión en el espacio de Bowman"></div>
+      <div class="sl"><label for="sl-nefronas"><span>Nefronas funcionantes</span><output id="out-nefronas" for="sl-nefronas"></output></label>
+        <input type="range" id="sl-nefronas" data-clave="nefronas" min="0.1" max="1" step="0.01" value="1" aria-label="Fracción de nefronas funcionantes"></div>
+          </div>
+          <div class="fila">
+            <label class="sw"><input type="checkbox" role="switch" id="autorreg" checked aria-label="Autorregulación renal"> Autorregulación (PAM 80–180 mmHg)</label>
+            <button type="button" class="btn" id="btn-restablecer">Restablecer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card" id="panel-medidores">
+          <h2>Medidores</h2>
+          <dl class="meds">
+        <div class="med" id="med-fsr"><dt>Flujo sanguíneo renal (FSR)</dt><dd><span class="v" id="m-fsr-v">–</span><span class="u">mL/min</span><span class="d" id="m-fsr-d"></span><span class="bar" aria-hidden="true"><i id="m-fsr-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-fpr"><dt>Flujo plasmático renal (FPR)</dt><dd><span class="v" id="m-fpr-v">–</span><span class="u">mL/min</span><span class="d" id="m-fpr-d"></span><span class="bar" aria-hidden="true"><i id="m-fpr-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-pgc"><dt>Presión capilar glomerular (PGC)</dt><dd><span class="v" id="m-pgc-v">–</span><span class="u">mmHg</span><span class="d" id="m-pgc-d"></span><span class="bar" aria-hidden="true"><i id="m-pgc-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-tfg"><dt>Tasa de filtración glomerular (TFG)</dt><dd><span class="v" id="m-tfg-v">–</span><span class="u">mL/min</span><span class="d" id="m-tfg-d"></span><span class="bar" aria-hidden="true"><i id="m-tfg-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-ff"><dt>Fracción de filtración (FF)</dt><dd><span class="v" id="m-ff-v">–</span><span class="u">%</span><span class="d" id="m-ff-d"></span><span class="bar" aria-hidden="true"><i id="m-ff-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-creat"><dt>Creatinina sérica (estado estable)</dt><dd><span class="v" id="m-creat-v">–</span><span class="u">mg/dL</span><span class="d" id="m-creat-d"></span><span class="bar" aria-hidden="true"><i id="m-creat-b"></i><b></b></span></dd></div>
+        <div class="med" id="med-prot"><dt>Índice de proteinuria (cualitativo, 0–10)</dt><dd><span class="v" id="m-prot-v">–</span><span class="u"></span><span class="d" id="m-prot-d"></span><span class="bar" aria-hidden="true"><i id="m-prot-b"></i><b></b></span></dd></div>
+          </dl>
+          <div class="labs" id="labs" aria-label="Pistas de laboratorio"></div>
+          <ul class="alertas" id="alertas-modelo"></ul>
+        </div>
+
+        <figure class="card" id="card-grafica" style="margin:0">
+          <h2>Autorregulación</h2>
+          <svg id="grafica" viewBox="0 0 330 190" role="img" aria-labelledby="gr-t"><title id="gr-t">FSR y TFG según la PAM, como porcentaje del valor basal</title>
+            <g id="gr-fondo"></g><g id="gr-curvas"></g><g id="gr-punto"></g>
+          </svg>
+          <figcaption class="sub" id="gr-cap" aria-live="off">FSR (línea continua) y TFG (discontinua) frente a la PAM; banda sombreada = rango autorregulado (80–180 mmHg).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="panel-tarjetas">
+      <h2>Tarjetas: fármacos y estados</h2>
+      <div id="bandeja-tarjetas"></div>
+      <h3 class="sub-t">Activas</h3>
+      <div id="tarjetas-activas"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>¿Qué pasó?</h2>
+      <div id="que-paso" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-recorrido" role="tabpanel" aria-labelledby="tab-recorrido" hidden><div id="recorrido"></div></section>
+  <section class="panel" id="p-casos" role="tabpanel" aria-labelledby="tab-casos" hidden><div id="casos"></div></section>
+  <section class="panel" id="p-farmacos" role="tabpanel" aria-labelledby="tab-farmacos" hidden><div id="farmacos"></div></section>
+  <section class="panel" id="p-fuentes" role="tabpanel" aria-labelledby="tab-fuentes" hidden><div id="fuentes"></div></section>
+</div>

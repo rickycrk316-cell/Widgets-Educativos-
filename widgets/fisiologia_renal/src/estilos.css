@@ -1,0 +1,109 @@
+/* Hemodinámica glomerular · simulador — tokens de docs/DESIGN.md */
+:root{
+  --bg:#FFFFFF; --bg-2:#F5F5F7; --ink:#1D1D1F; --ink-2:#4A4A50; --ink-3:#6E6E73; --line:#E3E3E8;
+  --accent:#2F5BD3; --accent-t:rgba(47,91,211,.10); --alarm:#C0362C; --caution:#8A5A00; --ok:#2E7D32;
+  --sangre:#C0362C; --sangre-t:#E8A29B; --filtrado:#B7791F; --plasma:#2F5BD3; --tubulo:#EFE7D6; --tubulo-l:#D9C9A3;
+  --radio:14px; --fuente:-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --bg-2:#1C1C1E; --ink:#F5F5F7; --ink-2:#C7C7CC; --ink-3:#9A9AA0; --line:#2C2C2E;
+    --accent:#7C9BFF; --accent-t:rgba(124,155,255,.16); --alarm:#FF6B5E; --caution:#E0A93B; --ok:#66BB6A;
+    --sangre:#E5584C; --sangre-t:#7A2E29; --filtrado:#E0A93B; --plasma:#7C9BFF; --tubulo:#2A2519; --tubulo-l:#5A4E30;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-2);color:var(--ink);font-family:var(--fuente);font-size:16px;line-height:1.5}
+.app{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.05rem;font-weight:650}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:999px;background:var(--accent-t);color:var(--accent);font-size:.85rem;font-weight:600}
+.sub{color:var(--ink-3);font-size:.9rem;margin:2px 0 0}
+/* pestañas */
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radio);margin-bottom:14px;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--bg-2)}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#000}}
+.panel[hidden]{display:none}
+/* tarjetas */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radio);padding:14px 16px}
+.card>h2{margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.col{display:grid;gap:14px;min-width:0}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+/* zona de soltar / nefrona */
+#zona-soltar{position:relative;padding:8px;border:2px dashed transparent;border-radius:var(--radio);background:var(--bg);transition:border-color .2s,background .2s}
+#zona-soltar.sobre{border-color:var(--accent);background:var(--accent-t)}
+#zona-soltar .hint{margin:4px 8px 0;font-size:.82rem;color:var(--ink-3)}
+#svg-nefrona{display:block;width:100%;height:auto}
+#svg-nefrona text{font-family:var(--fuente);font-size:13px;fill:var(--ink-2)}
+#svg-nefrona .eti-t{font-weight:600;fill:var(--ink)}
+#svg-nefrona .flecha{font-size:15px;font-weight:700;fill:var(--accent)}
+#svg-nefrona .flecha.igual{fill:var(--ink-3)}
+.v-arteria,.v-aferente,.v-eferente,.v-perit{fill:none;stroke:var(--sangre);stroke-linecap:round;stroke-linejoin:round}
+.v-perit{stroke:var(--sangre-t)}
+.tub-o{fill:none;stroke:var(--tubulo-l);stroke-linecap:round;stroke-linejoin:round}
+.tub-i{fill:none;stroke:var(--tubulo);stroke-linecap:round;stroke-linejoin:round}
+#capsula{fill:var(--filtrado);stroke:var(--tubulo-l);stroke-width:3}
+#ovillo{stroke:var(--sangre);stroke-width:2}
+#ovillo-rizos path{fill:none;stroke:var(--sangre);stroke-width:2;opacity:.55}
+#macula{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+#particulas circle{fill:var(--sangre)}
+#gotas circle{fill:var(--filtrado);stroke:var(--bg);stroke-width:.8}
+.ret-ej{stroke:var(--line);stroke-width:1}
+@media (max-width:520px){#svg-nefrona .sec{display:none}}
+/* medidores */
+.meds{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));margin:0}
+.med{background:var(--bg-2);border-radius:12px;padding:8px 10px;min-height:76px}
+.med dt{font-size:.8rem;color:var(--ink-3);font-weight:600;margin:0}
+.med dd{margin:0}
+.med .v{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.med .u{font-size:.75rem;font-weight:500;color:var(--ink-3);margin-left:3px}
+.med .d{display:block;font-size:.78rem;color:var(--ink-2);font-variant-numeric:tabular-nums;min-height:1.1em}
+.med .bar{position:relative;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.med .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px;transition:width .25s}
+.med .bar b{position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;background:var(--ink-3)}
+.labs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.lab{font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.lab.alerta{border-color:var(--alarm);color:var(--alarm);font-weight:600}
+.alertas{margin:10px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--caution)}
+.alertas li{margin:2px 0}
+.alertas li::before{content:"\26A0\FE0E  "}
+/* gráfica */
+#grafica{width:100%;height:auto;display:block}
+#grafica text{font-family:var(--fuente);font-size:10px;fill:var(--ink-3)}
+#grafica .g-leyenda{font-size:10.5px;fill:var(--ink-2);font-weight:600}
+#grafica .ejes{stroke:var(--ink-3);stroke-width:1}
+#grafica .rej{stroke:var(--line);stroke-width:1}
+#grafica .banda{fill:var(--accent-t)}
+#grafica .l-fsr{fill:none;stroke:var(--plasma);stroke-width:2.2}
+#grafica .l-tfg{fill:none;stroke:var(--filtrado);stroke-width:2.2;stroke-dasharray:6 3}
+#grafica .p-fsr{fill:var(--plasma);stroke:var(--bg);stroke-width:2}
+#grafica .p-tfg{fill:var(--filtrado);stroke:var(--bg);stroke-width:2}
+#grafica .p-pam{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 3}
+/* controles */
+.sliders{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accent);background:transparent;cursor:pointer}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:600;font-size:.92rem;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{min-height:40px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.prim{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.prim{color:#000}}
+/* bandeja y panel */
+#bandeja-tarjetas{display:flex;flex-wrap:wrap;gap:8px;min-height:24px}
+#tarjetas-activas{display:flex;flex-wrap:wrap;gap:6px;min-height:24px;margin-top:8px}
+.sub-t{font-size:.8rem;font-weight:650;color:var(--ink-3);text-transform:none;margin:10px 0 4px}
+#que-paso{font-size:.98rem;color:var(--ink);min-height:3em}
+#que-paso:empty::before{content:"Mueve un control o aplica una tarjeta: aquí se explica la cadena causal.";color:var(--ink-3)}
+/* foco y movimiento */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
