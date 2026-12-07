@@ -54,3 +54,7 @@ Crear `widgets/<tema>/<id>/` con partes y `manifiesto.json` (`titulo`, `salida: 
 ## Qué cuenta como éxito
 
 El widget condensa muchas fuentes con la regla 20/80 (núcleo arriba, detalle debajo, nada se recorta), perlas de examen etiquetadas (PUCE, CACES, USMLE 1/2, MIR, ENARM) y recuerdo activo con «Ordenar». Detalle en `docs/DECISIONES_v11.md` y `docs/PRODUCT.md`.
+
+## Trabajo en curso (memoria del orquestador)
+
+- **Simulador de hemodinámica glomerular** (IECA/ARA2 en LRA y ERC): plan, decisiones del usuario, contrato del modelo y estado en `widgets/fisiologia_renal/PLAN.md`; evidencia verificada en `widgets/fisiologia_renal/fuentes.md`. Tras una compactación, leer ese PLAN antes de seguir.
