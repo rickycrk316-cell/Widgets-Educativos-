@@ -1,0 +1,255 @@
+<div class="app" id="app">
+  <header class="top">
+    <div class="top-in">
+      <h1>Fisiología renal desde cero</h1>
+      <div class="prog">
+        <div class="prog-txt" id="prog-txt" aria-live="polite"></div>
+        <div class="prog-bar" id="prog-bar" role="progressbar" aria-label="Lecciones completadas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="prog-fill"></span></div>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="nav" aria-label="Lecciones"><ol id="nav-list"></ol></nav>
+    <main id="main" tabindex="-1">
+
+<!-- LECCIÓN 1 -->
+<section class="les" id="s-1" aria-labelledby="h-1" hidden>
+  <p class="kick">Lección 1 de 8</p>
+  <h2 id="h-1">¿Para qué sirve el riñón?</h2>
+  <div class="card">
+    <p class="ana">Imagina una planta depuradora de agua. Recibe agua sucia, saca lo que sobra y deja pasar lo limpio.</p>
+    <p>Tus <span class="t">riñones</span> hacen lo mismo con la sangre. Sacan los desechos, como la <span class="t">urea</span>. También sacan el agua y la sal que sobran. Y guardan lo que sirve: glucosa, proteínas y glóbulos rojos.</p>
+    <p>Es un órgano muy regado. Recibe entre el 20 y el 25 % del <span class="t">gasto cardiaco</span> (la sangre que el corazón bombea cada minuto)<a class="ref" href="#fuentes">[1]</a>.</p>
+    <p>Al ajustar el agua y la sal, el riñón también ayuda a controlar la presión arterial.</p>
+    <svg class="nef" viewBox="0 0 560 150" role="img" aria-labelledby="dep-t">
+      <title id="dep-t">Esquema: sangre con desechos entra al riñón; sale sangre limpia y orina</title>
+            <path d="M20,60 L170,60" stroke="var(--sangre)" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <rect x="170" y="20" width="220" height="100" rx="40" fill="var(--tubulo)" stroke="var(--tubulo-l)" stroke-width="3"/>
+      <text class="eti-t" x="280" y="76" text-anchor="middle">Riñón</text>
+      <path d="M390,60 L540,60" stroke="var(--sangre-t)" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M280,120 L280,138" stroke="var(--filtrado)" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <text x="20" y="38">Sangre con desechos</text>
+      <text x="540" y="38" text-anchor="end">Sangre limpia</text>
+      <text class="eti-f" x="296" y="140">Orina</text>
+    </svg>
+  </div>
+  <div class="card chk" id="k-1">
+    <h3>Comprueba: ¿adónde va cada cosa?</h3>
+    <div id="c-1"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 2 -->
+<section class="les" id="s-2" aria-labelledby="h-2" hidden>
+  <p class="kick">Lección 2 de 8</p>
+  <h2 id="h-2">La nefrona, la unidad que trabaja</h2>
+  <div class="card">
+    <p class="ana">Una fábrica pequeña: un filtro a la entrada y una cinta de clasificación después.</p>
+    <p>Cada riñón tiene alrededor de 1 millón de <span class="t">nefronas</span>, con un rango muy amplio entre personas<a class="ref" href="#fuentes">[2]</a>. Cada nefrona es una unidad completa: filtra y luego ajusta.</p>
+    <p>Tiene dos zonas. El <span class="t">filtro</span> (glomérulo y cápsula) y el <span class="t">ajuste fino</span> (túbulo). Toca cada parte del dibujo.</p>
+    <div class="dos">
+      <div id="m-2"></div>
+      <div>
+        <div class="fila" id="b-2" role="group" aria-label="Partes de la nefrona"></div>
+        <div class="card info-parte" id="i-2" role="status" aria-live="polite"><p class="nota">Toca una parte para ver su nombre y qué hace.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="card chk" id="k-2">
+    <h3>Comprueba: une cada parte con su trabajo</h3>
+    <div id="c-2"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 3 -->
+<section class="les" id="s-3" aria-labelledby="h-3" hidden>
+  <p class="kick">Lección 3 de 8</p>
+  <h2 id="h-3">El camino de la sangre</h2>
+  <div class="card">
+    <p class="ana">Una manguera con agujeritos puesta entre dos grifos.</p>
+    <p>La sangre llega por la <span class="t">arteria renal</span> y entra a la nefrona por la <span class="t">arteriola aferente</span> (el grifo de entrada). Pasa por el <span class="t">glomérulo</span>, un ovillo de capilares con poros diminutos. Sale por la <span class="t">arteriola eferente</span> (el grifo de salida) y sigue por los <span class="t">capilares peritubulares</span>, que rodean al túbulo. Al final vuelve a una vena.</p>
+    <p><b>Lo raro y clave:</b> en casi todo el cuerpo los capilares desembocan en una vena. Aquí el glomérulo queda <b>entre dos arteriolas</b>. Por eso el riñón puede regular su presión interna.</p>
+    <div id="m-3"></div>
+    <div class="fila">
+      <button class="btn btn-pri" id="r3-auto" type="button">Ver el recorrido</button>
+      <button class="btn" id="r3-paso" type="button">Paso a paso</button>
+      <button class="btn" id="r3-reset" type="button">Reiniciar</button>
+    </div>
+    <div class="fb" id="r3-fb" role="status" aria-live="polite"></div>
+  </div>
+  <div class="card chk" id="k-3">
+    <h3>Comprueba: ordena el recorrido</h3>
+    <div id="c-3"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 4 -->
+<section class="les" id="s-4" aria-labelledby="h-4" hidden>
+  <p class="kick">Lección 4 de 8</p>
+  <h2 id="h-4">Los 3 pasos para hacer orina</h2>
+  <div class="card">
+    <p class="ana">Colar la sopa y luego rescatar del colador lo que sirve.</p>
+    <p>Hay tres pasos. <span class="t">Filtración</span>: la sangre del glomérulo pasa a la cápsula. <span class="t">Reabsorción</span>: del túbulo, casi todo vuelve a la sangre. <span class="t">Secreción</span>: la sangre pasa al túbulo lo que aún sobra.</p>
+    <p><b>Orina = filtrado − reabsorbido + secretado.</b></p>
+    <div class="dos">
+      <div id="m-4"></div>
+      <div>
+        <div class="fila" role="group" aria-label="Pasos de la orina">
+          <button class="btn" type="button" data-p="f">1 · Filtración</button>
+          <button class="btn" type="button" data-p="r">2 · Reabsorción</button>
+          <button class="btn" type="button" data-p="s">3 · Secreción</button>
+        </div>
+        <div class="fb" id="p4-fb" role="status" aria-live="polite">Toca un paso para ver su flecha en el dibujo.</div>
+        <div class="cont" id="p4-cont" aria-live="polite">
+          <div><b id="p4-a">—</b><span>filtrados por día</span></div>
+          <div><b id="p4-b">—</b><span>vuelven a la sangre</span></div>
+          <div><b id="p4-c">—</b><span>salen como orina</span></div>
+        </div>
+        <div class="barra" aria-hidden="true"><i id="p4-bar" style="width:0;background:var(--filtrado)"></i></div>
+      </div>
+    </div>
+    <details>
+      <summary>Ver la cuenta</summary>
+      <p>Los riñones filtran unos 125 mL cada minuto<a class="ref" href="#fuentes">[3]</a>. Eso son unos 180 L cada día<a class="ref" href="#fuentes">[4]</a>. Sin embargo, la orina del día es de 1 a 2 L<a class="ref" href="#fuentes">[4]</a>.</p>
+      <p>Cuenta: 180 L − (1 a 2 L) = entre 178 y 179 L vuelven a la sangre. Eso es casi el 99 % de lo filtrado.</p>
+      <p>Otra forma de verlo: de cada 100 mL de plasma que llegan al glomérulo, se filtran entre 20 y 25 mL (la <span class="t">fracción de filtración</span>)<a class="ref" href="#fuentes">[3]</a>.</p>
+    </details>
+  </div>
+  <div class="card chk" id="k-4">
+    <h3>Comprueba: ¿qué paso es?</h3>
+    <div id="c-4"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 5 -->
+<section class="les" id="s-5" aria-labelledby="h-5" hidden>
+  <p class="kick">Lección 5 de 8</p>
+  <h2 id="h-5">¿Qué empuja el filtrado?</h2>
+  <div class="card">
+    <p class="ana">Empujas una puerta, y dos personas empujan desde el otro lado. La puerta se abre solo si ganas tú.</p>
+    <p>La <span class="t">presión de la sangre</span> dentro del glomérulo empuja el líquido hacia fuera. Dos fuerzas frenan: la <span class="t">presión dentro de la cápsula</span> y las <span class="t">proteínas del plasma</span>, que «tiran» del agua hacia dentro del capilar<a class="ref" href="#fuentes">[5]</a>.</p>
+    <p>Lo que queda es la <span class="t">presión neta de filtración</span>: empuje menos frenos. Si llega a cero, no hay filtración. Mueve las tres fuerzas.</p>
+    <div id="m-5"></div>
+    <div id="x-5"></div>
+    <details>
+      <summary>Ver la fórmula</summary>
+      <p>En palabras: presión neta = presión de la sangre − (presión de la cápsula + presión de las proteínas).</p>
+      <span class="formula">PNF = P<sub>GC</sub> − (P<sub>BS</sub> + π<sub>GC</sub>)</span>
+      <p class="nota">P<sub>GC</sub>: presión del capilar glomerular. P<sub>BS</sub>: presión en el espacio de Bowman. π<sub>GC</sub>: presión oncótica (de las proteínas).</p>
+    </details>
+  </div>
+  <div class="card chk" id="k-5">
+    <h3>Comprueba: ¿qué le pasa a la filtración?</h3>
+    <div id="c-5"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 6 -->
+<section class="les" id="s-6" aria-labelledby="h-6" hidden>
+  <p class="kick">Lección 6 de 8</p>
+  <h2 id="h-6">Los dos grifos</h2>
+  <div class="card">
+    <p class="ana">Una manguera con agujeritos. Hay un grifo antes y otro después.</p>
+    <p>Cierra el grifo de <b>entrada</b> (<span class="t">aferente</span>): llega menos sangre y con menos presión. Hay <b>menos filtración</b>.</p>
+    <p>Cierra el grifo de <b>salida</b> (<span class="t">eferente</span>): la sangre se «embalsa» en el glomérulo. Sube la presión y la filtración se mantiene o sube, aunque pase menos sangre<a class="ref" href="#fuentes">[6]</a>.</p>
+    <p class="nota">Aquí hablamos de un cierre moderado de cada grifo.</p>
+    <div class="dos">
+      <div id="m-6"></div>
+      <div id="x-6"></div>
+    </div>
+  </div>
+  <div class="card chk" id="k-6">
+    <h3>Comprueba: predice la filtración</h3>
+    <div id="c-6"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 7 -->
+<section class="les" id="s-7" aria-labelledby="h-7" hidden>
+  <p class="kick">Lección 7 de 8</p>
+  <h2 id="h-7">El riñón se protege solo</h2>
+  <div class="card">
+    <p class="ana">Un termostato: la casa mantiene su temperatura aunque afuera haga más frío o más calor.</p>
+    <p>Aunque la presión arterial cambie bastante, el riñón mantiene casi constantes su flujo y su filtración. Esto se llama <span class="t">autorregulación</span> y funciona entre 80 y 180 mmHg<a class="ref" href="#fuentes">[7]</a>. Fuera de ese rango, el riñón ya no alcanza a compensar.</p>
+    <p>Lo logra con dos mecanismos que actúan sobre la arteriola aferente. Mueve la presión y míralo.</p>
+    <div class="dos">
+      <div id="m-7"></div>
+      <div id="x-7"></div>
+    </div>
+  </div>
+  <div class="card chk" id="k-7">
+    <h3>Comprueba: ¿qué hace la aferente?</h3>
+    <div id="c-7"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- LECCIÓN 8 -->
+<section class="les" id="s-8" aria-labelledby="h-8" hidden>
+  <p class="kick">Lección 8 de 8</p>
+  <h2 id="h-8">La alarma que sube la presión</h2>
+  <div class="card">
+    <p class="ana">Una alarma de incendio: cuando algo falta, suena y activa a todo el edificio.</p>
+    <p>Si llega poca sangre o poca sal, el riñón activa el <span class="t">sistema renina-angiotensina-aldosterona</span>. Son cinco eslabones. Enciéndelos uno a uno.</p>
+    <div class="dos">
+      <div id="m-8"></div>
+      <div>
+        <ol class="cadena" id="ch-8"></ol>
+        <div class="fila"><button class="btn btn-pri" id="ch-sig" type="button">Siguiente eslabón</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card chk" id="k-8">
+    <h3>Comprueba: ordena la cadena</h3>
+    <div id="c-8"></div>
+    <p class="listo">Lección completada.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- FINAL -->
+<section class="les" id="s-final" aria-labelledby="h-final" hidden>
+  <p class="kick">Resumen</p>
+  <h2 id="h-final">Lo que ya sabes</h2>
+  <div class="card">
+    <ul class="resumen" id="resumen"></ul>
+    <p class="nota" style="margin-top:12px">Cuando te sientas cómodo, el simulador avanzado aplica estas ideas a fármacos y enfermedades.</p>
+  </div>
+  <div class="pie"></div>
+</section>
+
+<!-- GLOSARIO -->
+<section class="les" id="s-glosario" aria-labelledby="h-glosario" hidden>
+  <p class="kick">Consulta</p>
+  <h2 id="h-glosario">Glosario</h2>
+  <div class="card"><dl class="glos" id="glos"></dl></div>
+  <div class="pie"></div>
+</section>
+
+<!-- FUENTES -->
+<section class="les" id="s-fuentes" aria-labelledby="h-fuentes" hidden>
+  <p class="kick">Consulta</p>
+  <h2 id="h-fuentes">Fuentes</h2>
+  <div class="card">
+    <p class="nota">Referencias en formato Vancouver, numeradas por su primera aparición en el curso. Las cifras son aproximadas y didácticas: sirven para entender el orden de magnitud.</p>
+    <ol class="refs" id="refs"></ol>
+  </div>
+  <div class="pie"></div>
+</section>
+
+    </main>
+  </div>
+</div>
