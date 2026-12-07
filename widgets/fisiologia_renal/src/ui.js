@@ -72,8 +72,7 @@ var UI = (function () {
     });
     var labs = [];
     if (s.k) labs.push({ t: 'K⁺ ' + s.k, a: s.k === 'alto' });
-    if (s.bunCr) labs.push({ t: 'BUN/Cr ' + s.bunCr, a: false });
-    if (s.fena) labs.push({ t: 'FENa ' + s.fena, a: false });
+    if (s.patron) labs.push({ t: 'Patrón: ' + s.patron, a: s.patron !== 'normal' });
     $('labs').innerHTML = '';
     labs.forEach(function (l) {
       var sp = document.createElement('span');

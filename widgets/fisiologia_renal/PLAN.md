@@ -153,5 +153,7 @@ cada cifra clínica lleva `[n]` de `fuentes.md`; los valores del modelo se rotul
 | E5 | hecho (contenido.js) |
 | E1 | hecho (§4) |
 | E3 | hecho (ui.html, ui.js, estilos.css) |
-| E4 | en curso (sonnet): interaccion.js, referencias.js, fix patron |
-| E6–E9 | pendiente |
+| E4 | hecho (interaccion.js, referencias.js) |
+| E8a | hecho: calibración hipovolemia 0,85, diurético 0,97, choque PAM 62; caso 2 sin predicción de FPR |
+| E6+E7 | en curso (haiku) |
+| E8b, E9 | pendiente |

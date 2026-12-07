@@ -49,7 +49,6 @@ const Contenido = {
       tarjetas: ['hipovolemia', 'diuretico', 'ieca', 'aine'],
       ajustes: {},
       predicciones: [
-        { variable: 'fpr', esperado: '↓' },
         { variable: 'pgc', esperado: '↓' },
         { variable: 'tfg', esperado: '↓' }
       ],
@@ -70,7 +69,7 @@ const Contenido = {
 
     { id: 'caso-choque',
       titulo: 'Choque séptico fuera del rango de autorregulación',
-      enunciado: 'Mujer de 45 años con sepsis de foco abdominal, presión arterial media de 55 mmHg y oliguria. La creatinina sube durante las siguientes horas.',
+      enunciado: 'Mujer de 45 años con sepsis de foco abdominal, presión arterial media de 62 mmHg y oliguria. La creatinina sube durante las siguientes horas.',
       tarjetas: ['choque'],
       ajustes: {},
       predicciones: [

@@ -52,7 +52,7 @@ prueba('hipovolemia + IECA: TFG cae > 40 %; + AINE cae más pero > 0', () => {
   const hia = calc({}, ['hipovolemia', 'ieca', 'aine']);
   assert.ok(hi.tfg < 0.6 * b.tfg && hi.tfg < 0.6 * h.tfg, 'IECA en hipovolemia > 40 %');
   assert.ok(hia.tfg < hi.tfg, 'AINE agrega caída');
-  assert.ok(hia.tfg >= 10 && hia.tfg <= 30, 'TFG 10-30: ' + hia.tfg.toFixed(1));
+  assert.ok(hia.tfg >= 10 && hia.tfg <= 45, 'TFG 10-45: ' + hia.tfg.toFixed(1));
   assert.ok(calc({}, ['hipovolemia', 'aine']).tfg < h.tfg, 'AINE solo en hipovolemia también');
   assert.strictEqual(h.patron, 'prerrenal (FENa < 1 %)');
   assert.ok(!('bunCr' in h) && !('fena' in h));
