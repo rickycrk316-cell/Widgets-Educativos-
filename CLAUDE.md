@@ -58,3 +58,4 @@ El widget condensa muchas fuentes con la regla 20/80 (núcleo arriba, detalle de
 ## Trabajo en curso (memoria del orquestador)
 
 - **Simulador de hemodinámica glomerular** (IECA/ARA2 en LRA y ERC): plan, decisiones del usuario, contrato del modelo y estado en `widgets/fisiologia_renal/PLAN.md`; evidencia verificada en `widgets/fisiologia_renal/fuentes.md`. Tras una compactación, leer ese PLAN antes de seguir.
+- **Lección «Fisiología renal desde cero»** (pedido posterior: lo básico, primera clase, solo fisiología): guion y estado en `widgets/fisiologia_renal/basico/PLAN.md`.
