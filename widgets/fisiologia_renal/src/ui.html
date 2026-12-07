@@ -61,7 +61,8 @@
             <text x="345" y="146" class="sec">Capilares</text>
             <text x="345" y="162" class="sec">peritubulares</text>
             <text x="300" y="362" class="sec">Túbulo proximal</text>
-            <text x="230" y="198" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--ink)">Ovillo</text>
+            <text class="eti-t" x="156" y="196" text-anchor="end">Ovillo</text>
+            <text class="sec" x="156" y="212" text-anchor="end">glomerular</text>
           </svg>
           <p class="hint">Suelta aquí una tarjeta sobre el riñón, o usa su botón «Aplicar».</p>
         </div>
@@ -70,7 +71,7 @@
           <h2>Controles</h2>
           <div class="sliders">
       <div class="sl"><label for="sl-pam"><span>Presión arterial media (PAM)</span><output id="out-pam" for="sl-pam"></output></label>
-        <input type="range" id="sl-pam" data-clave="pam" min="40" max="200" step="1" value="93" aria-label="Presión arterial media"></div>
+        <input type="range" id="sl-pam" data-clave="pam" min="40" max="200" step="1" value="93" aria-label="Presión arterial media"><small class="pam-ef" id="pam-ef" aria-live="off"></small></div>
       <div class="sl"><label for="sl-ra"><span>Resistencia aferente</span><output id="out-ra" for="sl-ra"></output></label>
         <input type="range" id="sl-ra" data-clave="ra" min="0.15" max="1.2" step="0.01" value="0.43" aria-label="Resistencia de la arteriola aferente"></div>
       <div class="sl"><label for="sl-re"><span>Resistencia eferente</span><output id="out-re" for="sl-re"></output></label>
@@ -101,6 +102,7 @@
         <div class="med" id="med-creat"><dt>Creatinina sérica (estado estable)</dt><dd><span class="v" id="m-creat-v">–</span><span class="u">mg/dL</span><span class="d" id="m-creat-d"></span><span class="bar" aria-hidden="true"><i id="m-creat-b"></i><b></b></span></dd></div>
         <div class="med" id="med-prot"><dt>Índice de proteinuria (cualitativo, 0–10)</dt><dd><span class="v" id="m-prot-v">–</span><span class="u"></span><span class="d" id="m-prot-d"></span><span class="bar" aria-hidden="true"><i id="m-prot-b"></i><b></b></span></dd></div>
           </dl>
+          <p class="nota" id="nota-creat" hidden>En LRA la creatinina tarda en subir; este es el valor de equilibrio.</p>
           <div class="labs" id="labs" aria-label="Pistas de laboratorio"></div>
           <ul class="alertas" id="alertas-modelo"></ul>
         </div>

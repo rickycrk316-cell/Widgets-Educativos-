@@ -147,13 +147,14 @@ cada cifra clínica lleva `[n]` de `fuentes.md`; los valores del modelo se rotul
 
 | Paso | Estado |
 |---|---|
-| E0 | hecho → `fuentes.md` (23 refs con PMID) |
-| E0b | hecho (refs 24–29; ver §5b) |
-| E2 | hecho (modelo con tono Ang II separado; 12 pruebas) |
-| E5 | hecho (contenido.js) |
+| E0, E0b | hecho → `fuentes.md` (30 refs con PMID; §5b) |
 | E1 | hecho (§4) |
-| E3 | hecho (ui.html, ui.js, estilos.css) |
+| E2 | hecho (modelo con tono Ang II separado; `pamEf`; 12 pruebas) |
+| E3 | hecho + correcciones visuales (PAM efectiva, pestañas móvil, SVG, contraste oscuro) |
 | E4 | hecho (interaccion.js, referencias.js) |
-| E8a | hecho: calibración hipovolemia 0,85, diurético 0,97, choque PAM 62; caso 2 sin predicción de FPR |
-| E6+E7 | en curso (haiku) |
-| E8b, E9 | pendiente |
+| E5 | hecho (contenido.js) |
+| E6+E7 | hecho (`ensamblar.py`; 8/8 pruebas Playwright, 0 errores) |
+| E8 | hecho: calibración (hipovolemia PAM ×0,85, diurético ×0,97, choque 62, estenosis ×0,82/Ang II 1,3); `tema.js` para `data-theme` del visor; meta `claude:search` |
+| E9 | hecho: fila en README; artefacto privado publicado (slug 18ebd3a0-0af0-4f03-9515-d5c3e258cbf9, https://claude.ai/artifact/45VHwVDDRYp1fX4JwJ6n2L) |
+
+Para republicar tras cambios: `python3 widgets/fisiologia_renal/ensamblar.py` y `publish_files` con ese slug y la versión vigente (`get_artifact`).

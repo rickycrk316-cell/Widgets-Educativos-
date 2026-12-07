@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hemodinámica glomerular · simulador</title><style>/* Hemodinámica glomerular · simulador — tokens de docs/DESIGN.md */
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hemodinámica glomerular · simulador</title><meta name="claude:search" content="Simulador interactivo de fisiología renal: hemodinámica glomerular con arteriolas aferente y eferente, presión de filtración de Starling y autorregulación. Se mueven deslizadores y se arrastran tarjetas de fármacos (IECA, ARA2, AINE, iSGLT2, diuréticos) y estados clínicos para ver flujo, TFG y creatinina en medidores y un diagrama animado de la nefrona. Incluye recorrido guiado, casos clínicos y perlas de examen."><style>/* Hemodinámica glomerular · simulador — tokens de docs/DESIGN.md */
 :root{
   --bg:#FFFFFF; --bg-2:#F5F5F7; --ink:#1D1D1F; --ink-2:#4A4A50; --ink-3:#6E6E73; --line:#E3E3E8;
   --accent:#2F5BD3; --accent-t:rgba(47,91,211,.10); --alarm:#C0362C; --caution:#8A5A00; --ok:#2E7D32;
@@ -23,7 +23,7 @@ h2{font-size:1.05rem;font-weight:650}
 .chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:999px;background:var(--accent-t);color:var(--accent);font-size:.85rem;font-weight:600}
 .sub{color:var(--ink-3);font-size:.9rem;margin:2px 0 0}
 /* pestañas */
-.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radio);margin-bottom:14px;scrollbar-width:thin}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radio);margin-bottom:14px;}
 .tab{flex:0 0 auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap}
 .tab:hover{background:var(--bg-2)}
 .tab[aria-selected="true"]{background:var(--accent);color:#fff}
@@ -55,7 +55,7 @@ h2{font-size:1.05rem;font-weight:650}
 #particulas circle{fill:var(--sangre)}
 #gotas circle{fill:var(--filtrado);stroke:var(--bg);stroke-width:.8}
 .ret-ej{stroke:var(--line);stroke-width:1}
-@media (max-width:520px){#svg-nefrona .sec{display:none}#svg-nefrona text{font-size:17px}#svg-nefrona .flecha{font-size:20px}}
+@media (max-width:520px){#svg-nefrona .sec{display:none}#svg-nefrona text{font-size:21px}#svg-nefrona .flecha{font-size:25px}}
 /* medidores */
 .meds{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));margin:0}
 .med{background:var(--bg-2);border-radius:12px;padding:8px 10px;min-height:76px}
@@ -64,7 +64,7 @@ h2{font-size:1.05rem;font-weight:650}
 .med .v{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .med .u{font-size:.75rem;font-weight:500;color:var(--ink-3);margin-left:3px}
 .med .d{display:block;font-size:.78rem;color:var(--ink-2);font-variant-numeric:tabular-nums;min-height:1.1em}
-.med .bar{position:relative;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.med .bar{display:block;position:relative;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
 .med .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px;transition:width .25s}
 .med .bar b{position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;background:var(--ink-3)}
 .labs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
@@ -189,7 +189,35 @@ input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accen
 .nota{color:var(--ink-3);font-size:.88rem}
 .tabla-wrap:focus-visible{outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.tj.arrastrando{box-shadow:none}}
-</style></head><body><div class="app" id="app-hemodinamica">
+
+.pam-ef{display:block;min-height:1.1em;font-size:.8rem;color:var(--caution);font-weight:600}
+.nota{margin:8px 0 0;font-size:.82rem;color:var(--caution)}
+@media (prefers-color-scheme:dark){
+  #grafica .banda{fill:rgba(124,155,255,.30)}
+  #grafica .l-tfg{stroke:#FFD27A;stroke-width:3}
+  #grafica .rej{stroke:#48484A}
+}
+</style><script>/* Respeta data-theme="dark|light" en <html> (visor de artefactos): fuerza o anula
+   las reglas @media (prefers-color-scheme:dark) de la hoja; sin atributo, sigue al sistema. */
+(function () {
+  function aplicar() {
+    var t = document.documentElement.getAttribute('data-theme');
+    for (var i = 0; i < document.styleSheets.length; i++) {
+      var reglas; try { reglas = document.styleSheets[i].cssRules; } catch (e) { continue; }
+      for (var j = 0; j < reglas.length; j++) {
+        var r = reglas[j];
+        if (!r.media) continue;
+        if (!r._orig) r._orig = r.media.mediaText;
+        if (r._orig.indexOf('prefers-color-scheme') === -1) continue;
+        r.media.mediaText = t === 'dark' ? 'all' : t === 'light' ? 'not all' : r._orig;
+      }
+    }
+    document.documentElement.style.colorScheme = t === 'dark' ? 'dark' : t === 'light' ? 'light' : '';
+  }
+  aplicar();
+  new MutationObserver(aplicar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script></head><body><div class="app" id="app-hemodinamica">
   <header class="cab">
     <div>
       <h1>Hemodinámica glomerular · simulador</h1>
@@ -252,7 +280,8 @@ input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accen
             <text x="345" y="146" class="sec">Capilares</text>
             <text x="345" y="162" class="sec">peritubulares</text>
             <text x="300" y="362" class="sec">Túbulo proximal</text>
-            <text x="230" y="198" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--ink)">Ovillo</text>
+            <text class="eti-t" x="156" y="196" text-anchor="end">Ovillo</text>
+            <text class="sec" x="156" y="212" text-anchor="end">glomerular</text>
           </svg>
           <p class="hint">Suelta aquí una tarjeta sobre el riñón, o usa su botón «Aplicar».</p>
         </div>
@@ -261,7 +290,7 @@ input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accen
           <h2>Controles</h2>
           <div class="sliders">
       <div class="sl"><label for="sl-pam"><span>Presión arterial media (PAM)</span><output id="out-pam" for="sl-pam"></output></label>
-        <input type="range" id="sl-pam" data-clave="pam" min="40" max="200" step="1" value="93" aria-label="Presión arterial media"></div>
+        <input type="range" id="sl-pam" data-clave="pam" min="40" max="200" step="1" value="93" aria-label="Presión arterial media"><small class="pam-ef" id="pam-ef" aria-live="off"></small></div>
       <div class="sl"><label for="sl-ra"><span>Resistencia aferente</span><output id="out-ra" for="sl-ra"></output></label>
         <input type="range" id="sl-ra" data-clave="ra" min="0.15" max="1.2" step="0.01" value="0.43" aria-label="Resistencia de la arteriola aferente"></div>
       <div class="sl"><label for="sl-re"><span>Resistencia eferente</span><output id="out-re" for="sl-re"></output></label>
@@ -292,6 +321,7 @@ input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accen
         <div class="med" id="med-creat"><dt>Creatinina sérica (estado estable)</dt><dd><span class="v" id="m-creat-v">–</span><span class="u">mg/dL</span><span class="d" id="m-creat-d"></span><span class="bar" aria-hidden="true"><i id="m-creat-b"></i><b></b></span></dd></div>
         <div class="med" id="med-prot"><dt>Índice de proteinuria (cualitativo, 0–10)</dt><dd><span class="v" id="m-prot-v">–</span><span class="u"></span><span class="d" id="m-prot-d"></span><span class="bar" aria-hidden="true"><i id="m-prot-b"></i><b></b></span></dd></div>
           </dl>
+          <p class="nota" id="nota-creat" hidden>En LRA la creatinina tarda en subir; este es el valor de equilibrio.</p>
           <div class="labs" id="labs" aria-label="Pistas de laboratorio"></div>
           <ul class="alertas" id="alertas-modelo"></ul>
         </div>
@@ -465,7 +495,7 @@ input[type=range]{width:100%;height:28px;margin:2px 0 0;accent-color:var(--accen
       k: kAlto ? 'alto' : 'normal',
       patron: nta ? 'fallo de perfusión/posible NTA (sin umbral)'
             : (prerrenal ? 'prerrenal (FENa < 1 %)' : 'normal'),
-      raEf: raEf, reEf: reEf, alertas: alertas
+      raEf: raEf, reEf: reEf, pamEf: pam, alertas: alertas
     };
   }
 
@@ -745,6 +775,7 @@ var UI = (function () {
       var w = b > 0 ? lim(v / b / 2, 0, 1) : lim(v / 10, 0, 1);
       $('m-' + m.id + '-b').style.width = (w * 100).toFixed(1) + '%';
     });
+    $('nota-creat').hidden = !(s.creat > 4);
     var labs = [];
     if (s.k) labs.push({ t: 'K⁺ ' + s.k, a: s.k === 'alto' });
     if (s.patron) labs.push({ t: 'Patrón: ' + s.patron, a: s.patron !== 'normal' });
@@ -856,22 +887,28 @@ var UI = (function () {
   function pintarGrafica(s, e) {
     var fb = api.basal.fsr, tb = api.basal.tfg * api.basalEntrada.nefronas;
     var pf = [], pt = [];
-    for (var p = G.pmin; p <= G.pmax; p += 4) {
+    // Barrido de la PAM del control con las tarjetas activas; x = PAM efectiva (misma que el punto).
+    for (var p = 20; p <= 260; p += 3) {
       var o = calc(Object.assign({}, e, { pam: p }), api.estado.ids);
-      pf.push(gx(p).toFixed(1) + ',' + gy(o.fsr / fb * 100).toFixed(1));
-      pt.push(gx(p).toFixed(1) + ',' + gy(o.tfg * e.nefronas / tb * 100).toFixed(1));
+      var pe = o.pamEf != null ? o.pamEf : p;
+      if (pe < G.pmin || pe > G.pmax) continue;
+      pf.push(gx(pe).toFixed(1) + ',' + gy(o.fsr / fb * 100).toFixed(1));
+      pt.push(gx(pe).toFixed(1) + ',' + gy(o.tfg * e.nefronas / tb * 100).toFixed(1));
     }
+    var pEf = s.pamEf != null ? s.pamEf : e.pam;
     var c = $('gr-curvas'); c.innerHTML = '';
     c.appendChild(el('polyline', { class: 'l-fsr', points: pf.join(' ') }));
     c.appendChild(el('polyline', { class: 'l-tfg', points: pt.join(' ') }));
     var fv = s.fsr / fb * 100, tv = s.tfg * e.nefronas / tb * 100;
     var q = $('gr-punto'); q.innerHTML = '';
-    q.appendChild(el('line', { class: 'p-pam', x1: gx(e.pam), x2: gx(e.pam), y1: G.y0, y2: G.y1 }));
-    q.appendChild(el('circle', { class: 'p-tfg', cx: gx(e.pam), cy: gy(tv), r: 5 }));
-    q.appendChild(el('circle', { class: 'p-fsr', cx: gx(e.pam), cy: gy(fv), r: 5 }));
+    q.appendChild(el('line', { class: 'p-pam', x1: gx(pEf), x2: gx(pEf), y1: G.y0, y2: G.y1 }));
+    q.appendChild(el('circle', { class: 'p-tfg', cx: gx(pEf), cy: gy(tv), r: 5 }));
+    q.appendChild(el('circle', { class: 'p-fsr', cx: gx(pEf), cy: gy(fv), r: 5 }));
+    var pe2 = $('pam-ef');
+    pe2.textContent = Math.abs(pEf - e.pam) >= 0.5 ? 'efectiva: ' + nf(pEf) + ' mmHg' : '';
     var lg = $('gr-curvas');
     lg.appendChild(el('text', { class: 'g-leyenda', x: G.x1, y: 12, 'text-anchor': 'end' }, '—— FSR    - - - TFG'));
-    $('grafica').setAttribute('aria-label', 'Con PAM ' + nf(e.pam) + ' mmHg: FSR ' + nf(fv) + ' % y TFG ' + nf(tv) + ' % del valor basal.');
+    $('grafica').setAttribute('aria-label', 'Con PAM efectiva ' + nf(pEf) + ' mmHg: FSR ' + nf(fv) + ' % y TFG ' + nf(tv) + ' % del valor basal.');
   }
 
   /* ---------- API ---------- */

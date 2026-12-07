@@ -23,6 +23,12 @@ def leer(nombre):
         return f.read()
 
 
+BUSQUEDA = ("Simulador interactivo de fisiología renal: hemodinámica glomerular con arteriolas aferente y eferente, "
+            "presión de filtración de Starling y autorregulación. Se mueven deslizadores y se arrastran tarjetas de fármacos "
+            "(IECA, ARA2, AINE, iSGLT2, diuréticos) y estados clínicos para ver flujo, TFG y creatinina en medidores y un "
+            "diagrama animado de la nefrona. Incluye recorrido guiado, casos clínicos y perlas de examen.")
+
+
 def ensamblar():
     estilos = leer("estilos.css")
     ui = leer("ui.html")
@@ -31,11 +37,13 @@ def ensamblar():
     referencias = leer("referencias.js")
     ui_js = leer("ui.js")
     interaccion = leer("interaccion.js")
+    tema = leer("tema.js")
     return (
         '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{TITULO}</title>"
-        f"<style>{estilos}</style></head><body>{ui}"
+        f'<meta name="claude:search" content="{BUSQUEDA}">'
+        f"<style>{estilos}</style><script>{tema}</script></head><body>{ui}"
         f"<script>{modelo}</script>"
         f"<script>{contenido}</script>"
         f"<script>{referencias}</script>"

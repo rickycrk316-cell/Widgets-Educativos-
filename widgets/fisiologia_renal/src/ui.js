@@ -70,6 +70,7 @@ var UI = (function () {
       var w = b > 0 ? lim(v / b / 2, 0, 1) : lim(v / 10, 0, 1);
       $('m-' + m.id + '-b').style.width = (w * 100).toFixed(1) + '%';
     });
+    $('nota-creat').hidden = !(s.creat > 4);
     var labs = [];
     if (s.k) labs.push({ t: 'K⁺ ' + s.k, a: s.k === 'alto' });
     if (s.patron) labs.push({ t: 'Patrón: ' + s.patron, a: s.patron !== 'normal' });
@@ -181,22 +182,28 @@ var UI = (function () {
   function pintarGrafica(s, e) {
     var fb = api.basal.fsr, tb = api.basal.tfg * api.basalEntrada.nefronas;
     var pf = [], pt = [];
-    for (var p = G.pmin; p <= G.pmax; p += 4) {
+    // Barrido de la PAM del control con las tarjetas activas; x = PAM efectiva (misma que el punto).
+    for (var p = 20; p <= 260; p += 3) {
       var o = calc(Object.assign({}, e, { pam: p }), api.estado.ids);
-      pf.push(gx(p).toFixed(1) + ',' + gy(o.fsr / fb * 100).toFixed(1));
-      pt.push(gx(p).toFixed(1) + ',' + gy(o.tfg * e.nefronas / tb * 100).toFixed(1));
+      var pe = o.pamEf != null ? o.pamEf : p;
+      if (pe < G.pmin || pe > G.pmax) continue;
+      pf.push(gx(pe).toFixed(1) + ',' + gy(o.fsr / fb * 100).toFixed(1));
+      pt.push(gx(pe).toFixed(1) + ',' + gy(o.tfg * e.nefronas / tb * 100).toFixed(1));
     }
+    var pEf = s.pamEf != null ? s.pamEf : e.pam;
     var c = $('gr-curvas'); c.innerHTML = '';
     c.appendChild(el('polyline', { class: 'l-fsr', points: pf.join(' ') }));
     c.appendChild(el('polyline', { class: 'l-tfg', points: pt.join(' ') }));
     var fv = s.fsr / fb * 100, tv = s.tfg * e.nefronas / tb * 100;
     var q = $('gr-punto'); q.innerHTML = '';
-    q.appendChild(el('line', { class: 'p-pam', x1: gx(e.pam), x2: gx(e.pam), y1: G.y0, y2: G.y1 }));
-    q.appendChild(el('circle', { class: 'p-tfg', cx: gx(e.pam), cy: gy(tv), r: 5 }));
-    q.appendChild(el('circle', { class: 'p-fsr', cx: gx(e.pam), cy: gy(fv), r: 5 }));
+    q.appendChild(el('line', { class: 'p-pam', x1: gx(pEf), x2: gx(pEf), y1: G.y0, y2: G.y1 }));
+    q.appendChild(el('circle', { class: 'p-tfg', cx: gx(pEf), cy: gy(tv), r: 5 }));
+    q.appendChild(el('circle', { class: 'p-fsr', cx: gx(pEf), cy: gy(fv), r: 5 }));
+    var pe2 = $('pam-ef');
+    pe2.textContent = Math.abs(pEf - e.pam) >= 0.5 ? 'efectiva: ' + nf(pEf) + ' mmHg' : '';
     var lg = $('gr-curvas');
     lg.appendChild(el('text', { class: 'g-leyenda', x: G.x1, y: 12, 'text-anchor': 'end' }, '—— FSR    - - - TFG'));
-    $('grafica').setAttribute('aria-label', 'Con PAM ' + nf(e.pam) + ' mmHg: FSR ' + nf(fv) + ' % y TFG ' + nf(tv) + ' % del valor basal.');
+    $('grafica').setAttribute('aria-label', 'Con PAM efectiva ' + nf(pEf) + ' mmHg: FSR ' + nf(fv) + ' % y TFG ' + nf(tv) + ' % del valor basal.');
   }
 
   /* ---------- API ---------- */
