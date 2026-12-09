@@ -1,0 +1,89 @@
+<script>
+const TERMS={"t1": "Xerosis", "t2": "Descamación", "t3": "«Aguadija»", "t4": "Prurito", "t5": "Eccema", "t6": "Barrera cutánea", "t7": "Marcha atópica", "t8": "Centro de salud tipo C", "t9": "Estigma escolar", "pb": "Problemas", "jq": "Jerarquización", "hx": "Hipótesis"};
+const DECKS={
+t1:[{"q": "La capa córnea se describe como ladrillos y cemento. ¿Qué es cada uno?", "a": "Ladrillos: corneocitos aplanados ricos en proteínas. Cemento: láminas de lípidos intercelulares.", "h": "Estructura del estrato córneo."}, {"q": "La filagrina se degrada a compuestos que retienen agua en el corneocito: el {{factor humectante natural}}.", "a": "factor humectante natural", "h": "Función de la filagrina."}, {"q": "Si los lípidos intercelulares fallan, ¿qué ocurre con la pérdida transepidérmica de agua y con el aspecto de la piel?", "a": "La pérdida aumenta, el estrato córneo se deseca y la piel se ve seca, áspera y escamosa.", "h": "Barrera lipídica."}, {"q": "¿Qué dos componentes mantienen el agua del estrato córneo?", "a": "Los humectantes naturales dentro de los corneocitos y los lípidos intercelulares ordenados.", "h": "Verdier-Sévrain y Bonté."}, {"q": "Una piel seca puede ser hereditaria o ambiental. ¿Qué término vecino agrupa enfermedades hereditarias de la capa córnea con escama persistente?", "a": "Ictiosis.", "h": "Diferencial de xerosis."}, {"q": "Los padres de Rocío dicen que tiene «la piel muy seca». ¿Qué dato falta para orientar la causa?", "a": "Distribución de la sequedad, antecedentes familiares de atopia y qué productos de higiene usa.", "h": "Caso: B2, FR1."}],
+t2:[{"q": "¿Qué estructuras mantienen pegados los corneocitos y cuál es su proteína característica?", "a": "Los corneodesmosomas; su proteína característica es la corneodesmosina.", "h": "Adhesión en el estrato córneo."}, {"q": "La descamación ocurre cuando la porción extracelular de los corneodesmosomas está {{degradada}} por las calicreínas.", "a": "degradada", "h": "Ishida-Yamamoto e Igawa."}, {"q": "Si falta agua en el estrato córneo, las enzimas de la descamación fallan. ¿Qué se ve en la piel?", "a": "Piel seca y descamativa, con escamas visibles.", "h": "Agua y proteasas."}, {"q": "¿En qué se distinguen una escama y una costra?", "a": "La escama es capa córnea desprendida; la costra es exudado seco sobre una lesión.", "h": "Discriminación frente a costra."}, {"q": "¿Cómo se mantiene constante el grosor del estrato córneo?", "a": "Por el equilibrio entre la formación de células nuevas y la eliminación de las viejas.", "h": "Recambio epidérmico."}, {"q": "El caso dice que Rocío tiene la piel «descamativa». ¿Qué características de la escama faltan?", "a": "Tamaño, color, espesor y adherencia de la escama, y la zona del cuerpo.", "h": "Caso: B2."}],
+t3:[{"q": "¿Qué es la espongiosis?", "a": "El edema entre los queratinocitos de la epidermis, que los separa; se ve en el eccema agudo.", "h": "Histología del eccema agudo."}, {"q": "Del eccema agudo, ¿qué lesiones sucesivas forman el polimorfismo?", "a": "Eritema, pápula, seropápula, vesícula, pústula, escama y costra.", "h": "Tokura et al."}, {"q": "«Aguadijar» es un regionalismo que se lee clínicamente como {{exudado seroso}} de la piel.", "a": "exudado seroso", "h": "Interpretación tomada."}, {"q": "¿Cómo se diferencia el exudado seroso del pus?", "a": "El seroso es líquido claro; el pus es turbio o amarillo.", "h": "Aspecto del líquido."}, {"q": "En el caso, Rocío tiene zonas que «aguadijan». ¿Qué dato del líquido hay que preguntar?", "a": "Color, olor, espesor y si forma costras.", "h": "Caso: B3."}],
+t4:[{"q": "¿Qué fibras nerviosas de la piel se activan en el prurito?", "a": "Las fibras C y Aδ.", "h": "Vía periférica."}, {"q": "La IL-31 induce prurito directamente; la IL-4 y la IL-13 lo {{potencian}}.", "a": "potencian", "h": "Citocinas Th2."}, {"q": "¿Cuál es el recorrido central de la señal del prurito?", "a": "Asta dorsal de la médula espinal, tálamo y corteza.", "h": "Vía central."}, {"q": "¿Cómo clasifica la IFSI el prurito según la piel?", "a": "Sobre piel inflamada (grupo I), sobre piel no inflamada (grupo II) y con lesiones graves por rascado (grupo III).", "h": "Ständer et al."}, {"q": "Rocío tiene mucho prurito. ¿Qué tres datos pedirías para caracterizarlo?", "a": "Horario y factores que lo empeoran, efecto sobre el sueño y marcas de rascado en la piel.", "h": "Caso: B1."}],
+t5:[{"q": "¿Cuáles son los tres rasgos que definen un eccema?", "a": "Lesiones puntiformes, polimorfismo y prurito.", "h": "Tokura et al."}, {"q": "En el eccema crónico predomina la {{liquenificación}}: piel engrosada con surcos marcados.", "a": "liquenificación", "h": "Fase crónica."}, {"q": "Describe el ciclo prurito-rascado.", "a": "El prurito lleva a rascar; el rascado daña la barrera y libera mediadores inflamatorios; estos aumentan el prurito.", "h": "Kamata et al."}, {"q": "¿Es lo mismo eccema que dermatitis atópica?", "a": "No: eccema es un patrón de lesiones; la dermatitis atópica es una enfermedad que lo produce.", "h": "Discriminación."}, {"q": "En el caso, Rocío tiene prurito, zonas húmedas y piel seca. ¿Qué dato permitiría separar la fase aguda de la crónica?", "a": "Ver si hay vesículas y exudado (aguda) o piel engrosada con surcos (crónica).", "h": "Caso: B1, B3, B4."}],
+t6:[{"q": "En el estrato córneo, los corneocitos son los ladrillos y {{los lípidos intercelulares}} el cemento que frena el paso de agua.", "a": "los lípidos intercelulares", "h": "Barrera de agua."}, {"q": "¿Qué produce la degradación de la filagrina dentro del corneocito y qué función tiene?", "a": "El factor humectante natural (NMF), mezcla de compuestos solubles en agua que retiene el agua en el estrato córneo.", "h": "Rawlings y Harding."}, {"q": "El gen que codifica la filagrina es {{FLG}}; sus variantes de pérdida de función predisponen a dermatitis atópica.", "a": "FLG", "h": "R510X y 2282del4."}, {"q": "¿Qué otra enfermedad de la piel causan las mismas variantes de pérdida de función en FLG?", "a": "Ictiosis vulgar.", "h": "También hiperlinearidad palmar."}, {"q": "Rocío tiene piel muy seca y descamativa desde los primeros meses. ¿Qué dos datos faltan para sospechar un defecto de barrera de origen genético?", "a": "Antecedentes familiares de atopia o piel seca, y la exploración de las palmas (hiperlinearidad).", "h": "Caso: B2 y FR1."}],
+t7:[{"q": "Clásicamente la marcha atópica empieza con {{dermatitis atópica}} y progresa a alergia alimentaria, asma y rinitis alérgica.", "a": "dermatitis atópica", "h": "Primer eslabón."}, {"q": "¿Qué tipo de respuesta inmunitaria comparten las enfermedades de la marcha atópica?", "a": "Una respuesta Th2 de tipo 2, con IgE específica en la mayoría.", "h": "IL-4, IL-13."}, {"q": "¿Qué sugiere que la sensibilización a alimentos ocurra antes de comerlos?", "a": "Que el alérgeno entra por la piel inflamada y no por el tubo digestivo (sensibilización epicutánea).", "h": "Hill y Spergel."}, {"q": "¿Qué citocinas epiteliales reclutan linfocitos innatos de tipo 2 en la piel inflamada?", "a": "IL-25, IL-33 y TSLP.", "h": "Alarminas."}, {"q": "Rocío tiene unos 5 años de enfermedad cutánea desde la lactancia. ¿Qué antecedentes preguntaría para explorar la marcha atópica?", "a": "Sibilancias o tos nocturna, congestión o estornudos, y reacciones a alimentos.", "h": "Caso: B4 y FR1."}],
+t8:[{"q": "En la red del MSP, el primer nivel de atención es el primer contacto y {{la puerta de entrada}}.", "a": "la puerta de entrada", "h": "Primer nivel."}, {"q": "¿Qué instrumento garantiza la continuidad de las prestaciones entre niveles de atención?", "a": "El subsistema de referencia y contrarreferencia.", "h": "Manual operativo 2013."}, {"q": "¿Qué rango de población asigna el manual operativo del MSP de 2013 al centro de salud tipo C?", "a": "De 25 001 a 50 000 habitantes.", "h": "Tipos A, B y C."}, {"q": "¿A qué nivel pertenecen los hospitales generales y centros ambulatorios de especialidades, y qué aportan?", "a": "Al segundo nivel; complementan la cartera del primer nivel con especialidades básicas y apoyo diagnóstico.", "h": "Referencia."}, {"q": "Rocío se atiende en un centro tipo C de Tabacundo. ¿Qué dato falta para saber cómo accede a dermatología pediátrica?", "a": "Si ese centro tiene dermatología en su cartera o a qué establecimiento se refiere.", "h": "Caso: S3."}],
+t9:[{"q": "El instrumento para medir la calidad de vida de niños con enfermedades de la piel, de 4 a 16 años, es el {{CDLQI}}.", "a": "CDLQI", "h": "10 preguntas, máximo 30."}, {"q": "¿Por qué la valoración de gravedad del médico no basta para medir el impacto del estigma?", "a": "Porque la gravedad y la visibilidad que ve el médico no reflejan lo que vive el niño ni su familia.", "h": "Paller 2024."}, {"q": "¿Con qué salud mental se correlaciona el estigma en enfermedades cutáneas crónicas pediátricas?", "a": "Con depresión, ansiedad y relaciones pobres con los compañeros.", "h": "Paller 2024."}, {"q": "En una serie de niños con dermatitis atópica, ¿qué aspectos del CDLQI se afectaron más que las relaciones interpersonales?", "a": "El prurito y el sueño.", "h": "Hon 2008."}, {"q": "Rocío siente rechazo en su escuela. ¿Qué preguntas aclaran si es estigma o acoso?", "a": "Qué le dicen, quién, dónde, desde cuándo, si evita ir a clase y cómo se siente.", "h": "Caso: P1 y S1."}],
+pb:[{"q": "¿Qué mecanismo une barrera débil, inflamación Th2 y prurito en la dermatitis atópica?", "a": "Déficit de filagrina y lípidos: más pérdida de agua y entrada de alérgenos; la respuesta Th2 libera IL-4/IL-13 (debilitan la barrera) e IL-31 (prurito).", "h": "Barrera, Th2, prurito."}, {"q": "¿Qué citocina Th2 actúa sobre neuronas sensitivas y causa prurito?", "a": "IL-31.", "h": "Número 31."}, {"q": "Describe el ciclo prurito-rascado.", "a": "Prurito lleva a rascado, que rompe la barrera, empeora inflamación e infección y genera más prurito.", "h": "Un círculo."}, {"q": "¿Por qué «aguadija» (B3) encabeza la jerarquía?", "a": "Eccema exudativo con barrera rota: riesgo de sobreinfección por S. aureus y de eccema herpético, potencialmente mortal.", "h": "Complicación infecciosa."}, {"q": "¿Qué dato del caso orienta a defecto constitucional de la barrera?", "a": "Inicio en los primeros meses de vida y curso de unos cinco años (FR1, B4).", "h": "Edad de inicio."}, {"q": "¿Qué asocia el estigma en niños con enfermedades cutáneas crónicas?", "a": "Peor calidad de vida, más depresión y ansiedad y peores relaciones con pares.", "h": "Costo fuera de la piel."}, {"q": "¿Qué datos del caso faltan para precisar el problema biológico?", "a": "Distribución y morfología, atopia personal y familiar, signos de infección, sueño, tratamientos previos, productos de higiene.", "h": "Examen y antecedentes."}],
+jq:[{"q": "¿Por qué B3 va antes que B1?", "a": "B3 puede complicarse con infección bacteriana o herpética grave; B1 daña por sueño y rascado, sin riesgo vital inmediato.", "h": "Riesgo vital."}, {"q": "¿Por qué P1 y S1 están en g2?", "a": "El estigma y la exclusión escolar dejan secuelas emocionales y sociales y son modificables.", "h": "Secuelas."}, {"q": "¿Por qué B2 va en g3?", "a": "Es reversible y sin riesgo vital; su valor es orientar a barrera débil y diferenciar de ictiosis.", "h": "Pista."}, {"q": "¿Por qué los FR no se jerarquizan?", "a": "No son problemas a resolver sino argumentos para las hipótesis.", "h": "Argumento."}, {"q": "¿Por qué S3 va último?", "a": "Modula la respuesta del sistema, no es un daño directo a la paciente.", "h": "Modulador."}],
+hx:[{"q": "¿Qué criterios confirman H1?", "a": "Hanifin-Rajka o UK Working Party: piel pruriginosa más criterios de flexuras, atopia, sequedad generalizada y edad de inicio; diagnóstico clínico.", "h": "Dos esquemas."}, {"q": "¿Qué datos confirmarían H2?", "a": "Costras melicéricas o pústulas con cultivo para S. aureus; vesículas umbilicadas y fiebre sugieren eccema herpético, con detección viral.", "h": "Infección."}, {"q": "¿Qué gen comparten la ictiosis vulgar y la dermatitis atópica?", "a": "Filagrina (FLG).", "h": "Barrera."}, {"q": "¿Qué distribución orienta a ictiosis vulgar (H3)?", "a": "Escamas finas en extensoras con respeto de flexuras, hiperlinearidad palmar y queratosis pilar.", "h": "Extensoras."}, {"q": "¿Qué dato confirmaría H4?", "a": "Relación temporal y topográfica con un producto, mejoría al retirarlo y prueba del parche si hay sospecha de alergia.", "h": "Producto."}, {"q": "¿Qué dato aleja la psoriasis?", "a": "Prurito intenso y exudado orientan a eccema; faltan placas delimitadas y escama nacarada.", "h": "Tipo de escama."}, {"q": "¿Qué descartaría la escabiosis?", "a": "Ausencia de surcos, lesiones interdigitales y convivientes con prurito.", "h": "Convivientes."}, {"q": "¿Cuál es la bandera roja del diferencial?", "a": "Inmunodeficiencia primaria con eccema: infecciones recurrentes, retraso del crecimiento.", "h": "Infecciones."}]
+};
+DECKS.tg=[].concat.apply([],Object.keys(TERMS).map(function(k){return DECKS[k].map(function(c){return {q:c.q,a:c.a,h:c.h,t:k};});}));
+const RC={};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function el(k,s){return document.getElementById('rc-'+k+'-'+s);}
+function isCloze(c){return c.q.indexOf('{{')>=0;}
+function front(c){return esc(c.q).replace(/\{\{[^}]*\}\}/g,'[ ? ]');}
+function back(c){return esc(c.q).replace(/\{\{([^}]*)\}\}/g,'<b>$1</b>');}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function show(id,btn){
+  document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('active',b===btn);});
+  try{btn.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+}
+function tog(b){b.parentElement.classList.toggle('op');}
+function rc_reset(k){
+  var n=DECKS[k].length,idx=[];
+  for(var i=0;i<n;i++)idx.push(i);
+  RC[k]={queue:shuffle(idx),first:{},fails:{},shown:false,done:0,n:n};
+  if(el(k,'e'))el(k,'e').innerHTML='';
+  rc_render(k);
+}
+function rc_render(k){
+  var s=RC[k],card=el(k,'c');
+  if(!card)return;
+  if(!s.queue.length){rc_end(k);return;}
+  var c=DECKS[k][s.queue[0]],f=s.fails[s.queue[0]]||0;
+  el(k,'n').textContent='Tarjeta '+(s.done+1)+' de '+s.n+(k==='tg'&&s.shown?' · '+TERMS[c.t]:'');
+  var h='<p class="rc-q">'+(s.shown&&isCloze(c)?back(c):front(c))+'</p>';
+  if(s.shown&&!isCloze(c))h+='<p class="rc-a"><b>Respuesta.</b> '+esc(c.a)+'</p>';
+  if(!s.shown&&f>=2)h+='<p class="rc-hint">Pista: '+esc(c.h)+'</p>';
+  card.innerHTML=h;
+  var b='';
+  if(!s.shown){b+='<button class="go" onclick="rc_show(\''+k+'\')">Mostrar respuesta</button>';}
+  else{
+    b+='<button class="gr ok" onclick="rc_grade(\''+k+'\',\'ok\')">La sabía</button>';
+    b+='<button class="gr mid" onclick="rc_grade(\''+k+'\',\'mid\')">A medias</button>';
+    b+='<button class="gr ko" onclick="rc_grade(\''+k+'\',\'ko\')">No la sabía</button>';
+  }
+  b+='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  el(k,'b').innerHTML=b;
+}
+function rc_show(k){RC[k].shown=true;rc_render(k);}
+function rc_grade(k,g){
+  var s=RC[k],i=s.queue.shift();
+  if(s.first[i]===undefined)s.first[i]=(g==='ok');
+  if(g==='ok'){s.done++;}
+  else{s.fails[i]=(s.fails[i]||0)+1;s.queue.push(i);}
+  s.shown=false;
+  rc_render(k);
+}
+function rc_verdict(p){return p>=80?['ok','Término consolidado']:['rep','Repasar hoy'];}
+function rc_end(k){
+  var s=RC[k],ok=0,i,rows='';
+  for(i=0;i<s.n;i++)if(s.first[i])ok++;
+  var p=Math.round(100*ok/s.n),v=rc_verdict(p);
+  el(k,'n').textContent='Mazo completado';
+  el(k,'c').innerHTML='<p class="rc-q">Cola agotada: todas las tarjetas se resolvieron.</p>';
+  el(k,'b').innerHTML='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  var h='<div class="rc-end '+v[0]+'">Aciertos al primer intento: '+ok+' de '+s.n+' ('+p+' %). <b>'+v[1]+'</b>.</div>';
+  if(k==='tg'){
+    Object.keys(TERMS).forEach(function(t){
+      var tot=0,hit=0;
+      for(i=0;i<s.n;i++){if(DECKS.tg[i].t===t){tot++;if(s.first[i])hit++;}}
+      var pp=Math.round(100*hit/tot),vv=rc_verdict(pp);
+      rows+='<tr><td>'+esc(TERMS[t])+'</td><td>'+hit+' de '+tot+' ('+pp+' %)</td><td>'+vv[1]+'</td></tr>';
+    });
+    h+='<div class="tw"><table><thead><tr><th>Término</th><th>Aciertos 1er intento</th><th>Veredicto</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  el(k,'e').innerHTML=h;
+}
+Object.keys(DECKS).forEach(rc_reset);
+</script>
+</div></body></html>

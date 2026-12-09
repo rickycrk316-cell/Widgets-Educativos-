@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apertura · Lesiones dérmicas</title>
+<style>
+/* Vademécum · widget de apertura (def_head + clases de apertura): mismas tintas y tipografía que DESIGN.md */
+:root{
+--paper:#FBFBFC;--paper-2:#F1F2F5;--ink:#16181D;--ink-2:#3A3D46;--ink-3:#686C78;--rule:#D7D9E0;--rule-strong:#16181D;
+--accent:#2342A6;--accent-ink:#1B358A;--accent-field:#EAEEFA;--on-accent:#FFFFFF;
+--am:#7A4A06;--am-f:#FBF1DF;--ro:#9E1F1F;--ro-f:#FBE9E7;--ve:#2F5E12;--ve-f:#EBF3E1;--pu:#4C3FA8;--pu-f:#EEECFB;--co:#8E3517;--co-f:#FAEDE6;--rs:#8A2C52;--rs-f:#FAEAF1;
+--f-serif:ui-serif,"New York","Iowan Old Style","Charter","Source Serif Pro",Georgia,"Times New Roman",serif;
+--f-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--r:3px;
+/* alias de la v10 para compatibilidad */
+--surface-0:var(--paper);--surface-1:var(--paper-2);--border:var(--rule);--border-accent:var(--accent);--bg-accent:var(--accent-field);--text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--ink-3);--text-accent:var(--accent-ink);--radius:var(--r);--font-sans:var(--f-sans);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121317;--paper-2:#1C1E24;--ink:#E7E8EC;--ink-2:#C3C5CD;--ink-3:#9497A3;--rule:#33363F;--rule-strong:#E7E8EC;--accent:#8EA4FF;--accent-ink:#B4C3FF;--accent-field:#1A2347;--on-accent:#0E1330;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121317;--paper-2:#1C1E24;--ink:#E7E8EC;--ink-2:#C3C5CD;--ink-3:#9497A3;--rule:#33363F;--rule-strong:#E7E8EC;--accent:#8EA4FF;--accent-ink:#B4C3FF;--accent-field:#1A2347;--on-accent:#0E1330;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;color-scheme:dark}
+html{color-scheme:light dark;-webkit-tap-highlight-color:transparent}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--on-accent)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--f-sans);-webkit-text-size-adjust:100%;caret-color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 56px;background:transparent}
+h1{font:600 26px/1.2 var(--f-serif);letter-spacing:-.012em;margin:6px 0 14px;padding-bottom:12px;border-bottom:2px solid var(--rule-strong);text-wrap:balance}
+h2{font:600 19px/1.3 var(--f-serif);margin:34px 0 12px;padding-top:12px;border-top:1px solid var(--rule-strong);text-wrap:balance}
+h3{font:600 16px/1.35 var(--f-serif);margin:18px 0 6px;text-wrap:balance}
+p{margin:0 0 12px;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* índice de canto */
+.tabs{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 0 0;border-bottom:2px solid var(--rule-strong);margin-bottom:16px;position:-webkit-sticky;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);scroll-snap-type:x proximity;scroll-padding-inline:56px}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;min-height:44px;padding:9px 15px 8px;border:1px solid var(--rule);border-bottom:0;border-radius:var(--r) var(--r) 0 0;background:var(--paper-2);color:var(--ink-2);font:600 13px/1.2 var(--f-sans);white-space:nowrap;scroll-snap-align:start}
+.tb:hover{background:var(--accent-field);color:var(--accent-ink)}
+.tb.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.tab{display:none}
+.tab.active{display:block}
+/* idea rectora */
+.hb{border-radius:var(--r);padding:12px 14px;margin:14px 0;border:1px solid var(--accent);background:var(--accent-field);font-size:15px;line-height:1.6}
+.hb-t{font:600 16px/1.35 var(--f-serif);color:var(--accent-ink);margin-bottom:6px}
+/* prerrequisitos (rol rosa) */
+.pre{border:1px solid var(--rs);border-radius:var(--r);background:var(--rs-f);padding:12px 14px;margin:16px 0}
+.pre-t{font:600 16px/1.35 var(--f-serif);color:var(--rs);margin-bottom:8px}
+.pre .acc{background:var(--paper);border-color:var(--rs)}
+.pre .acc-h{background:var(--paper)}
+.rem-line{font-size:13px;color:var(--ink-2);margin:8px 0;line-height:1.5}
+.chip-rs{display:inline-block;font:700 11px/1.4 var(--f-sans);padding:1px 7px;border:1px solid var(--rs);border-radius:2px;background:var(--rs-f);color:var(--rs);margin-right:6px;vertical-align:1px}
+/* cards */
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;margin:12px 0;font-size:15px;line-height:1.6}
+.card p:last-child{margin-bottom:0}
+.card-t{font:600 16px/1.35 var(--f-serif);margin:0 0 6px}
+.card.fey{background:var(--co-f);border-color:var(--co)}
+.card.fey .card-t{color:var(--co)}
+.card.fey p{font:400 16px/1.6 var(--f-serif)}
+.card.ej{background:var(--paper);border-top:2px solid var(--rule-strong)}
+.badge{display:inline-block;font:700 11px/1.4 var(--f-sans);letter-spacing:.02em;padding:2px 7px;border-radius:2px;margin:6px 4px 0 0;vertical-align:middle;border:1px solid currentColor}
+.b-az{background:var(--accent-field);color:var(--accent-ink)}
+.b-ro{background:var(--ro-f);color:var(--ro)}
+.b-am{background:var(--am-f);color:var(--am)}
+.b-ve{background:var(--ve-f);color:var(--ve)}
+.b-pu{background:var(--pu-f);color:var(--pu)}
+.b-co{background:var(--co-f);color:var(--co)}
+.b-rs{background:var(--rs-f);color:var(--rs)}
+.mini{font-size:12.5px;color:var(--ink-3);line-height:1.5;margin:6px 0}
+.mini.am{color:var(--am);background:var(--am-f);border:1px solid var(--am);border-radius:var(--r);padding:6px 9px}
+/* acordeones */
+.acc{border:1px solid var(--rule);border-radius:var(--r);margin:10px 0;overflow:hidden;background:var(--paper)}
+.acc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 14px;border:0;background:var(--paper-2);font:600 14.5px/1.35 var(--f-sans);text-align:left}
+.acc-h:hover{background:var(--accent-field)}
+.chev{transition:transform .2s;color:var(--accent-ink);flex:0 0 auto}
+.acc.op .chev{transform:rotate(180deg)}
+.acc-b{display:none;padding:10px 14px;font-size:15px;line-height:1.6}
+.acc.op .acc-b{display:block}
+.acc.no .acc-h{color:var(--ro)}
+/* tablas */
+.tw{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{border:0;border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+thead th{font:700 14.5px/1.35 var(--f-sans);font-variant-caps:all-small-caps;letter-spacing:.04em;color:var(--ink-2);border-top:2px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);background:var(--paper-2)}
+tbody tr:last-child>*{border-bottom:1px solid var(--rule-strong)}
+tbody th{font-weight:700;background:var(--paper-2)}
+/* mini-timeline */
+.tl{list-style:none;margin:12px 0;padding:0 0 0 20px;border-left:2px solid var(--accent)}
+.tl>li{position:relative;margin:0 0 12px;padding:9px 12px;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r);font-size:14.5px;line-height:1.55}
+.tl>li::before{content:"";position:absolute;left:-27px;top:13px;width:12px;height:12px;border-radius:1px;background:var(--accent);box-shadow:0 0 0 3px var(--paper)}
+.tl b{font-family:var(--f-serif)}
+/* simulador de recall */
+.rc{border:1px solid var(--rule-strong);border-radius:var(--r);padding:14px 16px;margin:24px 0;background:var(--paper)}
+.rc-t{font:600 16px/1.35 var(--f-serif);color:var(--accent-ink);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rc-count{font:600 13px/1.4 var(--f-sans);color:var(--ink-3);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.rc-card{border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);padding:14px;min-height:110px}
+.rc-q{font:400 16px/1.6 var(--f-serif);margin:0}
+.rc-a{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--accent);font-size:15px;line-height:1.6}
+.rc-a b{color:var(--accent-ink)}
+.rc-hint{font-size:13px;color:var(--am);margin-top:8px}
+.rc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.go{min-height:44px;padding:8px 16px;border:1px solid var(--accent);border-radius:var(--r);background:var(--accent);color:var(--on-accent);font:600 14px/1.2 var(--f-sans)}
+.go:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.gr{min-height:44px;padding:8px 14px;border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--paper);font:600 14px/1.2 var(--f-sans)}
+.gr.ok{border-color:var(--ve);color:var(--ve)}
+.gr.mid{border-color:var(--am);color:var(--am)}
+.gr.ko{border-color:var(--ro);color:var(--ro)}
+.gr.ok:hover{background:var(--ve-f)}.gr.mid:hover{background:var(--am-f)}.gr.ko:hover{background:var(--ro-f)}
+.ghost{min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);font:600 14px/1.2 var(--f-sans);color:var(--ink-2)}
+.rc-end{margin-top:12px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--rule);font-size:15px}
+.rc-end.ok{background:var(--ve-f);border-color:var(--ve);color:var(--ve)}
+.rc-end.rep{background:var(--am-f);border-color:var(--am);color:var(--am)}
+.gloss{font-size:12.5px;color:var(--ink-3);line-height:1.5;margin:18px 0 0;padding-top:8px;border-top:1px solid var(--rule)}
+.vanc{font-size:12.5px;line-height:1.5;padding-left:24px}
+.vanc li{margin:5px 0;word-break:break-word}
+.vanc li::marker{color:var(--ink-3);font-variant-numeric:tabular-nums}
+/* apertura: caso, ejes B/P/S/FR, problemas, jerarquía, hipótesis y diagramas (tokens existentes: el modo oscuro es automático) */
+.card.caso{background:var(--paper);border-left:3px solid var(--rule-strong)}
+.card.caso p{margin:0 0 10px}
+.card.vin{border-left:3px solid var(--accent)}
+.card.vin .card-t{color:var(--accent-ink)}
+.card.hx{background:var(--paper);border-left:3px solid var(--accent)}
+.card.hx .card-t{color:var(--accent-ink)}
+.ley{font-size:13px;line-height:1.9;color:var(--ink-2);margin:10px 0;padding:6px 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2)}
+.chip-b,.chip-p,.chip-s,.chip-fr{display:inline-block;font:700 11px/1.4 var(--f-sans);padding:1px 7px;border:1px solid currentColor;border-radius:2px;margin-right:6px;vertical-align:1px}
+.chip-b{background:var(--co-f);color:var(--co)}
+.chip-p{background:var(--pu-f);color:var(--pu)}
+.chip-s{background:var(--ve-f);color:var(--ve)}
+.chip-fr{background:var(--am-f);color:var(--am)}
+mark.mk-b,mark.mk-p,mark.mk-s,mark.mk-fr{color:var(--ink);padding:0 2px;border-bottom:2px solid;border-radius:2px 2px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.mk-b{background:var(--co-f);border-bottom-color:var(--co)}
+mark.mk-p{background:var(--pu-f);border-bottom-color:var(--pu)}
+mark.mk-s{background:var(--ve-f);border-bottom-color:var(--ve)}
+mark.mk-fr{background:var(--am-f);border-bottom-color:var(--am)}
+.pid{display:inline-block;font:600 11.5px/1.4 var(--f-mono);padding:0 6px;border:1px solid var(--ink-3);border-radius:var(--r);background:var(--paper);color:var(--ink-2);margin-right:6px;vertical-align:1px;white-space:nowrap}
+.pbg{border-left:3px solid var(--ink-3);padding:2px 0 2px 12px;margin:22px 0}
+.pbg.b{border-left-color:var(--co)}
+.pbg.p{border-left-color:var(--pu)}
+.pbg.s{border-left-color:var(--ve)}
+.pbg.fr{border-left-color:var(--am)}
+.pbg-t{font:600 16px/1.35 var(--f-serif);margin:0 0 8px;color:var(--ink)}
+.pbg.b>.pbg-t{color:var(--co)}
+.pbg.p>.pbg-t{color:var(--pu)}
+.pbg.s>.pbg-t{color:var(--ve)}
+.pbg.fr>.pbg-t{color:var(--am)}
+ol.rank{list-style:none;counter-reset:rk;margin:14px 0;padding:0}
+ol.rank>li{counter-increment:rk;position:relative;margin:0 0 10px;padding:10px 12px 10px 60px;min-height:52px;background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--ink-3);border-radius:var(--r);font-size:14.5px;line-height:1.55}
+ol.rank>li::before{content:counter(rk);position:absolute;left:10px;top:6px;width:40px;text-align:center;font:600 28px/1.2 var(--f-serif);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+ol.rank>li.g1{border-left-color:var(--ro)}
+ol.rank>li.g2{border-left-color:var(--co)}
+ol.rank>li.g3{border-left-color:var(--am)}
+ol.rank>li.g4{border-left-color:var(--ve)}
+ol.rank>li.g1::before{color:var(--ro)}
+ol.rank>li.g2::before{color:var(--co)}
+ol.rank>li.g3::before{color:var(--am)}
+ol.rank>li.g4::before{color:var(--ve)}
+/* diagramas HTML/CSS */
+.dg{margin:16px 0;padding:12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);max-width:100%;overflow-wrap:anywhere}
+.dg-t{font:600 15px/1.35 var(--f-serif);margin:0 0 10px}
+.dg figcaption{margin-top:10px}
+.dg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0}
+.dg-col{display:flex;flex-direction:column;gap:6px;flex:0 1 220px;min-width:0}
+.dg-n{border:1px solid var(--ink-3);border-radius:var(--r);background:var(--paper);color:var(--ink);padding:7px 10px;font-size:13.5px;line-height:1.4;min-width:0;max-width:100%}
+.dg-row>.dg-n{flex:0 1 220px}
+.dg-n.b{background:var(--co-f);border-color:var(--co);color:var(--co)}
+.dg-n.p{background:var(--pu-f);border-color:var(--pu);color:var(--pu)}
+.dg-n.s{background:var(--ve-f);border-color:var(--ve);color:var(--ve)}
+.dg-n.fr{background:var(--am-f);border-color:var(--am);color:var(--am)}
+.dg-n.ac{background:var(--accent-field);border-color:var(--accent);color:var(--accent-ink)}
+.dg-n.ro{background:var(--ro-f);border-color:var(--ro);color:var(--ro)}
+.dg-ar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:28px;color:var(--ink-3)}
+.dg-ar::before{content:"→";order:2;font:400 22px/1 var(--f-sans);color:var(--ink-3)}
+.dg-lab{order:1;font-size:11.5px;line-height:1.3;color:var(--ink-3);text-align:center}
+@media (max-width:599px){
+.dg-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.dg-col,.dg-row>.dg-n{flex:0 0 auto;width:100%}
+.dg-ar{flex-direction:row;align-self:center;gap:6px}
+.dg-ar::before{content:"↓";order:0}
+.dg-lab{order:1}
+.dg-row+.dg-row{border-top:1px dashed var(--ink-3);padding-top:12px;margin-top:12px}
+.dg-row>.dg-col+.dg-col{border-top:1px dashed var(--ink-3);padding-top:10px;margin-top:6px}
+}
+@media (min-width:700px){body{font-size:15.5px}.wrap{padding:22px 24px 64px}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- /APERTURA_HEAD -->
+<h1>Apertura · Lesiones dérmicas</h1>
+<p class="mini">Sesión de apertura del ABP, caso de Rocío, niña de 5 años con piel seca, descamativa y pruriginosa desde la lactancia, atendida en Tabacundo (Caso 8 del sílabo de la segunda rotación): términos desconocidos, problemas, jerarquización e hipótesis. No resuelve el caso.</p>
+<nav class="tabs">
+<button class="tb active" onclick="show('c0',this)">Caso</button>
+<button class="tb" onclick="show('t1',this)">Xerosis</button>
+<button class="tb" onclick="show('t2',this)">Descamación</button>
+<button class="tb" onclick="show('t3',this)">«Aguadija»</button>
+<button class="tb" onclick="show('t4',this)">Prurito</button>
+<button class="tb" onclick="show('t5',this)">Eccema</button>
+<button class="tb" onclick="show('t6',this)">Barrera cutánea</button>
+<button class="tb" onclick="show('t7',this)">Marcha atópica</button>
+<button class="tb" onclick="show('t8',this)">Centro de salud tipo C</button>
+<button class="tb" onclick="show('t9',this)">Estigma escolar</button>
+<button class="tb" onclick="show('pb',this)">Problemas</button>
+<button class="tb" onclick="show('jq',this)">Jerarquización</button>
+<button class="tb" onclick="show('hx',this)">Hipótesis</button>
+<button class="tb" onclick="show('tg',this)">Repaso global</button>
+</nav>
+<section class="tab active" id="c0">
+<h2>Caso</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Niña de 5 años con piel seca, descamativa, con zonas que exudan y mucho prurito desde los primeros meses de vida; sus padres están desesperados.</p></div>
+
+<p class="ley">Marcas de color según el eje al que pertenece cada dato: <span class="chip-b">Biológico</span> <span class="chip-p">Psicológico</span> <span class="chip-s">Social</span> <span class="chip-fr">Factor de riesgo</span></p>
+
+<div class="card caso"><div class="card-t">Caso transcrito</div>
+
+<h3>Título</h3>
+<p>«Mi hija tiene problemas en la piel <mark class="mk-fr">desde los primeros meses de vida</mark>».</p>
+
+<h3>Escenario</h3>
+<p>Usted se encuentra atendiendo en un <mark class="mk-s">centro de salud tipo C del MSP, en el sector de Tabacundo, provincia de Pichincha</mark>.</p>
+
+<h3>Información inicial: primera sesión</h3>
+<p>Rocío, de 5 años, acude a consulta <mark class="mk-s">con sus padres</mark>, quienes están <mark class="mk-p">desesperados</mark> por los problemas de piel de su hija. Rocío tiene la <mark class="mk-b">piel muy seca, descamativa</mark>, con <mark class="mk-b">algunas zonas de piel que aguadija</mark> y tiene <mark class="mk-b">mucho prurito</mark>. En su escuela <mark class="mk-p">siente rechazo</mark> <mark class="mk-s">de sus compañeras y compañeros</mark>.</p>
+</div>
+
+<p class="mini">Transcripción fiel. Las marcas no son diagnóstico: señalan datos que originan problemas en la pestaña Problemas.</p>
+
+<div class="mini am"><p><b>Incongruencias del caso.</b> El título dice «desde los primeros meses de vida», pero el texto de la primera sesión no precisa desde cuándo hay prurito, exudado o descamación; el inicio de cada síntoma queda por confirmar. «Aguadija» es un regionalismo (de «aguadijar»): el caso no aclara si el líquido es claro, turbio o amarillo. «Rechazo» no dice si es burla, aislamiento o evitación por contagio.</p></div>
+
+<div class="card"><div class="card-t">Datos que faltan para la apertura</div>
+<ul>
+<li>Antecedentes personales y familiares de atopia (asma, rinitis, alergia alimentaria): no consignados.</li>
+<li>Distribución y morfología de las lesiones (flexuras, mejillas, cuero cabelludo, zona del pañal): no consignadas.</li>
+<li>Liquenificación y excoriaciones: no consignadas.</li>
+<li>Signos de infección (costras melicéricas, vesículas en sacabocado, fiebre): no consignados.</li>
+<li>Sueño y rendimiento escolar: no consignados.</li>
+<li>Tratamientos previos (corticoides, emolientes, remedios caseros): no consignados.</li>
+<li>Productos de higiene, detergentes y ropa: no consignados.</li>
+<li>Peso y talla: no consignados.</li>
+<li>Mascotas y exposición laboral de los padres: no consignadas.</li>
+<li>Otros convivientes con prurito: no consignados.</li>
+<li>Evolución exacta: cuándo empezó y si hay periodos de mejoría.</li>
+</ul></div>
+
+<p class="gloss">Siglas: B, P, S y FR, ejes biológico, psicológico, social y factor de riesgo; MSP, Ministerio de Salud Pública.</p>
+</section>
+<section class="tab" id="t1">
+<h2>Xerosis (piel muy seca)</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Piel seca, áspera y escamosa porque el estrato córneo retiene poco agua; es un signo de barrera alterada, no un diagnóstico.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Capas de la epidermis y estrato córneo</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Qué es y dónde está.</b> La epidermis es un epitelio estratificado que se renueva desde la capa basal hacia la superficie: capas basal, espinosa, granulosa y córnea. El estrato córneo es la más externa [1].</p>
+<p><b>Cómo está hecho.</b> Se describe como «ladrillos y cemento»: los ladrillos son corneocitos aplanados, ricos en proteínas, y el cemento son láminas de lípidos entre ellos. El citoesqueleto del corneocito reúne filamentos de queratina con filagrina; una envoltura cornificada, formada por entrecruzamiento de involucrina y loricrina, recubre su membrana, y las ceramidas se unen a esa envoltura [1].</p>
+<p><b>Qué permite hacer.</b> Encierra el agua y los solutos que necesita el organismo y lo protege de agresiones físicas, químicas y biológicas [1].</p>
+<p><b>De qué depende.</b> El agua del estrato córneo es necesaria para su maduración y para que se desprenda con orden [2].</p>
+<p><b>Correlato clínico.</b> Si faltan ladrillos o cemento, el agua se escapa y entran agentes externos: la piel se ve seca y reactiva. Se explora con inspección y palpación de la superficie.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Pérdida transepidérmica de agua</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Agua disponible.</b> El agua llega al estrato córneo desde la epidermis viable [2].</li>
+<li><b>Barrera lipídica.</b> Los lípidos intercelulares, dispuestos en orden, forman la barrera que frena la salida de agua [2].</li>
+<li><b>Pérdida regulada.</b> Siempre se pierde algo de agua a través de la piel; la pérdida transepidérmica de agua (TEWL) está regulada por la estructura del estrato córneo [2].</li>
+<li><b>Barrera alterada.</b> Si los lípidos o los corneocitos fallan, la TEWL aumenta y el estrato córneo se deseca [2] [3].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> Una barrera íntegra mantiene la TEWL baja y el estrato córneo hidratado y flexible.</p>
+<p><b>Qué lo rompe.</b> Los lípidos intercelulares y la integridad de los corneocitos; la inflamación tipo 2 también altera los genes de la barrera [3].</p>
+<p><b>Correlato clínico.</b> Una TEWL alta se traduce en piel seca y escamosa; en consulta se infiere por el aspecto y la textura, no se mide.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Factor humectante natural</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Filagrina.</b> Los monómeros de filagrina se agregan con la queratina dentro del corneocito [1].</li>
+<li><b>Degradación.</b> Diversas proteasas, entre ellas la caspasa 14, la degradan a compuestos humectantes naturales [1].</li>
+<li><b>Retención de agua.</b> Esos agentes higroscópicos dentro del corneocito retienen agua, junto con los lípidos intercelulares [2].</li>
+<li><b>Otros humectantes.</b> El glicerol existe en el estrato córneo como humectante endógeno [2].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> El estrato córneo conserva agua suficiente para mantenerse flexible y madurar bien.</p>
+<p><b>Qué lo rompe.</b> Menos filagrina o menor degradación a humectantes: el corneocito retiene menos agua.</p>
+<p><b>Correlato clínico.</b> Sin humectante natural suficiente, la piel se reseca aunque los lípidos estén conservados; el signo es la sequedad difusa.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Nishifuji y Yoon 2013 [1]</span> <span class="badge b-pu">Verdier-Sévrain y Bonté 2007 [2]</span> <span class="badge b-pu">Beck et al. 2022 [3]</span> Estrato córneo, TEWL y humectantes naturales.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>La xerosis es la piel seca: un estrato córneo con poca agua, de aspecto áspero y escamoso. Resulta de mayor pérdida de agua y menos humectantes naturales [2], y depende de factores genéticos y ambientales, como el clima y los hábitos de cuidado de la piel [4] [5].</p>
+<p><span class="badge b-pu">Verdier-Sévrain y Bonté 2007 [2]</span> <span class="badge b-pu">Danby 2016 [4]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>La capa más externa de la piel es una pared de ladrillos con cemento. El cemento y unas moléculas que atrapan agua evitan que el agua se escape. Si la pared tiene grietas o le faltan esas moléculas, el agua sale, la superficie se reseca y se vuelve áspera y escamosa. La xerosis es esa piel «con poca agua».</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Los padres dicen que Rocío tiene «la piel muy seca». Reconocer xerosis exige ver una superficie áspera y opaca, con escama fina, y comprobar dónde se localiza y si es difusa. El caso no dice qué zonas afecta ni si mejora con la hidratación.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B2</span> <span class="pid">FR1</span> La piel seca es el sustrato sobre el que aparecen prurito y exudado. Que empiece en los primeros meses orienta a una barrera defectuosa de base, pero el caso no aporta antecedentes familiares ni distribución. La edad modifica cómo se presenta la sequedad [4].</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Descamación</b></td><td>Es el desprendimiento de capa córnea; la xerosis es la sequedad que a menudo la produce (ver «Descamación»).</td></tr>
+<tr><td><b>Ictiosis</b></td><td>Grupo de enfermedades hereditarias de la capa córnea con escama persistente; la xerosis puede ser adquirida o ambiental [1] [4].</td></tr>
+<tr><td><b>Eccema</b></td><td>Es inflamación con vesículas, exudado y prurito; la xerosis sola no tiene inflamación aguda (ver «Eccema»).</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t1"><div class="rc-t">Simulador · Recall de xerosis</div><div class="rc-count" id="rc-t1-n"></div><div class="rc-card" id="rc-t1-c"></div><div class="rc-btns" id="rc-t1-b"></div><div id="rc-t1-e"></div></div>
+
+<p class="gloss">Siglas: TEWL, pérdida transepidérmica de agua (del inglés, transepidermal water loss).</p>
+</section>
+<section class="tab" id="t2">
+<h2>Descamación</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Desprendimiento de la capa córnea; es normal cuando es invisible y se vuelve escama visible cuando el recambio o la degradación fallan.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Queratinización y recambio epidérmico</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Nacimiento.</b> Los queratinocitos se generan en la capa basal.</li>
+<li><b>Diferenciación.</b> Ascienden y se diferencian, acumulan queratina y pierden el núcleo hasta quedar como corneocitos.</li>
+<li><b>Unión.</b> En la parte más superficial de la capa granulosa, los desmosomas se transforman en corneodesmosomas, que mantienen unidos los corneocitos [6].</li>
+<li><b>Eliminación.</b> Los corneocitos más viejos se desprenden de la superficie.</li>
+</ol>
+<p><b>Ventana de normalidad.</b> El grosor del estrato córneo se mantiene casi constante por el equilibrio entre células nuevas y células eliminadas [6].</p>
+<p><b>Qué lo rompe.</b> Si se producen más células de las que se eliminan, o si la eliminación se frena, el estrato córneo se engruesa.</p>
+<p><b>Correlato clínico.</b> El desequilibrio produce escama o capa córnea engrosada; se explora por inspección y se compara con la piel sana vecina.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Descamación normal: corneodesmosomas y proteasas</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Adhesión.</b> Los corneodesmosomas son las principales estructuras que pegan los corneocitos; su rasgo propio es la corneodesmosina en la porción extracelular [6].</li>
+<li><b>Degradación.</b> Las peptidasas relacionadas con calicreínas son las principales proteasas que digieren esa porción [6].</li>
+<li><b>Control.</b> El inhibidor LEKTI frena a las calicreínas; otras enzimas, el pH y la hidratación regulan el proceso [6] [7].</li>
+<li><b>Desprendimiento.</b> Cuando la porción extracelular está degradada del todo, se desprende el corneocito [6].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La descamación es ordenada y esencial para la homeostasis de la piel [7].</p>
+<p><b>Qué lo rompe.</b> Menos agua en el estrato córneo altera las enzimas necesarias y deja una piel seca y descamativa [2]; la desregulación de las proteasas se asocia a xerosis, dermatitis atópica y psoriasis [7].</p>
+<p><b>Correlato clínico.</b> Si la degradación es incompleta, los corneocitos salen en láminas y se ven como escama; se explora raspando suavemente la superficie.</p>
+</div></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Prerrequisito ya desarrollado en «Xerosis (piel muy seca)»: capas de la epidermis y estrato córneo. La capa córnea es una pared de corneocitos y lípidos que se renueva.</p>
+
+<p class="mini"><span class="badge b-pu">Ishida-Yamamoto e Igawa 2015 [6]</span> <span class="badge b-pu">Stamatas 2024 [7]</span> <span class="badge b-pu">Verdier-Sévrain y Bonté 2007 [2]</span> Corneodesmosomas y desprendimiento fisiológico.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>La descamación es el desprendimiento de corneocitos de la superficie, mediado por la degradación de los corneodesmosomas [6]. Normal y ordenada, no se ve [7]; cuando se altera, aparece la escama visible de la piel seca y escamosa [2].</p>
+<p><span class="badge b-pu">Ishida-Yamamoto e Igawa 2015 [6]</span> <span class="badge b-pu">Stamatas 2024 [7]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>La capa externa de la piel se renueva sola: las células muertas se sueltan de a una, como granitos de polvo, porque unas enzimas cortan los «broches» que las unen. Si falta agua o fallan esas enzimas, los broches se cortan a medias y las células salen pegadas en láminas. Esas láminas son las escamas que se ven.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Rocío tiene piel «descamativa». Reconocer la descamación exige ver láminas que se desprenden y describirlas: finas o gruesas, blanquecinas o grasientas, adheridas o sueltas. El caso no da ninguna de esas características ni la zona del cuerpo.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B2</span> La descamación es el signo que acompaña a la xerosis. Como el caso no describe el tipo de escama ni su distribución, todavía no sirve para separar diagnósticos; esas características son los datos que la apertura debe pedir.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Costra</b></td><td>Es exudado seco sobre una lesión; la escama es capa córnea desprendida (ver las definiciones de lesiones secundarias en el widget de dermatología).</td></tr>
+<tr><td><b>Hiperqueratosis</b></td><td>Es engrosamiento del estrato córneo; la descamación es su desprendimiento.</td></tr>
+<tr><td><b>Xerosis</b></td><td>Es la sequedad de la piel; la descamación es uno de sus signos (ver «Xerosis»).</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t2"><div class="rc-t">Simulador · Recall de descamación</div><div class="rc-count" id="rc-t2-n"></div><div class="rc-card" id="rc-t2-c"></div><div class="rc-btns" id="rc-t2-b"></div><div id="rc-t2-e"></div></div>
+
+<p class="gloss">Siglas: LEKTI, inhibidor de tipo Kazal linfoepitelial (lympho-epithelial Kazal-type related inhibitor).</p>
+</section>
+<section class="tab" id="t3">
+<h2>«Aguadija»</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Regionalismo de «aguadijar»: zonas de piel que sueltan líquido claro; clínicamente corresponde a un eccema agudo con exudado.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Espongiosis</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Inflamación.</b> En el eccema agudo, los linfocitos T infiltran la dermis superior; el tipo de célula varía según la enfermedad [8].</li>
+<li><b>Edema intercelular.</b> La espongiosis es el líquido que se acumula entre los queratinocitos de la epidermis y los separa; se asocia a exceso de ácido hialurónico, a galectina 7 y a menos E-cadherina [8].</li>
+<li><b>Vesícula.</b> El eccema agudo muestra eritema, pápula, seropápula, vesícula, pústula, escama y costra [8].</li>
+<li><b>Salida de líquido.</b> Al romperse las vesículas, el líquido sale a la superficie y, al secarse, forma costra.</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La epidermis normal no tiene líquido visible entre sus células ni exuda.</p>
+<p><b>Qué lo rompe.</b> La inflamación epidérmica y dérmica aguda, que aumenta el líquido entre queratinocitos y debilita su unión.</p>
+<p><b>Correlato clínico.</b> Se ven puntos y vesículas pequeñas sobre piel roja, a veces con superficie húmeda y brillante; se explora con inspección con luz tangencial.</p>
+</div></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Prerrequisito desarrollado en las definiciones de dermatología («Lesiones líquidas y vasculares» y «Lesiones secundarias»): vesícula y costra serosa. La vesícula contiene líquido claro; la costra es ese líquido seco.</p>
+
+<p class="mini"><span class="badge b-pu">Tokura et al. 2025 [8]</span> Histología y morfología del eccema agudo.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>«Aguadijar» no tiene definición en las fuentes médicas. Su equivalente clínico es el exudado seroso del eccema agudo: lesiones puntiformes con vesículas y seropápulas que se rompen y sueltan líquido, junto con costra, escama y prurito [8].</p>
+<p><span class="badge b-pu">Tokura et al. 2025 [8]</span></p>
+<p class="mini am">Interpretación tomada: «aguadijar» se lee como supurar líquido claro por la piel. El caso no precisa color, olor ni espesor del líquido.</p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Cuando la piel se inflama de golpe, se llena de agua entre sus células, como una esponja empapada. Esa agua forma ampollitas diminutas. Al rascar o romperse, el líquido sale y la zona queda húmeda; al secarse deja una costra. Eso es lo que la gente llama «aguadijar».</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Los padres dicen que algunas zonas de Rocío «aguadijan». Reconocer el exudado exige ver si hay vesículas íntegras, superficie húmeda o costras y de qué color son. El caso no dice en qué zonas ni cómo es el líquido.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B3</span> El exudado indica inflamación aguda sobre la piel seca y es el dato que más cambia la gravedad: una piel que supura tiene la barrera rota. Sin saber el aspecto del líquido ni si hay costras, no se puede descartar una complicación sobreañadida.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Pus</b></td><td>Es exudado purulento, turbio o amarillo; el exudado seroso es claro. «Supurar» en el habla común puede significar ambos.</td></tr>
+<tr><td><b>Ampolla o vesícula</b></td><td>Es la lesión elemental que contiene líquido; el exudado es el líquido ya liberado.</td></tr>
+<tr><td><b>Maceración</b></td><td>Es piel blanquecina y húmeda por oclusión o humedad prolongada, sin vesículas previas.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t3"><div class="rc-t">Simulador · Recall de «aguadija»</div><div class="rc-count" id="rc-t3-n"></div><div class="rc-card" id="rc-t3-c"></div><div class="rc-btns" id="rc-t3-b"></div><div id="rc-t3-e"></div></div>
+
+<p class="gloss">Siglas: ninguna.</p>
+</section>
+<section class="tab" id="t4">
+<h2>Prurito</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Sensación cutánea que provoca ganas de rascarse; nace en fibras nerviosas de la piel y se amplifica con la inflamación y el rascado.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Vías del prurito</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Pruritógeno.</b> Una sustancia liberada en la piel activa las terminaciones de las fibras C y Aδ [9].</li>
+<li><b>Dos vías.</b> La activación ocurre por una vía histaminérgica o por vías no histaminérgicas [9].</li>
+<li><b>Médula.</b> La señal pasa al asta dorsal de la médula espinal y se procesa allí [9].</li>
+<li><b>Cerebro.</b> Se retransmite al tálamo y a la corteza; ese procesamiento central refuerza la cronicidad [9].</li>
+<li><b>Citocinas.</b> Las citocinas de tipo 2 (IL-4, IL-13 e IL-31), producidas por células como los linfocitos Th2, los mastocitos y los basófilos, estimulan directamente las neuronas sensitivas; la IL-31 induce prurito y la IL-4 y la IL-13 lo potencian [9] [10] [3].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> Un estímulo breve de la piel produce prurito pasajero que cede al retirarlo o al rascar.</p>
+<p><b>Qué lo rompe.</b> La inflamación tipo 2 mantenida y el aumento de fibras nerviosas intraepidérmicas, que se observa en lesiones de dermatitis atópica [10].</p>
+<p><b>Correlato clínico.</b> El prurito persistente reclama evaluación completa [9]; se explora preguntando duración, horario y relación con lesiones, y se busca excoriación.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Coscarella et al. 2026 [9]</span> <span class="badge b-pu">Kamata et al. 2025 [10]</span> <span class="badge b-pu">Beck et al. 2022 [3]</span> Neurofisiología del prurito.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>El prurito es la sensación que lleva a rascar, originada por la activación de fibras C y Aδ [9]. Se clasifica según la piel: sobre piel inflamada, sobre piel no inflamada o con lesiones graves por rascado crónico [11]. En la dermatitis atópica es intenso y característico [12].</p>
+<p><span class="badge b-pu">Coscarella et al. 2026 [9]</span> <span class="badge b-pu">Ständer et al. 2007 [11]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Unas terminaciones nerviosas de la piel detectan señales químicas de la inflamación y mandan un aviso por la médula hasta el cerebro, que lo interpreta como «rascar». Si la inflamación sigue, el aviso sigue. Rascar alivia un momento, pero daña la piel y la inflama más.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Rocío tiene «mucho prurito». Para reconocerlo y medirlo hay que preguntar cuándo empeora (noche, calor, sudor), si interrumpe el sueño y mirar la piel: marcas de rascado, escoriaciones, piel engrosada. El caso no describe ninguno de esos datos.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B1</span> <span class="pid">P1</span> El prurito intenso mantiene el rascado, que rompe la barrera y puede producir exudado. Además puede alterar el sueño y la conducta, y las marcas de rascado hacen visible la enfermedad en la escuela; el caso no consigna sueño ni lesiones por rascado.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Dolor</b></td><td>Lleva a retirar el estímulo; el prurito lleva a rascar.</td></tr>
+<tr><td><b>Prurito en piel inflamada</b></td><td>Hay lesiones visibles de la enfermedad cutánea (grupo I de la clasificación) [11].</td></tr>
+<tr><td><b>Prurito en piel no inflamada</b></td><td>La piel se ve sana al inicio; orienta a causa sistémica, neurológica o psicógena (grupo II) [11].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t4"><div class="rc-t">Simulador · Recall de prurito</div><div class="rc-count" id="rc-t4-n"></div><div class="rc-card" id="rc-t4-c"></div><div class="rc-btns" id="rc-t4-b"></div><div id="rc-t4-e"></div></div>
+
+<p class="gloss">Siglas: IL, interleucina; Th2, linfocito T cooperador tipo 2.</p>
+</section>
+<section class="tab" id="t5">
+<h2>Eccema (y liquenificación)</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Inflamación de la piel con prurito, lesiones puntiformes y polimorfas; con el rascado crónico la piel se engruesa (liquenificación).</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Fases aguda y crónica del eccema</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Fase aguda.</b> Predominan lesiones puntiformes y polimorfas: eritema, pápula, seropápula, vesícula, pústula, escama y costra, con espongiosis [8].</li>
+<li><b>Fase crónica.</b> Predominan la liquenificación y la hiperpigmentación, y a veces la hipopigmentación [8].</li>
+<li><b>Remodelado.</b> En el eccema crónico, la periostina contribuye al remodelado de la piel con fibrosis dérmica [8].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La piel sana no muestra ninguna de estas lesiones; el eccema se define por tres rasgos: lesiones puntiformes, polimorfismo y prurito [8].</p>
+<p><b>Qué lo rompe.</b> El estímulo inflamatorio sostenido. En la dermatitis atópica la barrera epidérmica defectuosa es central [12].</p>
+<p><b>Correlato clínico.</b> Las lesiones agudas son húmedas y rojas; las crónicas, secas, gruesas y de surcos marcados. Se explora con inspección y palpación del grosor.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Ciclo prurito-rascado</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Prurito.</b> La inflamación tipo 2 y la barrera alterada generan prurito [10].</li>
+<li><b>Rascado.</b> El rascado daña aún más la barrera, aumenta la sequedad y libera mediadores proinflamatorios [10].</li>
+<li><b>Más inflamación.</b> Esos mediadores intensifican el prurito y perpetúan el ciclo [10].</li>
+<li><b>Cronicidad.</b> Un rascado sostenido deja la piel engrosada y marcada: liquenificación, rasgo del eccema crónico [8].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> El rascado ocasional no deja huella, y la piel recupera su barrera en poco tiempo.</p>
+<p><b>Qué lo rompe.</b> Cada vuelta del ciclo lo refuerza; romperlo es un asunto del cierre del caso, no de esta apertura.</p>
+<p><b>Correlato clínico.</b> Excoriaciones lineales, costras hemáticas y placas gruesas con surcos marcados señalan rascado repetido.</p>
+</div></div>
+
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Prerrequisito ya desarrollado en «Prurito»: vías del prurito. Las fibras C y Aδ y las citocinas IL-31, IL-4 e IL-13 inician el prurito.</p>
+
+<p class="mini"><span class="badge b-pu">Tokura et al. 2025 [8]</span> <span class="badge b-pu">Kamata et al. 2025 [10]</span> <span class="badge b-pu">Weidinger y Novak 2016 [12]</span> Morfología del eccema y ciclo prurito-rascado.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>El eccema es una inflamación cutánea con tres rasgos: lesiones puntiformes, polimorfismo y prurito. La forma aguda se ve húmeda, con vesículas y costra; la crónica, con liquenificación [8]. Dermatitis atópica y eccema atópico son sinónimos [12].</p>
+<p><span class="badge b-pu">Tokura et al. 2025 [8]</span> <span class="badge b-pu">Weidinger y Novak 2016 [12]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>El eccema es una piel inflamada y con picazón. Al principio se pone roja y húmeda, con ampollitas. Si se rasca durante meses, la piel se defiende engrosándose, como una suela. Entonces se ve gruesa, rayada y más oscura. Rascar alivia un rato pero empeora el problema.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>En Rocío coinciden prurito, zonas húmedas y piel seca, lo que encaja con eccema. Para reconocerlo hay que buscar la distribución típica y ver si hay lesiones agudas (vesículas, exudado) o crónicas (piel gruesa, surcos). El caso no dice cuáles hay ni dónde.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B1</span> <span class="pid">B3</span> <span class="pid">B4</span> El eccema reúne prurito, exudado y la evolución crónica en un solo proceso. La dermatitis atópica suele empezar en la infancia [12]. Sin ver las lesiones, la apertura no distingue fase aguda de crónica.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Dermatitis atópica</b></td><td>Es una enfermedad concreta que produce eccema; eccema describe un patrón de lesiones, no una causa [12].</td></tr>
+<tr><td><b>Liquenificación</b></td><td>Es engrosamiento con surcos marcados por rascado crónico; puede aparecer en el eccema y en otras dermatosis pruriginosas.</td></tr>
+<tr><td><b>Xerosis</b></td><td>Es sequedad sin inflamación aguda ni vesículas (ver «Xerosis»).</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t5"><div class="rc-t">Simulador · Recall de eccema</div><div class="rc-count" id="rc-t5-n"></div><div class="rc-card" id="rc-t5-c"></div><div class="rc-btns" id="rc-t5-b"></div><div id="rc-t5-e"></div></div>
+
+<p class="gloss">Siglas: IL, interleucina.</p>
+</section>
+<section class="tab" id="t6">
+<h2>Barrera cutánea y filagrina</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>La barrera cutánea es el estrato córneo: células muertas selladas con lípidos que retienen agua y frenan lo que entra. La filagrina ayuda a formarla.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Envoltura cornificada y lípidos intercelulares</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Muerte programada del queratinocito.</b> Al llegar a la capa más superficial, el queratinocito termina su diferenciación y muere; el resultado es el corneocito, una célula aplanada sin núcleo [13].</li>
+<li><b>Envoltura cornificada.</b> Reemplaza a la membrana plasmática: contiene queratinas encerradas en una masa insoluble de proteínas unidas entre sí por transglutaminasas y rodeada por una envoltura lipídica [13].</li>
+<li><b>Lípidos intercelulares.</b> Entre los corneocitos hay láminas de lípidos que forman la barrera eficaz contra el paso de agua a través del tejido [14].</li>
+<li><b>Recorrido largo.</b> El agua debe atravesar la ruta tortuosa que crean las capas de corneocitos y sus envolturas, lo que también frena su pérdida [14].</li>
+<li><b>Hidratación.</b> El estrato córneo mantiene su hidratación gracias a tres factores a la vez: los lípidos, el recorrido tortuoso y el factor humectante natural [14].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> Los corneocitos protegen contra la desecación y contra el ambiente regulando el flujo y la retención de agua; la piel sana no se descama de forma visible [14] [15].</p>
+<p><b>Qué lo rompe.</b> Los puntos vulnerables son la envoltura cornificada, los lípidos intercelulares y la generación del factor humectante; cuando se alteran, la piel queda seca y escamosa [14].</p>
+<p><b>Correlato clínico.</b> Si la barrera falla, aparece piel seca y escamosa; se reconoce al mirar y palpar la piel, sin necesidad de instrumentos.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Gen FLG y factor humectante natural</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>El gen.</b> FLG codifica la filagrina, una proteína clave en la diferenciación terminal de la epidermis y en la formación de la barrera cutánea [16].</li>
+<li><b>La proteína.</b> La filagrina es una proteína rica en histidina; al degradarse dentro del corneocito genera el factor humectante natural (NMF), una mezcla de compuestos solubles en agua de bajo peso molecular [14].</li>
+<li><b>El factor humectante.</b> Mantiene el agua dentro del estrato córneo y completa, junto con los lípidos y el recorrido tortuoso, la barrera de hidratación [14].</li>
+<li><b>Variantes de pérdida de función.</b> Dos variantes de pérdida de función en FLG (R510X y 2282del4) son factores predisponentes muy fuertes de dermatitis atópica [16]. Las mismas mutaciones causan ictiosis vulgar [17].</li>
+<li><b>Otras asociaciones.</b> Se asocian a asma en el contexto de dermatitis atópica [16], a hiperlinearidad palmar [17] y a dermatitis atópica que empieza en la infancia temprana y persiste hasta la edad adulta [18].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> Con filagrina funcional, el estrato córneo genera su propio factor humectante y retiene agua sin intervención externa [14].</p>
+<p><b>Qué lo rompe.</b> El punto vulnerable es el propio gen: una variante nula en FLG deja menos filagrina y, con ella, menos barrera y menos humectante natural [16].</p>
+<p><b>Correlato clínico.</b> Una piel seca desde los primeros meses, con hiperlinearidad palmar y antecedente familiar de atopia, orienta a defecto de barrera de origen genético; se explora mirando las palmas y preguntando por la familia.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Candi et al. 2005 [13]</span> <span class="badge b-pu">Rawlings y Harding 2004 [14]</span> <span class="badge b-pu">Harding et al. 2000 [15]</span> <span class="badge b-pu">Palmer et al. 2006 [16]</span> <span class="badge b-pu">Weidinger et al. 2006 [17]</span> <span class="badge b-pu">Barker et al. 2007 [18]</span> Estrato córneo, factor humectante natural y genética de la filagrina. La xerosis, la descamación y la pérdida transepidérmica de agua se desarrollan en las pestañas t1 y t2; aquí se explica solo la estructura que las sostiene.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>La barrera cutánea es la función del estrato córneo (corneocitos en su envoltura cornificada, lípidos intercelulares y factor humectante natural) de regular el paso de agua y proteger frente al ambiente. La filagrina es la proteína, codificada por el gen FLG, que facilita la diferenciación terminal de la epidermis y cuya degradación genera el factor humectante natural [14] [16].</p>
+<p><span class="badge b-pu">Rawlings y Harding 2004 [14]</span> <span class="badge b-pu">Palmer et al. 2006 [16]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>La capa más externa de la piel funciona como un muro de ladrillos: los corneocitos son los ladrillos y los lípidos, el cemento. La filagrina es una proteína que, al romperse dentro de cada ladrillo, deja una especie de esponja que guarda agua. Si el gen que la fabrica falla, el muro queda con menos esponja y más grietas: se seca, deja entrar cosas de afuera y la piel se irrita con facilidad.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Una niña de 5 años tiene la piel seca desde bebé. Para pensar en un defecto de barrera se pregunta si alguien de la familia tiene piel seca, asma, rinitis o eccema, y se mira si hay líneas profundas en las palmas. Un dato así no demuestra una mutación: solo sugiere que el defecto es de la barrera y no del ambiente. El caso aún no aporta esos datos.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B2</span> <span class="pid">FR1</span> Rocío tiene piel muy seca y descamativa desde los primeros meses de vida. Un defecto de barrera, con o sin variante en FLG, explica por qué la piel pierde agua y se escama desde el lactante. El caso no dice si hay antecedentes familiares ni palmas hiperlineares; sin ellos no se puede atribuir la sequedad a la filagrina.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Factor humectante natural (NMF)</b></td><td>Es el producto de la degradación de la filagrina dentro del corneocito; la filagrina es la proteína de origen, no el humectante [14].</td></tr>
+<tr><td><b>Ictiosis vulgar</b></td><td>Es una enfermedad de la queratinización causada por variantes de pérdida de función en FLG; la barrera defectuosa es el mecanismo, no el diagnóstico en sí [17].</td></tr>
+<tr><td><b>Dermatitis atópica</b></td><td>Es la enfermedad inflamatoria; la variante de FLG es un factor predisponente fuerte, pero no la única causa ni está presente en todos los casos [16].</td></tr>
+<tr><td><b>Lípidos intercelulares</b></td><td>Forman la barrera frente al paso de agua entre los corneocitos; son un componente distinto de la filagrina, aunque ambos actúan juntos [14].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t6"><div class="rc-t">Simulador · Recall de barrera cutánea y filagrina</div><div class="rc-count" id="rc-t6-n"></div><div class="rc-card" id="rc-t6-c"></div><div class="rc-btns" id="rc-t6-b"></div><div id="rc-t6-e"></div></div>
+
+<p class="gloss">Siglas: R510X, variante de pérdida de función de FLG; FLG, gen de la filagrina; NMF, factor humectante natural (natural moisturizing factor).</p>
+</section>
+<section class="tab" id="t7">
+<h2>Marcha atópica</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Secuencia en que, tras la dermatitis atópica del lactante, aparecen con más frecuencia alergia alimentaria, asma y rinitis alérgica; no todos los niños la recorren.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Respuesta Th2 e IgE</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Señal epitelial.</b> El epitelio dañado produce las citocinas IL-25, IL-33 y linfopoyetina del estroma tímico (TSLP) [19].</li>
+<li><b>Células innatas.</b> Esas citocinas reclutan linfocitos innatos de tipo 2, que producen IL-5 e IL-13 y sostienen la inflamación de tipo 2 [19].</li>
+<li><b>Presentación.</b> Las células dendríticas migran de la piel a los ganglios linfáticos y estimulan a los linfocitos T vírgenes para que se diferencien en linfocitos Th2 específicos del alérgeno [19].</li>
+<li><b>Respuesta sistémica.</b> Los linfocitos T y B específicos generan IgE del alérgeno; los Th2 entran en la circulación y pueden actuar en tejidos lejanos [19].</li>
+<li><b>Efecto añadido.</b> La presencia de una condición alérgica aumenta el riesgo de otras [19].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La respuesta Th2 es una vía inmunitaria normal; el problema aparece cuando se dirige contra alérgenos inocuos.</p>
+<p><b>Qué lo rompe.</b> El punto vulnerable es la exposición al alérgeno a través de un epitelio dañado, que activa la respuesta Th2 en lugar de la tolerancia [19].</p>
+<p><b>Correlato clínico.</b> Si hay sensibilización, aparecen anticuerpos IgE específicos; se exploran con pruebas cutáneas o con IgE sérica específica, solicitadas según la historia.</p>
+</div></div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Sensibilización epicutánea</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Piel inflamada.</b> La inflamación tipo 2 de las lesiones de dermatitis atópica es una vía de exposición por la cual se inician respuestas Th2 sistémicas [19].</li>
+<li><b>Sensibilización antes de ingerir.</b> En la mayoría de los casos la sensibilización a alimentos ocurre antes de comerlos, lo que sugiere que la vía es la piel inflamada y no el tubo digestivo [19].</li>
+<li><b>Evidencia de apoyo.</b> En modelos animales, la exposición transcutánea al alérgeno genera respuestas T y B específicas; los linfocitos T de pacientes con alergia al maní expresan moléculas de migración hacia la piel [19].</li>
+<li><b>Papel de la filagrina.</b> Las variantes de pérdida de función en FLG se asocian con asma en pacientes con dermatitis atópica, pero no en quienes no la tienen; la inflamación de la piel parece ser el paso necesario [19].</li>
+<li><b>Más de un camino.</b> La asociación entre dermatitis atópica y otras enfermedades atópicas puede deberse también a genes y desencadenantes ambientales compartidos [20].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> La piel sana con barrera íntegra no sensibiliza con facilidad a la mayoría de los alérgenos; algunos alérgenos con actividad de proteasa son la excepción [19].</p>
+<p><b>Qué lo rompe.</b> El punto vulnerable es la barrera cutánea alterada (por ejemplo, por deficiencia de filagrina) en un niño con predisposición a la inflamación de tipo 2 [19].</p>
+<p><b>Correlato clínico.</b> La dermatitis atópica de inicio temprano, persistente o grave se acompaña con más frecuencia de asma o rinitis; se explora preguntando por sibilancias, tos nocturna, estornudos y reacciones a alimentos.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Hill y Spergel 2018 [19]</span> <span class="badge b-pu">Paller et al. 2019 [20]</span> Inmunología de la dermatitis atópica y sensibilización por la piel. La barrera cutánea y la filagrina se desarrollan en la pestaña t6.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>La marcha atópica es la historia natural de las enfermedades alérgicas infantiles: comienza con dermatitis atópica y progresa a alergia alimentaria, asma y rinitis alérgica, con factores genéticos, ambientales y respuesta Th2 comunes [19]. Algunos autores la describen mejor como trastornos coincidentes, con un orden que refleja su momento de mayor aparición [20].</p>
+<p><span class="badge b-pu">Hill y Spergel 2018 [19]</span> <span class="badge b-pu">Paller et al. 2019 [20]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Imagina que la piel con barrera rota es una puerta mal cerrada: por ahí entran alérgenos y el sistema inmunitario aprende a reaccionar contra ellos. Primero se nota en la piel, luego puede aparecer alergia a alimentos y más tarde asma o rinitis. No es un destino obligatorio: es un mayor riesgo, y no todos los niños con eccema lo recorren.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Una niña de 5 años con piel atópica desde bebé. Para reconocer la marcha atópica se pregunta por silbidos en el pecho, tos nocturna o con el ejercicio, congestión nasal, estornudos y ronchas o vómitos tras ciertos alimentos. En el caso aún no se sabe si Rocío tiene alguno de esos antecedentes.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">B4</span> <span class="pid">FR1</span> Rocío tiene unos 5 años de enfermedad cutánea que empezó en los primeros meses. Una dermatitis de inicio en lactancia se asocia con más riesgo de otras enfermedades atópicas [19] [20]. El caso no menciona asma, rinitis ni alergias; por eso son datos que hay que preguntar.</p></div>
+
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span>Mecanismo mínimo</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Paso causal.</b> Una barrera dañada deja entrar alérgenos y la piel inflamada produce IL-25, IL-33 y TSLP [19].</li>
+<li><b>Quién lo ejecuta.</b> Las células dendríticas llevan el alérgeno al ganglio y generan linfocitos Th2 y anticuerpos IgE específicos [19].</li>
+<li><b>Consecuencia.</b> Los Th2 pueden actuar en tejidos lejanos y dar alergia alimentaria, asma o rinitis [19].</li>
+</ol>
+<p class="mini">Correlato clínico: ronchas o vómitos tras alimentos, sibilancias, tos nocturna, estornudos.</p>
+</div></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Atopia</b></td><td>Es la tendencia a producir IgE contra alérgenos; la marcha atópica es la secuencia de enfermedades, no la tendencia. El término se asoció con la IgE, pero la IgE no media todas las enfermedades atópicas [19].</td></tr>
+<tr><td><b>Dermatitis atópica</b></td><td>Es la enfermedad de la piel y el primer eslabón clásico; la marcha atópica incluye lo que viene después [19].</td></tr>
+<tr><td><b>Multimorbilidad atópica</b></td><td>Es la coexistencia de enfermedades atópicas sin un orden fijo; no todos los niños con dermatitis desarrollan asma, ni todos los asmáticos tuvieron dermatitis [19] [20].</td></tr>
+<tr><td><b>Alergia alimentaria</b></td><td>Es una de las enfermedades de la marcha, mediada por IgE; no es sinónimo de dermatitis atópica, aunque la dermatitis grave se asocia con más riesgo [19].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t7"><div class="rc-t">Simulador · Recall de marcha atópica</div><div class="rc-count" id="rc-t7-n"></div><div class="rc-card" id="rc-t7-c"></div><div class="rc-btns" id="rc-t7-b"></div><div id="rc-t7-e"></div></div>
+
+<p class="gloss">Siglas: FLG, gen de la filagrina; IL, interleucina; Th2, linfocito T cooperador tipo 2; TSLP, linfopoyetina del estroma tímico; IgE, inmunoglobulina E.</p>
+</section>
+<section class="tab" id="t8">
+<h2>Centro de salud tipo C del MSP</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Establecimiento del primer nivel del MSP, el de mayor capacidad entre los tipos A, B y C; atiende y deriva según norma.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Niveles de atención y tipología del MSP</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Red integrada.</b> Los establecimientos del MSP se organizan en una red en la que el primer nivel es el primer contacto y la puerta de entrada al sistema [21].</li>
+<li><b>Niveles.</b> El Sistema Nacional de Salud define cinco niveles de atención; la referencia y la contrarreferencia son el instrumento que garantiza la continuidad de las prestaciones entre ellos [21].</li>
+<li><b>Primer nivel.</b> Atiende a la población a su cargo y transfiere a los usuarios, según su necesidad, a niveles de mayor complejidad técnica, que reciben derivaciones desde el primer nivel conforme a las normas técnicas, salvo urgencia [21].</li>
+<li><b>Segundo nivel.</b> Los hospitales generales y los centros ambulatorios de especialidades complementan la cartera del primer nivel con especialidades básicas, apoyo diagnóstico y algunas subespecialidades [21].</li>
+<li><b>Tipos en el primer nivel.</b> Según el manual operativo del MSP, los centros de salud se clasifican por población y servicios: tipo A (3000 a 10 000 habitantes), tipo B (10 001 a 50 000) y tipo C (25 001 a 50 000) [21].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> El paciente entra por el primer nivel, se resuelve allí lo que corresponde a su capacidad y se refiere lo que la supera; vuelve con contrarreferencia para seguimiento [21].</p>
+<p><b>Qué lo rompe.</b> El punto vulnerable es la referencia: si el especialista no está disponible o el trámite se demora, el paciente queda con atención parcial en el primer nivel.</p>
+<p><b>Correlato clínico.</b> En la consulta se documenta qué se resolvió, qué se refiere y por qué; la referencia y la contrarreferencia cierran el circuito entre niveles [21].</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">MSP, Manual operativo 2013 [21]</span> <span class="badge b-pu">MSP, ficha Las Palmas [22]</span> Organización de la red pública. Las cifras de población y servicios son las del manual operativo de 2013; la cartera exacta de un establecimiento se confirma en su ficha.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>El centro de salud tipo C es el establecimiento del primer nivel del MSP para 25 001 a 50 000 habitantes: consulta externa, procedimientos, laboratorio clínico, rehabilitación y partos [21]. La ficha de un centro tipo C de Quito añade odontología, salud mental, ginecología, pediatría, nutrición, rayos X y horario de 24 horas [22].</p>
+<p><span class="badge b-pu">MSP, Manual operativo 2013 [21]</span> <span class="badge b-pu">MSP, ficha Las Palmas [22]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>El sistema de salud es una escalera: el centro de salud es el primer peldaño y el más cercano a la casa. Allí se atiende lo común y se decide qué niño necesita subir al peldaño de un especialista. El tipo C es el primer peldaño más grande, con más servicios que los tipos A y B, pero sigue siendo primer nivel: para ver a un especialista que no tiene, el paciente se refiere.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Una familia llega a un centro tipo C con un niño que tiene un problema de piel crónico. Para ubicar el servicio se revisa qué especialidades figuran en la cartera del centro y, si la que se necesita no está, se prepara la referencia a otro nivel. Ni el manual de 2013 ni la ficha consultada listan dermatología entre los servicios del tipo C; si el centro de Tabacundo la tiene, se confirma en su ficha.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">S3</span> El caso sitúa la consulta en un centro tipo C de Tabacundo, es decir, en el primer nivel, que es la puerta de entrada para los padres. El caso no dice si el centro tiene dermatología pediátrica ni a dónde se refiere; eso condiciona el acceso a atención especializada y es un dato faltante.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Centro de salud tipo A o B</b></td><td>También son primer nivel; atienden poblaciones menores o tienen menos servicios. El tipo B suma laboratorio e imagenología; el tipo C añade rehabilitación y atención de partos [21].</td></tr>
+<tr><td><b>Hospital básico o general</b></td><td>Pertenece al segundo nivel y complementa al primero con especialidades; recibe derivaciones desde el primer nivel [21].</td></tr>
+<tr><td><b>Referencia y contrarreferencia</b></td><td>Referencia es enviar al paciente a otro nivel; contrarreferencia es la respuesta que regresa al primer nivel para continuidad [21].</td></tr>
+<tr><td><b>Establecimiento del IESS</b></td><td>Pertenece a otra institución del sistema; el tipo C aquí es el del MSP, el que figura en el caso.</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t8"><div class="rc-t">Simulador · Recall de centro de salud tipo C</div><div class="rc-count" id="rc-t8-n"></div><div class="rc-card" id="rc-t8-c"></div><div class="rc-btns" id="rc-t8-b"></div><div id="rc-t8-e"></div></div>
+
+<p class="gloss">Siglas: MSP, Ministerio de Salud Pública; IESS, Instituto Ecuatoriano de Seguridad Social.</p>
+</section>
+<section class="tab" id="t9">
+<h2>Estigma y rechazo escolar en enfermedades visibles de la piel</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Una enfermedad visible de la piel marca al niño: lo señalan o lo apartan, y eso daña su ánimo y su vida escolar.</p></div>
+
+<div class="pre">
+<div class="pre-t">Prerrequisitos — lo que debes tener claro antes de leer la definición</div>
+
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span>Calidad de vida en dermatología pediátrica (CDLQI)</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="tl">
+<li><b>Por qué medirla.</b> La enfermedad cutánea puede causar discapacidad grave en los niños; medir su efecto en la calidad de vida ayuda a decidir en la clínica y a evaluar los servicios. Los cuestionarios de adultos no sirven porque la vida de los niños es distinta [23].</li>
+<li><b>El instrumento.</b> El Índice de Calidad de Vida Dermatológica Infantil (CDLQI) se creó con 169 niños de 3 a 16 años, que describieron cómo les afectaba su enfermedad; de 111 aspectos salieron 10 preguntas, con un puntaje máximo de 30 [23].</li>
+<li><b>Uso actual.</b> Mide la calidad de vida de niños de 4 a 16 años, existe en 44 idiomas y tiene buena consistencia interna y fiabilidad test-retest [24].</li>
+<li><b>Versión de dibujos.</b> Existe una versión con dibujos, equivalente a la escrita, más rápida de completar y preferida por niños y padres [25].</li>
+<li><b>Qué aspectos mide.</b> En niños con dermatitis atópica, los aspectos más afectados fueron el prurito y el sueño; los problemas con amigos, escuela y burlas fueron menos frecuentes en esa serie [26].</li>
+</ol>
+<p><b>Ventana de normalidad.</b> En niños sin enfermedad cutánea, el puntaje medio fue cercano a cero (0,4) en el estudio original [23].</p>
+<p><b>Qué lo rompe.</b> El punto vulnerable es que la gravedad que ve el médico no refleja lo que vive el niño: la valoración clínica de la gravedad y de la visibilidad no basta para medir el impacto [27].</p>
+<p><b>Correlato clínico.</b> Un puntaje más alto indica mayor afectación de la vida del niño; se explora haciendo las preguntas al niño y no solo a los padres.</p>
+</div></div>
+
+<p class="mini"><span class="badge b-pu">Lewis-Jones y Finlay 1995 [23]</span> <span class="badge b-pu">Salek et al. 2013 [24]</span> <span class="badge b-pu">Holme et al. 2003 [25]</span> <span class="badge b-pu">Hon et al. 2008 [26]</span> <span class="badge b-pu">Paller et al. 2024 [27]</span> Medición de la calidad de vida infantil en dermatología. El prurito, el sueño y la dermatitis atópica en sí se desarrollan en las pestañas t4 y t5.</p>
+</div>
+
+<div class="card"><div class="card-t">Definición de referencia</div>
+<p>El estigma en una enfermedad visible de la piel es la marca social negativa que recibe el niño por su aspecto: burlas, rechazo, aislamiento y acoso. En niños con enfermedades cutáneas crónicas se correlaciona con peor calidad de vida, depresión y ansiedad [27]. Las burlas pueden llevar al aislamiento y a evitar la escuela: el rechazo escolar [28].</p>
+<p><span class="badge b-pu">Paller et al. 2024 [27]</span> <span class="badge b-pu">Lewis-Jones 2006 [28]</span></p></div>
+
+<div class="card fey"><div class="card-t">Explicación Feynman</div>
+<p>Cuando la piel se ve distinta, otros niños pueden mirar, burlarse o no querer jugar con quien la tiene, como si fuera contagioso. El niño aprende que su piel es motivo de vergüenza, se aísla y se siente peor, y eso se suma al picor y al mal sueño. El estigma no es un síntoma de la piel: es lo que la gente hace con lo que ve, y duele aunque la lesión sea leve.</p></div>
+
+<div class="card ej"><div class="card-t">Ejemplo de anclaje</div>
+<p>Una niña cuenta que en el recreo no la dejan jugar y que le dicen que está «sucia». Para reconocer estigma se pregunta qué le dicen, quién, dónde, desde cuándo, si evita ir a clase o mostrarse, y cómo se siente. El caso solo dice que Rocío siente rechazo de sus compañeras y compañeros; no cuenta qué pasa ni cómo se siente ella.</p></div>
+
+<div class="card vin"><div class="card-t">Por qué importa en este caso</div><p><span class="pid">P1</span> <span class="pid">S1</span> Rocío siente rechazo en su escuela. Es una vivencia suya (P1) y un hecho social (S1): su aspecto es el motivo. En enfermedades visibles, el estigma se asocia con depresión y ansiedad [27]; el caso no dice si Rocío está triste, evita ir a clase o ha sido acosada, y eso hay que preguntarlo.</p></div>
+
+<div class="acc no"><button class="acc-h" onclick="tog(this)"><span>No confundir con</span><span class="chev">▾</span></button><div class="acc-b">
+<div class="tw"><table><thead><tr><th>Término vecino</th><th>Criterio que lo separa</th></tr></thead><tbody>
+<tr><td><b>Acoso escolar (bullying)</b></td><td>Es la agresión repetida de otros niños; es una forma de rechazo, pero el estigma puede existir sin acoso franco. Se asocia fuertemente con estigma [27].</td></tr>
+<tr><td><b>Mala calidad de vida</b></td><td>Es un resultado global (prurito, sueño, tratamiento, vida social); el estigma es una de sus causas, no su sinónimo [26] [27].</td></tr>
+<tr><td><b>Absentismo escolar</b></td><td>Son los días de falta a clase; puede ser consecuencia del estigma o de síntomas como el mal sueño, y se distingue por la causa que el niño y su familia refieran; en niños con dermatitis atópica se describen ambos, el acoso y la falta de sueño [28] [29].</td></tr>
+<tr><td><b>Rechazo percibido</b></td><td>Es la vivencia del niño; el rechazo real es lo que hacen los demás. En una serie con CDLQI, los problemas interpersonales fueron menos frecuentes que los de prurito y sueño, por lo que no se debe asumir que todo niño con dermatitis sufre acoso [26].</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="rc" id="rc-t9"><div class="rc-t">Simulador · Recall de estigma y rechazo escolar</div><div class="rc-count" id="rc-t9-n"></div><div class="rc-card" id="rc-t9-c"></div><div class="rc-btns" id="rc-t9-b"></div><div id="rc-t9-e"></div></div>
+
+<p class="gloss">Siglas: CDLQI, Children's Dermatology Life Quality Index (Índice de Calidad de Vida Dermatológica Infantil).</p>
+</section>
+<section class="tab" id="pb">
+<h2>Problemas</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>Cada problema va del dato del caso a su mecanismo y su consecuencia; donde el caso calla (distribución, antecedentes, signos de infección), el mecanismo se plantea como posible, no como probado.</p></div>
+<figure class="dg">
+<div class="dg-t">Mapa biopsicosocial de Rocío</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n b">Prurito intenso</div><div class="dg-n b">Piel muy seca y descamativa</div><div class="dg-n b">Zonas que «aguadijan»</div><div class="dg-n b">Evolución crónica desde la lactancia</div></div>
+<div class="dg-col"><div class="dg-n p">Vivencia de rechazo en la escuela</div><div class="dg-n p">Angustia de los padres</div></div>
+<div class="dg-col"><div class="dg-n s">Exclusión por compañeras y compañeros</div><div class="dg-n s">Carga familiar de una enfermedad visible</div><div class="dg-n s">Primer nivel en Tabacundo, acceso por referencia</div></div>
+<div class="dg-col"><div class="dg-n fr">Inicio en los primeros meses de vida</div><div class="dg-n fr">Rascado crónico que rompe la barrera</div></div>
+</div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">convergen en</span></div></div>
+<div class="dg-row"><div class="dg-n ro">Niña de 5 años con piel pruriginosa, seca, exudativa y crónica</div></div>
+<figcaption class="mini">Los factores de riesgo sostienen el cuadro; los problemas biológicos lo expresan, y los psicológicos y sociales muestran su costo fuera de la piel.</figcaption>
+</figure>
+<p class="mini">Los problemas B abren por defecto; los demás ejes están cerrados. Las remisiones evitan repetir un mecanismo ya explicado en las pestañas de términos.</p>
+<figure class="dg">
+<div class="dg-t">Fisiopatología probable de la dermatitis atópica (el diagnóstico aún no está hecho)</div>
+<div class="dg-row">
+<div class="dg-n b">Barrera débil: déficit de filagrina, menos lípidos y factor humectante natural</div>
+<div class="dg-ar"><span class="dg-lab">permite</span></div>
+<div class="dg-n fr">Más pérdida de agua y entrada de alérgenos, irritantes y microbios</div>
+</div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">activa</span></div></div>
+<div class="dg-row">
+<div class="dg-n ac">Inflamación Th2: IL-4 e IL-13 (debilitan más la barrera) e IL-31 (prurito)</div>
+<div class="dg-ar"><span class="dg-lab">y favorece</span></div>
+<div class="dg-n fr">Disbiosis: más <i>S. aureus</i> y menos diversidad bacteriana</div>
+</div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">se expresan como</span></div></div>
+<div class="dg-row"><div class="dg-n ro">Xerosis, eccema exudativo y prurito persistente</div></div>
+<figcaption class="mini">Barrera, inmunidad y microbioma se refuerzan entre sí: ninguno basta por sí solo [12] [30].</figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-t">Ciclo prurito-rascado</div>
+<div class="dg-row">
+<div class="dg-n b">Piel seca e inflamada con IL-31 y otros pruritógenos</div>
+<div class="dg-ar"><span class="dg-lab">produce</span></div>
+<div class="dg-n b">Prurito</div>
+<div class="dg-ar"><span class="dg-lab">lleva a</span></div>
+<div class="dg-n p">Rascado</div>
+</div>
+<div class="dg-row">
+<div class="dg-ar"><span class="dg-lab">causa</span></div>
+<div class="dg-n b">Excoriaciones y barrera rota</div>
+<div class="dg-ar"><span class="dg-lab">empeora</span></div>
+<div class="dg-n ro">Más inflamación, más infección y más prurito</div>
+</div>
+<figcaption class="mini">El rascado alivia un instante y agrava la causa; el ciclo se cierra solo si nadie lo interrumpe [31].</figcaption>
+</figure>
+
+<div class="pbg b"><div class="pbg-t">Biológicos</div>
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B1</span> Prurito intenso</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Rocío «tiene mucho prurito».</p>
+<p><b>Fisiopatología.</b> En la dermatitis atópica el prurito nace de la piel inflamada y de la barrera débil; las células T cooperadoras tipo 2 liberan IL-31, que actúa sobre receptores de neuronas sensitivas de la piel [32] [31].</p>
+<ol class="tl">
+<li><b>Barrera alterada.</b> La piel seca deja pasar irritantes y alérgenos que activan queratinocitos y células inmunes.</li>
+<li><b>Citocinas pruritógenas.</b> La respuesta Th2 produce IL-4, IL-13 e IL-31; esta última estimula neuronas sensitivas y causa prurito [32].</li>
+<li><b>Rascado.</b> El niño se rasca, lo que alivia un momento y daña la epidermis.</li>
+<li><b>Resultado.</b> Prurito persistente que, por su frecuencia en niños, suele alterar el sueño, aunque el caso no lo dice [26].</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Prurito» (vías de la histamina y de la IL-31) y en el diagrama del ciclo prurito-rascado, arriba.</p>
+<p><b>Por qué importa.</b> Es el síntoma que más pesa en la vida del niño y el motor del daño cutáneo secundario; el caso no dice cómo duerme, un dato que falta.</p>
+</div></div>
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B2</span> Xerosis y descamación</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Tiene la piel muy seca, descamativa».</p>
+<p><b>Fisiopatología.</b> Una barrera con poca filagrina y pocos lípidos pierde agua con facilidad y el estrato córneo se descama en láminas finas [16] [12].</p>
+<ol class="tl">
+<li><b>Defecto de la barrera.</b> La filagrina se degrada en el estrato córneo y forma parte del factor humectante natural; su pérdida baja la hidratación [16].</li>
+<li><b>Pérdida de agua.</b> Sin esa reserva, la piel pierde agua por evaporación y se reseca.</li>
+<li><b>Descamación.</b> El estrato córneo reseco y alterado se desprende en escamas finas.</li>
+<li><b>Resultado.</b> Piel áspera y descamativa, más vulnerable a irritantes; el tipo de escama y su distribución no constan.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Xerosis», «Descamación» y «Barrera cutánea y filagrina».</p>
+<p><b>Por qué importa.</b> La xerosis es compatible con dermatitis atópica, pero también con ictiosis; lo que la distingue es la distribución y la historia familiar [33].</p>
+</div></div>
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B3</span> Zonas exudativas («aguadija»)</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Algunas zonas de piel que aguadija».</p>
+<p><b>Fisiopatología.</b> Las lesiones agudas de la dermatitis atópica empiezan como pápulas eritematosas con exudado seroso; si el exudado viene con costras, puede haber sobreinfección por <i>S. aureus</i> y, más raro pero grave, eccema herpético [31].</p>
+<ol class="tl">
+<li><b>Eccema agudo.</b> La inflamación produce edema entre los queratinocitos (espongiosis) y vesículas que se rompen.</li>
+<li><b>Exudado seroso.</b> El líquido sale a la superficie y forma costras; es lo que el caso llama «aguadija».</li>
+<li><b>Riesgo de infección.</b> La piel erosionada se coloniza con <i>S. aureus</i>; el eccema herpético por virus herpes simple es potencialmente mortal [31].</li>
+<li><b>Resultado.</b> Un brote agudo, con costras o sin ellas; el caso no describe el color de las costras ni la presencia de fiebre.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Aguadija» y «Eccema» (fases aguda, subaguda y crónica).</p>
+<p><b>Por qué importa.</b> Es el problema que puede complicarse con una infección grave; la sobreinfección es el dato faltante más urgente.</p>
+</div></div>
+<div class="acc op"><button class="acc-h" onclick="tog(this)"><span><span class="pid">B4</span> Curso crónico desde la lactancia</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Título del caso: problemas «desde los primeros meses de vida»; Rocío tiene 5 años, es decir, una evolución de unos cinco años.</p>
+<p><b>Fisiopatología.</b> La dermatitis atópica es una enfermedad crónica y recidivante que suele comenzar en la lactancia; la barrera genéticamente débil y la inflamación persistente sostienen los brotes durante años [12] [30].</p>
+<ol class="tl">
+<li><b>Sustrato desde el nacimiento.</b> Variantes de pérdida de función del gen de la filagrina y otras alteraciones de la barrera predisponen a la enfermedad [16].</li>
+<li><b>Brotes y remisiones.</b> Cada brote inflamatorio daña más la barrera y facilita el siguiente [30].</li>
+<li><b>Cambio con la edad.</b> Las lesiones cambian de lugar: mejillas y cuero cabelludo en el lactante, flexuras en el niño mayor [31].</li>
+<li><b>Resultado.</b> Años de piel alterada; el caso no dice si hubo períodos sin lesiones ni qué se ha usado antes.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Marcha atópica» (sensibilización y comorbilidades) y «Barrera cutánea y filagrina».</p>
+<p><b>Por qué importa.</b> Una enfermedad de este curso exige seguimiento y educación sostenidos; también obliga a preguntar por asma, rinitis y alergias, de los que el caso no dice nada.</p>
+</div></div>
+</div>
+
+<div class="pbg p"><div class="pbg-t">Psicológicos</div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">P1</span> Vivencia de rechazo en la escuela</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «En su escuela siente rechazo de sus compañeras y compañeros».</p>
+<p><b>Fisiopatología.</b> Una enfermedad visible puede generar estigma: la niña percibe que su piel provoca rechazo, lo que afecta su autoimagen y su ánimo [27] [34].</p>
+<ol class="tl">
+<li><b>Piel visible.</b> Las lesiones y el rascado se notan y otros niños pueden reaccionar con burlas o distancia.</li>
+<li><b>Estigma.</b> En un estudio de niños con enfermedades cutáneas crónicas, el estigma se asoció con peor calidad de vida, más depresión y ansiedad, y peores relaciones con pares [27].</li>
+<li><b>Aislamiento.</b> La niña puede evitar la escuela o el juego; el caso no dice si ya lo hace.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Estigma y rechazo escolar».</p>
+<p><b>Por qué importa.</b> El costo emocional puede pasar inadvertido si solo se mira la piel; el caso no dice cuál es su estado de ánimo, un dato que falta.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">P2</span> Angustia de los padres</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Los padres están «desesperados por los problemas de piel de su hija».</p>
+<p><b>Fisiopatología.</b> Los años de una enfermedad crónica sin control producen agotamiento, culpa e impotencia en los cuidadores, y la falta de información refuerza la ansiedad [28].</p>
+<ol class="tl">
+<li><b>Sufrimiento de la hija.</b> Ver el prurito y las lesiones durante años genera impotencia.</li>
+<li><b>Carga del cuidado.</b> El cuidado diario y los tratamientos demandan tiempo y recursos.</li>
+<li><b>Desinformación.</b> Sin información clara, la ansiedad aumenta y el cuidador puede probar medidas inconstantes [28].</li>
+</ol>
+<p><b>Por qué importa.</b> La angustia es un dato clínico: indica lo que ya se intentó y cuánta confianza tienen en el sistema, y condiciona la colaboración con el plan.</p>
+</div></div>
+</div>
+
+<div class="pbg s"><div class="pbg-t">Sociales</div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">S1</span> Exclusión escolar</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Rocío siente rechazo de sus compañeras y compañeros en la escuela (el mismo hecho de P1, visto como fenómeno social).</p>
+<p><b>Fisiopatología.</b> No es un mecanismo biológico: la apariencia de la piel y la falta de información de los compañeros y del entorno escolar producen exclusión; el acoso se asocia con el estigma [27] [29].</p>
+<ol class="tl">
+<li><b>Desconocimiento.</b> Los compañeros pueden creer que la enfermedad contagia.</li>
+<li><b>Exclusión y burla.</b> En una encuesta italiana de padres, los niños de 6 a 11 años con dermatitis atópica sufrieron acoso escolar con más frecuencia que los controles (20,0 % frente a 9,0 %) [29].</li>
+<li><b>Consecuencia escolar.</b> El acoso se acompaña de ausentismo y menor rendimiento [29].</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Estigma y rechazo escolar».</p>
+<p><b>Por qué importa.</b> La escuela es un lugar de intervención: informar al personal docente puede cambiar la vivencia de la niña; el caso no dice si la escuela sabe del diagnóstico.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">S2</span> Carga familiar de una enfermedad crónica visible</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Padres «desesperados»; años de evolución desde los primeros meses de vida.</p>
+<p><b>Fisiopatología.</b> Una dermatitis atópica infantil altera la vida familiar: el sueño interrumpido, el cuidado diario y los costos pesan más en familias de menos recursos [28] [29].</p>
+<ol class="tl">
+<li><b>Noches interrumpidas.</b> El prurito y el rascado despiertan al niño y a quienes lo cuidan.</li>
+<li><b>Cuidado diario.</b> Los tratamientos y las consultas consumen tiempo y dinero.</li>
+<li><b>Desgaste.</b> El cansancio sostenido tensiona la dinámica familiar.</li>
+</ol>
+<p><b>Por qué importa.</b> La capacidad de la familia para sostener el cuidado condiciona el control del cuadro; el caso no da datos de ocupación, ingresos ni de otros hijos.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">S3</span> Atención en primer nivel (Tabacundo)</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Centro de salud tipo C del MSP, en el sector de Tabacundo, provincia de Pichincha».</p>
+<p><b>Fisiopatología.</b> No es un mecanismo biológico sino una restricción del sistema: el caso no dice con qué recursos cuenta el centro ni cómo se accede a dermatología pediátrica; se asume que llega por referencia.</p>
+<ol class="tl">
+<li><b>Puerta de entrada.</b> El primer contacto lo hace el médico del centro de salud.</li>
+<li><b>Recursos del nivel.</b> Qué estudios (cultivo, PCR, prueba del parche) pueden pedirse desde el centro no consta.</li>
+<li><b>Referencia.</b> La derivación a dermatología pediátrica depende de la red del MSP.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Centro de salud tipo C del MSP».</p>
+<p><b>Por qué importa.</b> Condiciona qué datos se pueden obtener en la primera sesión y cuándo remitir.</p>
+</div></div>
+</div>
+
+<div class="pbg fr"><div class="pbg-t">Factores de riesgo</div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">FR1</span> Inicio en los primeros meses de vida</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> «Desde los primeros meses de vida».</p>
+<p><b>Fisiopatología.</b> El inicio temprano es el patrón típico de la dermatitis atópica y apunta a un defecto constitucional de la barrera más que a una agresión reciente [12] [16].</p>
+<ol class="tl">
+<li><b>Barrera inmadura y defectuosa.</b> En los lactantes con variantes de la filagrina, la barrera falla desde pronto [16].</li>
+<li><b>Sensibilización.</b> La piel dañada deja pasar alérgenos y favorece una respuesta Th2 [30].</li>
+<li><b>Sostén.</b> El defecto persiste y mantiene el cuadro.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Mecanismo ya desarrollado en «Marcha atópica».</p>
+<p><b>Por qué importa.</b> Sostiene H1 y vuelve menos probable un cuadro de inicio tardío; no excluye ictiosis, que también empieza temprano.</p>
+</div></div>
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span><span class="pid">FR2</span> Rascado crónico que rompe la barrera</span><span class="chev">▾</span></button><div class="acc-b">
+<p><b>Dato del caso.</b> Prurito intenso y zonas exudativas; el rascado no se menciona de forma explícita, se infiere.</p>
+<p><b>Fisiopatología.</b> Rascar produce excoriaciones que abren la puerta a bacterias y virus; <i>S. aureus</i> aumenta durante los brotes y el eccema herpético es una complicación grave [35] [31].</p>
+<ol class="tl">
+<li><b>Excoriación.</b> La uña rompe la epidermis ya debilitada.</li>
+<li><b>Colonización.</b> En niños con dermatitis atópica, los brotes se asocian con mayor proporción de <i>S. aureus</i> y menor diversidad del microbioma [35].</li>
+<li><b>Sobreinfección.</b> La infección agrava la inflamación y el prurito, y cierra el ciclo.</li>
+</ol>
+<p class="rem-line"><span class="chip-rs">Remisión</span>↪ Ciclo prurito-rascado: véase el diagrama de esta pestaña y «Eccema».</p>
+<p><b>Por qué importa.</b> Es el factor que más empuja hacia H2 y el que más se puede reconocer en el examen físico.</p>
+</div></div>
+</div>
+<div class="rc" id="rc-pb"><div class="rc-t">Simulador · Recall de Problemas</div><div class="rc-count" id="rc-pb-n"></div><div class="rc-card" id="rc-pb-c"></div><div class="rc-btns" id="rc-pb-b"></div><div id="rc-pb-e"></div></div>
+<p class="gloss">Siglas: B, P, S y FR, ejes de problema (biológico, psicológico, social, riesgo); Th2, células T cooperadoras tipo 2; IL, interleucina; MSP, Ministerio de Salud Pública; PCR, reacción en cadena de la polimerasa.</p>
+</section>
+<section class="tab" id="jq">
+<h2>Jerarquización</h2>
+<div class="hb"><div class="hb-t">Criterio</div><p>Primero lo que puede dañar más a Rocío si no se reconoce a tiempo: una complicación infecciosa de la piel pesa más que el prurito, y este más que la sequedad.</p></div>
+
+<div class="card"><div class="card-t">Cómo se jerarquiza</div>
+<ol class="tl">
+<li><b>Amenaza vital inmediata.</b> Qué problema puede causar una complicación grave en días: el eccema exudativo puede sobreinfectarse, y el eccema herpético es potencialmente mortal [31].</li>
+<li><b>Tiempo-dependencia y reversibilidad.</b> Una infección pierde margen de corrección con las horas; la xerosis y la cronicidad se manejan en semanas.</li>
+<li><b>Riesgo de daño o dependencia.</b> Qué deja secuelas: cicatrices por rascado, alteración del sueño, aislamiento y ánimo bajo en la niña [27].</li>
+<li><b>Impacto familiar y del sistema.</b> Qué limita el cuidado: la angustia de los padres y el acceso por referencia desde el primer nivel.</li>
+</ol>
+<p class="mini">Los factores de riesgo (FR1 y FR2) no se jerarquizan: se citan como argumento. El rascado (FR2) agrava B3; el inicio temprano (FR1) orienta la causa de B1, B2 y B4.</p></div>
+
+<div class="card"><div class="card-t">Criterios aplicados a los problemas</div>
+<div class="tw"><table><thead><tr><th>Problema</th><th>Amenaza vital</th><th>Tiempo-dependiente</th><th>Reversible</th><th>Riesgo de discapacidad</th></tr></thead><tbody>
+<tr><td><b>B3</b> Zonas exudativas («aguadija»)</td><td>Medio</td><td>Alto</td><td>Alto</td><td>Medio</td></tr>
+<tr><td><b>B1</b> Prurito intenso</td><td>Bajo</td><td>Medio</td><td>Alto</td><td>Medio</td></tr>
+<tr><td><b>P1</b> Vivencia de rechazo en la escuela</td><td>Bajo</td><td>Medio</td><td>Alto</td><td>Alto</td></tr>
+<tr><td><b>S1</b> Exclusión escolar</td><td>Bajo</td><td>Medio</td><td>Alto</td><td>Alto</td></tr>
+<tr><td><b>B2</b> Xerosis y descamación</td><td>Bajo</td><td>Bajo</td><td>Alto</td><td>Bajo</td></tr>
+<tr><td><b>B4</b> Curso crónico desde la lactancia</td><td>Bajo</td><td>Bajo</td><td>Medio</td><td>Medio</td></tr>
+<tr><td><b>P2</b> Angustia de los padres</td><td>Bajo</td><td>Medio</td><td>Alto</td><td>Medio</td></tr>
+<tr><td><b>S2</b> Carga familiar</td><td>Bajo</td><td>Bajo</td><td>Medio</td><td>Medio</td></tr>
+<tr><td><b>S3</b> Atención en primer nivel</td><td>Bajo</td><td>Bajo</td><td>Alto</td><td>Bajo</td></tr>
+</tbody></table></div>
+<p class="mini">Valores cualitativos del razonamiento del caso, no puntajes validados.</p></div>
+
+<figure class="dg">
+<div class="dg-t">Escalera de gravedad</div>
+<div class="dg-row">
+<div class="dg-n ro">g1 Riesgo vital: B3</div>
+<div class="dg-ar"><span class="dg-lab">luego</span></div>
+<div class="dg-n fr">g2 Alto: B1, P1, S1</div>
+<div class="dg-ar"><span class="dg-lab">luego</span></div>
+<div class="dg-n ac">g3 Moderado: B2, B4, P2, S2</div>
+<div class="dg-ar"><span class="dg-lab">luego</span></div>
+<div class="dg-n s">g4 Bajo: S3</div>
+</div>
+<figcaption class="mini">Se lee de izquierda a derecha, o de arriba abajo en móvil: del que no puede esperar al que puede esperar.</figcaption>
+</figure>
+
+<div class="card"><div class="card-t">Por qué B3 va primero</div>
+<p>Una dermatitis atópica con exudado puede sobreinfectarse con <i>S. aureus</i> y, de forma menos frecuente, con virus herpes simple, lo que produce el eccema herpético, que puede ser mortal [31]. El caso no trae costras, vesículas ni fiebre, por eso B3 se jerarquiza como riesgo de complicación y no como infección confirmada.</p>
+<p>El prurito, el rechazo y la exclusión escolar (g2) no ponen en riesgo la vida, pero dejan secuelas en el sueño, el ánimo y la vida social, y ocupan el segundo nivel [27].</p>
+<p class="mini">Fisiopatología de cada problema en la pestaña Problemas, por su código.</p></div>
+
+<ol class="rank">
+<li class="g1"><span class="pid">B3</span> <b>Zonas exudativas («aguadija»)</b> <span class="badge b-ro">Riesgo vital</span><p>Eccema agudo con exudado: puerta de entrada de <i>S. aureus</i> y virus herpes simple [31]. El caso no describe costras ni fiebre; es el dato faltante más urgente.</p></li>
+<li class="g2"><span class="pid">B1</span> <b>Prurito intenso</b> <span class="badge b-co">Alto</span><p>Motor del rascado y de la rotura de la barrera; suele alterar el sueño en los niños [26]. El caso no dice cómo duerme.</p></li>
+<li class="g2"><span class="pid">P1</span> <b>Vivencia de rechazo en la escuela</b> <span class="badge b-co">Alto</span><p>El estigma se asocia con ánimo bajo, ansiedad y peores relaciones con pares [27]. Es reversible con apoyo, pero deja huella si se ignora.</p></li>
+<li class="g2"><span class="pid">S1</span> <b>Exclusión escolar</b> <span class="badge b-co">Alto</span><p>Hecho social con riesgo de ausentismo y de menor rendimiento [29]. Es modificable con información al personal docente.</p></li>
+<li class="g3"><span class="pid">B2</span> <b>Xerosis y descamación</b> <span class="badge b-am">Moderado</span><p>Molesta y reversible, sin riesgo vital; su valor es de pista: apunta a una barrera débil y orienta entre dermatitis atópica e ictiosis.</p></li>
+<li class="g3"><span class="pid">B4</span> <b>Curso crónico desde la lactancia</b> <span class="badge b-am">Moderado</span><p>Cinco años de enfermedad: condiciona el seguimiento y la educación, y obliga a buscar otras manifestaciones atópicas que el caso no menciona.</p></li>
+<li class="g3"><span class="pid">P2</span> <b>Angustia de los padres</b> <span class="badge b-am">Moderado</span><p>Condiciona la colaboración y el cuidado diario; la falta de información la agrava [28].</p></li>
+<li class="g3"><span class="pid">S2</span> <b>Carga familiar de una enfermedad crónica visible</b> <span class="badge b-am">Moderado</span><p>Sueño interrumpido y costos de cuidado que se sostienen en el tiempo; no hay datos de recursos familiares en el caso.</p></li>
+<li class="g4"><span class="pid">S3</span> <b>Atención en primer nivel (Tabacundo)</b> <span class="badge b-ve">Bajo</span><p>Modulador de la respuesta del sistema más que un problema de la paciente: condiciona qué estudios pedir y cuándo remitir.</p></li>
+</ol>
+
+<div class="rc" id="rc-jq"><div class="rc-t">Simulador · Recall de Jerarquización</div><div class="rc-count" id="rc-jq-n"></div><div class="rc-card" id="rc-jq-c"></div><div class="rc-btns" id="rc-jq-b"></div><div id="rc-jq-e"></div></div>
+
+<p class="gloss">Siglas: B, problema biológico; P, psicológico; S, social; FR, factor de riesgo; g1 a g4, niveles de gravedad; PCR, reacción en cadena de la polimerasa.</p>
+</section>
+<section class="tab" id="hx">
+<h2>Hipótesis</h2>
+<div class="hb"><div class="hb-t">Idea rectora</div><p>H1 es la entidad que explica casi todo el cuadro; H2 a H4 son complicaciones o diagnósticos que pueden coexistir con ella, y cada una se confirma con un dato que el caso aún no trae.</p></div>
+
+<figure class="dg">
+<div class="dg-t">Modelo multifactorial: de la barrera débil a las hipótesis</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n fr">Predisponentes</div><div class="dg-n fr">Inicio en los primeros meses de vida (FR1)</div><div class="dg-n fr">Antecedentes personales y familiares de atopia: no constan</div><div class="dg-n fr">Variantes de la filagrina: no estudiadas</div></div>
+<div class="dg-ar"><span class="dg-lab">bajan el umbral</span></div>
+<div class="dg-col"><div class="dg-n b">Precipitantes</div><div class="dg-n b">Rascado crónico (FR2)</div><div class="dg-n b">Irritantes y productos de higiene: no constan</div></div>
+<div class="dg-ar"><span class="dg-lab">desencadenan</span></div>
+<div class="dg-col"><div class="dg-n ro">Piel seca, descamativa, pruriginosa y con zonas exudativas (B1 a B4)</div><div class="dg-n ac">H1 Dermatitis atópica · H2 Atópica sobreinfectada</div><div class="dg-n ac">H3 Ictiosis vulgar · H4 Dermatitis de contacto sobreañadida</div></div>
+</div>
+<figcaption class="mini">Una misma piel puede reunir una enfermedad de base y sus complicaciones; la distribución de las lesiones y los antecedentes las separan.</figcaption>
+</figure>
+
+<div class="card hx"><div class="card-t"><span class="pid">H1</span> Dermatitis atópica</div>
+<span class="badge b-ro">Probabilidad alta</span>
+<p class="mini">Explica: <span class="pid">B1</span> <span class="pid">B2</span> <span class="pid">B3</span> <span class="pid">B4</span> <span class="pid">FR1</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Prurito intenso, criterio central en los esquemas diagnósticos [36] [37].</td><td>No constan la morfología ni la distribución de las lesiones (flexuras, mejillas, cuero cabelludo).</td></tr>
+<tr><td>Inicio en los primeros meses de vida y curso crónico de unos cinco años.</td><td>No constan asma, rinitis, alergia alimentaria ni antecedentes familiares de atopia.</td></tr>
+<tr><td>Xerosis, descamación y zonas con exudado seroso, lesiones de fase aguda y subaguda [31].</td><td>No consta la fase crónica (liquenificación) ni si hubo períodos sin lesiones.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Los criterios de Hanifin y Rajka (rasgos mayores y menores) o los del UK Working Party: piel pruriginosa más un número mínimo de criterios sobre flexuras, atopia, sequedad generalizada y edad de inicio [36] [37] [38]; el diagnóstico es clínico.</p></div>
+
+<div class="card hx"><div class="card-t"><span class="pid">H2</span> Dermatitis atópica sobreinfectada (impetiginización; eccema herpético como señal de alarma)</div>
+<span class="badge b-am">Probabilidad media</span>
+<p class="mini">Explica: <span class="pid">B3</span> <span class="pid">FR2</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Zonas que «aguadijan» en una piel con barrera rota.</td><td>No consta fiebre ni costras de color miel, ni vesículas umbilicadas en sacabocado.</td></tr>
+<tr><td>Prurito intenso y rascado presumible: excoriaciones como puerta de entrada [35].</td><td>El exudado seroso es propio también del eccema agudo sin infección [31].</td></tr>
+<tr><td>En la dermatitis atópica la sobreinfección por <i>S. aureus</i> es frecuente [31].</td><td>No consta aspecto de las lesiones ni tratamientos previos.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Costras melicéricas o pústulas con cultivo bacteriano positivo para <i>S. aureus</i>; en caso de vesículas umbilicadas en sacabocado y fiebre, la sospecha de eccema herpético se confirma con detección viral [31].</p></div>
+
+<div class="card hx"><div class="card-t"><span class="pid">H3</span> Ictiosis vulgar (asociada o no a dermatitis atópica)</div>
+<span class="badge b-ve">Probabilidad media-baja</span>
+<p class="mini">Explica: <span class="pid">B2</span> <span class="pid">B4</span> <span class="pid">FR1</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Piel muy seca y descamativa desde los primeros meses de vida.</td><td>No explica el prurito intenso ni las zonas exudativas [33].</td></tr>
+<tr><td>La ictiosis vulgar comparte con la dermatitis atópica variantes del gen de la filagrina [33].</td><td>No consta historia familiar de sequedad ni escamas.</td></tr>
+<tr><td>Curso crónico desde la lactancia.</td><td>Faltan la distribución (extensoras, respeto de flexuras) y el examen de palmas y plantas.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Escamas finas en extensoras con respeto de flexuras, hiperlinearidad palmar y queratosis pilar, con historia familiar; la variante de la filagrina puede estudiarse, pero el diagnóstico es clínico [33].</p></div>
+
+<div class="card hx"><div class="card-t"><span class="pid">H4</span> Dermatitis de contacto (irritativa o alérgica) sobreañadida</div>
+<span class="badge b-ve">Probabilidad baja</span>
+<p class="mini">Explica: <span class="pid">B1</span> <span class="pid">B3</span></p>
+<div class="tw"><table><thead><tr><th>A favor (dato del caso)</th><th>En contra o dato que falta</th></tr></thead><tbody>
+<tr><td>Una barrera alterada deja la piel más sensible a irritantes y alérgenos [12].</td><td>No constan jabones, emolientes, ropa, detergentes ni remedios caseros usados.</td></tr>
+<tr><td>Las zonas exudativas podrían ser un eccema agudo por contacto.</td><td>No se sabe si las lesiones coinciden con el sitio de contacto con un producto.</td></tr>
+</tbody></table></div>
+<p><b>Qué la confirmaría.</b> Relación temporal y topográfica de las lesiones con un producto, mejoría al retirarlo y, si hay sospecha de alergia, prueba del parche (dato que el caso no trae).</p></div>
+
+<div class="card"><div class="card-t">Diagnóstico diferencial</div>
+<div class="tw"><table><thead><tr><th>Hipótesis alternativa</th><th>Dato que la acerca</th><th>Dato que la aleja</th></tr></thead><tbody>
+<tr><td><b>Escabiosis</b></td><td>Prurito intenso en un niño; convivientes con prurito aún no explorados.</td><td>No constan surcos, lesiones en espacios interdigitales ni convivientes afectados; el curso de cinco años es poco habitual.</td></tr>
+<tr><td><b>Dermatitis seborreica</b></td><td>Descamación desde la lactancia.</td><td>El prurito intenso y el exudado no son lo habitual; faltan la distribución (cuero cabelludo, pliegues) y el tipo de escama.</td></tr>
+<tr><td><b>Psoriasis</b></td><td>Descamación crónica en un niño.</td><td>No constan placas bien delimitadas, escama nacarada ni afectación ungueal; el prurito intenso y el exudado orientan a eccema.</td></tr>
+<tr><td><b>Tiña corporal</b></td><td>Descamación y prurito.</td><td>El curso de cinco años, la piel seca difusa y el inicio en la lactancia no son lo habitual; faltan lesiones anulares con borde activo.</td></tr>
+<tr><td><b>Pitiriasis alba</b></td><td>Descamación fina en un niño con piel seca.</td><td>No explica el prurito intenso ni el exudado; faltan manchas hipopigmentadas en cara.</td></tr>
+<tr><td><b>Inmunodeficiencias primarias con eccema (bandera roja)</b></td><td>Eccema de inicio muy precoz con sobreinfecciones.</td><td>El caso no refiere infecciones recurrentes, retraso del crecimiento ni sangrado; faltan peso, talla e historia de infecciones.</td></tr>
+</tbody></table></div>
+<p class="mini">Cada fila nombra el dato que falta para aceptarla o descartarla; ninguna se resuelve solo con el relato de los padres.</p></div>
+
+<div class="card"><div class="card-t">Necesidades de aprendizaje</div>
+<p>Contenidos del Caso 8 del sílabo de la segunda rotación que esta apertura deja abiertos.</p>
+<ul>
+<li>Conceptos y semiología de lesiones primarias y secundarias de la piel (trabajo autónomo).</li>
+<li>Enfermedades de piel que generan lesiones descamativas.</li>
+<li>Epidemiología, fisiopatología, clínica y tratamiento de la dermatitis atópica, la dermatitis seborreica y la dermatitis de contacto; el tratamiento corresponde al cierre del caso.</li>
+<li>Diagnóstico diferencial con tiñas, pitiriasis y psoriasis.</li>
+<li>La relación médico-paciente-familia en infantes con lesiones crónicas (trabajo autónomo).</li>
+<li>Piel normal: histología y fisiología (trabajo autónomo).</li>
+<li>Historia clínica en problemas cutáneos (trabajo autónomo).</li>
+<li>Farmacología básica (trabajo autónomo).</li>
+</ul></div>
+
+<div class="rc" id="rc-hx"><div class="rc-t">Simulador · Recall de Hipótesis</div><div class="rc-count" id="rc-hx-n"></div><div class="rc-card" id="rc-hx-c"></div><div class="rc-btns" id="rc-hx-b"></div><div id="rc-hx-e"></div></div>
+
+<p class="gloss">Siglas: UK, Reino Unido; H, hipótesis; B, problema biológico; FR, factor de riesgo; PCR, reacción en cadena de la polimerasa.</p>
+</section>
+<section class="tab" id="tg">
+<h2>Repaso global</h2>
+<p class="mini">Mazo mixto con todas las tarjetas de los nueve términos y de Problemas, Jerarquización e Hipótesis, barajadas e intercaladas. La pestaña de cada tarjeta aparece solo después de «Mostrar respuesta». Al terminar verás los aciertos al primer intento por pestaña.</p>
+
+<div class="rc" id="rc-tg"><div class="rc-t">Simulador · Repaso global de la apertura</div><div class="rc-count" id="rc-tg-n"></div><div class="rc-card" id="rc-tg-c"></div><div class="rc-btns" id="rc-tg-b"></div><div id="rc-tg-e"></div></div>
+
+<div class="acc"><button class="acc-h" onclick="tog(this)"><span>Referencias</span><span class="chev">▾</span></button><div class="acc-b">
+<ol class="vanc">
+<li>Nishifuji K, Yoon JS. The stratum corneum: the rampart of the mammalian body. Vet Dermatol. 2013;24(1):60-72.e15-6. doi:10.1111/j.1365-3164.2012.01090.x. PMID: 23331681.</li>
+<li>Verdier-Sévrain S, Bonté F. Skin hydration: a review on its molecular mechanisms. J Cosmet Dermatol. 2007;6(2):75-82. doi:10.1111/j.1473-2165.2007.00300.x. PMID: 17524122.</li>
+<li>Beck LA, Cork MJ, Amagai M, De Benedetto A, Kabashima K, Hamilton JD, et al. Type 2 inflammation contributes to skin barrier dysfunction in atopic dermatitis. JID Innov. 2022;2(5):100131. doi:10.1016/j.xjidi.2022.100131. PMID: 36059592.</li>
+<li>Danby SG. Biological variation in skin barrier function: from A (atopic dermatitis) to X (xerosis). Curr Probl Dermatol. 2016;49:47-60. doi:10.1159/000441545. PMID: 26844897.</li>
+<li>Henning MAS, Ibler KS, Ullum H, Erikstrup C, Bruun MT, Burgdorf KS, et al. The association between water hardness and xerosis: results from the Danish Blood Donor Study. PLoS One. 2021;16(6):e0252462. doi:10.1371/journal.pone.0252462. PMID: 34077478.</li>
+<li>Ishida-Yamamoto A, Igawa S. The biology and regulation of corneodesmosomes. Cell Tissue Res. 2015;360(3):477-82. doi:10.1007/s00441-014-2037-z. PMID: 25407522.</li>
+<li>Stamatas GN. Protein degradation in the stratum corneum. Int J Cosmet Sci. 2024;46(4):590-7. doi:10.1111/ics.12974. PMID: 39113293.</li>
+<li>Tokura Y, Yunoki M, Kondo S, Otsuka M. What is "eczema"? J Dermatol. 2025;52(2):192-203. doi:10.1111/1346-8138.17439. PMID: 39301836.</li>
+<li>Coscarella G, Edwards E, Yosipovitch G. Basic mechanisms of itch and advances in clinical management. Ann Allergy Asthma Immunol. 2026;136(2):131-40. doi:10.1016/j.anai.2025.09.014. PMID: 41046125.</li>
+<li>Kamata Y, Tominaga M, Takamori K. Mechanisms of itch in atopic dermatitis. Juntendo Med J. 2025;71(1):43-50. doi:10.14789/ejmj.JMJ24-0036-R. PMID: 40109398.</li>
+<li>Ständer S, Weisshaar E, Mettang T, Szepietowski JC, Carstens E, Ikoma A, et al. Clinical classification of itch: a position paper of the International Forum for the Study of Itch. Acta Derm Venereol. 2007;87(4):291-4. doi:10.2340/00015555-0305. PMID: 17598029.</li>
+<li>Weidinger S, Novak N. Atopic dermatitis. Lancet. 2016;387(10023):1109-22. doi:10.1016/S0140-6736(15)00149-X. PMID: 26377142.</li>
+<li>Candi E, Schmidt R, Melino G. The cornified envelope: a model of cell death in the skin. Nat Rev Mol Cell Biol. 2005;6(4):328-40. doi:10.1038/nrm1619. PMID: 15803139.</li>
+<li>Rawlings AV, Harding CR. Moisturization and skin barrier function. Dermatol Ther. 2004;17 Suppl 1:43-8. doi:10.1111/j.1396-0296.2004.04s1005.x. PMID: 14728698.</li>
+<li>Harding CR, Watkinson A, Rawlings AV, Scott IR. Dry skin, moisturization and corneodesmolysis. Int J Cosmet Sci. 2000;22(1):21-52. doi:10.1046/j.1467-2494.2000.00001.x. PMID: 18503460.</li>
+<li>Palmer CNA, Irvine AD, Terron-Kwiatkowski A, Zhao Y, Liao H, Lee SP, et al. Common loss-of-function variants of the epidermal barrier protein filaggrin are a major predisposing factor for atopic dermatitis. Nat Genet. 2006;38(4):441-6. doi:10.1038/ng1767. PMID: 16550169.</li>
+<li>Weidinger S, Illig T, Baurecht H, Irvine AD, Rodriguez E, Diaz-Lacava A, et al. Loss-of-function variations within the filaggrin gene predispose for atopic dermatitis with allergic sensitizations. J Allergy Clin Immunol. 2006;118(1):214-9. doi:10.1016/j.jaci.2006.05.004. PMID: 16815158.</li>
+<li>Barker JNWN, Palmer CNA, Zhao Y, Liao H, Hull PR, Lee SP, et al. Null mutations in the filaggrin gene (FLG) determine major susceptibility to early-onset atopic dermatitis that persists into adulthood. J Invest Dermatol. 2007;127(3):564-7. doi:10.1038/sj.jid.5700587. PMID: 16990802.</li>
+<li>Hill DA, Spergel JM. The atopic march: critical evidence and clinical relevance. Ann Allergy Asthma Immunol. 2018;120(2):131-7. doi:10.1016/j.anai.2017.10.037. PMID: 29413336.</li>
+<li>Paller AS, Spergel JM, Mina-Osorio P, Irvine AD. The atopic march and atopic multimorbidity: many trajectories, many pathways. J Allergy Clin Immunol. 2019;143(1):46-55. doi:10.1016/j.jaci.2018.11.006. PMID: 30458183.</li>
+<li>Ministerio de Salud Pública del Ecuador. Manual operativo. Red Nacional Integrada de Servicios de Salud. Red pública integral de salud - Red privada complementaria. Versión preliminar final 1.3. Quito: MSP; 2013. Disponible en: https://www.salud.gob.ec/wp-content/uploads/downloads/2013/07/DOCBASERED100613.pdf</li>
+<li>Ministerio de Salud Pública del Ecuador. Centro de Salud Tipo C Las Palmas [Internet]. Quito: MSP. Disponible en: https://www.salud.gob.ec/centro-de-salud-tipo-c-las-palmas/</li>
+<li>Lewis-Jones MS, Finlay AY. The Children's Dermatology Life Quality Index (CDLQI): initial validation and practical use. Br J Dermatol. 1995;132(6):942-9. doi:10.1111/j.1365-2133.1995.tb16953.x. PMID: 7662573.</li>
+<li>Salek MS, Jung S, Brincat-Ruffini LA, MacFarlane L, Lewis-Jones MS, Basra MKA, et al. Clinical experience and psychometric properties of the Children's Dermatology Life Quality Index (CDLQI), 1995-2012. Br J Dermatol. 2013;169(4):734-59. doi:10.1111/bjd.12437. PMID: 23679682.</li>
+<li>Holme SA, Man I, Sharpe JL, Dykes PJ, Lewis-Jones MS, Finlay AY. The Children's Dermatology Life Quality Index: validation of the cartoon version. Br J Dermatol. 2003;148(2):285-90. doi:10.1046/j.1365-2133.2003.05157.x. PMID: 12588381.</li>
+<li>Hon KLE, Leung TF, Wong KY, Chow CM, Chuh A, Ng PC. Does age or gender influence quality of life in children with atopic dermatitis? Clin Exp Dermatol. 2008;33(6):705-9. doi:10.1111/j.1365-2230.2008.02853.x. PMID: 18681872.</li>
+<li>Paller AS, Rangel SM, Chamlin SL, Hajek A, Phan S, Hogeling M, et al. Stigmatization and mental health impact of chronic pediatric skin disorders. JAMA Dermatol. 2024;160(6):621-30. doi:10.1001/jamadermatol.2024.0594. PMID: 38656377.</li>
+<li>Lewis-Jones S. Quality of life and childhood atopic dermatitis: the misery of living with childhood eczema. Int J Clin Pract. 2006;60(8):984-92. doi:10.1111/j.1742-1241.2006.01047.x. PMID: 16893440.</li>
+<li>Neri I, Galli E, Baiardini I, Picozza M, Rossi AB, Matruglio P, et al. Implications of atopic dermatitis on the quality of life of 6-11 years old children and caregivers (PEDI-BURDEN). J Asthma Allergy. 2023;16:383-96. doi:10.2147/JAA.S404350. PMID: 37077900.</li>
+<li>Langan SM, Irvine AD, Weidinger S. Atopic dermatitis. Lancet. 2020;396(10247):345-60. PMID: 32738956.</li>
+<li>Peters N, Peters AT. Atopic dermatitis. Allergy Asthma Proc. 2019;40(6):433-6. doi:10.2500/aap.2019.40.4265. PMID: 31690388.</li>
+<li>Cevikbas F, Wang X, Akiyama T, Kempkes C, Savinko T, Antal A, et al. A sensory neuron-expressed IL-31 receptor mediates T helper cell-dependent itch: involvement of TRPV1 and TRPA1. J Allergy Clin Immunol. 2014;133(2):448-60. PMID: 24373353.</li>
+<li>Smith FJD, Irvine AD, Terron-Kwiatkowski A, Sandilands A, Campbell LE, Zhao Y, et al. Loss-of-function mutations in the gene encoding filaggrin cause ichthyosis vulgaris. Nat Genet. 2006;38(3):337-42. PMID: 16444271.</li>
+<li>Kelly KA, Balogh EA, Kaplan SG, Feldman SR. Skin disease in children: effects on quality of life, stigmatization, bullying, and suicide risk in pediatric acne, atopic dermatitis, and psoriasis patients. Children (Basel). 2021;8(11):1057. doi:10.3390/children8111057. PMID: 34828770.</li>
+<li>Kong HH, Oh J, Deming C, Conlan S, Grice EA, Beatson MA, et al. Temporal shifts in the skin microbiome associated with disease flares and treatment in children with atopic dermatitis. Genome Res. 2012;22(5):850-9. PMID: 22310478.</li>
+<li>Hanifin JM, Rajka G. Diagnostic features of atopic dermatitis. Acta Derm Venereol Suppl (Stockh). 1980;92:44-7.</li>
+<li>Williams HC, Burney PG, Hay RJ, Archer CB, Shipley MJ, Hunter JJ, et al. The U.K. Working Party's diagnostic criteria for atopic dermatitis. I. Derivation of a minimum set of discriminators for atopic dermatitis. Br J Dermatol. 1994;131(3):383-96. PMID: 7918015.</li>
+<li>Eichenfield LF, Tom WL, Chamlin SL, Feldman SR, Hanifin JM, Simpson EL, et al. Guidelines of care for the management of atopic dermatitis: section 1. Diagnosis and assessment of atopic dermatitis. J Am Acad Dermatol. 2014;70(2):338-51. PMID: 24290431.</li>
+</ol>
+</div></div>
+</section>
+<script>
+const TERMS={"t1": "Xerosis", "t2": "Descamación", "t3": "«Aguadija»", "t4": "Prurito", "t5": "Eccema", "t6": "Barrera cutánea", "t7": "Marcha atópica", "t8": "Centro de salud tipo C", "t9": "Estigma escolar", "pb": "Problemas", "jq": "Jerarquización", "hx": "Hipótesis"};
+const DECKS={
+t1:[{"q": "La capa córnea se describe como ladrillos y cemento. ¿Qué es cada uno?", "a": "Ladrillos: corneocitos aplanados ricos en proteínas. Cemento: láminas de lípidos intercelulares.", "h": "Estructura del estrato córneo."}, {"q": "La filagrina se degrada a compuestos que retienen agua en el corneocito: el {{factor humectante natural}}.", "a": "factor humectante natural", "h": "Función de la filagrina."}, {"q": "Si los lípidos intercelulares fallan, ¿qué ocurre con la pérdida transepidérmica de agua y con el aspecto de la piel?", "a": "La pérdida aumenta, el estrato córneo se deseca y la piel se ve seca, áspera y escamosa.", "h": "Barrera lipídica."}, {"q": "¿Qué dos componentes mantienen el agua del estrato córneo?", "a": "Los humectantes naturales dentro de los corneocitos y los lípidos intercelulares ordenados.", "h": "Verdier-Sévrain y Bonté."}, {"q": "Una piel seca puede ser hereditaria o ambiental. ¿Qué término vecino agrupa enfermedades hereditarias de la capa córnea con escama persistente?", "a": "Ictiosis.", "h": "Diferencial de xerosis."}, {"q": "Los padres de Rocío dicen que tiene «la piel muy seca». ¿Qué dato falta para orientar la causa?", "a": "Distribución de la sequedad, antecedentes familiares de atopia y qué productos de higiene usa.", "h": "Caso: B2, FR1."}],
+t2:[{"q": "¿Qué estructuras mantienen pegados los corneocitos y cuál es su proteína característica?", "a": "Los corneodesmosomas; su proteína característica es la corneodesmosina.", "h": "Adhesión en el estrato córneo."}, {"q": "La descamación ocurre cuando la porción extracelular de los corneodesmosomas está {{degradada}} por las calicreínas.", "a": "degradada", "h": "Ishida-Yamamoto e Igawa."}, {"q": "Si falta agua en el estrato córneo, las enzimas de la descamación fallan. ¿Qué se ve en la piel?", "a": "Piel seca y descamativa, con escamas visibles.", "h": "Agua y proteasas."}, {"q": "¿En qué se distinguen una escama y una costra?", "a": "La escama es capa córnea desprendida; la costra es exudado seco sobre una lesión.", "h": "Discriminación frente a costra."}, {"q": "¿Cómo se mantiene constante el grosor del estrato córneo?", "a": "Por el equilibrio entre la formación de células nuevas y la eliminación de las viejas.", "h": "Recambio epidérmico."}, {"q": "El caso dice que Rocío tiene la piel «descamativa». ¿Qué características de la escama faltan?", "a": "Tamaño, color, espesor y adherencia de la escama, y la zona del cuerpo.", "h": "Caso: B2."}],
+t3:[{"q": "¿Qué es la espongiosis?", "a": "El edema entre los queratinocitos de la epidermis, que los separa; se ve en el eccema agudo.", "h": "Histología del eccema agudo."}, {"q": "Del eccema agudo, ¿qué lesiones sucesivas forman el polimorfismo?", "a": "Eritema, pápula, seropápula, vesícula, pústula, escama y costra.", "h": "Tokura et al."}, {"q": "«Aguadijar» es un regionalismo que se lee clínicamente como {{exudado seroso}} de la piel.", "a": "exudado seroso", "h": "Interpretación tomada."}, {"q": "¿Cómo se diferencia el exudado seroso del pus?", "a": "El seroso es líquido claro; el pus es turbio o amarillo.", "h": "Aspecto del líquido."}, {"q": "En el caso, Rocío tiene zonas que «aguadijan». ¿Qué dato del líquido hay que preguntar?", "a": "Color, olor, espesor y si forma costras.", "h": "Caso: B3."}],
+t4:[{"q": "¿Qué fibras nerviosas de la piel se activan en el prurito?", "a": "Las fibras C y Aδ.", "h": "Vía periférica."}, {"q": "La IL-31 induce prurito directamente; la IL-4 y la IL-13 lo {{potencian}}.", "a": "potencian", "h": "Citocinas Th2."}, {"q": "¿Cuál es el recorrido central de la señal del prurito?", "a": "Asta dorsal de la médula espinal, tálamo y corteza.", "h": "Vía central."}, {"q": "¿Cómo clasifica la IFSI el prurito según la piel?", "a": "Sobre piel inflamada (grupo I), sobre piel no inflamada (grupo II) y con lesiones graves por rascado (grupo III).", "h": "Ständer et al."}, {"q": "Rocío tiene mucho prurito. ¿Qué tres datos pedirías para caracterizarlo?", "a": "Horario y factores que lo empeoran, efecto sobre el sueño y marcas de rascado en la piel.", "h": "Caso: B1."}],
+t5:[{"q": "¿Cuáles son los tres rasgos que definen un eccema?", "a": "Lesiones puntiformes, polimorfismo y prurito.", "h": "Tokura et al."}, {"q": "En el eccema crónico predomina la {{liquenificación}}: piel engrosada con surcos marcados.", "a": "liquenificación", "h": "Fase crónica."}, {"q": "Describe el ciclo prurito-rascado.", "a": "El prurito lleva a rascar; el rascado daña la barrera y libera mediadores inflamatorios; estos aumentan el prurito.", "h": "Kamata et al."}, {"q": "¿Es lo mismo eccema que dermatitis atópica?", "a": "No: eccema es un patrón de lesiones; la dermatitis atópica es una enfermedad que lo produce.", "h": "Discriminación."}, {"q": "En el caso, Rocío tiene prurito, zonas húmedas y piel seca. ¿Qué dato permitiría separar la fase aguda de la crónica?", "a": "Ver si hay vesículas y exudado (aguda) o piel engrosada con surcos (crónica).", "h": "Caso: B1, B3, B4."}],
+t6:[{"q": "En el estrato córneo, los corneocitos son los ladrillos y {{los lípidos intercelulares}} el cemento que frena el paso de agua.", "a": "los lípidos intercelulares", "h": "Barrera de agua."}, {"q": "¿Qué produce la degradación de la filagrina dentro del corneocito y qué función tiene?", "a": "El factor humectante natural (NMF), mezcla de compuestos solubles en agua que retiene el agua en el estrato córneo.", "h": "Rawlings y Harding."}, {"q": "El gen que codifica la filagrina es {{FLG}}; sus variantes de pérdida de función predisponen a dermatitis atópica.", "a": "FLG", "h": "R510X y 2282del4."}, {"q": "¿Qué otra enfermedad de la piel causan las mismas variantes de pérdida de función en FLG?", "a": "Ictiosis vulgar.", "h": "También hiperlinearidad palmar."}, {"q": "Rocío tiene piel muy seca y descamativa desde los primeros meses. ¿Qué dos datos faltan para sospechar un defecto de barrera de origen genético?", "a": "Antecedentes familiares de atopia o piel seca, y la exploración de las palmas (hiperlinearidad).", "h": "Caso: B2 y FR1."}],
+t7:[{"q": "Clásicamente la marcha atópica empieza con {{dermatitis atópica}} y progresa a alergia alimentaria, asma y rinitis alérgica.", "a": "dermatitis atópica", "h": "Primer eslabón."}, {"q": "¿Qué tipo de respuesta inmunitaria comparten las enfermedades de la marcha atópica?", "a": "Una respuesta Th2 de tipo 2, con IgE específica en la mayoría.", "h": "IL-4, IL-13."}, {"q": "¿Qué sugiere que la sensibilización a alimentos ocurra antes de comerlos?", "a": "Que el alérgeno entra por la piel inflamada y no por el tubo digestivo (sensibilización epicutánea).", "h": "Hill y Spergel."}, {"q": "¿Qué citocinas epiteliales reclutan linfocitos innatos de tipo 2 en la piel inflamada?", "a": "IL-25, IL-33 y TSLP.", "h": "Alarminas."}, {"q": "Rocío tiene unos 5 años de enfermedad cutánea desde la lactancia. ¿Qué antecedentes preguntaría para explorar la marcha atópica?", "a": "Sibilancias o tos nocturna, congestión o estornudos, y reacciones a alimentos.", "h": "Caso: B4 y FR1."}],
+t8:[{"q": "En la red del MSP, el primer nivel de atención es el primer contacto y {{la puerta de entrada}}.", "a": "la puerta de entrada", "h": "Primer nivel."}, {"q": "¿Qué instrumento garantiza la continuidad de las prestaciones entre niveles de atención?", "a": "El subsistema de referencia y contrarreferencia.", "h": "Manual operativo 2013."}, {"q": "¿Qué rango de población asigna el manual operativo del MSP de 2013 al centro de salud tipo C?", "a": "De 25 001 a 50 000 habitantes.", "h": "Tipos A, B y C."}, {"q": "¿A qué nivel pertenecen los hospitales generales y centros ambulatorios de especialidades, y qué aportan?", "a": "Al segundo nivel; complementan la cartera del primer nivel con especialidades básicas y apoyo diagnóstico.", "h": "Referencia."}, {"q": "Rocío se atiende en un centro tipo C de Tabacundo. ¿Qué dato falta para saber cómo accede a dermatología pediátrica?", "a": "Si ese centro tiene dermatología en su cartera o a qué establecimiento se refiere.", "h": "Caso: S3."}],
+t9:[{"q": "El instrumento para medir la calidad de vida de niños con enfermedades de la piel, de 4 a 16 años, es el {{CDLQI}}.", "a": "CDLQI", "h": "10 preguntas, máximo 30."}, {"q": "¿Por qué la valoración de gravedad del médico no basta para medir el impacto del estigma?", "a": "Porque la gravedad y la visibilidad que ve el médico no reflejan lo que vive el niño ni su familia.", "h": "Paller 2024."}, {"q": "¿Con qué salud mental se correlaciona el estigma en enfermedades cutáneas crónicas pediátricas?", "a": "Con depresión, ansiedad y relaciones pobres con los compañeros.", "h": "Paller 2024."}, {"q": "En una serie de niños con dermatitis atópica, ¿qué aspectos del CDLQI se afectaron más que las relaciones interpersonales?", "a": "El prurito y el sueño.", "h": "Hon 2008."}, {"q": "Rocío siente rechazo en su escuela. ¿Qué preguntas aclaran si es estigma o acoso?", "a": "Qué le dicen, quién, dónde, desde cuándo, si evita ir a clase y cómo se siente.", "h": "Caso: P1 y S1."}],
+pb:[{"q": "¿Qué mecanismo une barrera débil, inflamación Th2 y prurito en la dermatitis atópica?", "a": "Déficit de filagrina y lípidos: más pérdida de agua y entrada de alérgenos; la respuesta Th2 libera IL-4/IL-13 (debilitan la barrera) e IL-31 (prurito).", "h": "Barrera, Th2, prurito."}, {"q": "¿Qué citocina Th2 actúa sobre neuronas sensitivas y causa prurito?", "a": "IL-31.", "h": "Número 31."}, {"q": "Describe el ciclo prurito-rascado.", "a": "Prurito lleva a rascado, que rompe la barrera, empeora inflamación e infección y genera más prurito.", "h": "Un círculo."}, {"q": "¿Por qué «aguadija» (B3) encabeza la jerarquía?", "a": "Eccema exudativo con barrera rota: riesgo de sobreinfección por S. aureus y de eccema herpético, potencialmente mortal.", "h": "Complicación infecciosa."}, {"q": "¿Qué dato del caso orienta a defecto constitucional de la barrera?", "a": "Inicio en los primeros meses de vida y curso de unos cinco años (FR1, B4).", "h": "Edad de inicio."}, {"q": "¿Qué asocia el estigma en niños con enfermedades cutáneas crónicas?", "a": "Peor calidad de vida, más depresión y ansiedad y peores relaciones con pares.", "h": "Costo fuera de la piel."}, {"q": "¿Qué datos del caso faltan para precisar el problema biológico?", "a": "Distribución y morfología, atopia personal y familiar, signos de infección, sueño, tratamientos previos, productos de higiene.", "h": "Examen y antecedentes."}],
+jq:[{"q": "¿Por qué B3 va antes que B1?", "a": "B3 puede complicarse con infección bacteriana o herpética grave; B1 daña por sueño y rascado, sin riesgo vital inmediato.", "h": "Riesgo vital."}, {"q": "¿Por qué P1 y S1 están en g2?", "a": "El estigma y la exclusión escolar dejan secuelas emocionales y sociales y son modificables.", "h": "Secuelas."}, {"q": "¿Por qué B2 va en g3?", "a": "Es reversible y sin riesgo vital; su valor es orientar a barrera débil y diferenciar de ictiosis.", "h": "Pista."}, {"q": "¿Por qué los FR no se jerarquizan?", "a": "No son problemas a resolver sino argumentos para las hipótesis.", "h": "Argumento."}, {"q": "¿Por qué S3 va último?", "a": "Modula la respuesta del sistema, no es un daño directo a la paciente.", "h": "Modulador."}],
+hx:[{"q": "¿Qué criterios confirman H1?", "a": "Hanifin-Rajka o UK Working Party: piel pruriginosa más criterios de flexuras, atopia, sequedad generalizada y edad de inicio; diagnóstico clínico.", "h": "Dos esquemas."}, {"q": "¿Qué datos confirmarían H2?", "a": "Costras melicéricas o pústulas con cultivo para S. aureus; vesículas umbilicadas y fiebre sugieren eccema herpético, con detección viral.", "h": "Infección."}, {"q": "¿Qué gen comparten la ictiosis vulgar y la dermatitis atópica?", "a": "Filagrina (FLG).", "h": "Barrera."}, {"q": "¿Qué distribución orienta a ictiosis vulgar (H3)?", "a": "Escamas finas en extensoras con respeto de flexuras, hiperlinearidad palmar y queratosis pilar.", "h": "Extensoras."}, {"q": "¿Qué dato confirmaría H4?", "a": "Relación temporal y topográfica con un producto, mejoría al retirarlo y prueba del parche si hay sospecha de alergia.", "h": "Producto."}, {"q": "¿Qué dato aleja la psoriasis?", "a": "Prurito intenso y exudado orientan a eccema; faltan placas delimitadas y escama nacarada.", "h": "Tipo de escama."}, {"q": "¿Qué descartaría la escabiosis?", "a": "Ausencia de surcos, lesiones interdigitales y convivientes con prurito.", "h": "Convivientes."}, {"q": "¿Cuál es la bandera roja del diferencial?", "a": "Inmunodeficiencia primaria con eccema: infecciones recurrentes, retraso del crecimiento.", "h": "Infecciones."}]
+};
+DECKS.tg=[].concat.apply([],Object.keys(TERMS).map(function(k){return DECKS[k].map(function(c){return {q:c.q,a:c.a,h:c.h,t:k};});}));
+const RC={};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function el(k,s){return document.getElementById('rc-'+k+'-'+s);}
+function isCloze(c){return c.q.indexOf('{{')>=0;}
+function front(c){return esc(c.q).replace(/\{\{[^}]*\}\}/g,'[ ? ]');}
+function back(c){return esc(c.q).replace(/\{\{([^}]*)\}\}/g,'<b>$1</b>');}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function show(id,btn){
+  document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('active',b===btn);});
+  try{btn.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+}
+function tog(b){b.parentElement.classList.toggle('op');}
+function rc_reset(k){
+  var n=DECKS[k].length,idx=[];
+  for(var i=0;i<n;i++)idx.push(i);
+  RC[k]={queue:shuffle(idx),first:{},fails:{},shown:false,done:0,n:n};
+  if(el(k,'e'))el(k,'e').innerHTML='';
+  rc_render(k);
+}
+function rc_render(k){
+  var s=RC[k],card=el(k,'c');
+  if(!card)return;
+  if(!s.queue.length){rc_end(k);return;}
+  var c=DECKS[k][s.queue[0]],f=s.fails[s.queue[0]]||0;
+  el(k,'n').textContent='Tarjeta '+(s.done+1)+' de '+s.n+(k==='tg'&&s.shown?' · '+TERMS[c.t]:'');
+  var h='<p class="rc-q">'+(s.shown&&isCloze(c)?back(c):front(c))+'</p>';
+  if(s.shown&&!isCloze(c))h+='<p class="rc-a"><b>Respuesta.</b> '+esc(c.a)+'</p>';
+  if(!s.shown&&f>=2)h+='<p class="rc-hint">Pista: '+esc(c.h)+'</p>';
+  card.innerHTML=h;
+  var b='';
+  if(!s.shown){b+='<button class="go" onclick="rc_show(\''+k+'\')">Mostrar respuesta</button>';}
+  else{
+    b+='<button class="gr ok" onclick="rc_grade(\''+k+'\',\'ok\')">La sabía</button>';
+    b+='<button class="gr mid" onclick="rc_grade(\''+k+'\',\'mid\')">A medias</button>';
+    b+='<button class="gr ko" onclick="rc_grade(\''+k+'\',\'ko\')">No la sabía</button>';
+  }
+  b+='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  el(k,'b').innerHTML=b;
+}
+function rc_show(k){RC[k].shown=true;rc_render(k);}
+function rc_grade(k,g){
+  var s=RC[k],i=s.queue.shift();
+  if(s.first[i]===undefined)s.first[i]=(g==='ok');
+  if(g==='ok'){s.done++;}
+  else{s.fails[i]=(s.fails[i]||0)+1;s.queue.push(i);}
+  s.shown=false;
+  rc_render(k);
+}
+function rc_verdict(p){return p>=80?['ok','Término consolidado']:['rep','Repasar hoy'];}
+function rc_end(k){
+  var s=RC[k],ok=0,i,rows='';
+  for(i=0;i<s.n;i++)if(s.first[i])ok++;
+  var p=Math.round(100*ok/s.n),v=rc_verdict(p);
+  el(k,'n').textContent='Mazo completado';
+  el(k,'c').innerHTML='<p class="rc-q">Cola agotada: todas las tarjetas se resolvieron.</p>';
+  el(k,'b').innerHTML='<button class="ghost" onclick="rc_reset(\''+k+'\')">Reiniciar mazo</button>';
+  var h='<div class="rc-end '+v[0]+'">Aciertos al primer intento: '+ok+' de '+s.n+' ('+p+' %). <b>'+v[1]+'</b>.</div>';
+  if(k==='tg'){
+    Object.keys(TERMS).forEach(function(t){
+      var tot=0,hit=0;
+      for(i=0;i<s.n;i++){if(DECKS.tg[i].t===t){tot++;if(s.first[i])hit++;}}
+      var pp=Math.round(100*hit/tot),vv=rc_verdict(pp);
+      rows+='<tr><td>'+esc(TERMS[t])+'</td><td>'+hit+' de '+tot+' ('+pp+' %)</td><td>'+vv[1]+'</td></tr>';
+    });
+    h+='<div class="tw"><table><thead><tr><th>Término</th><th>Aciertos 1er intento</th><th>Veredicto</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  el(k,'e').innerHTML=h;
+}
+Object.keys(DECKS).forEach(rc_reset);
+</script>
+</div></body></html>
