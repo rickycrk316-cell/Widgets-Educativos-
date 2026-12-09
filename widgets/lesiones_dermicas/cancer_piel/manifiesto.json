@@ -1,0 +1,55 @@
+{
+ "titulo": "Cáncer de piel",
+ "salida": "../Cancer_de_piel_widget_v11.html",
+ "tipo": "v11",
+ "tema": "dermatologia",
+ "modo": "multi",
+ "entidades": {
+  "e1": "Carcinoma basocelular",
+  "e2": "Carcinoma espinocelular",
+  "e3": "Melanoma"
+ },
+ "principal": "e1",
+ "amenaza": "e3",
+ "tabs": [
+  "pan",
+  "vis",
+  "e1",
+  "e2",
+  "e3",
+  "sin"
+ ],
+ "pg": {
+  "vis": 4,
+  "e1": 4,
+  "e2": 3,
+  "e3": 5
+ },
+ "fey": {
+  "e1": 1,
+  "e2": 1,
+  "e3": 2
+ },
+ "nodos": {
+  "e1": 5,
+  "e2": 5,
+  "e3": 6
+ },
+ "signos": {
+  "e1": 3,
+  "e2": 3,
+  "e3": 4
+ },
+ "dc": [
+  "vis",
+  "e1",
+  "e2",
+  "e3"
+ ],
+ "nucleo": {
+  "vis": [],
+  "e1": [],
+  "e2": [],
+  "e3": []
+ }
+}
