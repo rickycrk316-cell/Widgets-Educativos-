@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="dermatologia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cáncer de piel</title>
+<style>
+/* Kit v11 · app de estudio moderna: tarjetas suaves, aire, jerarquía por tamaño y peso, acento por tema (html[data-tema]) */
+:root{
+--bg:#F4F5F7;--surface:#FFFFFF;--surface-2:#F1F2F5;--ink:#14161A;--ink-2:#3D424C;--ink-3:#626875;--line:#E3E5EA;--line-2:#CBCED6;
+--accent:#2F5FD0;--accent-ink:#2449A8;--accent-field:#EAF0FD;--on-accent:#FFFFFF;
+--am:#7A4A06;--am-f:#FBF1DF;--ro:#9E1F1F;--ro-f:#FBE9E7;--ve:#2F5E12;--ve-f:#EBF3E1;--pu:#4C3FA8;--pu-f:#EEECFB;--co:#8E3517;--co-f:#FAEDE6;--rs:#8A2C52;--rs-f:#FAEAF1;
+--f-sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--f-serif:var(--f-sans);
+--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--r:14px;--r-lg:18px;--r-sm:9px;
+--sh:0 1px 2px rgba(20,24,40,.05),0 2px 10px rgba(20,24,40,.04);--sh-up:0 6px 18px rgba(20,24,40,.12);
+/* alias de v10 */
+--paper:var(--bg);--paper-2:var(--surface-2);--rule:var(--line);--rule-strong:var(--line-2);--surface-0:var(--surface);--surface-1:var(--surface-2);--border:var(--line);--text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--ink-3)}
+:root[data-tema="pediatria-ortopedia"]{--accent:#1D6FB8;--accent-ink:#165A97;--accent-field:#E6F1FA;--on-accent:#FFFFFF}
+:root[data-tema="ginecologia"]{--accent:#B8245F;--accent-ink:#9C1B4E;--accent-field:#FCEAF1;--on-accent:#FFFFFF}
+:root[data-tema="salud-mental"]{--accent:#4F46C8;--accent-ink:#3D35A8;--accent-field:#EEEDFC;--on-accent:#FFFFFF}
+:root[data-tema="digestivo"]{--accent:#0F766E;--accent-ink:#0B5F58;--accent-field:#E3F4F2;--on-accent:#FFFFFF}
+:root[data-tema="urologia"]{--accent:#A25A06;--accent-ink:#864A04;--accent-field:#FBEFD9;--on-accent:#FFFFFF}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#0E0F12;--surface:#17191E;--surface-2:#1F2228;--ink:#ECEDF0;--ink-2:#C4C7CE;--ink-3:#9499A6;--line:#2A2D35;--line-2:#3B3F4A;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;--sh:0 0 0 1px rgba(255,255,255,.02);--sh-up:0 8px 22px rgba(0,0,0,.5);color-scheme:dark;--accent:#7FA2FF;--accent-ink:#A9C0FF;--accent-field:#16203F;--on-accent:#0B1230}
+:root:not([data-theme="light"])[data-tema="pediatria-ortopedia"]{--accent:#6BB6F2;--accent-ink:#9CCFF7;--accent-field:#12293D;--on-accent:#06192A}
+:root:not([data-theme="light"])[data-tema="ginecologia"]{--accent:#F27AA6;--accent-ink:#F7A3C2;--accent-field:#3A1626;--on-accent:#3A0A1F}
+:root:not([data-theme="light"])[data-tema="salud-mental"]{--accent:#A5A0FF;--accent-ink:#C2BFFF;--accent-field:#23214A;--on-accent:#15123D}
+:root:not([data-theme="light"])[data-tema="digestivo"]{--accent:#4FD1C5;--accent-ink:#85E3DA;--accent-field:#0F2E2B;--on-accent:#04201E}
+:root:not([data-theme="light"])[data-tema="urologia"]{--accent:#F0B04F;--accent-ink:#F5C77E;--accent-field:#33240B;--on-accent:#2B1A02}
+}
+:root[data-theme="dark"]{--bg:#0E0F12;--surface:#17191E;--surface-2:#1F2228;--ink:#ECEDF0;--ink-2:#C4C7CE;--ink-3:#9499A6;--line:#2A2D35;--line-2:#3B3F4A;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;--sh:0 0 0 1px rgba(255,255,255,.02);--sh-up:0 8px 22px rgba(0,0,0,.5);color-scheme:dark;--accent:#7FA2FF;--accent-ink:#A9C0FF;--accent-field:#16203F;--on-accent:#0B1230}
+:root[data-theme="dark"][data-tema="pediatria-ortopedia"]{--accent:#6BB6F2;--accent-ink:#9CCFF7;--accent-field:#12293D;--on-accent:#06192A}
+:root[data-theme="dark"][data-tema="ginecologia"]{--accent:#F27AA6;--accent-ink:#F7A3C2;--accent-field:#3A1626;--on-accent:#3A0A1F}
+:root[data-theme="dark"][data-tema="salud-mental"]{--accent:#A5A0FF;--accent-ink:#C2BFFF;--accent-field:#23214A;--on-accent:#15123D}
+:root[data-theme="dark"][data-tema="digestivo"]{--accent:#4FD1C5;--accent-ink:#85E3DA;--accent-field:#0F2E2B;--on-accent:#04201E}
+:root[data-theme="dark"][data-tema="urologia"]{--accent:#F0B04F;--accent-ink:#F5C77E;--accent-field:#33240B;--on-accent:#2B1A02}
+html{color-scheme:light dark;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--on-accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-sans);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;caret-color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:max(22px,env(safe-area-inset-top,0px)) 16px 40px}
+.nv .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+h1{font:700 28px/1.15 var(--f-sans);letter-spacing:-.022em;margin:6px 0 22px;text-wrap:balance}
+h2{font:680 21px/1.25 var(--f-sans);letter-spacing:-.015em;margin:44px 0 14px;text-wrap:balance}
+h3{font:650 17px/1.3 var(--f-sans);letter-spacing:-.01em;margin:22px 0 8px;text-wrap:balance}
+h4{font:650 15.5px/1.35 var(--f-sans);margin:0 0 6px}
+p{margin:0 0 12px;text-wrap:pretty}
+a{color:var(--accent-ink);text-underline-offset:3px}
+b,strong{font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out,box-shadow .2s ease-out,transform .2s ease-out}
+button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nodo,.signo,.qv,.dc,.etapa,h2,h3,.ord{scroll-margin-top:18px}
+/* pestañas (la barra original se oculta cuando el script construye la navegación adaptable) */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;min-height:44px;padding:9px 16px;border:0;border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 13.5px/1.2 var(--f-sans);white-space:nowrap;box-shadow:var(--sh)}
+.tb.on{background:var(--accent);color:var(--on-accent)}
+.nv nav.tabs{display:none}
+.tab{display:none}
+.tab.on{display:block;animation:tabin .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* navegación adaptable */
+nav.side,nav.bottom{display:none}
+.perla-filtro{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf-t{flex:1 0 100%;font:700 11px/1.3 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.pf-b{min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 12.5px/1.2 var(--f-sans)}
+.pf-b:hover{border-color:var(--accent);color:var(--accent-ink)}
+.pf-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pf-n{flex:1 0 100%;font-size:12px;color:var(--ink-3);line-height:1.3}
+@media (min-width:760px){
+.nv nav.side{display:flex;flex-direction:column;gap:18px;position:fixed;z-index:10;top:16px;bottom:16px;left:max(16px,calc((100vw - 1240px)/2 + 16px));width:232px;padding:18px 12px 16px;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);scrollbar-width:thin}
+.sd-brand{font:700 14px/1.3 var(--f-sans);letter-spacing:-.01em;padding:0 8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sd{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font:600 13.5px/1.3 var(--f-sans);text-align:left}
+.sd:hover{background:var(--surface-2);color:var(--ink)}
+.sd-g.on>.sd{background:var(--accent-field);color:var(--accent-ink)}
+.sd-i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--surface-2);font:700 11.5px/1 var(--f-sans);color:var(--ink-3)}
+.sd-g.on>.sd .sd-i{background:var(--accent);color:var(--on-accent)}
+.sd-h{display:none;list-style:none;margin:2px 0 8px 22px;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.sd-g.on>.sd-h{display:block}
+.sl{display:block;padding:5px 8px;border-radius:8px;font-size:12.5px;line-height:1.35;color:var(--ink-3);text-decoration:none}
+.sl:hover{color:var(--ink);background:var(--surface-2)}
+.sl.cur{color:var(--accent-ink);font-weight:650}
+.wrap{max-width:1240px;padding:28px 28px 64px 288px}
+.nv .wrap{padding-bottom:64px}
+h1{font-size:32px}
+}
+@media (min-width:760px) and (max-width:999px){
+.nv nav.side{width:204px}
+.wrap,.nv .wrap{padding-left:244px;padding-right:22px}
+}
+@media (max-width:759px){
+.nv nav.bottom{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px rgba(20,24,40,.08)}
+.bn-scroll{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.bn-scroll::-webkit-scrollbar{display:none}
+.bn{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:58px;padding:7px 4px 6px;border:0;background:transparent;color:var(--ink-3);font:600 10.5px/1.2 var(--f-sans);text-align:center;scroll-snap-align:start}
+.bn-i{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:999px;font:700 12px/1 var(--f-sans);transition:background-color .2s,color .2s}
+.bn-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
+.bn.on{color:var(--accent-ink)}
+.bn.on .bn-i{background:var(--accent);color:var(--on-accent)}
+.bn.bn-f{flex:0 0 66px;border-right:1px solid var(--line);color:var(--ink-2)}
+.bn.bn-f.on .bn-i,.bn.bn-f.act .bn-i{background:var(--accent-field);color:var(--accent-ink)}
+.bn-pop{display:none;position:absolute;left:10px;right:10px;bottom:calc(100% + 10px);padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-up)}
+.bn-pop.open{display:block;animation:tabin .2s ease-out both}
+}
+/* tarjetas y recuadros */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;font-size:15.5px;line-height:1.6;box-shadow:var(--sh)}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.mini{font-size:13px;color:var(--ink-3);line-height:1.5;margin:6px 0}
+.hb{border-radius:var(--r);padding:16px 18px;margin:16px 0;border:1px solid transparent;font-size:15.5px;line-height:1.6}
+.hb.az{background:var(--surface);border-color:var(--line);box-shadow:var(--sh)}
+.hb.am{background:var(--am-f);color:var(--am)}
+.hb.ro{background:var(--ro-f);color:var(--ro)}
+.hb.ve{background:var(--ve-f);color:var(--ve)}
+.hb.vi{background:var(--pu-f);color:var(--pu)}
+.hb.am .mini,.hb.ro .mini,.hb.ve .mini,.hb.vi .mini{color:inherit;opacity:.88}
+.hb-t{font:650 15px/1.35 var(--f-sans);margin-bottom:8px;text-wrap:balance}
+.hb.az .hb-t{color:var(--ink-2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.hb.az:not(:has(.pg)){background:var(--accent-field);border-color:transparent;box-shadow:none;font-size:17px;line-height:1.55;padding:20px 22px}
+.hb.az:not(:has(.pg)) .hb-t{color:var(--accent-ink)}
+.pg{margin:0;padding-left:0;list-style:none;counter-reset:pg}
+.pg li{counter-increment:pg;position:relative;margin:0;padding:9px 0 9px 34px;border-top:1px solid var(--line)}
+.pg li:first-child{border-top:0}
+.pg li::before{content:counter(pg);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent-field);color:var(--accent-ink);font:700 11.5px/22px var(--f-sans);text-align:center}
+.hb.az:has(.pg){margin-bottom:22px}
+h2+.card,h2+.hb,h2+.tw{margin-top:0}
+.badge{display:inline-block;font:650 11.5px/1.4 var(--f-sans);letter-spacing:.02em;padding:3px 10px;border-radius:12px;margin:0 4px 4px 0;vertical-align:middle}
+.b-az{background:var(--accent-field);color:var(--accent-ink)}
+.b-ro{background:var(--ro-f);color:var(--ro)}
+.b-am{background:var(--am-f);color:var(--am)}
+.b-ve{background:var(--ve-f);color:var(--ve)}
+.b-pu{background:var(--pu-f);color:var(--pu)}
+.badge.b-pu{display:block;width:fit-content;max-width:100%;white-space:normal;font-size:12.5px;line-height:1.5;font-weight:600;border-radius:var(--r-sm);padding:6px 12px;margin:14px 0}
+.b-co{background:var(--co-f);color:var(--co)}
+.b-rs{background:var(--rs-f);color:var(--rs)}
+.rem{display:inline-block;font-size:12.5px;background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:2px 10px;margin:4px 0}
+/* Feynman */
+.fey{background:var(--co-f);border-radius:var(--r-lg);padding:20px 22px;margin:22px 0 30px}
+.fey-t{display:block;font:680 15.5px/1.35 var(--f-sans);color:var(--co);margin-bottom:10px}
+.fey-b{margin:0 0 12px;font:400 17px/1.6 var(--f-sans);color:var(--ink)}
+.fey-c{margin:2px 0;color:var(--ink-2)}
+/* Panorama */
+.etapa{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px 18px;margin:14px 0;box-shadow:var(--sh)}
+.etapa h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+.res{margin:0 0 12px}
+.go{min-height:44px;padding:9px 18px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:650 14px/1.2 var(--f-sans)}
+.go:hover{filter:brightness(1.08)}
+/* núcleo: el 20 % */
+.nucleo{background:var(--accent-field);border:1.5px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px 12px;margin:18px 0 26px}
+.nucleo-t{display:inline-block;font:750 11.5px/1 var(--f-sans);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.nucleo ul{list-style:none;margin:0;padding:0;counter-reset:nu}
+.nucleo li{counter-increment:nu;position:relative;padding:5px 0 8px 36px;font-size:16.5px;line-height:1.5;font-weight:520;color:var(--ink)}
+.nucleo li::before{content:counter(nu);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12px/24px var(--f-sans);text-align:center}
+/* perlas de examen */
+.perla{margin:18px 0;padding:14px 18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.perla.oc{display:none}
+.perla-t{display:flex;align-items:center;gap:6px;font:750 11.5px/1.4 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.perla-t::before{content:"★";font-size:13px}
+.perla p{margin:0}
+p.perla{padding:10px 16px}
+p.perla::before{content:"★ Perla";display:inline-block;font:750 11px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;background:var(--accent-field);color:var(--accent-ink);border-radius:999px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.perla-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ex{position:relative;min-height:26px;padding:3px 10px;border:0;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);font:650 11px/1.3 var(--f-sans);letter-spacing:.03em}
+.ex::after{content:"";position:absolute;inset:-9px -3px}
+.ex.on{background:var(--accent);color:var(--on-accent)}
+/* tablas */
+.tw{overflow:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);max-height:min(74vh,720px);-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+td{min-width:112px}
+th{font-weight:650}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);font:700 11.5px/1.35 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-2);white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>*{background:var(--surface-2)}
+table.vis{min-width:640px}
+table.vis td{min-width:150px}
+table.vis tr>:first-child{position:sticky;left:0;z-index:1;background:var(--surface);min-width:170px;max-width:230px;border-right:1px solid var(--line)}
+table.vis thead tr>:first-child{z-index:3;background:var(--surface-2)}
+table.vis tbody tr:hover>:first-child{background:var(--surface-2)}
+th>span.q{display:block;font:650 14px/1.4 var(--f-sans);color:var(--ink)}
+th>span.qx{display:block;font:400 12.5px/1.4 var(--f-sans);color:var(--ink-3);margin-top:3px}
+.stats{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media (min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.stat b{display:block;font:720 26px/1.2 var(--f-sans);letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink-2);line-height:1.4;display:block;margin-top:2px}
+/* pasos */
+.steps{list-style:none;counter-reset:st;padding:0;margin:12px 0;display:grid;gap:10px}
+.steps>li{counter-increment:st;position:relative;padding:14px 16px 14px 56px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.steps>li::before{content:counter(st);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 13px/28px var(--f-sans);font-variant-numeric:tabular-nums;text-align:center}
+span.tg{display:inline-block;font:700 11px/1.4 var(--f-sans);letter-spacing:.03em;padding:2px 9px;margin:0 6px 2px 0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap;vertical-align:1px}
+span.tg[data-t="clave"]{background:var(--accent-field);color:var(--accent-ink)}
+span.tg[data-t="ok"]{background:var(--ve-f);color:var(--ve)}
+span.tg[data-t="cond"]{background:var(--am-f);color:var(--am)}
+span.tg[data-t="no"]{background:var(--rs-f);color:var(--rs)}
+span.tg[data-t="alarma"]{background:var(--ro-f);color:var(--ro)}
+/* cascada fisiopatológica */
+.tl{list-style:none;margin:16px 0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--line-2)}
+.nodo{position:relative;margin:0 0 12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.nodo::before{content:"";position:absolute;left:-26px;top:19px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.paso{display:block;font:650 16px/1.4 var(--f-sans);margin-bottom:6px;letter-spacing:-.005em}
+.pn{color:var(--accent-ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.man{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.signo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.signo h4{font-size:16.5px;margin-bottom:8px}
+.signo dl{margin:0}
+.signo dt{font:700 11.5px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.signo dd{margin:3px 0 0}
+.xref{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;margin:3px 6px 3px 0;border:0;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);font:650 13px/1.3 var(--f-sans);text-align:left}
+.xref:hover{background:var(--accent);color:var(--on-accent)}
+p .xref,td .xref,li .xref,dd .xref,.card .xref{display:inline;position:relative;min-height:0;padding:1px 8px;margin:0 2px;line-height:inherit;font-size:.9em;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+p .xref::after,td .xref::after,li .xref::after,dd .xref::after,.card .xref::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}
+.hl{outline:2px solid var(--accent);background:var(--accent-field)!important;transition:background .3s}
+.acc{border:1px solid var(--line);border-radius:var(--r);margin:14px 0;overflow:hidden;background:var(--surface);box-shadow:var(--sh)}
+.acc-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 18px;border:0;background:transparent;font:650 15px/1.35 var(--f-sans);text-align:left}
+.acc-h:hover{background:var(--surface-2)}
+.chev{transition:transform .2s;color:var(--accent-ink)}
+.acc.op .chev{transform:rotate(180deg)}
+.acc-b{display:none;padding:6px 18px 16px;font-size:14.5px;line-height:1.55}
+.acc.op .acc-b{display:block;animation:tabin .25s ease-out both}
+.vanc{font-size:13px;line-height:1.5;padding-left:26px}
+.vanc li{margin:6px 0;word-break:break-word}
+.vanc li::marker{font-variant-numeric:tabular-nums;color:var(--ink-3)}
+/* simulador */
+.dc{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;background:var(--surface);box-shadow:var(--sh)}
+.dc-t{font:680 17px/1.35 var(--f-sans);color:var(--accent-ink);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dc-g{margin:12px 0}
+.dc-l{font:700 11.5px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;display:block}
+.chip{min-height:44px;padding:8px 16px;margin:3px 6px 3px 0;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:550}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:650}
+.chip:disabled{cursor:default;opacity:.55}
+.dc input[type=number]{min-height:44px;width:130px;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:16px var(--f-sans);font-variant-numeric:tabular-nums}
+.out{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--surface-2);font-size:14.5px;line-height:1.6;min-height:48px}
+.tag{display:inline-block;font:650 11px/1.4 var(--f-sans);padding:2px 9px;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);margin:4px 4px 0 0}
+.qv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+.qv p{margin:0;padding:12px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:1.45;box-shadow:var(--sh)}
+.qv p::before{display:block;font:700 10.5px/1.4 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--ink-3)}
+.qv p[data-e="p"]{background:var(--accent-field);border-color:transparent;box-shadow:none}
+.qv p[data-e="p"]::before{content:"Presente";color:var(--accent-ink)}
+.qv p[data-e="v"]::before{content:"Variable"}
+.qv p[data-e="a"]{border:1px dashed var(--line-2);color:var(--ink-3);background:transparent;box-shadow:none}
+.qv p[data-e="a"]::before{content:"Ausente"}
+.qv p[data-e="k"]{grid-column:1/-1;border:1.5px solid var(--accent);background:var(--accent-field);font-size:15px;box-shadow:none}
+.qv p[data-e="k"]::before{content:"Signo clave";color:var(--accent-ink)}
+.cf{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2);font-style:italic;color:var(--ink-2)}
+.cf::before{content:"Contrafactual · ";font-style:normal;font-weight:700;color:var(--accent-ink)}
+.fig{margin:16px 0}
+.fig img{display:block;max-width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+.fig figcaption{font-size:13px;color:var(--ink-3);line-height:1.5;margin-top:6px}
+/* diagramas */
+.dg{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh);max-width:100%;overflow-wrap:anywhere}
+.dg-t{font:650 15.5px/1.35 var(--f-sans);margin:0 0 12px}
+.dg figcaption{margin-top:12px;font-size:13px;color:var(--ink-3);line-height:1.5}
+.dg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.dg-col{display:flex;flex-direction:column;gap:8px;flex:0 1 220px;min-width:0}
+.dg-n{border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);padding:9px 12px;font-size:13.5px;line-height:1.4;min-width:0;max-width:100%}
+.dg-row>.dg-n{flex:0 1 220px}
+.dg-n.b{background:var(--co-f);border-color:transparent;color:var(--co)}
+.dg-n.p{background:var(--pu-f);border-color:transparent;color:var(--pu)}
+.dg-n.s{background:var(--ve-f);border-color:transparent;color:var(--ve)}
+.dg-n.fr{background:var(--am-f);border-color:transparent;color:var(--am)}
+.dg-n.ac{background:var(--accent-field);border-color:transparent;color:var(--accent-ink)}
+.dg-n.ro{background:var(--ro-f);border-color:transparent;color:var(--ro)}
+.dg-ar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:28px;color:var(--ink-3)}
+.dg-ar::before{content:"→";order:2;font:400 22px/1 var(--f-sans);color:var(--ink-3)}
+.dg-lab{order:1;font-size:11.5px;line-height:1.3;color:var(--ink-3);text-align:center}
+.duo>*{min-width:0}
+.mini a{color:var(--accent-ink)}
+/* animación al elevar tarjetas */
+@media (hover:hover){.card,.nodo,.signo,.etapa,.dc,.stat,.perla,.steps>li,.qv p,.acc{transition:transform .2s ease-out,box-shadow .2s ease-out}.card:hover,.nodo:hover,.signo:hover,.etapa:hover,.dc:hover,.stat:hover,.perla:hover,.steps>li:hover,.qv p:hover,.acc:hover{transform:translateY(-2px);box-shadow:var(--sh-up)}}
+.nodo:active,.signo:active,.steps>li:active,.etapa:active{transform:translateY(-2px);box-shadow:var(--sh-up)}
+/* ejercicio de ordenar (generado por el script) */
+.ord-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.ord-bar .mini{margin:0;flex:1 1 220px}
+.ord-go{margin:0;font-weight:650;border-color:var(--accent);color:var(--accent-ink);background:var(--accent-field)}
+.ord-go.on{background:var(--accent);color:var(--on-accent)}
+.ol-off{display:none!important}
+.ord{margin:12px 0 18px;padding:18px;border-radius:var(--r-lg);background:var(--accent-field);animation:tabin .3s ease-out both}
+.ord-h{font:680 16px/1.35 var(--f-sans);color:var(--accent-ink)}
+.ord-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;margin:12px 0 16px;border-radius:var(--r);background:var(--surface);border:1.5px dashed var(--line-2)}
+.ord-bank:empty::before{content:"Todas las frases están en un hueco";align-self:center;color:var(--ink-3);font-size:13.5px}
+.ord-chip{position:relative;display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:9px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);font:550 14.5px/1.35 var(--f-sans);text-align:left;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:var(--sh);touch-action:manipulation}
+.ord-chip:hover{border-color:var(--accent)}
+.ord-chip.sel{border-color:var(--accent);background:var(--accent-field);outline:2px solid var(--accent);outline-offset:1px}
+.ord-chip.drag{z-index:60;cursor:grabbing;box-shadow:var(--sh-up);transition:none;touch-action:none;opacity:.96}
+.ord-slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-slot{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px;border-radius:var(--r);background:var(--surface);border:1.5px solid var(--line)}
+.ord-n{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:9px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12.5px/1 var(--f-sans)}
+.ord-drop{display:flex;align-items:center;min-height:48px;border-radius:11px;border:1.5px dashed var(--line-2);transition:background-color .15s,border-color .15s}
+.ord-drop:empty::before{content:"Suelta o toca aquí";color:var(--ink-3);font-size:13px;padding:0 14px}
+.ord-slot.over .ord-drop{border-color:var(--accent);background:var(--accent-field)}
+.ord-drop .ord-chip{width:100%;box-shadow:none;border-color:transparent;background:var(--surface-2)}
+.ord-drop .ord-chip.sel{border-color:var(--accent)}
+.ord-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ord-st{margin:10px 0 0;font-size:13.5px;color:var(--ink-2);min-height:20px}
+.ord.done .ord-chip{cursor:default;box-shadow:none}
+.ord-slot.ord-ok{border-color:var(--ve);background:var(--ve-f)}
+.ord-slot.ord-ko{border-color:var(--ro);background:var(--ro-f)}
+.ord-slot.ord-ok .ord-drop,.ord-slot.ord-ko .ord-drop{border-style:solid;border-color:transparent}
+.ord-slot.ord-ok .ord-n{background:var(--ve);color:var(--ve-f)}
+.ord-slot.ord-ko .ord-n{background:var(--ro);color:var(--ro-f)}
+.ord-mk{grid-column:2;font:700 12.5px/1.4 var(--f-sans);padding:0 2px}
+.ord-ok .ord-mk{color:var(--ve)}
+.ord-ko .ord-mk{color:var(--ro)}
+.ord-x{grid-column:1/-1;margin:2px 0 0;padding:12px 14px;border-radius:11px;background:var(--surface);color:var(--ink);font-size:14.5px;line-height:1.55;animation:ordx .45s ease-out both}
+.ord-x p:last-child{margin-bottom:0}
+@keyframes ordx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* iPhone: diagramas en vertical y tablas apiladas en fichas (el script etiqueta cada celda) */
+@media (max-width:599px){
+h1{font-size:26px}
+.etapa,.dc,.fey{padding-left:18px;padding-right:18px}
+.dg-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.dg-col,.dg-row>.dg-n{flex:0 0 auto;width:100%}
+.dg-ar{flex-direction:row;align-self:center;gap:6px}
+.dg-ar::before{content:"↓";order:0}
+.dg-row+.dg-row{border-top:1px dashed var(--line-2);padding-top:12px;margin-top:12px}
+.dg-row>.dg-col+.dg-col{border-top:1px dashed var(--line-2);padding-top:10px;margin-top:6px}
+.tw:has(table.stk){overflow:visible;max-height:none;border:0;background:transparent;box-shadow:none;border-radius:0}
+.tw table.stk,.tw table.stk tbody,.tw table.stk tr,.tw table.stk td,.tw table.stk tbody th{display:block;width:100%}
+.tw table.stk thead{display:none}
+.tw table.stk tr{border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;padding:10px 14px;background:var(--surface);box-shadow:var(--sh)}
+.tw table.stk td,.tw table.stk tbody th{border:0;padding:4px 0;text-align:left;min-width:0}
+.tw table.stk tbody tr:hover>*{background:transparent}
+.tw table.stk tbody th{font-weight:680;font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tw table.stk td[data-l]::before{content:attr(data-l);display:block;font:700 10.5px/1.3 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.steps>li{padding-left:52px}
+.ord-slot{grid-template-columns:26px minmax(0,1fr);padding:7px}
+.ord-n{width:24px;height:24px;font-size:11.5px}
+}
+/* Mac e iPad horizontal: prosa con línea legible y .duo en dos columnas */
+@media (min-width:1100px){
+section.tab p,section.tab dd,section.tab li{max-width:82ch}
+.tw p,.tw li,.dg p,.duo p,.duo li,.ord li,.ord p,.nucleo li,.steps>li{max-width:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:12px 0}
+.duo>.dg,.duo>.tw,.duo>.card,.duo>.fey{margin-top:0}
+}
+
+.det{min-width:0}
+.ref-links{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px;vertical-align:baseline}.ref-links a{font:600 11.5px/1.6 var(--f-sans,system-ui);color:var(--accent-ink);background:var(--accent-field);border-radius:999px;padding:1px 9px;text-decoration:none}.ref-links a:hover,.ref-links a:focus-visible{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- /KIT_HEAD -->
+<h1>Cáncer de piel</h1>
+<nav class="tabs">
+<button type="button" class="tb" data-tab="pan" onclick="show('pan')">Panorama</button>
+<button type="button" class="tb" data-tab="vis" onclick="show('vis')">Visión de conjunto</button>
+<button type="button" class="tb" data-tab="e1" onclick="show('e1')">Carcinoma basocelular</button>
+<button type="button" class="tb" data-tab="e2" onclick="show('e2')">Carcinoma espinocelular</button>
+<button type="button" class="tb" data-tab="e3" onclick="show('e3')">Melanoma</button>
+<button type="button" class="tb" data-tab="sin" onclick="show('sin')">Errores</button>
+</nav>
+<section class="tab" data-tab="pan">
+<div class="hb az"><div class="hb-t">El grupo en una frase</div>
+<p>Una lesión cutánea nueva en piel fotoexpuesta puede ser basocelular, espinocelular o melanoma; el comportamiento, el rasgo dermatoscópico y la histología los separan, y el melanoma se descarta primero porque es el que mata.</p></div>
+<div class="etapa" data-go="vis"><h3>Una lesión sospechosa y varios ejes</h3>
+<p class="res">Una persona de piel clara con una lesión nueva o cambiante en una zona expuesta al sol es la presentación común de los tres tumores, y la mirada rápida no basta para separarlos [1]. Los separan ejes concretos. El primero es el comportamiento: el basocelular destruye en el sitio, el espinocelular puede dar metástasis ganglionar y el melanoma causa la mayor parte de la mortalidad [3]. El segundo es el rasgo que delata, visible con dermatoscopia, y el tercero es el terreno. La histología decide y, ante sospecha de melanoma, se obtiene con biopsia escisional [10]. Se empieza por el tumor más frecuente.</p>
+<p class="perla">La dermatoscopia orienta; solo la histología decide.</p>
+<button type="button" class="go" data-go="vis" onclick="show('vis')">Ir a Visión de conjunto →</button></div>
+<div class="etapa" data-go="e1"><h3>Carcinoma basocelular, el que destruye sin viajar</h3>
+<p class="res">Cae en el extremo local del eje del comportamiento: crece en el sitio y rara vez da metástasis. Una vía Hedgehog siempre activa, sobre todo por mutación de PTCH1 tras la radiación ultravioleta, mantiene el crecimiento, y por eso su blanco farmacológico es esa vía [13]. El hallazgo que lo delata es la pápula o el nódulo perlado con vasos arboriformes [6]. La conducta decisiva es la escisión completa con margen; la cirugía micrográfica se reserva para el alto riesgo, el recurrente o el sitio crítico [1]. Sigue el tumor que sí puede viajar a los ganglios.</p>
+<p class="perla">Un nódulo perlado con vasos arboriformes es basocelular hasta que la histología diga otra cosa.</p>
+<button type="button" class="go" data-go="e1" onclick="show('e1')">Ir a Carcinoma basocelular →</button></div>
+<div class="etapa" data-go="e2"><h3>Carcinoma espinocelular, el que puede viajar</h3>
+<p class="res">Cae en el punto intermedio del eje: invade localmente y puede metastatizar a los ganglios. La radiación ultravioleta muta TP53 y deja al queratinocito sin freno; la queratosis actínica es la lesión precursora [14]. El hallazgo que lo delata es la placa o el nódulo queratósico, escamoso o ulcerado en piel fotoexpuesta. La conducta decisiva es estratificar el riesgo por espesor, invasión perineural, diferenciación e inmunosupresión [2], y luego escindir con margen; el alto riesgo exige más margen o cirugía micrográfica [19]. Sigue el tumor más letal.</p>
+<p class="perla">Una queratosis actínica que crece, duele o sangra se biopsia: puede ser ya un espinocelular.</p>
+<button type="button" class="go" data-go="e2" onclick="show('e2')">Ir a Carcinoma espinocelular →</button></div>
+<div class="etapa" data-go="e3"><h3>Melanoma, el que mata</h3>
+<p class="res">Cae en el extremo letal del eje: invade en profundidad y se disemina por vía linfática y hematógena. La activación de la vía MAPK en el melanocito, con crecimiento radial y luego vertical, explica por qué el grosor pronostica [46]. El hallazgo que lo delata es la lesión pigmentada asimétrica que cambia, o la que no se parece a las demás, aunque a veces falta el pigmento [51]. La conducta decisiva es la biopsia escisional con margen estrecho, el Breslow que fija el margen y el ganglio centinela [53]. En Latinoamérica pesa el subtipo acral [48].</p>
+<p class="perla">Ante una lesión pigmentada sospechosa, no afeitar ni biopsiar parcialmente: se pierde el Breslow.</p>
+<button type="button" class="go" data-go="e3" onclick="show('e3')">Ir a Melanoma →</button></div>
+<p class="mini">Esto es el mapa, no el territorio: cada párrafo y cada perla se justifican en su pestaña.</p>
+</section>
+<section class="tab" data-tab="vis">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>Ante una lesión nueva o que cambia en piel fotoexpuesta, ¿qué rasgos del aspecto y de la dermatoscopia orientan hacia basocelular, espinocelular o melanoma, y por qué el melanoma obliga a decidir antes?</li>
+<li>¿Cómo explican la radiación UV, el fototipo y la inmunosupresión que los tres cánceres compartan terreno y se comporten distinto: destrucción local, metástasis ganglionar o metástasis temprana a distancia?</li>
+<li>¿Qué diferencia una biopsia que orienta la conducta de una que retrasa el diagnóstico, y cuándo basta la dermatoscopia para orientar y cuándo decide la histología?</li>
+<li>¿Con qué lesiones benignas o intermedias se confunden (queratosis seborreica, nevo displásico, queratoacantoma, granuloma piógeno), y qué rasgo las separa?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Eje 1 — Comportamiento: el basocelular destruye en el sitio, el espinocelular puede dar metástasis ganglionar y el melanoma causa el 90 % de la mortalidad por cáncer de piel. [1][2][3]</li>
+<li>Eje 2 — Terreno: la radiación UV acumulada en piel clara es común a los tres; la inmunosupresión eleva sobre todo el riesgo del espinocelular. [4][5][2]</li>
+<li>Eje 3 — Rasgo que delata: vasos arboriformes y estructuras blancas en el basocelular; lesión queratósica sobre queratosis actínica en el espinocelular; ABCDE y «patito feo» en el melanoma. [6][7][8]</li>
+<li>Eje 4 — La dermatoscopia orienta y la histología decide; en la lesión equívoca la confirmación histológica es obligatoria. [9][1]</li>
+<li>Eje 5 — Ante sospecha de melanoma, biopsia por escisión local con margen estrecho; el shave o el punch parcial retrasa o falsea el diagnóstico. [10]</li>
+</ul></div>
+<p><span class="badge b-pu">EADO/EDF carcinoma basocelular 2023 [1]</span> <span class="badge b-pu">EADO/EDF espinocelular 2023 [11]</span> <span class="badge b-pu">EDF/EADO/EORTC melanoma 2022, solo resumen [3]</span> <span class="badge b-pu">AAD basocelular 2018, solo resumen [12]</span></p>
+<div class="hb am"><div class="hb-t">Sin sílabo</div>
+<p>El cáncer de piel no figura en el Caso 8 del sílabo de la 2.ª rotación. El alcance sale de las guías europeas EADO/EDF/EORTC vigentes (basocelular y espinocelular 2023, melanoma 2022), de la guía AAD del basocelular 2018 y de los temarios de USMLE, MIR y ENARM. Los datos de Ecuador se limitan a la radiación UV de Quito: no hay cifras de incidencia confirmadas.</p></div>
+<div class="tw"><table class="vis"><thead><tr><th>Rasgo</th><th>Carcinoma basocelular</th><th>Carcinoma espinocelular</th><th>Melanoma</th></tr></thead>
+<tbody>
+<tr><th><span class="q">¿Cuál es el mecanismo principal que explica la enfermedad?</span><span class="qx">El paso que falla y explica casi todo lo demás.</span></th><td>Vía Hedgehog activada por mutaciones, sobre todo de PTCH1 [13]</td><td>Mutaciones de TP53 inducidas por UV en el queratinocito [14]</td><td>Mutaciones BRAF o NRAS inducidas por UV en el melanocito [15]</td></tr>
+<tr><th><span class="q">¿En qué persona o población es más frecuente?</span><span class="qx">Edad, sexo, antecedente o contexto donde más aparece.</span></th><td>Adulto de piel blanca con exposición solar [1]</td><td>Adulto mayor fotoexpuesto; el trasplantado tiene más riesgo [2][5]</td><td>Quien tiene muchos nevos displásicos o un melanoma previo [16][10]</td></tr>
+<tr><th><span class="q">¿Cómo empieza y cómo evoluciona?</span><span class="qx">Rapidez de inicio y curso: agudo, subagudo, crónico o recurrente.</span></th><td>Crece localmente; el avanzado se trata con inhibidores Hedgehog [1]</td><td>Puede metastatizar a ganglios; el riesgo sube con el grosor [2]</td><td>Cambia de forma, color o tamaño; crece en grosor [8][10]</td></tr>
+<tr><th><span class="q">¿Qué síntoma comparte con las demás?</span><span class="qx">La queja de entrada común y cómo se presenta en esta entidad.</span></th><td>Pápula o nódulo nuevo, a veces ulcerado [6]</td><td>Placa o nódulo áspero y escamoso, a veces sobre queratosis actínica [17]</td><td>Mancha o nódulo pigmentado que cambia o se distingue de otros [8]</td></tr>
+<tr><th><span class="q">¿Qué hallazgo la delata?</span><span class="qx">El signo o dato clave que la separa de las otras.</span></th><td>Vasos arboriformes y estructuras blancas brillantes en la dermatoscopia [6]</td><td>Lesión queratósica o ulcerada que crece sobre queratosis actínica [7]</td><td>Criterios ABCDE positivos o lesión «patito feo» [8]</td></tr>
+<tr><th><span class="q">¿Qué dato negativo la descarta?</span><span class="qx">Lo que debería faltar; si está presente, piensa en otra.</span></th><td>Sin esos signos la clínica no basta: pide biopsia [1]</td><td>Sin escama, costra ni queratosis actínica cercana: considera otro diagnóstico</td><td>Sin cambio ni «patito feo»: baja sospecha, pero vigila [8]</td></tr>
+<tr><th><span class="q">¿Qué prueba la confirma?</span><span class="qx">La prueba que decide el diagnóstico, no la de tamizaje.</span></th><td>Histología de la biopsia; la dermatoscopia orienta [1]</td><td>Histología de la biopsia: grosor, diferenciación y márgenes [18]</td><td>Histología tras biopsia por escisión local con margen estrecho [10]</td></tr>
+<tr><th><span class="q">¿Qué haces primero y quién la maneja?</span><span class="qx">Primera conducta y nivel o especialista que se hace cargo.</span></th><td>Escisión completa; Mohs si alto riesgo; dermatología [1]</td><td>Escisión con control de márgenes o Mohs; dermatología [19]</td><td>Escisión con margen según el grosor; dermatología oncológica [10]</td></tr>
+<tr><th><span class="q">¿Qué pasa si no la reconoces?</span><span class="qx">La complicación o desenlace grave que se evita al sospecharla.</span></th><td>Destrucción local progresiva; enfermedad avanzada o metastásica [1]</td><td>Metástasis ganglionar; en una cohorte, 2,1 % murió de ella [18]</td><td>Metástasis: causa el 90 % de la mortalidad por cáncer de piel [3]</td></tr>
+</tbody></table></div>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Ante una lesión que sugiere melanoma, la biopsia de elección es la escisión local con margen estrecho; un shave o un punch parcial hace más probable un diagnóstico tardío o inexacto [10].</p></aside>
+<div class="card"><p><b>Común al grupo</b>: los tres cánceres nacen en piel fotoexpuesta y se presentan como una lesión nueva o que cambia. La radiación UVB daña el ADN de forma directa y forma dímeros de pirimidina; la UVA, unas 20 veces más intensa, forma también dímeros y lesiones oxidativas [4]. Las mutaciones resultantes activan la vía Hedgehog en el basocelular, TP53 en el espinocelular y BRAF o NRAS en el melanoma [15][14].</p>
+<p>Los fototipos de Fitzpatrick ordenan la piel de I a VI según su reacción al sol [20]. El basocelular y el espinocelular predominan en poblaciones de piel blanca [1][11]. La inmunosupresión pesa sobre todo en el espinocelular: en receptores de trasplante, el cáncer de piel postrasplante fue de 1 437 por 100 000 personas-año y el espinocelular de 812, y un cáncer cutáneo previo al trasplante elevó el riesgo (HR 4,69) [5]. En una cohorte prospectiva, la inmunosupresión fue un factor independiente de metástasis del espinocelular (HR 4,32) [2].</p>
+<p>Examina toda la piel y compara las lesiones entre sí: la que se distingue del resto, el «patito feo», o la que cambia obliga a estudio [8]. La dermatoscopia añadida a la inspección subió la sensibilidad para basocelular de 66,9 % a 85 % [9]; en el melanoma, el diagnóstico clínico siempre se confirma con dermatoscopia y, si se sospecha, con histología [3]. En una lesión equívoca la confirmación histológica es obligatoria [1]. El melanoma amelanótico puede parecer un granuloma piógeno, un espinocelular, una enfermedad de Bowen o un basocelular [21].</p>
+<p>Nota de altitud: en Quito, el índice UV superó 11 en el 40,0 a 76,1 % de los días de cada mes entre 2010 y 2014, y su máximo no coincide siempre con el mediodía solar [22]. Por eso la fotoprotección no se limita a las horas centrales del día.</p>
+<p>No confundir con:</p>
+<div class="tw"><table><thead><tr><th>Entidad vecina</th><th>Qué comparte</th><th>Criterio que las separa</th></tr></thead>
+<tbody>
+<tr><th>Queratosis seborreica</th><td>Pápula o placa del adulto, a veces pigmentada</td><td>Aperturas tipo comedón, quistes tipo milio, fisuras y crestas, vasos en horquilla con halo blanco [23]</td></tr>
+<tr><th>Nevo displásico</th><td>Lesión pigmentada atípica</td><td>Es sobre todo un marcador de riesgo de melanoma y rara vez el sitio donde nace; ante cambio o «patito feo», biopsia [16][8]</td></tr>
+<tr><th>Queratoacantoma</th><td>Nódulo de crecimiento rápido sobre piel fotoexpuesta</td><td>Puede regresar solo, pero está en el límite entre benigno y maligno; la escisión es la primera opción [24]</td></tr>
+<tr><th>Granuloma piógeno</th><td>Pápula o nódulo rojo de crecimiento rápido</td><td>Dermatoscopia con área roja homogénea, collarette y líneas blancas en riel [23]; si hay duda, histología porque el melanoma amelanótico lo imita [21]</td></tr>
+</tbody></table></div></div>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>La UV deja una firma en el ADN: dímeros de pirimidina en sitios dipirimidina, con cambios CC a TT en TP53 en el carcinoma espinocelular cutáneo [14][4].</p></aside>
+<div class="hb ro"><div class="hb-t">Banderas rojas ante una lesión que cambia</div>
+<ul>
+<li>Melanoma: lesión pigmentada que cambia de forma, color o tamaño, o que se distingue de las demás; se biopsia sin esperar, porque causa el 90 % de la mortalidad por cáncer de piel [8][3].</li>
+<li>Espinocelular en trasplantado o inmunosuprimido, o de más de 2 mm de grosor: el riesgo de metástasis sube y exige escisión con control de márgenes [2][19].</li>
+<li>Úlcera o cicatriz crónica que cambia: puede ser una úlcera de Marjolin, un carcinoma espinocelular sobre tejido dañado [25].</li>
+<li>Lesión dudosa tratada con shave o punch parcial: retrasa o falsea el diagnóstico de melanoma [10].</li>
+</ul></div>
+<ol class="steps tg">
+<li data-paso="Inspecciona toda la piel y compara lesiones"><span class="tg">1.º</span>Examina toda la piel y compara las lesiones: la que se distingue de las demás o la que cambia obliga a estudio [8].</li>
+<li data-paso="Dermatoscopia para orientar la entidad"><span class="tg">Añade</span>Usa la dermatoscopia: orienta al basocelular por vasos arboriformes y estructuras blancas, y confirma el diagnóstico clínico de melanoma [6][3].</li>
+<li data-paso="Histología de la biopsia decide"><span class="tg">Confirma</span>Confirma con histología; si sospechas melanoma, haz la biopsia por escisión local con margen estrecho [3][10].</li>
+<li data-paso="Basocelular típico: clínica y dermatoscopia"><span class="tg">Solo si</span>El diagnóstico se apoya en la clínica y la dermatoscopia en un basocelular típico; la confirmación histológica es obligatoria si la lesión es equívoca [1].</li>
+<li data-paso="Sin shave ni punch parcial ante melanoma"><span class="tg">No pidas</span>No tomes un shave ni un punch parcial ante una sospecha de melanoma: retrasa o falsea el diagnóstico [10].</li>
+<li data-paso="Lesión que cambia: no esperar, biopsiar"><span class="tg">Alarma</span>Lesión que cambia de forma, color o tamaño, o «patito feo»: no esperes y obtén histología [8][3].</li>
+</ol>
+<div class="dc" data-fn="dcVis"><div class="dc-t">Simulador · Decisión clínica — predice la entidad antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Aspecto de la lesión</span>
+<button type="button" class="chip" data-g="asp" data-v="perl" onclick="ch(this)">Pápula o nódulo perlado con vasos finos</button>
+<button type="button" class="chip" data-g="asp" data-v="quer" onclick="ch(this)">Placa o nódulo áspero, escamoso o ulcerado</button>
+<button type="button" class="chip" data-g="asp" data-v="pigm" onclick="ch(this)">Lesión pigmentada que cambió de forma, color o tamaño</button>
+<button type="button" class="chip" data-g="asp" data-v="rojo" onclick="ch(this)">Pápula roja de crecimiento rápido</button></div>
+<div class="dc-g"><span class="dc-l">Dermatoscopia</span>
+<button type="button" class="chip" data-g="der" data-v="arb" onclick="ch(this)">Vasos arboriformes o estructuras blancas brillantes</button>
+<button type="button" class="chip" data-g="der" data-v="hor" onclick="ch(this)">Aperturas tipo comedón o quistes tipo milio</button>
+<button type="button" class="chip" data-g="der" data-v="col" onclick="ch(this)">Área roja homogénea con collarette y líneas blancas</button>
+<button type="button" class="chip" data-g="der" data-v="asi" onclick="ch(this)">Se distingue de los demás nevos («patito feo»)</button></div>
+<div class="dc-g"><span class="dc-l">Terreno</span>
+<button type="button" class="chip" data-g="ter" data-v="sol" data-m="1" onclick="ch(this)">Exposición solar crónica en piel clara</button>
+<button type="button" class="chip" data-g="ter" data-v="imm" data-m="1" onclick="ch(this)">Inmunosupresión o trasplante</button>
+<button type="button" class="chip" data-g="ter" data-v="qa" data-m="1" onclick="ch(this)">Queratosis actínica en la zona</button>
+<button type="button" class="chip" data-g="ter" data-v="cic" data-m="1" onclick="ch(this)">Úlcera o cicatriz crónica</button>
+<button type="button" class="chip" data-g="ter" data-v="nev" data-m="1" onclick="ch(this)">Muchos nevos displásicos o melanoma previo</button></div>
+<div class="out"></div></div>
+</section>
+<section class="tab" data-tab="e1">
+<div class="hb az"><div class="hb-t">Frente a Carcinoma espinocelular</div>
+<p>Se confunde con el carcinoma espinocelular porque ambos nacen del queratinocito en piel fotoexpuesta y pueden ulcerarse. Se separa por la señal que lo impulsa (Hedgehog frente a TP53), por el rasgo que lo delata (vasos arboriformes y estructuras blancas frente a una lesión queratósica) y por su comportamiento: destruye en el sitio, mientras el espinocelular puede dar metástasis ganglionar [1][2].</p></div>
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué una vía Hedgehog activa de forma constante, y no un fallo del control del ciclo celular, explica que el basocelular crezca en el sitio y responda a los inhibidores de esa vía?</li>
+<li>¿Qué hallazgos dermatoscópicos separan los subtipos nodular, superficial y morfeiforme, y cómo cambian la elección entre cirugía, Mohs, tópicos y radioterapia?</li>
+<li>¿Cuándo la cirugía convencional con margen basta y cuándo el control completo de márgenes (Mohs) reduce las recurrencias, y qué evidencia lo respalda?</li>
+<li>¿Qué hace que un basocelular sea «difícil de tratar», qué fármacos se ofrecen entonces y qué riesgo del mecanismo obliga a precauciones con ellos?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div><ul>
+<li>Nace de una vía Hedgehog siempre activa, sobre todo por mutación de PTCH1 tras radiación UV; por eso crece en el sitio y su blanco farmacológico es esa vía. [13][1]</li>
+<li>Lo que lo delata: pápula o nódulo perlado con vasos arboriformes y estructuras blancas brillantes, a veces ulcerado; la dermatoscopia orienta y la histología confirma la lesión equívoca. [6][1]</li>
+<li>Primera línea: escisión completa; un margen de 4 mm erradicó más del 95 % de los tumores menores de 2 cm bien delimitados. [1][26]</li>
+<li>Mohs en alto riesgo, recurrente o sitio crítico; imiquimod o 5-fluorouracilo solo en el superficial de bajo riesgo; radioterapia si no es candidato a cirugía. [1][27]</li>
+<li>Inhibidores Hedgehog para el localmente avanzado o metastásico; son teratógenos, y en el síndrome de Gorlin la vigilancia de la piel es regular y prolongada. [1][28]</li>
+</ul></div>
+<p><span class="badge b-pu">EADO/EDF carcinoma basocelular 2023 [1]</span> <span class="badge b-pu">AAD basocelular 2018, solo resumen [12]</span> <span class="badge b-pu">AAD criterios de uso apropiado de Mohs 2012 [29]</span></p>
+
+<h2>Qué es</h2>
+<div class="card"><p>El carcinoma basocelular (CBC) es el tumor maligno más frecuente en poblaciones de piel blanca [1]. Se origina en el queratinocito basal y se clasifica en «fácil de tratar» (común) y «difícil de tratar» según la clasificación clínica de la EADO [1].</p>
+<ul>
+<li>El diagnóstico se basa en la clínica y la dermatoscopia; la histología es obligatoria si la lesión es equívoca [1].</li>
+<li>Se extiende más allá de su borde visible: la cirugía debe quitar el tumor y su extensión microscópica [26].</li>
+</ul>
+<p><span class="rem">↪ No confundir con queratosis seborreica, queratoacantoma y granuloma piógeno, en «Visión de conjunto»</span></p></div>
+<p>Los subtipos existen porque la forma de crecer del tumor cambia la dermatoscopia y la elección terapéutica:</p>
+<div class="tw"><table><thead><tr><th>Subtipo</th><th>Qué lo define en la dermatoscopia</th><th>Por qué importa</th></tr></thead>
+<tbody>
+<tr><th>Nodular</th><td>Vasos arboriformes, ulceración, nidos y glóbulos azul-grisáceos [6]</td><td>El más común; la cirugía completa es la primera línea [1]</td></tr>
+<tr><th>Superficial</th><td>Telangiectasias finas y cortas, erosiones pequeñas múltiples, áreas en hoja, rueda de radios y estructuras concéntricas [6]</td><td>Si es de bajo riesgo admite tópicos y terapias destructivas [1]</td></tr>
+<tr><th>Morfeiforme e infiltrativo</th><td>Áreas blanco porcelana con vasos arboriformes; en el infiltrativo, vasos arboriformes y ulceración [6]</td><td>En alto riesgo o recurrente, se ofrece cirugía con control de márgenes [1]</td></tr>
+</tbody></table></div>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Ante un basocelular de alto riesgo, recurrente o en sitio crítico, la guía europea pide ofrecer cirugía micrográfica con control de márgenes; en los criterios de uso apropiado de la AAD, 53 de los 69 escenarios de basocelular se calificaron como apropiados para Mohs [1][29].</p></aside>
+
+<h2>Epidemiología</h2>
+<div class="tw"><table><thead><tr><th>Dato</th><th>Valor en la fuente</th></tr></thead>
+<tbody>
+<tr><th>Frecuencia</th><td>Es el tumor maligno más frecuente en poblaciones blancas [1]. En Medicare (EE. UU., 2012), la tasa de procedimientos fue de 3 280 por 100 000 beneficiarios para basocelular y de 3 278 para espinocelular; sin cifras confirmadas de Ecuador [30]</td></tr>
+<tr><th>Edad</th><td>No se confirmó una cifra por edad; las estimaciones disponibles provienen de beneficiarios de Medicare, población de edad avanzada [30]</td></tr>
+<tr><th>Sexo</th><td>No se confirmó una cifra específica; en receptores de trasplante, el sexo masculino elevó el riesgo de cáncer de piel (HR 1,56) [5]</td></tr>
+<tr><th>Factores clave</th><td>Radiación UV en piel clara [1][15]; síndrome de Gorlin, de herencia autosómica dominante por mutación de PTCH1, con múltiples basocelulares a edad temprana [31]</td></tr>
+</tbody></table></div>
+
+<h2>Cadena</h2>
+<ol class="tl">
+<li class="nodo" id="e1-m-1" data-clin="0" data-paso="Radiación UV daña el ADN basal"><div class="det"><p>La radiación UVB forma dímeros de pirimidina en el ADN del queratinocito basal, y la UVA, más abundante, forma además lesiones oxidativas [4]. Es el primer golpe, el desencadenante: la UV acumulada deja mutaciones que activan la vía Hedgehog en el basocelular [15]. En el síndrome de Gorlin el primer golpe es hereditario: una mutación de PTCH1 presente desde el nacimiento [31].</p></div></li>
+<li class="nodo" id="e1-m-2" data-clin="0" data-paso="Pérdida de PTCH1 libera Smoothened"><div class="det"><p>PTCH1 es el receptor Patched, que en la vía Hedgehog contiene al receptor Smoothened (SMO, el transductor que envía la señal al interior de la célula) [13]. Cuando PTCH1 falla por mutación, SMO queda activo sin que haya ligando, y la vía funciona de forma constante; es el segundo golpe, el terreno [13][32]. SMO es el blanco de vismodegib y sonidegib: ver «Tratamiento».</p></div></li>
+<li class="nodo" id="e1-m-3" data-clin="0" data-paso="GLI activo impulsa la proliferación basal"><div class="det"><p>La señal de SMO termina en los factores de transcripción GLI; su forma activadora viaja al núcleo y enciende genes de proliferación, entre ellos PTCH1, GLI1 y PTCH2 [13]. La vía está activada de forma aberrante en cerca del 95 % de los tumores avanzados estudiados [33]. El resultado es una proliferación basal sin control de la diferenciación.</p></div></li>
+<li class="nodo" id="e1-m-4" data-clin="1" data-paso="Nidos de células basaloides en la dermis"><div class="det"><p>Las células basaloides forman nidos en la dermis. En la dermatoscopia, esos nidos y su vascularización se traducen en nidos azul-grisáceos ovoides, vasos arboriformes y estructuras blancas brillantes, que son los hallazgos más comunes del basocelular (59 %, 49 % y 34 % de 5 950 tumores) [6]. Son dato diagnóstico: ver «Diagnóstico».</p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e1-s-1" onclick="ir('e1','e1-s-1')">Vasos arboriformes y estructuras blancas brillantes</button> <button type="button" class="xref" data-ir="e1-s-2" onclick="ir('e1','e1-s-2')">Ulceración y erosiones</button></p></div></li>
+<li class="nodo" id="e1-m-5" data-clin="1" data-paso="Crecimiento infiltrante destruye tejido local"><div class="det"><p>El tumor crece hacia los lados y en profundidad, y su extensión microscópica sobrepasa el borde visible [26]. Si el crecimiento es profundo aparecen ulceración y destrucción del tejido, y en los subtipos morfeiforme e infiltrativo el tumor se mezcla con el estroma [6]. Por eso la cirugía busca márgenes completos, y los tumores avanzados exigen un tratamiento sistémico dirigido a la vía.</p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e1-s-2" onclick="ir('e1','e1-s-2')">Ulceración y erosiones</button> <button type="button" class="xref" data-ir="e1-s-3" onclick="ir('e1','e1-s-3')">Áreas blanco porcelana</button></p></div></li>
+</ol>
+<aside class="perla" data-ex="usmle1 mir"><div class="perla-t">Perla de examen</div><p>La mutación germinal de PTCH1 causa el síndrome de Gorlin (autosómico dominante): múltiples basocelulares a edad temprana, hoyuelos palmoplantares, queratoquistes odontogénicos y meduloblastoma [31].</p></aside>
+<div class="duo">
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — el interruptor que no se apaga</span>
+<p class="fey-b">Piensa en una célula con un interruptor de crecimiento y un guardián que lo mantiene apagado. El sol rompe al guardián. Sin guardián, el interruptor queda encendido para siempre y la célula sigue multiplicándose, sin que nadie se lo pida. Crece despacio, pero va empujando y comiéndose lo que tiene al lado, como una raíz que se mete bajo la acera. Si apagas el interruptor con una pastilla, el crecimiento se frena.</p>
+<p class="mini fey-c">En medicina esto se llama… carcinoma basocelular: pérdida de PTCH1, activación de SMO y GLI, y crecimiento local con destrucción tisular.</p>
+<p class="mini fey-c">Dónde falla la comparación: el interruptor tiene varios pasos, no uno solo, y por eso el fármaco puede dejar de funcionar si el tumor activa otro punto de la vía.</p></div>
+<figure class="dg">
+<div class="dg-t">De la radiación UV a la destrucción local</div>
+<div class="dg-row"><div class="dg-n fr">Radiación UV o mutación hereditaria de PTCH1</div></div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">inactiva</span></div></div>
+<div class="dg-row"><div class="dg-n b">PTCH1 deja de contener a SMO</div></div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">activa</span></div></div>
+<div class="dg-row"><div class="dg-n b">GLI en el núcleo: proliferación basal</div></div>
+<div class="dg-row"><div class="dg-ar"><span class="dg-lab">produce</span></div></div>
+<div class="dg-row"><div class="dg-n ro">Nidos tumorales: ulceración y destrucción local</div></div>
+<figcaption class="mini">Léelo de arriba abajo: el primer golpe apaga a PTCH1, la vía queda abierta y el tumor crece en el sitio; vismodegib y sonidegib bloquean el segundo paso.</figcaption>
+</figure>
+</div>
+
+<h2>Qué verás</h2>
+<div class="qv">
+<p data-e="p">Pápula o nódulo perlado con vasos finos en piel fotoexpuesta</p>
+<p data-e="p">Ulceración o erosión en parte de las lesiones</p>
+<p data-e="v">Pigmento marrón o gris: 85 % tuvo algún grado de pigmentación</p>
+<p data-e="v">Área blanquecina de bordes poco definidos en el subtipo morfeiforme</p>
+<p data-e="a">Metástasis ganglionar en el momento del diagnóstico</p>
+<p data-e="k"><button type="button" class="xref" data-ir="e1-s-1" onclick="ir('e1','e1-s-1')">Vasos arboriformes y estructuras blancas brillantes</button></p>
+</div>
+<div class="signo" id="e1-s-1"><h4>Vasos arboriformes y estructuras blancas brillantes</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Con el dermatoscopio se ven vasos finos que se ramifican como un árbol y líneas o áreas blancas brillantes; en conjunto aparecieron en el 59 % y el 49 % de los basocelulares [6]. Los vasos arboriformes, las hojas y los nidos azul-grisáceos grandes fueron los parámetros más fiables [34].</dd>
+<dt>Por qué aparece</dt><dd>Es el correlato dermatoscópico del nido tumoral que forma la proliferación basal sostenida. <button type="button" class="xref" data-ir="e1-m-4" onclick="ir('e1','e1-m-4')">← Nidos de células basaloides en la dermis</button></dd>
+<dt>Qué significa</dt><dd>Orienta al basocelular con alta exactitud, pero no reemplaza la histología si la lesión es equívoca [1].</dd></dl></div>
+<div class="signo" id="e1-s-2"><h4>Ulceración y erosiones</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Se ve una pérdida de epidermis, más frecuente en el subtipo nodular (ulceración) y en el superficial (erosiones pequeñas múltiples); apareció en el 39,2 % de 609 basocelulares [6][34].</dd>
+<dt>Por qué aparece</dt><dd>El tumor crece hasta romper la epidermis que lo cubre y destruye el tejido local. <button type="button" class="xref" data-ir="e1-m-4" onclick="ir('e1','e1-m-4')">← Nidos de células basaloides en la dermis</button> <button type="button" class="xref" data-ir="e1-m-5" onclick="ir('e1','e1-m-5')">← Crecimiento infiltrante destruye tejido local</button></dd>
+<dt>Qué significa</dt><dd>Es un rasgo del basocelular, no de gravedad por sí mismo; una úlcera que no cierra en la piel fotoexpuesta exige biopsia [1].</dd></dl></div>
+<div class="signo" id="e1-s-3"><h4>Áreas blanco porcelana</h4><dl>
+<dt>Cómo se reconoce</dt><dd>En el subtipo morfeiforme se ven áreas blancas, como porcelana, junto a vasos arboriformes [6].</dd>
+<dt>Por qué aparece</dt><dd>El tumor se disemina entre las fibras del estroma y lo reemplaza de forma difusa. <button type="button" class="xref" data-ir="e1-m-5" onclick="ir('e1','e1-m-5')">← Crecimiento infiltrante destruye tejido local</button></dd>
+<dt>Qué significa</dt><dd>Sugiere un subtipo cuyo borde clínico subestima la extensión: se prefiere el control de márgenes [1][26].</dd></dl></div>
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — la perla con arbolitos</span>
+<p class="fey-b">Imagina una pequeña perla pegada a la piel, con hilos rojos finos que se ramifican como un arbolito. Esos hilos llevan comida al grupo de células que crece debajo. Si el grupo crece mucho, la perla se rompe y deja una herida que no cierra. Otras veces el grupo se mete entre las fibras de la piel como una raíz blanca y casi no se ve desde arriba.</p>
+<p class="mini fey-c">En medicina esto se llama… vasos arboriformes, estructuras blancas brillantes, ulceración y subtipo morfeiforme del carcinoma basocelular.</p>
+<p class="mini fey-c">Dónde falla la comparación: los vasos no son hilos de comida simples; son una red irregular que el tumor induce y que se ve mejor con el dermatoscopio que a simple vista.</p></div>
+
+<h2>Diagnóstico</h2>
+<ol class="steps tg">
+<li data-paso="Dermatoscopia: vasos arboriformes y estructuras blancas"><span class="tg">1.º</span>Examina la lesión con dermatoscopio: busca vasos arboriformes, estructuras blancas brillantes y nidos azul-grisáceos [6].</li>
+<li data-paso="Biopsia con histología para subtipo y riesgo"><span class="tg">Añade</span>Toma una biopsia con histología para fijar el subtipo y estratificar el riesgo de recurrencia [12].</li>
+<li data-paso="Clasifica fácil o difícil de tratar"><span class="tg">Confirma</span>Con la clínica, la dermatoscopia y la histología, clasifica el tumor como «fácil de tratar» o «difícil de tratar» según la EADO [1].</li>
+<li data-paso="Histología obligatoria si la lesión es equívoca"><span class="tg">Solo si</span>La lesión es equívoca: la confirmación histológica es obligatoria; en un basocelular típico bastan la clínica y la dermatoscopia [1].</li>
+<li data-paso="Tumor difícil de tratar: comité multidisciplinar"><span class="tg">Alarma</span>Basocelular localmente avanzado, con recurrencias múltiples o metastásico: discute el manejo en un comité multidisciplinar [1].</li>
+</ol>
+<p><span class="rem">↓ En la tabla</span></p>
+<div class="tw"><table><thead><tr><th>Prueba</th><th>S</th><th>E</th><th>VPP/VPN</th><th>Utilidad</th><th>Notas</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Dermatoscopia (meta-análisis de 17 estudios)</th><td>91,2 %; de 66,9 % a 85 % al añadirla a la inspección</td><td>95 %; de 97,2 % a 98,2 % al añadirla</td><td>No establecida</td><td>Orientar el diagnóstico; no reemplaza la histología si es equívoco</td><td>Mejor en el pigmentado y con expertos; frecuencias en 5 950 tumores: vasos arboriformes 59 %, estructuras blancas 49 %, nidos azul-grisáceos 34 % <button type="button" class="xref" data-ir="e1-m-4" onclick="ir('e1','e1-m-4')">← Nidos de células basaloides en la dermis</button></td><td>[9][6]</td></tr>
+<tr><th>Dermatoscopia por observadores expertos (609 basocelulares)</th><td>97 %</td><td>No establecida</td><td>No establecida</td><td>Orientar</td><td>El basocelular muy pigmentado fue el más difícil; hubo diferencias de especificidad entre observadores <button type="button" class="xref" data-ir="e1-m-4" onclick="ir('e1','e1-m-4')">← Nidos de células basaloides en la dermis</button></td><td>[34]</td></tr>
+<tr><th>Biopsia con histología</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Confirmar y subtipificar; obligatoria si la lesión es equívoca</td><td>Define el subtipo y el riesgo de recurrencia <button type="button" class="xref" data-ir="e1-m-5" onclick="ir('e1','e1-m-5')">← Crecimiento infiltrante destruye tejido local</button></td><td>[1][12]</td></tr>
+</tbody></table></div>
+<p class="mini">S: sensibilidad; E: especificidad; VPP/VPN: valores predictivos; EADO: Asociación Europea de Dermato-Oncología.</p>
+<div class="dc" data-fn="dcE1"><div class="dc-t">Simulador · Decisión clínica — predice el subtipo y la conducta antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Hallazgos dermatoscópicos</span>
+<button type="button" class="chip" data-g="der" data-v="arb" data-m="1" onclick="ch(this)">Vasos arboriformes</button>
+<button type="button" class="chip" data-g="der" data-v="blan" data-m="1" onclick="ch(this)">Estructuras blancas brillantes</button>
+<button type="button" class="chip" data-g="der" data-v="nido" data-m="1" onclick="ch(this)">Nidos azul-grisáceos ovoides</button>
+<button type="button" class="chip" data-g="der" data-v="ulc" data-m="1" onclick="ch(this)">Ulceración</button>
+<button type="button" class="chip" data-g="der" data-v="sup" data-m="1" onclick="ch(this)">Telangiectasias finas cortas y erosiones pequeñas</button>
+<button type="button" class="chip" data-g="der" data-v="porc" data-m="1" onclick="ch(this)">Áreas blanco porcelana</button></div>
+<div class="dc-g"><span class="dc-l">Situación clínica</span>
+<button type="button" class="chip" data-g="sit" data-v="equi" onclick="ch(this)">La lesión es equívoca</button>
+<button type="button" class="chip" data-g="sit" data-v="tip" onclick="ch(this)">Basocelular típico, sin duda clínica</button>
+<button type="button" class="chip" data-g="sit" data-v="dif" onclick="ch(this)">Localmente avanzado, recurrencias múltiples o metastásico</button></div>
+<div class="out"></div></div>
+
+<h2>Tratamiento</h2>
+<ol class="steps tg">
+<li data-paso="Cirugía completa con extensión microscópica"><span class="tg">Principio</span>La primera línea es la cirugía completa: debe quitar el tumor y su extensión microscópica, que sobrepasa el borde visible [1][26].</li>
+<li data-paso="Escisión convencional con margen de 4 mm"><span class="tg">De elección</span>Escisión quirúrgica convencional de un tumor menor de 2 cm y bien delimitado: un margen de 4 mm erradicó el tumor en más del 95 % de los casos [26].</li>
+<li data-paso="Mohs en alto riesgo, recurrente o sitio crítico"><span class="tg">Alternativa</span>Cirugía micrográfica de Mohs en el basocelular de alto riesgo, recurrente o en sitio crítico [1]; en el recurrente facial redujo las recurrencias frente a la escisión [35].</li>
+<li data-paso="Tópicos solo en superficial de bajo riesgo"><span class="tg">Alternativa</span>En el superficial de bajo riesgo, imiquimod o fluorouracilo tópicos, o terapia fotodinámica [1][27].</li>
+<li data-paso="Radioterapia si no es candidato a cirugía"><span class="tg">Alternativa</span>Radioterapia si el paciente no es candidato a cirugía o la rechaza, sobre todo en el adulto mayor [1].</li>
+<li data-paso="Inhibidor Hedgehog si es avanzado; luego cemiplimab"><span class="tg">Escala</span>Localmente avanzado o metastásico: vismodegib o sonidegib; el anti-PD-1 cemiplimab es de segunda línea si hay progresión, contraindicación o intolerancia [1].</li>
+<li data-paso="Seguimiento largo en alto riesgo, múltiples y Gorlin"><span class="tg">Reevalúa</span>Seguimiento prolongado en el basocelular de alto riesgo, en los múltiples y en el síndrome de Gorlin [1].</li>
+<li data-paso="Tumor difícil de tratar: comité multidisciplinar"><span class="tg">Especialista</span>El tumor «difícil de tratar» se discute en un comité multidisciplinar [1].</li>
+<li data-paso="Inhibidores Hedgehog: sin embarazo, con anticoncepción"><span class="tg">Evita</span>No indiques inhibidores Hedgehog en el embarazo: causan muerte o malformaciones fetales graves, y exigen anticoncepción [28].</li>
+</ol>
+<aside class="perla" data-ex="usmle1 usmle2"><div class="perla-t">Perla de examen</div><p>Vismodegib bloquea la vía Hedgehog en SMO y tiene una advertencia en recuadro por muerte embriofetal o defectos congénitos graves; se aconseja anticoncepción durante el tratamiento y 24 meses tras la última dosis en mujeres en edad fértil [28].</p></aside>
+<figure class="dg">
+<div class="dg-t">Cómo actúan los fármacos del basocelular</div>
+<div class="dg-row">
+<div class="dg-col"><div class="dg-n ac">Vismodegib, sonidegib</div><div class="dg-ar"><span class="dg-lab">inhiben</span></div><div class="dg-n b">SMO de la vía Hedgehog</div><div class="dg-ar"><span class="dg-lab">frenan</span></div><div class="dg-n s">GLI y la proliferación: respuesta tumoral</div><div class="dg-ar"><span class="dg-lab">riesgo</span></div><div class="dg-n ro">Espasmos, alopecia, teratogenia</div></div>
+<div class="dg-col"><div class="dg-n ac">Imiquimod</div><div class="dg-ar"><span class="dg-lab">activa</span></div><div class="dg-n b">TLR7 y TLR8 de células inmunes</div><div class="dg-ar"><span class="dg-lab">induce</span></div><div class="dg-n s">Respuesta Th1 que destruye el tumor superficial</div></div>
+</div>
+<figcaption class="mini">Cada columna va del fármaco al blanco y al efecto: los inhibidores Hedgehog actúan sobre la señal del tumor; el imiquimod, sobre la inmunidad local.</figcaption>
+</figure>
+<p><span class="rem">↓ En la tabla</span></p>
+<div class="tw"><table><thead><tr><th>Fármaco</th><th>Mecanismo de acción</th><th>Dosis</th><th>Vía</th><th>Frecuencia</th><th>Duración</th><th>Notas/ajustes</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Imiquimod (crema, basocelular superficial)</th><td>Agonista de los receptores TLR7 y TLR8; activa NF-κB y las citocinas proinflamatorias y monta una respuesta Th1 antitumoral <button type="button" class="xref" data-ir="e1-m-4" onclick="ir('e1','e1-m-4')">← Nidos de células basaloides en la dermis</button></td><td>Una aplicación</td><td>Tópica</td><td>Una vez al día, 5 días por semana</td><td>6 semanas</td><td>Libres de tumor a los 3 y 12 meses: 83,4 %; eritema, hinchazón, erosión, costra y prurito</td><td>[27][36]</td></tr>
+<tr><th>Fluorouracilo (crema, basocelular superficial)</th><td>Antimetabolito pirimidínico: interfiere con la timidilato sintasa y con la síntesis de ARN y ADN de la célula tumoral <button type="button" class="xref" data-ir="e1-m-4" onclick="ir('e1','e1-m-4')">← Nidos de células basaloides en la dermis</button></td><td>Una aplicación</td><td>Tópica</td><td>Dos veces al día</td><td>4 semanas</td><td>Libres de tumor a los 3 y 12 meses: 80,1 %; la reacción local es frecuente; no inferior a la terapia fotodinámica</td><td>[27][37]</td></tr>
+<tr><th>Vismodegib</th><td>Inhibidor de la vía Hedgehog que actúa sobre SMO y frena la señal que lleva a GLI <button type="button" class="xref" data-ir="e1-m-2" onclick="ir('e1','e1-m-2')">← Pérdida de PTCH1 libera Smoothened</button></td><td>150 mg</td><td>VO</td><td>Una vez al día</td><td>Hasta progresión o toxicidad inaceptable</td><td>Respuesta de 43 % en localmente avanzado (21 % completa) y 30 % en metastásico; espasmos musculares, alopecia, disgeusia, pérdida de peso y fatiga; advertencia en recuadro por toxicidad embriofetal; anticoncepción hasta 24 meses tras la última dosis; está presente en el semen</td><td>[32][28]</td></tr>
+<tr><th>Sonidegib</th><td>Inhibidor de la vía Hedgehog que bloquea la señal sobre GLI y la proliferación del tumor <button type="button" class="xref" data-ir="e1-m-2" onclick="ir('e1','e1-m-2')">← Pérdida de PTCH1 libera Smoothened</button></td><td>200 mg</td><td>VO</td><td>Una vez al día</td><td>Mientras haya beneficio clínico o hasta toxicidad inaceptable</td><td>Respuesta de 36 % (200 mg) en el análisis primario; menos interrupciones de dosis que con 800 mg (32 % frente a 60 %); aumento de creatinquinasa y reacciones musculares, con riesgo de rabdomiólisis; toxicidad embriofetal</td><td>[33][38]</td></tr>
+</tbody></table></div>
+<p class="mini">VO: vía oral; TLR: receptor tipo Toll; NF-κB: factor nuclear kappa B; SMO: Smoothened; GLI: factor de transcripción asociado a glioma.</p>
+<div class="dc" data-fn="dcE1t"><div class="dc-t">Simulador · Decisión clínica — predice la conducta antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Tipo de basocelular</span>
+<button type="button" class="chip" data-g="tipo" data-v="sup" onclick="ch(this)">Superficial de bajo riesgo</button>
+<button type="button" class="chip" data-g="tipo" data-v="nod" onclick="ch(this)">Nodular pequeño, bien delimitado, de bajo riesgo</button>
+<button type="button" class="chip" data-g="tipo" data-v="alto" onclick="ch(this)">Alto riesgo, recurrente o en sitio crítico</button>
+<button type="button" class="chip" data-g="tipo" data-v="avan" onclick="ch(this)">Localmente avanzado o metastásico</button></div>
+<div class="dc-g"><span class="dc-l">Paciente</span>
+<button type="button" class="chip" data-g="pac" data-v="nocir" data-m="1" onclick="ch(this)">No es candidato a cirugía o la rechaza</button>
+<button type="button" class="chip" data-g="pac" data-v="fer" data-m="1" onclick="ch(this)">Mujer en edad fértil o pareja de embarazo posible</button>
+<button type="button" class="chip" data-g="pac" data-v="prog" data-m="1" onclick="ch(this)">Progresión o intolerancia a un inhibidor Hedgehog</button></div>
+<div class="out"></div></div>
+
+<h2>Seguimiento</h2>
+<div class="tw"><table><thead><tr><th>Complicación</th><th>Qué pasa y qué se hace</th><th>Nodo</th></tr></thead>
+<tbody>
+<tr><th>Recurrencia local</th><td>En el basocelular facial primario, la recurrencia a 5 años fue de 4,1 % tras escisión y de 2,5 % tras Mohs (diferencia no significativa); en el recurrente, de 12,1 % y 2,4 % (p=0,015) [35]</td><td><button type="button" class="xref" data-ir="e1-m-5" onclick="ir('e1','e1-m-5')">← Crecimiento infiltrante destruye tejido local</button></td></tr>
+<tr><th>Enfermedad avanzada o metastásica</th><td>Se ofrecen inhibidores Hedgehog; si progresa o no los tolera, cemiplimab [1]</td><td><button type="button" class="xref" data-ir="e1-m-3" onclick="ir('e1','e1-m-3')">← GLI activo impulsa la proliferación basal</button></td></tr>
+<tr><th>Nuevos basocelulares</th><td>En el síndrome de Gorlin, el basocelular de alto riesgo y los múltiples, la guía recomienda exámenes regulares de la piel y seguimiento prolongado [1]</td><td><button type="button" class="xref" data-ir="e1-m-2" onclick="ir('e1','e1-m-2')">← Pérdida de PTCH1 libera Smoothened</button></td></tr>
+<tr><th>Fotoprotección</th><td>La radiación UV es el primer golpe; en Quito el índice UV superó 11 en el 40,0 a 76,1 % de los días de cada mes (2010–2014) [22]</td><td><button type="button" class="xref" data-ir="e1-m-1" onclick="ir('e1','e1-m-1')">← Radiación UV daña el ADN basal</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="tab" data-tab="e2">
+<div class="hb az"><div class="hb-t">Frente a Carcinoma basocelular</div>
+<p>Se confunde con el basocelular porque ambos son cánceres de queratinocito en piel fotoexpuesta. Se separa porque el espinocelular surge de una lesión precursora (queratosis actínica) o de un terreno (inmunosupresión, cicatriz crónica), nace de mutaciones de TP53 y puede dar metástasis ganglionar [14][2].</p></div>
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Qué relación hay entre queratosis actínica, enfermedad de Bowen y carcinoma espinocelular invasor, y qué papel tiene TP53?</li>
+<li>¿Qué factores definen el riesgo de recurrencia y de metástasis ganglionar y cambian la conducta?</li>
+<li>¿Cuándo basta tratar el campo o escindir con margen, y cuándo se pasa a Mohs, radioterapia o cemiplimab?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div><ul>
+<li>La radiación UV muta TP53 y deja al queratinocito sin freno; la queratosis actínica es la lesión precursora y el espinocelular invasor es su evolución. [14][7]</li>
+<li>Lo que lo delata: placa o nódulo queratósico, escamoso o ulcerado en piel fotoexpuesta; la histología confirma el diagnóstico. [11]</li>
+<li>El riesgo lo definen el espesor, la invasión perineural, el grado de diferenciación y la inmunosupresión. [2][18]</li>
+<li>Primera línea: escisión con margen de 4 mm, o de 6 mm o más en el de alto riesgo; Mohs en sitios críticos o recurrentes. [39][19]</li>
+<li>Cemiplimab, un anti-PD-1, se usa en el avanzado o metastásico sin opción de cirugía o radioterapia curativas. [40][41]</li>
+</ul></div>
+<p><span class="badge b-pu">EDF/EADO espinocelular 2023 [19]</span> <span class="badge b-pu">AAD queratosis actínica 2021 y 2022 [17][42]</span></p>
+
+<h2>Qué es</h2>
+<div class="card"><p>El carcinoma espinocelular cutáneo (CEC) es un tumor maligno del queratinocito epidérmico. Se presenta en piel fotoexpuesta y, a diferencia del basocelular, puede dar metástasis ganglionar [2].</p>
+<ul>
+<li>La queratosis actínica es una lesión precursora y también un indicio de daño de campo [17].</li>
+<li>La enfermedad de Bowen es carcinoma espinocelular in situ [43].</li>
+<li>La úlcera de Marjolin es un carcinoma que aparece en una cicatriz o una herida crónica [25].</li>
+</ul>
+<p><span class="rem">↪ No confundir con queratoacantoma, en «Visión de conjunto»</span></p></div>
+
+<h2>Epidemiología</h2>
+<div class="tw"><table><thead><tr><th>Dato</th><th>Valor en la fuente</th></tr></thead>
+<tbody>
+<tr><th>Frecuencia</th><td>Segundo cáncer de piel más frecuente tras el basocelular; en Medicare (EE. UU., 2012), 3 278 procedimientos por 100 000 beneficiarios; sin cifras confirmadas de Ecuador [30]</td></tr>
+<tr><th>Edad</th><td>No se confirmó una cifra; predomina en adultos mayores con exposición acumulada [30]</td></tr>
+<tr><th>Sexo</th><td>No se confirmó una cifra específica; en receptores de trasplante, el sexo masculino elevó el riesgo de cáncer de piel [5]</td></tr>
+<tr><th>Factores clave</th><td>Radiación UV, queratosis actínica e inmunosupresión por trasplante de órgano [14][5]</td></tr>
+</tbody></table></div>
+
+<h2>Cadena</h2>
+<ol class="tl">
+<li class="nodo" id="e2-m-1" data-clin="0" data-paso="UV causa mutaciones en TP53"><div class="det"><p>La radiación UV produce mutaciones típicas de TP53, el guardián del genoma, en el espinocelular; es el primer golpe, el desencadenante [14]. En la piel de Quito el índice UV es alto casi todo el año [22].</p></div></li>
+<li class="nodo" id="e2-m-2" data-clin="0" data-paso="Sin p53 funcional el queratinocito sobrevive"><div class="det"><p>Sin una p53 funcional, el queratinocito dañado no se detiene ni muere, y la célula con mutaciones sigue dividiéndose. Es el segundo golpe, el terreno: la inmunosupresión sostenida por un trasplante lo agrava porque el sistema inmune vigila menos el clon alterado [5][14].</p></div></li>
+<li class="nodo" id="e2-m-3" data-clin="1" data-paso="Queratosis actínica: displasia epidérmica focal"><div class="det"><p>Se forma un parche de queratinocitos atípicos en la epidermis, la queratosis actínica, que marca todo el campo dañado por el sol [17]. Una parte progresa a carcinoma invasor [7]. Su equivalente in situ completo es la enfermedad de Bowen [43].</p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e2-s-1" onclick="ir('e2','e2-s-1')">Placa escamosa o queratósica rugosa</button></p></div></li>
+<li class="nodo" id="e2-m-4" data-clin="1" data-paso="Invasión de dermis: nódulo o úlcera queratósica"><div class="det"><p>Los queratinocitos atraviesan la membrana basal e invaden la dermis: el tumor se vuelve palpable, indurado y a veces ulcerado. En una cicatriz o herida crónica, el mismo proceso da la úlcera de Marjolin [25].</p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e2-s-2" onclick="ir('e2','e2-s-2')">Nódulo o úlcera queratósica</button></p></div></li>
+<li class="nodo" id="e2-m-5" data-clin="1" data-paso="Invasión profunda y perineural: ganglio y metástasis"><div class="det"><p>El tumor puede crecer más en espesor, rodear nervios y llegar a los linfáticos. Esto explica la metástasis ganglionar, que se relaciona con el espesor, la invasión perineural y la inmunosupresión [2][18]. El estadio de Brigham y Women's separa los tumores de alto riesgo con más exactitud que otros sistemas [44].</p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e2-s-3" onclick="ir('e2','e2-s-3')">Dolor, parestesia o ganglio palpable</button></p></div></li>
+</ol>
+<aside class="perla" data-ex="usmle1 mir"><div class="perla-t">Perla de examen</div><p>La radiación UV deja mutaciones características de TP53 en el espinocelular cutáneo, firma molecular que lo une con la queratosis actínica como lesión precursora [14][17].</p></aside>
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — el freno roto</span>
+<p class="fey-b">Imagina un auto con un freno que revisa cada daño y detiene el auto si algo está mal. El sol rompe ese freno. Al principio solo hay unas manchas ásperas, como parches secos. Con el tiempo algunas células siguen corriendo sin freno, se meten más hondo y pueden irse por los caminos de la piel hasta los ganglios. Por eso hay que revisar los parches ásperos y tratarlos a tiempo.</p>
+<p class="mini fey-c">En medicina esto se llama… carcinoma espinocelular: mutación de TP53, queratosis actínica como precursora, invasión dérmica y metástasis ganglionar.</p>
+<p class="mini fey-c">Dónde falla la comparación: no todos los parches se vuelven cáncer, y el riesgo de que lo hagan depende de cada paciente.</p></div>
+
+<h2>Qué verás</h2>
+<div class="qv">
+<p data-e="p">Placa o nódulo queratósico en piel fotoexpuesta</p>
+<p data-e="p">Úlcera que no cierra, sobre todo en cicatrices antiguas</p>
+<p data-e="v">Pápula eritematosa con escama en la queratosis actínica</p>
+<p data-e="v">Placa eritematosa bien delimitada en la enfermedad de Bowen</p>
+<p data-e="a">Ganglio palpable en la región de drenaje</p>
+<p data-e="k"><button type="button" class="xref" data-ir="e2-s-2" onclick="ir('e2','e2-s-2')">Nódulo o úlcera queratósica</button></p>
+</div>
+<div class="signo" id="e2-s-1"><h4>Placa escamosa o queratósica rugosa</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Mancha áspera, eritematosa, con escama adherida, en piel con daño solar; se palpa mejor que se ve [17].</dd>
+<dt>Por qué aparece</dt><dd>Es la displasia focal de queratinocitos de un campo dañado por UV. <button type="button" class="xref" data-ir="e2-m-3" onclick="ir('e2','e2-m-3')">← Queratosis actínica: displasia epidérmica focal</button></dd>
+<dt>Qué significa</dt><dd>Es precursora y marca de campo; cuando se indura, crece o sangra, se biopsia [17][7].</dd></dl></div>
+<div class="signo" id="e2-s-2"><h4>Nódulo o úlcera queratósica</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Nódulo firme, con queratina o costra central, o una úlcera de bordes indurados que no cicatriza [11].</dd>
+<dt>Por qué aparece</dt><dd>Es la invasión de la dermis por queratinocitos atípicos. <button type="button" class="xref" data-ir="e2-m-4" onclick="ir('e2','e2-m-4')">← Invasión de dermis: nódulo o úlcera queratósica</button></dd>
+<dt>Qué significa</dt><dd>Es carcinoma invasor hasta que la biopsia diga lo contrario; sobre una cicatriz crónica, piensa en Marjolin [25][11].</dd></dl></div>
+<div class="signo" id="e2-s-3"><h4>Dolor, parestesia o ganglio palpable</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Dolor o parestesia sobre el tumor, o un ganglio duro en la región de drenaje [11].</dd>
+<dt>Por qué aparece</dt><dd>El tumor rodea nervios o llega a los linfáticos. <button type="button" class="xref" data-ir="e2-m-5" onclick="ir('e2','e2-m-5')">← Invasión profunda y perineural: ganglio y metástasis</button></dd>
+<dt>Qué significa</dt><dd>Señala alto riesgo: pide estudio de la región y manejo en equipo [2][19].</dd></dl></div>
+
+<h2>Diagnóstico</h2>
+<ol class="steps tg">
+<li data-paso="Examina piel y palpa ganglios regionales"><span class="tg">1.º</span>Examina la lesión y palpa los ganglios de la región de drenaje [11].</li>
+<li data-paso="Biopsia con histología"><span class="tg">Confirma</span>Toma una biopsia con histología para confirmar el diagnóstico e informar el espesor y la invasión perineural [11][18].</li>
+<li data-paso="Estratifica el riesgo con factores pronósticos"><span class="tg">Añade</span>Estratifica el riesgo con espesor, diferenciación, invasión perineural e inmunosupresión [18][44].</li>
+<li data-paso="Imagen si hay sospecha de invasión profunda"><span class="tg">Solo si</span>Hay sospecha de invasión profunda, ósea o ganglionar: pide imagen de la región [11].</li>
+</ol>
+<p><span class="rem">↓ En la tabla</span></p>
+<div class="tw"><table><thead><tr><th>Prueba</th><th>S</th><th>E</th><th>VPP/VPN</th><th>Utilidad</th><th>Notas</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Biopsia con histología</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Confirmar e informar factores de riesgo</td><td>Informa espesor e invasión perineural <button type="button" class="xref" data-ir="e2-m-5" onclick="ir('e2','e2-m-5')">← Invasión profunda y perineural: ganglio y metástasis</button></td><td>[11][18]</td></tr>
+<tr><th>Imagen de la región</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Valorar invasión profunda o ganglionar</td><td>Solo si hay sospecha clínica <button type="button" class="xref" data-ir="e2-m-5" onclick="ir('e2','e2-m-5')">← Invasión profunda y perineural: ganglio y metástasis</button></td><td>[11]</td></tr>
+</tbody></table></div>
+<p class="mini">S: sensibilidad; E: especificidad; VPP/VPN: valores predictivos.</p>
+
+<h2>Tratamiento</h2>
+<ol class="steps tg">
+<li data-paso="Campo con queratosis actínica: tratar el campo"><span class="tg">Principio</span>La queratosis actínica se trata como un campo, no como una lesión aislada [17][42].</li>
+<li data-paso="Queratosis actínica: crioterapia, 5-FU o imiquimod"><span class="tg">Alternativa</span>Para la queratosis actínica, crioterapia, fluorouracilo tópico o imiquimod, según número, localización y tolerancia [17][42].</li>
+<li data-paso="Escisión con margen; más amplio si alto riesgo"><span class="tg">De elección</span>Para el espinocelular invasor, escisión con margen de 4 mm, o de 6 mm o más si es de alto riesgo [39][19].</li>
+<li data-paso="Mohs en sitio crítico o recurrente"><span class="tg">Alternativa</span>Cirugía micrográfica de Mohs en sitios críticos o tumores recurrentes [19].</li>
+<li data-paso="Radioterapia si la cirugía no es opción"><span class="tg">Alternativa</span>Radioterapia si el paciente no es candidato a cirugía [19].</li>
+<li data-paso="Cemiplimab en avanzado sin opción curativa"><span class="tg">Escala</span>Localmente avanzado o metastásico sin opción de cirugía o radioterapia curativas: cemiplimab [40][41].</li>
+<li data-paso="Seguimiento y examen de piel regulares"><span class="tg">Reevalúa</span>Seguimiento con examen de piel y de ganglios, más frecuente en el alto riesgo y en el inmunosuprimido [19].</li>
+</ol>
+<aside class="perla" data-ex="usmle1 usmle2"><div class="perla-t">Perla de examen</div><p>El cemiplimab bloquea PD-1 y devuelve a los linfocitos T la capacidad de atacar el tumor; produjo respuesta en el espinocelular avanzado, con riesgo de eventos inmunomediados [40][41].</p></aside>
+<p><span class="rem">↓ En la tabla</span></p>
+<div class="tw"><table><thead><tr><th>Fármaco</th><th>Mecanismo de acción</th><th>Dosis</th><th>Vía</th><th>Frecuencia</th><th>Duración</th><th>Notas/ajustes</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Cemiplimab</th><td>Anticuerpo anti-PD-1 que bloquea la señal inhibidora y restablece la respuesta de los linfocitos T contra el tumor <button type="button" class="xref" data-ir="e2-m-5" onclick="ir('e2','e2-m-5')">← Invasión profunda y perineural: ganglio y metástasis</button></td><td>350 mg</td><td>IV</td><td>Cada 3 semanas</td><td>Hasta progresión o toxicidad inaceptable</td><td>Eventos inmunomediados; en el ensayo se usó 3 mg/kg cada 2 semanas</td><td>[41][40]</td></tr>
+</tbody></table></div>
+<p class="mini">IV: intravenosa; PD-1: proteína de muerte celular programada 1.</p>
+<div class="dc" data-fn="dcE2"><div class="dc-t">Simulador · Decisión clínica — predice la conducta antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Situación</span>
+<button type="button" class="chip" data-g="sit" data-v="qa" onclick="ch(this)">Queratosis actínica múltiple en un campo</button>
+<button type="button" class="chip" data-g="sit" data-v="bajo" onclick="ch(this)">Espinocelular invasor de bajo riesgo</button>
+<button type="button" class="chip" data-g="sit" data-v="alto" onclick="ch(this)">Espinocelular de alto riesgo</button>
+<button type="button" class="chip" data-g="sit" data-v="avan" onclick="ch(this)">Localmente avanzado o metastásico</button></div>
+<div class="dc-g"><span class="dc-l">Condición</span>
+<button type="button" class="chip" data-g="con" data-v="crit" data-m="1" onclick="ch(this)">Sitio crítico o tumor recurrente</button>
+<button type="button" class="chip" data-g="con" data-v="nocir" data-m="1" onclick="ch(this)">No es candidato a cirugía</button>
+<button type="button" class="chip" data-g="con" data-v="imm" data-m="1" onclick="ch(this)">Inmunosupresión</button></div>
+<div class="out"></div></div>
+
+<h2>Seguimiento</h2>
+<div class="tw"><table><thead><tr><th>Complicación</th><th>Qué pasa y qué se hace</th><th>Nodo</th></tr></thead>
+<tbody>
+<tr><th>Recurrencia local y metástasis</th><td>Se relacionan con el espesor, la invasión perineural y la inmunosupresión; se vigila con examen de piel y ganglios [2][19]</td><td><button type="button" class="xref" data-ir="e2-m-5" onclick="ir('e2','e2-m-5')">← Invasión profunda y perineural: ganglio y metástasis</button></td></tr>
+<tr><th>Nuevas queratosis actínicas</th><td>El campo dañado sigue en riesgo; se trata el campo y se refuerza la fotoprotección [17]</td><td><button type="button" class="xref" data-ir="e2-m-3" onclick="ir('e2','e2-m-3')">← Queratosis actínica: displasia epidérmica focal</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="tab" data-tab="e3">
+<div class="hb az"><div class="hb-t">Frente a Carcinoma basocelular</div>
+<p>Se confunde con el carcinoma basocelular porque ambos aparecen como una lesión nueva, a veces pigmentada, en piel fotoexpuesta. Se separa por el comportamiento: el basocelular destruye localmente, mientras el melanoma invade en profundidad, pasa a los ganglios y da metástasis a distancia. <span class="rem">↪ Basocelular en «Carcinoma basocelular»; fotoexposición, dermatoscopia y biopsia en «Visión de conjunto»</span></p></div>
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué el grosor tumoral y la ulceración, y no el diámetro, deciden el margen de escisión, el ganglio centinela y el pronóstico del melanoma?</li>
+<li>¿Por qué los criterios clásicos y el signo del patito feo fallan en el melanoma nodular y en el amelanótico, y por qué una lesión sospechosa se biopsia por escisión con margen estrecho y no con afeitado, curetaje o crioterapia?</li>
+<li>¿Cómo explica la activación de la vía MAPK que unos melanomas tengan blanco para fármacos dirigidos y otros, como los acrales, no, y cómo interrumpen la inmunoterapia y los inhibidores de BRAF y MEK pasos distintos de la cadena?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>El melanoma es la neoplasia de melanocitos que causa cerca de 90 % de las muertes por cáncer cutáneo; la sospecha clínica se confirma con dermatoscopia y siempre con histología [45].</li>
+<li>Mecanismo: mutaciones que activan la vía MAPK (BRAF, NRAS, KIT), con el daño por luz ultravioleta en la piel expuesta; el melanoma acral no depende de ella [46][47][48].</li>
+<li>Lo que lo delata: lesión pigmentada que cambia o es distinta de las demás; el nodular y el amelanótico carecen de pigmento y asimetría; en Latinoamérica pesa el acral [49][50][51][48].</li>
+<li>Conducta: biopsia escisional con margen estrecho; el Breslow y la ulceración fijan la categoría T, el margen de 1 a 2 cm y el ganglio centinela desde 1,0 mm [10][52][53].</li>
+<li>El sistémico depende del estadio y de BRAF: anti-PD-1 adyuvante desde el estadio IIB, BRAF y MEK si hay V600, y en enfermedad avanzada anti-PD-1 con o sin anti-CTLA-4 [53].</li>
+</ul></div>
+<p><span class="badge b-pu">EADO-EDF-EORTC melanoma, actualización 2024 [45][53]</span> <span class="badge b-pu">AJCC 8.ª ed. 2017 [52]</span> <span class="badge b-pu">AAD 2019, solo resumen [54]</span></p>
+<div class="hb am"><div class="hb-t">Alcance</div>
+<p>Sin sílabo: el alcance sale de las guías europeas y estadounidenses vigentes y de temarios de examen. No se hallaron en las fuentes verificadas cifras de melanoma específicas de Ecuador; la epidemiología latinoamericana usa cohortes de Perú y Colombia.</p></div>
+
+<h2>Qué es</h2>
+<div class="card"><p>El melanoma cutáneo es la neoplasia maligna de los melanocitos, las células de la capa basal de la epidermis que fabrican melanina y la reparten a los queratinocitos. Es la forma más peligrosa de cáncer de piel y causa cerca de 90 % de sus muertes [45]. El grosor del tumor, medido por el patólogo, es el predictor aislado más importante del desenlace, seguido de la edad y de la ulceración [10].</p></div>
+<p>Existen subtipos porque el melanocito se vuelve maligno por vías distintas: unas dependen de la radiación ultravioleta (UV) y otras no. Cada vía deja un sitio, un perfil de mutaciones y un patrón clínico propios [46]:</p>
+<div class="tw"><table><thead><tr><th>Subtipo</th><th>Terreno y genética</th><th>Dato que cambia la conducta</th></tr></thead>
+<tbody>
+<tr><th>Extensión superficial</th><td>Piel con exposición solar intermitente; mutación BRAF V600 frecuente, asociada además a localización en el tronco [46][47]</td><td>Es el modelo de los criterios ABCDE; el BRAF V600 abre la puerta a los inhibidores de BRAF y MEK</td></tr>
+<tr><th>Nodular</th><td>Mutación NRAS asociada (OR 1,57 en una revisión de 6 299 pacientes) [47]</td><td>Puede carecer de asimetría y de pigmento periférico alterado, por lo que el diagnóstico se retrasa [51]</td></tr>
+<tr><th>Léntigo maligno</th><td>Piel con daño solar crónico: alta carga de mutaciones, NRAS, BRAF distinto de V600E o NF1 [46]</td><td>En el melanoma in situ de este tipo existen opciones no quirúrgicas descritas, como imiquimod tópico y radioterapia [54]</td></tr>
+<tr><th>Lentiginoso acral</th><td>Palmas, plantas y unidad ungueal; sin relación con la UV; es el subtipo más diagnosticado en Latinoamérica, África y Asia [48]. Mutaciones de BRAF y NRAS infrecuentes, KIT en un subconjunto [46]</td><td>Obliga a examinar palmas, plantas y uñas; en una cohorte de Lima representó 38,1 % de los casos [55]</td></tr>
+<tr><th>Amelanótico o hipomelanótico</th><td>No es un subtipo histológico: es un melanoma que perdió o no produjo pigmento; muchos son nodulares [51]</td><td>Sin pigmento ni asimetría el ojo no lo reconoce; se confirma con dermatoscopia de los vasos y con histología [51]</td></tr>
+</tbody></table></div>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>Los melanomas de piel con poco daño solar crónico (extensión superficial) llevan con frecuencia BRAF V600; los de piel con daño solar crónico (léntigo maligno) llevan NRAS, BRAF no V600E o NF1; los acrales y mucosos son con más frecuencia triple negativos, con KIT en un subconjunto [46].</p></aside>
+<p>Tres genes concentran los hallazgos. En una revisión sistemática de 6 299 pacientes, 38,5 % tenía mutación de BRAF, 16,4 % de NRAS y 10 % de KIT [47]. Las cifras cambian según el subtipo y la población.</p>
+<p><b>No confundir con</b> lesiones fuera del grupo que también son oscuras:</p>
+<div class="tw"><table><thead><tr><th>Entidad vecina</th><th>Qué comparte</th><th>Criterio que las separa</th></tr></thead>
+<tbody>
+<tr><th>Nevo melanocítico, incluido el displásico</th><td>Mancha o pápula pigmentada con color y bordes variables</td><td>Los nevos de una persona se parecen entre sí; el que rompe el patrón o cambia (patito feo, evolución) se biopsia [50][49]</td></tr>
+<tr><th>Lesión acral benigna con crestas paralelas</th><td>Patrón de crestas paralelas en dermatoscopia, que tiene 99 % de especificidad para melanoma [56]</td><td>Hemorragia subcórnea, verrugas pigmentadas o pigmentación por fármacos pueden imitarlo; la historia lo separa y, ante duda, se biopsia [57]</td></tr>
+</tbody></table></div>
+
+<h2>Epidemiología</h2>
+<div class="tw"><table><thead><tr><th>Dato</th><th>Valor en la fuente</th></tr></thead>
+<tbody>
+<tr><th>Frecuencia</th><td>Causa cerca de 90 % de las muertes por cáncer cutáneo [45]. En Colombia la incidencia estandarizada es cercana a 3 por 100 000 y la mortalidad de 0,7 a 0,8 por 100 000, con alta proporción de melanomas acrales y diagnóstico en estadio avanzado en la población general [58]. Ecuador: no establecida en las fuentes revisadas</td></tr>
+<tr><th>Edad</th><td>En una cohorte hispana de Lima la edad media fue 61,2 años, mayor que en hispanos de EE. UU. (56,6 años) [55]</td></tr>
+<tr><th>Sexo</th><td>En la cohorte de Lima, 51,5 % eran hombres frente a 39,6 % en hispanos de EE. UU. [55]</td></tr>
+<tr><th>Factores clave</th><td>La UV es el mutágeno habitual de la piel expuesta [46]; el acral crece sin ella [48]. En Lima, los pacientes llegaron con mayor grosor (media 7,66 mm frente a 1,51 mm), ulceración en 65,3 % y estadio III en 36,5 %, con 75,5 % de lesiones en las extremidades inferiores [55]. <span class="rem">↪ Fotoexposición y fototipos en «Visión de conjunto»</span></td></tr>
+</tbody></table></div>
+
+<h2>Cadena</h2>
+<p>El modelo es de dos golpes: un terreno (fototipo claro, nevos, daño solar acumulado) más una mutación que activa la vía MAPK. Luego el tumor crece primero a lo ancho y después en profundidad, y de ahí sale a los ganglios y a otros órganos [46][59]. Según el punto de entrada:</p>
+<div class="tw"><table><thead><tr><th>Punto de entrada</th><th>Vía y mutación</th><th>Subtipo más asociado</th></tr></thead>
+<tbody>
+<tr><th>UV intermitente, piel con poco daño crónico</th><td>BRAF V600 frecuente [46]</td><td>Extensión superficial <button type="button" class="xref" data-ir="e3-m-2" onclick="ir('e3','e3-m-2')">← Activación de la vía MAPK</button></td></tr>
+<tr><th>UV crónica acumulada</th><td>Alta carga mutacional; NRAS, BRAF no V600E o NF1 [46]</td><td>Léntigo maligno</td></tr>
+<tr><th>Mutación NRAS</th><td>Asociada a localización en extremidades [47]</td><td>Nodular [47]</td></tr>
+<tr><th>Independiente de UV</th><td>Cambios estructurales del genoma; BRAF y NRAS infrecuentes; KIT en un subconjunto [46][60]</td><td>Acral y mucoso [48]</td></tr>
+</tbody></table></div>
+<ol class="tl">
+<li class="nodo" id="e3-m-1" data-clin="0" data-paso="Daño del ADN en el melanocito"><div class="det"><p>Primer golpe, el terreno: fototipo claro y número de nevos. Segundo golpe, el daño: la luz UV deja mutaciones en el ADN del melanocito de la piel expuesta; en palmas, plantas y uñas el daño no depende de la UV [46][48]. <span class="rem">↪ Fotoexposición y fototipos en «Visión de conjunto»</span></p></div></li>
+<li class="nodo" id="e3-m-2" data-clin="1" data-paso="Activación de la vía MAPK"><div class="det"><p>BRAF es una cinasa (enzima que añade fosfato a otras proteínas) que activa a MEK, y MEK activa a ERK, que ordena a la célula proliferar. La mutación V600E deja a BRAF encendida sin señal externa. NRAS es una proteína de membrana que activa a RAF, y KIT es un receptor de membrana con actividad de cinasa que alimenta la misma vía [47][60]. BRAF y MEK son los blancos de dabrafenib y trametinib. <span class="rem">↪ Fármacos en «Tratamiento»</span></p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e3-s-3" onclick="ir('e3','e3-s-3')">Lesión distinta del resto de los lunares: el patito feo</button></p></div></li>
+<li class="nodo" id="e3-m-3" data-clin="1" data-paso="Crecimiento radial en la epidermis"><div class="det"><p>Los melanocitos atípicos se extienden de lado dentro de la epidermis (fase de crecimiento radial) y forman una mancha plana de bordes y colores irregulares, todavía sin invasión de la dermis [59]. En la piel acral las células proliferan sobre las crestas de la epidermis y reparten el pigmento a las crestas del estrato córneo, lo que explica el patrón dermatoscópico de crestas paralelas [61].</p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e3-s-1" onclick="ir('e3','e3-s-1')">Lesión pigmentada asimétrica que cambia (ABCDE)</button> <button type="button" class="xref" data-ir="e3-s-4" onclick="ir('e3','e3-s-4')">Mancha acral o banda ungueal oscura</button></p></div></li>
+<li class="nodo" id="e3-m-4" data-clin="1" data-paso="Invasión vertical de la dermis"><div class="det"><p>El tumor atraviesa la membrana basal y crece hacia la dermis (fase de crecimiento vertical) [59]. El grosor de Breslow mide esa profundidad, desde la capa granulosa hasta la célula tumoral más profunda, y se registra con una cifra decimal en milímetros. Con la ulceración define la categoría T de la AJCC y es el dato pronóstico principal [52][10]. <span class="rem">↪ Margen y ganglio centinela en «Tratamiento»</span></p>
+<p class="man">Se manifiesta como: <button type="button" class="xref" data-ir="e3-s-2" onclick="ir('e3','e3-s-2')">Nódulo, ulceración o crecimiento rápido</button></p></div></li>
+<li class="nodo" id="e3-m-5" data-clin="0" data-paso="Diseminación a ganglios regionales"><div class="det"><p>Las células llegan por los vasos linfáticos al primer ganglio que drena la zona, el ganglio centinela. Su biopsia aporta información pronóstica e identifica a los pacientes con metástasis ganglionares [62]. En el estadio III el pronóstico se agrupa por la categoría N, el grosor y la ulceración, y las metástasis satélites o en tránsito se clasifican como N1c, N2c o N3c [52].</p></div></li>
+<li class="nodo" id="e3-m-6" data-clin="0" data-paso="Metástasis a distancia"><div class="det"><p>Las células pasan a la sangre y se asientan en órganos distantes, incluido el sistema nervioso central (categoría M1d); la LDH (lactato deshidrogenasa) se registra como descriptor de cada categoría M1 [52]. Por eso desde el estadio IIB o IIC se pide TC o PET-TC más RM cerebral [45]. <span class="rem">↪ Estudios en «Diagnóstico»</span></p></div></li>
+</ol>
+<div class="duo">
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — el jardinero con el botón trabado</span>
+<p class="fey-b">Imagina un jardín donde cada jardinero reparte tinta oscura para proteger la tierra del sol. A uno se le traba el botón de «crecer» en la posición de encendido y empieza a copiarse sin parar. Primero se extiende por la superficie, como una mancha de aceite. Después echa raíces hacia abajo, y cuanto más hondas son, más cerca están de las tuberías por donde viaja el agua del jardín. Por esas tuberías la maleza puede llegar a otros jardines.</p>
+<p class="mini fey-c">En medicina esto se llama… melanoma: proliferación de melanocitos con una vía de crecimiento activada; la superficie es la fase radial y las raíces son la fase vertical, medida por el grosor de Breslow.</p>
+<p class="mini fey-c">Dónde falla la comparación: un jardinero no tiene vasos linfáticos ni manda copias a otros órganos, y en el melanoma acral el sol no es el culpable.</p></div>
+<figure class="dg"><div class="dg-t">Cadena causal del melanoma</div>
+<div class="dg-row"><div class="dg-n fr">Fototipo claro, nevos, luz UV (o terreno acral)</div><div class="dg-ar"><span class="dg-lab">más</span></div><div class="dg-n b">Mutación de BRAF, NRAS o KIT</div></div>
+<div class="dg-row"><div class="dg-n b">Vía MAPK siempre activa</div><div class="dg-ar"><span class="dg-lab">produce</span></div><div class="dg-n b">Crecimiento radial en la epidermis</div></div>
+<div class="dg-row"><div class="dg-n b">Invasión vertical: Breslow y ulceración</div><div class="dg-ar"><span class="dg-lab">produce</span></div><div class="dg-n ro">Metástasis ganglionar y a distancia</div></div>
+<figcaption class="mini">Lee de arriba abajo: el terreno y la mutación activan la vía, el tumor crece a lo ancho y luego en profundidad, y desde ahí disemina.</figcaption></figure>
+</div>
+
+<h2>Qué verás</h2>
+<p>En dermatología «Qué verás» es la lesión elemental y su distribución: una mancha, pápula o nódulo pigmentado, y los cambios que muestra en el tiempo.</p>
+<div class="qv">
+<p data-e="p">Lesión pigmentada con asimetría, bordes irregulares o varios colores</p>
+<p data-e="p">Cambio reciente de tamaño, forma, color o síntomas (evolución)</p>
+<p data-e="v">Lesión distinta de todos los demás lunares del paciente</p>
+<p data-e="v">Nódulo rosado o sin pigmento, a veces ulcerado</p>
+<p data-e="v">Mancha en planta o palma, o banda oscura en la uña</p>
+<p data-e="a">Lesión simétrica, de color uniforme y estable durante años</p>
+<p data-e="k"><button type="button" class="xref" data-ir="e3-s-1" onclick="ir('e3','e3-s-1')">Lesión pigmentada asimétrica que cambia (ABCDE)</button></p>
+</div>
+<div class="signo" id="e3-s-1"><h4>Lesión pigmentada asimétrica que cambia (ABCDE)</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Se buscan Asimetría, Bordes irregulares, Color variado, Diámetro mayor (clásicamente más de 6 mm) y Evolución, es decir, cambio en el tiempo [49].</dd>
+<dt>Por qué aparece</dt><dd>Los melanocitos atípicos se extienden sin orden dentro de la epidermis y reparten el pigmento de forma desigual. <button type="button" class="xref" data-ir="e3-m-3" onclick="ir('e3','e3-m-3')">← Crecimiento radial en la epidermis</button></dd>
+<dt>Qué significa</dt><dd>Es motivo de dermatoscopia y de biopsia escisional, no un diagnóstico. No sirve para el melanoma nodular ni para el amelanótico, que carecen de asimetría y de pigmento [51].</dd></dl></div>
+<div class="signo" id="e3-s-2"><h4>Nódulo, ulceración o crecimiento rápido</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Un nódulo elevado, a veces rosado o rojo sin pigmento, que puede sangrar o ulcerarse. Muchos melanomas amelanóticos son nodulares y por eso se diagnostican tarde [51].</dd>
+<dt>Por qué aparece</dt><dd>El crecimiento vertical forma una masa dérmica que puede romper la epidermis que la cubre. <button type="button" class="xref" data-ir="e3-m-4" onclick="ir('e3','e3-m-4')">← Invasión vertical de la dermis</button></dd>
+<dt>Qué significa</dt><dd>La ulceración sube la categoría T y empeora el pronóstico [52]. Un nódulo nuevo que crece obliga a biopsia aunque no tenga pigmento.</dd></dl></div>
+<div class="signo" id="e3-s-3"><h4>Lesión distinta del resto de los lunares: el patito feo</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Se compara la lesión con los demás nevos del paciente; la que difiere en color, tamaño o forma del patrón común destaca como «patito feo» [50].</dd>
+<dt>Por qué aparece</dt><dd>Los nevos de una persona suelen parecerse porque comparten terreno y exposición; un clon con una mutación nueva crece distinto. <button type="button" class="xref" data-ir="e3-m-2" onclick="ir('e3','e3-m-2')">← Activación de la vía MAPK</button></dd>
+<dt>Qué significa</dt><dd>Sirve como ayuda para detectar el melanoma en el examen de toda la piel [50]. Sospecha incluso si los criterios ABCDE salen negativos.</dd></dl></div>
+<div class="signo" id="e3-s-4"><h4>Mancha acral o banda ungueal oscura</h4><dl>
+<dt>Cómo se reconoce</dt><dd>Mancha pigmentada irregular en planta o palma, o banda oscura longitudinal en la uña con extensión a los pliegues (signo de Hutchinson) [63]. En dermatoscopia, el patrón de crestas paralelas tiene 99 % de especificidad [56].</dd>
+<dt>Por qué aparece</dt><dd>Los melanocitos malignos reparten pigmento a las crestas del estrato córneo, mientras los nevos lo reparten a los surcos. <button type="button" class="xref" data-ir="e3-m-3" onclick="ir('e3','e3-m-3')">← Crecimiento radial en la epidermis</button></dd>
+<dt>Qué significa</dt><dd>La melanoniquia longitudinal exige sospecha alta y umbral bajo de biopsia [63]. El patrón de crestas paralelas también aparece en lesiones benignas, así que se interpreta con la historia [57].</dd></dl></div>
+
+<h2>Diagnóstico</h2>
+<ol class="steps tg">
+<li data-paso="Dermatoscopia de la lesión sospechosa"><span class="tg">1.º</span>Examina con dermatoscopio toda lesión sospechosa: el diagnóstico puede ser clínico, pero debe confirmarse siempre con dermatoscopia, y ante sospecha la histología es obligatoria [45].</li>
+<li data-paso="Examen de toda la piel, palmas, plantas y uñas"><span class="tg">Añade</span>Inspecciona toda la piel, con palmas, plantas, uñas y pliegues interdigitales, y compara los nevos entre sí; en Latinoamérica el subtipo acral pesa mucho [48][50][63].</li>
+<li data-paso="Biopsia escisional con margen estrecho"><span class="tg">Confirma</span>Extirpa la lesión completa con margen estrecho; es el método de elección. El afeitado o la biopsia parcial se asocian a diagnóstico retrasado o inexacto [10][45]. <button type="button" class="xref" data-ir="e3-m-4" onclick="ir('e3','e3-m-4')">← Invasión vertical de la dermis</button></li>
+<li data-paso="Informe con Breslow y ulceración"><span class="tg">Añade</span>Pide que el informe consigne el grosor de Breslow a 0,1 mm y la ulceración; la tasa mitótica ya no define la categoría T [52].</li>
+<li data-paso="Ecografía ganglionar y estudios según estadio"><span class="tg">Añade</span>Hasta 0,8 mm de grosor no se piden imágenes; desde el estadio IB, ecografía ganglionar; desde el IIB o IIC, TC o PET-TC más RM cerebral [45].</li>
+<li data-paso="Prueba BRAF V600 desde estadio IIB"><span class="tg">Solo si</span>Pide la prueba de mutación de BRAF V600 desde el estadio IIB o IIC, para decidir el tratamiento dirigido [45].</li>
+<li data-paso="Afeitado o destrucción sin histología"><span class="tg">No pidas</span>No cures, congeles ni afeites una lesión pigmentada sospechosa sin enviar tejido: sin histología no hay Breslow y se pierde el estadio [45][10].</li>
+<li data-paso="Ganglio palpable, satélites o lesión en tránsito"><span class="tg">Alarma</span>Un ganglio regional palpable, lesiones satélite o en tránsito indican enfermedad regional: pide estadificación completa y comité multidisciplinario [52][53].</li>
+</ol>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>La biopsia de un melanoma sospechoso es la escisión completa con margen estrecho, no el afeitado ni el punch parcial: el Breslow que decide el margen y el ganglio centinela solo se mide bien en la pieza entera [10][45].</p></aside>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>AJCC 8.ª: T1a es menor de 0,8 mm sin ulceración; T1b es de 0,8 a 1,0 mm con o sin ulceración, o menor de 0,8 mm con ulceración; la tasa mitótica dejó de ser criterio de T [52].</p></aside>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>El patrón de crestas paralelas en palma o planta tiene 99 % de especificidad para melanoma, pero lesiones benignas como la hemorragia subcórnea o las verrugas pigmentadas pueden imitarlo; la duda se resuelve con biopsia [56][57].</p></aside>
+<p><span class="rem">↓ En la tabla</span></p>
+<div class="tw"><table><thead><tr><th>Prueba</th><th>S</th><th>E</th><th>VPP/VPN</th><th>Utilidad</th><th>Notas</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Dermatoscopia</th><td>No establecida</td><td>Crestas paralelas: 99 %</td><td>No establecida</td><td>Confirmar la sospecha clínica</td><td>Obligatoria para confirmar el diagnóstico clínico; el patrón de crestas paralelas es acral y tiene falsos positivos benignos</td><td>[45][56]</td></tr>
+<tr><th>Biopsia escisional con margen estrecho</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Confirmar y medir el Breslow</td><td>Método preferido; el afeitado y la biopsia parcial se asocian a diagnóstico retrasado o inexacto</td><td>[10]</td></tr>
+<tr><th>Informe histopatológico</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Clasificar T y decidir margen y centinela</td><td>Breslow a 0,1 mm y ulceración; la tasa mitótica ya no define T <button type="button" class="xref" data-ir="e3-m-4" onclick="ir('e3','e3-m-4')">← Invasión vertical de la dermis</button></td><td>[52]</td></tr>
+<tr><th>Ecografía ganglionar</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Detectar enfermedad regional</td><td>Recomendada desde el estadio IB; no se piden imágenes hasta 0,8 mm de grosor <button type="button" class="xref" data-ir="e3-m-5" onclick="ir('e3','e3-m-5')">← Diseminación a ganglios regionales</button></td><td>[45]</td></tr>
+<tr><th>Biopsia de ganglio centinela</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Estadificar el ganglio regional</td><td>Se ofrece desde 1,0 mm o desde 0,8 mm con factores histológicos de riesgo; sin beneficio de supervivencia claro, aporta pronóstico</td><td>[53][62]</td></tr>
+<tr><th>TC o PET-TC más RM cerebral</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Buscar enfermedad a distancia</td><td>Desde el estadio IIB o IIC <button type="button" class="xref" data-ir="e3-m-6" onclick="ir('e3','e3-m-6')">← Metástasis a distancia</button></td><td>[45]</td></tr>
+<tr><th>Mutación de BRAF V600</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Seleccionar tratamiento dirigido</td><td>Recomendada desde el estadio IIB o IIC; BRAF se muta en 38,5 % del total de melanomas de una revisión, con menos frecuencia en los acrales <button type="button" class="xref" data-ir="e3-m-2" onclick="ir('e3','e3-m-2')">← Activación de la vía MAPK</button></td><td>[45][47]</td></tr>
+</tbody></table></div>
+<p class="mini">S: sensibilidad. E: especificidad. VPP y VPN: valores predictivos positivo y negativo. TC: tomografía computarizada. PET-TC: tomografía por emisión de positrones con TC. RM: resonancia magnética.</p>
+
+<h2>Tratamiento</h2>
+<ol class="steps tg">
+<li data-paso="Comité multidisciplinario define el plan"><span class="tg">Principio</span>El plan lo decide un equipo interdisciplinario («tumor board») según estadio, Breslow, ulceración y BRAF; la cirugía es la base del tratamiento [53].</li>
+<li data-paso="Escisión amplia con margen de 1 a 2 cm"><span class="tg">De elección</span>Escisión local amplia con margen de 1 a 2 cm, graduado por el Breslow [53][64].</li>
+<li data-paso="Ofrecer ganglio centinela desde 1,0 mm"><span class="tg">Escala</span>Ofrece biopsia del ganglio centinela con grosor de 1,0 mm o más, o de 0,8 mm con factores histológicos de riesgo; hazla antes de ampliar el margen [53][64].</li>
+<li data-paso="No hacer linfadenectomía completa de rutina"><span class="tg">Evita</span>No hagas linfadenectomía completa de rutina tras un centinela positivo: no mejoró la supervivencia específica y causó linfedema en 24,1 % frente a 6,3 % con observación ecográfica [65].</li>
+<li data-paso="Tratamiento adyuvante desde estadio IIB"><span class="tg">Alternativa</span>Tras la resección completa, desde el estadio IIB se discute tratamiento adyuvante: en el estadio II solo anti-PD-1; en el III, anti-PD-1 o dabrafenib más trametinib si hay BRAF V600 [53].</li>
+<li data-paso="Inmunoterapia o BRAF y MEK en enfermedad avanzada"><span class="tg">Escala</span>En enfermedad irresecable o con metástasis, anti-PD-1 solo o con anti-CTLA-4 o anti-LAG-3; BRAF y MEK como alternativa en V600 y de segunda línea si hay resistencia primaria a la inmunoterapia [53].</li>
+<li data-paso="Elegir según terapia previa y momento de recaída"><span class="tg">Reevalúa</span>Si recae tras el adyuvante, la siguiente línea considera qué tratamiento recibió y si recayó durante o después de él [53].</li>
+</ol>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>El ganglio centinela estadifica pero no cura: MSLT-II no halló aumento de la supervivencia específica con la linfadenectomía completa inmediata frente a la vigilancia ecográfica, y en MSLT-I la biopsia de centinela dio información pronóstica [65][62].</p></aside>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Los ensayos de márgenes que compararon 1 o 2 cm con 3 a 5 cm no hallaron diferencias significativas de supervivencia global; un metaanálisis sí sugirió peor supervivencia específica con márgenes estrechos, de modo que el margen sigue la guía y el Breslow [66][64].</p></aside>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>Anti-PD-1 (nivolumab, pembrolizumab) y anti-CTLA-4 (ipilimumab) actúan sobre el linfocito T, no sobre el tumor; dabrafenib y trametinib actúan sobre la vía mutada dentro de la célula tumoral: BRAF V600 y MEK [53][67].</p></aside>
+<div class="duo">
+<div class="card"><p><b>Tres mecanismos, tres blancos.</b> Los anticuerpos anti-PD-1 y anti-CTLA-4 liberan frenos del linfocito T; los inhibidores de cinasa apagan la señal de crecimiento del propio melanocito. Por eso la inmunoterapia sirve sin importar la mutación y los inhibidores de BRAF y MEK solo con BRAF V600 [53]. <span class="rem">↪ Dosis en la tabla siguiente</span></p></div>
+<figure class="dg"><div class="dg-t">Dónde actúa cada fármaco</div>
+<div class="dg-row"><div class="dg-n ac">Nivolumab, pembrolizumab (anti-PD-1)</div><div class="dg-ar"><span class="dg-lab">bloquea</span></div><div class="dg-n b">PD-1 del linfocito T</div><div class="dg-ar"><span class="dg-lab">libera</span></div><div class="dg-n s">Respuesta antitumoral</div></div>
+<div class="dg-row"><div class="dg-n ac">Ipilimumab (anti-CTLA-4)</div><div class="dg-ar"><span class="dg-lab">bloquea</span></div><div class="dg-n b">CTLA-4 del linfocito T</div><div class="dg-ar"><span class="dg-lab">libera</span></div><div class="dg-n s">Activación de linfocitos T</div></div>
+<div class="dg-row"><div class="dg-n ac">Dabrafenib y trametinib</div><div class="dg-ar"><span class="dg-lab">inhiben</span></div><div class="dg-n b">BRAF V600 y MEK</div><div class="dg-ar"><span class="dg-lab">apaga</span></div><div class="dg-n s">Señal ERK y proliferación</div></div>
+<figcaption class="mini">Lee cada fila de izquierda a derecha: fármaco, blanco molecular y efecto sobre el tumor.</figcaption></figure>
+</div>
+<p><span class="rem">↓ En la tabla</span></p>
+<div class="tw"><table><thead><tr><th>Fármaco</th><th>Mecanismo de acción</th><th>Dosis</th><th>Vía</th><th>Frecuencia</th><th>Duración</th><th>Notas/ajustes</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Nivolumab</th><td>Anticuerpo monoclonal contra PD-1, receptor que apaga al linfocito T; al bloquearlo, el tumor no puede frenar la respuesta inmune y esta se restablece <button type="button" class="xref" data-ir="e3-m-5" onclick="ir('e3','e3-m-5')">← Diseminación a ganglios regionales</button></td><td>3 mg/kg</td><td>IV</td><td>Cada 2 semanas</td><td>Adyuvante (estadio IIIB, IIIC o IV resecado): hasta 1 año o hasta recaída o toxicidad. Avanzado: según protocolo de oncología</td><td>Adyuvante: supervivencia libre de recaída a 12 meses 70,5 % frente a 60,8 % con ipilimumab; eventos adversos de grado 3 o 4 en 14,4 % frente a 45,9 % [68]. Avanzado: mediana de supervivencia global 36,9 meses frente a 19,9 con ipilimumab [69]</td><td>[68][70][69]</td></tr>
+<tr><th>Pembrolizumab</th><td>Anticuerpo monoclonal contra PD-1, con el mismo efecto: libera al linfocito T del freno tumoral <button type="button" class="xref" data-ir="e3-m-5" onclick="ir('e3','e3-m-5')">← Diseminación a ganglios regionales</button></td><td>200 mg</td><td>IV</td><td>Cada 3 semanas</td><td>18 dosis (cerca de 1 año) o hasta recaída o toxicidad</td><td>Adyuvante en estadio III resecado de alto riesgo; a 7 años, supervivencia libre de recaída 50 % frente a 36 % con placebo [71]. En estadio IIB o IIC (T3b o T4 con centinela negativo) se estudió como adyuvante [72]</td><td>[73][71][72]</td></tr>
+<tr><th>Ipilimumab (con nivolumab)</th><td>Anticuerpo monoclonal contra CTLA-4, otro freno del linfocito T; al bloquearlo se activan más linfocitos T contra el tumor y se suma al efecto de anti-PD-1 <button type="button" class="xref" data-ir="e3-m-6" onclick="ir('e3','e3-m-6')">← Metástasis a distancia</button></td><td>Ipilimumab 3 mg/kg con nivolumab 1 mg/kg, 4 dosis; luego nivolumab 3 mg/kg</td><td>IV</td><td>Ipilimumab y nivolumab cada 3 semanas; luego nivolumab cada 2 semanas</td><td>Fase combinada de 4 dosis; la duración de la fase siguiente es según protocolo de oncología</td><td>Avanzado: supervivencia global a 5 años 52 % con la combinación, 44 % con nivolumab y 26 % con ipilimumab [70]; mediana de 71,9 meses con la combinación a 10 años [69]. En el estudio adyuvante, la dosis alta de ipilimumab causó más eventos adversos de grado 3 o 4 que nivolumab [68]</td><td>[74][70][69][68]</td></tr>
+<tr><th>Dabrafenib más trametinib</th><td>Dabrafenib inhibe la cinasa BRAF con la mutación V600 y trametinib inhibe MEK, el eslabón siguiente; juntos apagan la señal que llega a ERK y frenan la proliferación <button type="button" class="xref" data-ir="e3-m-2" onclick="ir('e3','e3-m-2')">← Activación de la vía MAPK</button></td><td>Dabrafenib 150 mg; trametinib 2 mg</td><td>VO</td><td>Dabrafenib cada 12 h; trametinib cada 24 h</td><td>Adyuvante: 12 meses. Avanzado: según protocolo de oncología</td><td>Solo con BRAF V600E o V600K. Adyuvante en estadio III: supervivencia libre de recaída a 3 años 58 % frente a 39 % con placebo; supervivencia global a 3 años 86 % frente a 77 % (HR 0,57), sin cruzar el límite del análisis interino [67]. También se usa en enfermedad avanzada [75]</td><td>[67][75]</td></tr>
+</tbody></table></div>
+<p class="mini">IV: intravenosa. VO: vía oral. PD-1: proteína de muerte celular programada 1. CTLA-4: antígeno 4 del linfocito T citotóxico. HR: razón de riesgos. BRAF y MEK: cinasas de la vía MAPK.</p>
+<div class="dc" data-fn="dcE3"><div class="dc-t">Simulador · Decisión clínica — predice la categoría T, el margen y si ofreces ganglio centinela antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Grosor de Breslow en mm (0 = in situ)</span>
+<input type="number" data-n="bres" min="0" max="40" step="0.1" aria-label="Grosor de Breslow en milímetros" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Ulceración en el informe</span>
+<button type="button" class="chip" data-g="ulc" data-v="no" onclick="ch(this)">Sin ulceración</button>
+<button type="button" class="chip" data-g="ulc" data-v="si" onclick="ch(this)">Con ulceración</button></div>
+<div class="dc-g"><span class="dc-l">Otro factor histológico de riesgo</span>
+<button type="button" class="chip" data-g="fr" data-v="si" data-m="1" onclick="ch(this)">Informado por el patólogo</button></div>
+<div class="out"></div></div>
+
+<h2>Seguimiento</h2>
+<p>El seguimiento busca recaídas y segundos melanomas primarios en una pauta que depende del estadio [45]. Cada complicación viene de un paso de la cadena:</p>
+<div class="card"><p><b>Recaída ganglionar.</b> Persiste el riesgo de enfermedad regional tras el centinela o la resección; en MSLT-II la observación con ecografía permitió detectarla, y la linfadenectomía inmediata mejoró el control regional (92 % frente a 77 % a 3 años) sin mejorar la supervivencia específica [65]. <button type="button" class="xref" data-ir="e3-m-5" onclick="ir('e3','e3-m-5')">← Diseminación a ganglios regionales</button></p></div>
+<div class="card"><p><b>Recaída a distancia y cerebral.</b> La enfermedad a distancia, incluido el sistema nervioso central (M1d), es la causa de la mortalidad; por eso los estadios IIB y IIC reciben TC o PET-TC y RM cerebral [52][45]. <button type="button" class="xref" data-ir="e3-m-6" onclick="ir('e3','e3-m-6')">← Metástasis a distancia</button></p></div>
+<div class="card"><p><b>Segundo melanoma primario.</b> La guía europea pide detectarlo temprano dentro del seguimiento estructurado, con examen de toda la piel [45]. <button type="button" class="xref" data-ir="e3-m-1" onclick="ir('e3','e3-m-1')">← Daño del ADN en el melanocito</button></p></div>
+<div class="card"><p><b>Efectos de la cirugía y del tratamiento sistémico.</b> El linfedema aparece en 24,1 % tras la linfadenectomía completa [65]. Con la inmunoterapia, los eventos adversos de grado 3 o 4 llegaron a 14,4 % con nivolumab y a 45,9 % con ipilimumab a 10 mg/kg en el estudio adyuvante [68].</p></div>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>En una cohorte hispana de Lima, el diagnóstico en estadios avanzados (grosor medio 7,66 mm, ulceración 65,3 %) se asoció a peor supervivencia global a 5 años en todos los estadios frente a hispanos de EE. UU.; por eso conviene examinar palmas, plantas y uñas para diagnosticar antes [55][48].</p></aside>
+</section>
+<section class="tab" data-tab="sin">
+<div class="hb ro"><div class="hb-t">Errores que no se pueden cometer</div>
+<ul>
+<li>Afeitar (shave) o tomar una biopsia parcial de una lesión pigmentada sospechosa de melanoma: se pierde el Breslow completo, se retrasa o se yerra el diagnóstico y no se puede decidir margen ni ganglio centinela [10][45].</li>
+<li>Congelar, curetear o destruir con láser una lesión pigmentada o dudosa sin enviar tejido a histología; en el melanoma la histología es obligatoria ante la sospecha [45].</li>
+<li>Diagnosticar un carcinoma basocelular solo por el aspecto cuando la lesión es dudosa: la guía exige confirmación histológica en las lesiones equívocas, y las de alto riesgo, recurrentes o en zonas críticas se tratan con cirugía micrográfica, no con destrucción [1].</li>
+<li>Tratar como queratosis actínica una lesión sospechosa o que no responde al tratamiento, sin biopsia, y estadificar un carcinoma espinocelular invasivo sin estratificar su riesgo [76][11].</li>
+<li>No explorar la cadena ganglionar regional ni pedir ecografía ganglionar desde el estadio IB del melanoma, ni imágenes y estudio de BRAF desde el IIB o IIC [45].</li>
+<li>No examinar palmas, plantas, uñas y pliegues en un paciente latinoamericano: el melanoma acral es un subtipo frecuente en la región y llega en estadios avanzados [48][55][58].</li>
+<li>Pasar por alto una banda oscura longitudinal en la uña, sobre todo con extensión a los pliegues (signo de Hutchinson), sin pensar en melanoma subungueal ni biopsiar [63].</li>
+<li>Descartar un melanoma porque no tiene pigmento o asimetría: el nodular y el amelanótico incumplen los criterios clásicos y se diagnostican tarde [51].</li>
+<li>Indicar linfadenectomía completa de rutina tras un ganglio centinela positivo: no aumentó la supervivencia específica y causó más linfedema [65].</li>
+<li>Escindir un melanoma con un margen fijo sin conocer el Breslow, o dar tratamiento adyuvante sin comité multidisciplinario ni estadificar [64][53].</li>
+</ul></div>
+<div class="acc refs"><button type="button" class="acc-h" onclick="tog(this)">Referencias <span class="chev">▾</span></button><div class="acc-b"><ol class="vanc">
+<li>Peris K, Fargnoli MC, Kaufmann R, Arenberger P, Bastholt L, Seguin NB, et al. European consensus-based interdisciplinary guideline for diagnosis and treatment of basal cell carcinoma—update 2023. Eur J Cancer. 2023;192:113254. doi:10.1016/j.ejca.2023.113254. PMID: 37604067.</li>
+<li>Brantsch KD, Meisner C, Schönfisch B, Trilling B, Wehner-Caroli J, Röcken M, et al. Analysis of risk factors determining prognosis of cutaneous squamous-cell carcinoma: a prospective study. Lancet Oncol. 2008;9:713-20. doi:10.1016/S1470-2045(08)70178-5. PMID: 18617440.</li>
+<li>Garbe C, Amaral T, Peris K, Hauschild A, Arenberger P, Basset-Seguin N, et al. European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics: Update 2022. Eur J Cancer. 2022;170:236-55. doi:10.1016/j.ejca.2022.03.008. PMID: 35570085.</li>
+<li>Cadet J, Douki T. Formation of UV-induced DNA damage contributing to skin cancer development. Photochem Photobiol Sci. 2018;17(12):1816-41. doi:10.1039/c7pp00395a. PMID: 29405222.</li>
+<li>Garrett GL, Blanc PD, Boscardin J, Lloyd AA, Ahmed RL, Anthony T, et al. Incidence of and risk factors for skin cancer in organ transplant recipients in the United States. JAMA Dermatol. 2017;153(3):296-303. doi:10.1001/jamadermatol.2016.4920. PMID: 28097368.</li>
+<li>Reiter O, Mimouni I, Dusza S, Halpern AC, Leshem YA, Marghoob AA. Dermoscopic features of basal cell carcinoma and its subtypes: a systematic review. J Am Acad Dermatol. 2021;85(3):653-64. doi:10.1016/j.jaad.2019.11.008. PMID: 31706938.</li>
+<li>Criscione VD, Weinstock MA, Naylor MF, Luque C, Eide MJ, Bingham SF. Actinic keratoses: natural history and risk of malignant transformation in the Veterans Affairs Topical Tretinoin Chemoprevention Trial. Cancer. 2009;115:2523-30. doi:10.1002/cncr.24284. PMID: 19382202.</li>
+<li>Suppa M, Daxhelet M, del Marmol V. Melanoma secondary prevention. Rev Med Brux. 2015;36(4):255-9. PMID: 26591309.</li>
+<li>Reiter O, Mimouni I, Gdalevich M, Marghoob AA, Levi A, Hodak E, et al. The diagnostic accuracy of dermoscopy for basal cell carcinoma: a systematic review and meta-analysis. J Am Acad Dermatol. 2019;80(5):1380-8. doi:10.1016/j.jaad.2018.12.026. PMID: 30582991.</li>
+<li>Dixon AJ, Sladden M, Zouboulis CC, Popescu CM, Nirenberg A, Steinman HK, et al. Primary cutaneous melanoma: management in 2024. J Clin Med. 2024;13(6):1607. doi:10.3390/jcm13061607. PMID: 38541831.</li>
+<li>Stratigos AJ, Garbe C, Dessinioti C, Lebbe C, van Akkooi A, Bataille V, et al. European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma. Part 1: Diagnostics and prevention—Update 2023. Eur J Cancer. 2023;193:113251. doi:10.1016/j.ejca.2023.113251. PMID: 37717283.</li>
+<li>Work Group; Invited Reviewers; Kim JYS, Kozlow JH, Mittal B, Moyer J, Olencki T, Rodgers P. Guidelines of care for the management of basal cell carcinoma. J Am Acad Dermatol. 2018;78(3):540-59. doi:10.1016/j.jaad.2017.10.006. PMID: 29331385.</li>
+<li>Skoda AM, Simovic D, Karin V, Kardum V, Vranic S, Serman L. The role of the Hedgehog signaling pathway in cancer: a comprehensive review. Bosn J Basic Med Sci. 2018;18:8-20. doi:10.17305/bjbms.2018.2756. PMID: 29274272.</li>
+<li>Brash DE, Rudolph JA, Simon JA, Lin A, McKenna GJ, Baden HP, et al. A role for sunlight in skin cancer: UV-induced p53 mutations in squamous cell carcinoma. Proc Natl Acad Sci U S A. 1991;88(22):10124-8. doi:10.1073/pnas.88.22.10124. PMID: 1946433.</li>
+<li>Al-Sadek T, Yusuf N. Ultraviolet radiation biological and medical implications. Curr Issues Mol Biol. 2024;46(3):1924-42. doi:10.3390/cimb46030126. PMID: 38534742.</li>
+<li>Clarke LE. Dysplastic nevi. Clin Lab Med. 2011;31(2):255-65. doi:10.1016/j.cll.2011.03.003. PMID: 21549239.</li>
+<li>Eisen DB, Asgari MM, Bennett DD, Connolly SM, Dellavalle RP, Freeman EE, et al. Guidelines of care for the management of actinic keratosis. J Am Acad Dermatol. 2021;85:e209-33. doi:10.1016/j.jaad.2021.02.082. PMID: 33820677.</li>
+<li>Schmults CD, Karia PS, Carter JB, Han J, Qureshi AA. Factors predictive of recurrence and death from cutaneous squamous cell carcinoma: a 10-year, single-institution cohort study. JAMA Dermatol. 2013;149(5):541-7. doi:10.1001/jamadermatol.2013.2139. PMID: 23677079.</li>
+<li>Stratigos AJ, Garbe C, Dessinioti C, Lebbe C, van Akkooi A, Bataille V, et al. European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma: Part 2. Treatment—Update 2023. Eur J Cancer. 2023;193:113252. doi:10.1016/j.ejca.2023.113252. PMID: 37708630.</li>
+<li>Fitzpatrick TB. The validity and practicality of sun-reactive skin types I through VI. Arch Dermatol. 1988;124(6):869-71. doi:10.1001/archderm.124.6.869. PMID: 3377516.</li>
+<li>Zalaudek I, Argenziano G, Kerl H, Soyer HP, Hofmann-Wellenhof R. Amelanotic/hypomelanotic melanoma: is dermatoscopy useful for diagnosis? J Dtsch Dermatol Ges. 2003;1(5):369-73. doi:10.1046/j.1610-0387.2003.02042.x. PMID: 16285302.</li>
+<li>Parra R, Cadena E, Flores C. Maximum UV index records (2010–2014) in Quito (Ecuador) and its trend inferred from remote sensing data (1979–2018). Atmosphere. 2019;10(12):787. doi:10.3390/atmos10120787.</li>
+<li>Edamitsu T, Minagawa A, Koga H, Uhara H, Okuyama R. Eccrine porocarcinoma shares dermoscopic characteristics with eccrine poroma: a report of three cases and review of the published work. J Dermatol. 2016;43(3):332-5. doi:10.1111/1346-8138.13082. PMID: 26333057.</li>
+<li>Kwiek B, Schwartz RA. Keratoacanthoma (KA): an update and review. J Am Acad Dermatol. 2016;74(6):1220-33. doi:10.1016/j.jaad.2015.11.033. PMID: 26853179.</li>
+<li>Bazaliński D, Przybek-Mita J, Barańska B, Więch P. Marjolin's ulcer in chronic wounds: review of available literature. Contemp Oncol (Pozn). 2017;21:197-202. doi:10.5114/wo.2017.70109. PMID: 29180925.</li>
+<li>Wolf DJ, Zitelli JA. Surgical margins for basal cell carcinoma. Arch Dermatol. 1987;123(3):340-4. PMID: 3813602.</li>
+<li>Arits AH, Mosterd K, Essers BA, Spoorenberg E, Sommer A, De Rooij MJ, et al. Photodynamic therapy versus topical imiquimod versus topical fluorouracil for treatment of superficial basal-cell carcinoma: a single blind, non-inferiority, randomised controlled trial. Lancet Oncol. 2013;14(7):647-54. doi:10.1016/S1470-2045(13)70143-8. PMID: 23683751.</li>
+<li>Erivedge (vismodegib): prescribing information [Internet]. South San Francisco (CA): Genentech; 2023 [citado 2026 dic 9]. Disponible en: https://www.Gene.com/download/pdf/erivedge_prescribing.pdf.</li>
+<li>Connolly SM, Baker DR, Coldiron BM, Fazio MJ, Storrs PA, Vidimos AT, et al. AAD/ACMS/ASDSA/ASMS 2012 appropriate use criteria for Mohs micrographic surgery: a report of the American Academy of Dermatology, American College of Mohs Surgery, American Society for Dermatologic Surgery Association, and the American Society for Mohs Surgery. J Am Acad Dermatol. 2012;67(4):531-50. doi:10.1016/j.jaad.2012.06.009. PMID: 22959232.</li>
+<li>Rogers HW, Weinstock MA, Feldman SR, Coldiron BM. Incidence estimate of nonmelanoma skin cancer (keratinocyte carcinomas) in the U.S. population, 2012. JAMA Dermatol. 2015;151:1081-6. doi:10.1001/jamadermatol.2015.1187. PMID: 25928283.</li>
+<li>Palacios-Álvarez I, González-Sarmiento R, Fernández-López E. Gorlin syndrome. Actas Dermosifiliogr (Engl Ed). 2018;109:207-17. doi:10.1016/j.ad.2017.07.018. PMID: 29373110.</li>
+<li>Sekulic A, Migden MR, Oro AE, Dirix L, Lewis KD, Hainsworth JD, et al. Efficacy and safety of vismodegib in advanced basal-cell carcinoma. N Engl J Med. 2012;366:2171-9. doi:10.1056/NEJMoa1113713. PMID: 22670903.</li>
+<li>Migden MR, Guminski A, Gutzmer R, Dirix L, Lewis KD, Combemale P, et al. Treatment with two different doses of sonidegib in patients with locally advanced or metastatic basal cell carcinoma (BOLT): a multicentre, randomised, double-blind phase 2 trial. Lancet Oncol. 2015;16:716-28. doi:10.1016/S1470-2045(15)70100-2. PMID: 25981810.</li>
+<li>Altamura D, Menzies SW, Argenziano G, Zalaudek I, Soyer HP, Sera F, et al. Dermatoscopy of basal cell carcinoma: morphologic variability of global and local features and accuracy of diagnosis. J Am Acad Dermatol. 2010;62(1):67-75. doi:10.1016/j.jaad.2009.05.035. PMID: 19828209.</li>
+<li>Mosterd K, Krekels GA, Nieman FH, Ostertag JU, Essers BA, Dirksen CD, et al. Surgical excision versus Mohs micrographic surgery for primary and recurrent basal-cell carcinoma of the face: a prospective randomised controlled trial with 5-years follow-up. Lancet Oncol. 2008;9(12):1149-56. doi:10.1016/S1470-2045(08)70260-2. PMID: 19010733.</li>
+<li>Schön MP, Schön M. Imiquimod: mode of action. Br J Dermatol. 2007;157 Suppl 2:8-13. doi:10.1111/j.1365-2133.2007.08265.x. PMID: 18067624.</li>
+<li>Longley DB, Harkin DP, Johnston PG. 5-fluorouracil: mechanisms of action and clinical strategies. Nat Rev Cancer. 2003;3(5):330-8. doi:10.1038/nrc1074. PMID: 12724731.</li>
+<li>Odomzo (sonidegib): resumen de las características del producto [Internet]. Amsterdam: European Medicines Agency; [citado 2026 dic 9]. Disponible en: https://www.ema.europa.eu/en/documents/product-information/odomzo-epar-product-information_en.pdf.</li>
+<li>Brodland DG, Zitelli JA. Surgical margins for excision of primary cutaneous squamous cell carcinoma. J Am Acad Dermatol. 1992;27(2 Pt 1):241-8. doi:10.1016/0190-9622(92)70178-i. PMID: 1430364.</li>
+<li>Migden MR, Rischin D, Schmults CD, Guminski A, Hauschild A, Lewis KD, et al. PD-1 blockade with cemiplimab in advanced cutaneous squamous-cell carcinoma. N Engl J Med. 2018;379:341-51. doi:10.1056/NEJMoa1805131. PMID: 29863979.</li>
+<li>Libtayo (cemiplimab-rwlc): prescribing information [Internet]. Silver Spring (MD): US Food and Drug Administration; 2026 [citado 2026 dic 9]. Disponible en: https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761097s038lbl.pdf.</li>
+<li>Eisen DB, Dellavalle RP, Frazer-Green L, Schlesinger TE, Shive M, Wu PA. Focused update: guidelines of care for the management of actinic keratosis. J Am Acad Dermatol. 2022;87:373-4.e5. doi:10.1016/j.jaad.2022.04.013. PMID: 35439607.</li>
+<li>Morton CA, Birnie AJ, Eedy DJ. British Association of Dermatologists' guidelines for the management of squamous cell carcinoma in situ (Bowen's disease) 2014. Br J Dermatol. 2014;170(2):245-60. doi:10.1111/bjd.12766. PMID: 24313974.</li>
+<li>Karia PS, Jambusaria-Pahlajani A, Harrington DP, Murphy GF, Qureshi AA, Schmults CD. Evaluation of American Joint Committee on Cancer, International Union Against Cancer, and Brigham and Women's Hospital tumor staging for cutaneous squamous cell carcinoma. J Clin Oncol. 2014;32(4):327-34. doi:10.1200/JCO.2012.48.5326. PMID: 24366933.</li>
+<li>Garbe C, Amaral T, Peris K, Hauschild A, Arenberger P, Basset-Seguin N, et al. European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024. Eur J Cancer. 2025;215:115152. doi:10.1016/j.ejca.2024.115152. PMID: 39700658.</li>
+<li>Teixido C, Castillo P, Martinez-Vila C, Arance A, Alos L. Molecular markers and targets in melanoma. Cells. 2021;10(9):2320. doi:10.3390/cells10092320. PMID: 34571969.</li>
+<li>Gutiérrez-Castañeda LD, Nova JA, Tovar-Parra JD. Frequency of mutations in BRAF, NRAS, and KIT in different populations and histological subtypes of melanoma: a systemic review. Melanoma Res. 2020;30(1):62-70. doi:10.1097/CMR.0000000000000628. PMID: 31274706.</li>
+<li>Basurto-Lozada P, Molina-Aguilar C, Castaneda-Garcia C, Vázquez-Cruz ME, Garcia-Salinas OI, Álvarez-Cano A, et al. Acral lentiginous melanoma: basic facts, biological characteristics and research perspectives of an understudied disease. Pigment Cell Melanoma Res. 2021;34(1):59-71. doi:10.1111/pcmr.12885. PMID: 32330367.</li>
+<li>Abbasi NR, Shaw HM, Rigel DS, Friedman RJ, McCarthy WH, Osman I, et al. Early diagnosis of cutaneous melanoma: revisiting the ABCD criteria. JAMA. 2004;292(22):2771-6. doi:10.1001/jama.292.22.2771. PMID: 15585738.</li>
+<li>Gaudy-Marqueste C, Wazaefi Y, Bruneu Y, Triller R, Thomas L, Pellacani G, et al. Ugly duckling sign as a major factor of efficiency in melanoma detection. JAMA Dermatol. 2017;153(4):279-84. doi:10.1001/jamadermatol.2016.5500. PMID: 28196213.</li>
+<li>Moloney FJ, Menzies SW. Key points in the dermoscopic diagnosis of hypomelanotic melanoma and nodular melanoma. J Dermatol. 2011;38(1):10-5. doi:10.1111/j.1346-8138.2010.01140.x. PMID: 21175750.</li>
+<li>Gershenwald JE, Scolyer RA, Hess KR, Sondak VK, Long GV, Ross MI, et al. Melanoma staging: evidence-based changes in the American Joint Committee on Cancer eighth edition cancer staging manual. CA Cancer J Clin. 2017;67(6):472-92. doi:10.3322/caac.21409. PMID: 29028110.</li>
+<li>Garbe C, Amaral T, Peris K, Hauschild A, Arenberger P, Basset-Seguin N, et al. European consensus-based interdisciplinary guideline for melanoma. Part 2: Treatment - Update 2024. Eur J Cancer. 2025;215:115153. doi:10.1016/j.ejca.2024.115153. PMID: 39709737.</li>
+<li>Swetter SM, Tsao H, Bichakjian CK, Curiel-Lewandrowski C, Elder DE, Gershenwald JE, et al. Guidelines of care for the management of primary cutaneous melanoma. J Am Acad Dermatol. 2019;80(1):208-50. doi:10.1016/j.jaad.2018.08.055. PMID: 30392755.</li>
+<li>De la Cruz Ku G, Ziegler-Rodriguez G, Desai A, Delgado LP, Farzan J, Guart J, et al. The melanoma divide: Hispanic health disparities from Peru to the United States. J Surg Oncol. 2025;132(8):1376-90. doi:10.1002/jso.70110. PMID: 41085036.</li>
+<li>Fracaroli TS, Lavorato FG, Maceira JP, Barcaui C. Parallel ridge pattern on dermoscopy: observation in non-melanoma cases. An Bras Dermatol. 2013;88(4):646-8. doi:10.1590/abd1806-4841.20132058. PMID: 24068145.</li>
+<li>Tanioka M. Benign acral lesions showing parallel ridge pattern on dermoscopy. J Dermatol. 2011;38(1):41-4. doi:10.1111/j.1346-8138.2010.01128.x. PMID: 21175754.</li>
+<li>Meijs M, Herrera A, Acosta A, de Vries E. Burden of skin cancer in Colombia. Int J Dermatol. 2022;61(8):1003-11. doi:10.1111/ijd.16077. PMID: 35141880.</li>
+<li>Kumar V, Abbas AK, Aster JC, editors. Robbins and Cotran pathologic basis of disease. 11th ed. Philadelphia: Elsevier; 2025.</li>
+<li>Curtin JA, Busam K, Pinkel D, Bastian BC. Somatic activation of KIT in distinct subtypes of melanoma. J Clin Oncol. 2006;24(26):4340-6. doi:10.1200/JCO.2006.06.2984. PMID: 16908931.</li>
+<li>Tanaka M. Dermoscopy. J Dermatol. 2006;33(8):513-7. doi:10.1111/j.1346-8138.2006.00126.x. PMID: 16923131.</li>
+<li>Morton DL, Thompson JF, Cochran AJ, Mozzillo N, Nieweg OE, Roses DF, et al. Final trial report of sentinel-node biopsy versus nodal observation in melanoma. N Engl J Med. 2014;370(7):599-609. doi:10.1056/NEJMoa1310460. PMID: 24521106.</li>
+<li>Littleton TW, Murray PM, Baratz ME. Subungual melanoma. Orthop Clin North Am. 2019;50(3):357-66. doi:10.1016/j.ocl.2019.03.003. PMID: 31084838.</li>
+<li>Sladden MJ, Nieweg OE, Howle J, Coventry BJ, Thompson JF. Updated evidence-based clinical practice guidelines for the diagnosis and management of melanoma: definitive excision margins for primary cutaneous melanoma. Med J Aust. 2018;208(3):137-42. doi:10.5694/mja17.00278. PMID: 29438650.</li>
+<li>Faries MB, Thompson JF, Cochran AJ, Andtbacka RH, Mozzillo N, Zager JS, et al. Completion dissection or observation for sentinel-node metastasis in melanoma. N Engl J Med. 2017;376(23):2211-22. doi:10.1056/NEJMoa1613210. PMID: 28591523.</li>
+<li>Wheatley K, Wilson JS, Gaunt P, Marsden JR. Surgical excision margins in primary cutaneous melanoma: a meta-analysis and Bayesian probability evaluation. Cancer Treat Rev. 2016;42:73-81. doi:10.1016/j.ctrv.2015.10.013. PMID: 26563920.</li>
+<li>Long GV, Hauschild A, Santinami M, Atkinson V, Mandalà M, Chiarion-Sileni V, et al. Adjuvant dabrafenib plus trametinib in stage III BRAF-mutated melanoma. N Engl J Med. 2017;377(19):1813-23. doi:10.1056/NEJMoa1708539. PMID: 28891408.</li>
+<li>Weber J, Mandala M, Del Vecchio M, Gogas HJ, Arance AM, Cowey CL, et al. Adjuvant nivolumab versus ipilimumab in resected stage III or IV melanoma. N Engl J Med. 2017;377(19):1824-35. doi:10.1056/NEJMoa1709030. PMID: 28891423.</li>
+<li>Wolchok JD, Chiarion-Sileni V, Rutkowski P, Cowey CL, Schadendorf D, Wagstaff J, et al. Final, 10-year outcomes with nivolumab plus ipilimumab in advanced melanoma. N Engl J Med. 2025;392(1):11-22. doi:10.1056/NEJMoa2407417. PMID: 39282897.</li>
+<li>Larkin J, Chiarion-Sileni V, Gonzalez R, Grob JJ, Rutkowski P, Lao CD, et al. Five-year survival with combined nivolumab and ipilimumab in advanced melanoma. N Engl J Med. 2019;381(16):1535-46. doi:10.1056/NEJMoa1910836. PMID: 31562797.</li>
+<li>Eggermont AM, Kicinski M, Blank CU, Mandala M, Long GV, Atkinson V, et al. Seven-year analysis of adjuvant pembrolizumab versus placebo in stage III melanoma in the EORTC1325/KEYNOTE-054 trial. Eur J Cancer. 2024;211:114327. doi:10.1016/j.ejca.2024.114327. PMID: 39288737.</li>
+<li>Luke JJ, Rutkowski P, Queirolo P, Del Vecchio M, Mackiewicz J, Chiarion-Sileni V, et al. Pembrolizumab versus placebo as adjuvant therapy in completely resected stage IIB or IIC melanoma (KEYNOTE-716): a randomised, double-blind, phase 3 trial. Lancet. 2022;399(10336):1718-29. doi:10.1016/S0140-6736(22)00562-1. PMID: 35367007.</li>
+<li>Eggermont AMM, Blank CU, Mandala M, Long GV, Atkinson V, Dalle S, et al. Adjuvant pembrolizumab versus placebo in resected stage III melanoma. N Engl J Med. 2018;378(19):1789-801. doi:10.1056/NEJMoa1802357. PMID: 29658430.</li>
+<li>Larkin J, Chiarion-Sileni V, Gonzalez R, Grob JJ, Cowey CL, Lao CD, et al. Combined nivolumab and ipilimumab or monotherapy in untreated melanoma. N Engl J Med. 2015;373(1):23-34. doi:10.1056/NEJMoa1504030. PMID: 26027431.</li>
+<li>Robert C, Grob JJ, Stroyakovskiy D, Karaszewska B, Hauschild A, Levchenko E, et al. Five-year outcomes with dabrafenib plus trametinib in metastatic melanoma. N Engl J Med. 2019;381(7):626-36. doi:10.1056/NEJMoa1904059. PMID: 31166680.</li>
+<li>Kandolf L, Peris K, Malvehy J, Mosterd K, Heppt MV, Fargnoli MC, et al. European consensus-based interdisciplinary guideline for diagnosis, treatment and prevention of actinic keratoses, epithelial UV-induced dysplasia and field cancerization. J Eur Acad Dermatol Venereol. 2024;38(6):1024-47. doi:10.1111/jdv.19897. PMID: 38451047.</li>
+</ol></div></div>
+</section>
+<script>
+function par(t){return '<p>'+t+'</p>';}
+function hv(a,v){return a.indexOf(v)>-1;}
+function vacio(dc,t){out(dc,par(t));}
+
+function dcVis(dc){
+  var a=sel(dc,'asp'),d=sel(dc,'der'),t=sel(dc,'ter');
+  if(!(a.length||d.length||t.length)){
+    vacio(dc,'Elige el aspecto de la lesión, el hallazgo dermatoscópico y el terreno. El simulador propone el tumor compatible, el dato que falta y la conducta inicial; no calcula probabilidades.');return;}
+  var x=[],n=0;
+  var mel=hv(a,'pigm')||hv(d,'asi')||hv(t,'nev');
+  var cbc=!mel&&(hv(a,'perl')||hv(d,'arb'));
+  var cec=!mel&&!cbc&&(hv(a,'quer')||hv(t,'qa')||hv(t,'cic')||(hv(t,'imm')&&hv(t,'sol')));
+  if(mel){n++;
+    x.push(par('<b>Melanoma</b>: una lesión pigmentada que cambió, o que se distingue de los demás nevos, se trata como melanoma hasta que la histología diga otra cosa [3]. Falta la escisión con biopsia completa y la medida del espesor. Conducta inicial: dermatoscopia y escisión; no la rasures ni la dejes en observación. Detalle en «Melanoma».'));
+  }
+  if(cbc){n++;
+    x.push(par('<b>Carcinoma basocelular</b>: la pápula o el nódulo perlado con vasos arboriformes y estructuras blancas es su perfil [6]. Falta la histología si la lesión es equívoca, para fijar el subtipo [1]. Conducta inicial: escisión completa; el detalle por subtipo está en «Carcinoma basocelular».'));
+  }
+  if(cec){n++;
+    x.push(par('<b>Carcinoma espinocelular o queratosis actínica</b>: la placa o el nódulo áspero y escamoso, sobre una queratosis actínica, una cicatriz crónica o un terreno de inmunosupresión, apunta a este tumor [11][17]. Falta la biopsia con espesor e invasión perineural. Conducta inicial: biopsia y estratificación del riesgo; palpa los ganglios. Detalle en «Carcinoma espinocelular».'));
+  }
+  if(hv(d,'hor')) x.push(par('<b>Queratosis seborreica</b>: las aperturas tipo comedón y los quistes tipo milio son su perfil dermatoscópico y la apartan de un tumor maligno [24]. Si persiste una duda, biopsia.'));
+  if(hv(d,'col')) x.push(par('<b>Granuloma piógeno</b>: el área roja homogénea con collarette y líneas blancas lo sugiere, pero un melanoma amelánico puede imitarlo; ante la duda, la histología decide [21].'));
+  if(hv(a,'rojo')&&!hv(d,'col')) x.push(par('Una pápula roja de crecimiento rápido puede ser un granuloma piógeno, un queratoacantoma o un melanoma amelánico: no la clasifiques a simple vista y toma la histología [24][21].'));
+  if(hv(t,'imm')) x.push(par('La inmunosupresión sube el riesgo de cáncer de piel y de comportamiento agresivo: examina toda la piel con frecuencia [5].'));
+  if(!n&&!hv(d,'hor')&&!hv(d,'col')&&!hv(a,'rojo')) x.push(par('Los datos elegidos no bastan para sostener un tumor. Define el aspecto, el hallazgo con dermatoscopio y el terreno.'));
+  x.push('<span class="cf">Si la lesión pigmentada cambia o es un «patito feo» → melanoma hasta demostrar lo contrario; si es perlada con vasos arboriformes → basocelular; si es áspera sobre queratosis actínica o cicatriz crónica → espinocelular [3][6][11].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1(dc){
+  var d=sel(dc,'der'),s=sel(dc,'sit');
+  if(!(d.length||s.length)){
+    vacio(dc,'Marca los hallazgos dermatoscópicos y la situación clínica. El simulador propone el subtipo compatible, el dato que falta y el paso siguiente; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(d,'arb')||hv(d,'blan')||hv(d,'nido')){
+    x.push(par('Los vasos arboriformes, las estructuras blancas brillantes y los nidos azul-grisáceos son los hallazgos más comunes del basocelular [6]; los vasos arboriformes, las hojas y los nidos grandes fueron los parámetros más fiables [34].'));
+  }
+  if(hv(d,'sup')) x.push(par('<b>Subtipo superficial</b>: telangiectasias finas y cortas con erosiones pequeñas múltiples [6]. Si es de bajo riesgo, admite tópicos o terapias destructivas [1].'));
+  if(hv(d,'ulc')&&!hv(d,'sup')) x.push(par('<b>Subtipo nodular</b>: la ulceración con vasos arboriformes y nidos orienta al nodular [6]. La cirugía completa es la primera línea [1].'));
+  if(hv(d,'porc')) x.push(par('<b>Subtipo morfeiforme</b>: las áreas blanco porcelana con vasos arboriformes sugieren un tumor cuya extensión sobrepasa el borde visible; se prefiere el control de márgenes [6][1].'));
+  if(hv(s,'equi')) x.push(par('Con la lesión equívoca, la confirmación histológica es obligatoria antes de decidir el tratamiento [1].'));
+  if(hv(s,'tip')) x.push(par('En un basocelular típico bastan la clínica y la dermatoscopia; igual conviene la histología para el subtipo si se planea un tratamiento no quirúrgico [1][12].'));
+  if(hv(s,'dif')) x.push(par('Un tumor localmente avanzado, con recurrencias múltiples o metastásico es «difícil de tratar»: se discute en un comité multidisciplinar [1].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan para proponer un subtipo.'));
+  x.push('<span class="cf">Si la lesión es equívoca aunque tenga vasos arboriformes → biopsia; si es un tumor típico y el paciente va a cirugía → escisión completa; si es difícil de tratar → comité multidisciplinar [1].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1t(dc){
+  var t=sel(dc,'tipo'),p=sel(dc,'pac');
+  if(!(t.length||p.length)){
+    vacio(dc,'Elige el tipo de basocelular y las condiciones del paciente. El simulador propone la modalidad de tratamiento y su precaución principal; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(t,'sup')) x.push(par('<b>Superficial de bajo riesgo</b>: imiquimod o fluorouracilo tópicos, o terapia fotodinámica; el 83,4 % y el 80,1 % estuvieron libres de tumor con imiquimod y fluorouracilo a los 3 y 12 meses [1][27]. La cirugía completa sigue siendo la opción de mayor control.'));
+  if(hv(t,'nod')) x.push(par('<b>Nodular pequeño y bien delimitado</b>: escisión convencional; un margen de 4 mm erradicó el tumor en más del 95 % [26][1].'));
+  if(hv(t,'alto')) x.push(par('<b>Alto riesgo, recurrente o en sitio crítico</b>: cirugía micrográfica de Mohs; en el recurrente facial redujo las recurrencias frente a la escisión [1][35].'));
+  if(hv(t,'avan')) x.push(par('<b>Localmente avanzado o metastásico</b>: inhibidor de la vía Hedgehog (vismodegib o sonidegib), con discusión en comité multidisciplinar [1].'));
+  if(hv(p,'nocir')) x.push(par('Si el paciente no es candidato a cirugía o la rechaza: radioterapia, sobre todo en el adulto mayor [1].'));
+  if(hv(p,'fer')) x.push(par('<b>Precaución</b>: los inhibidores Hedgehog causan muerte o malformaciones fetales graves; exigen descartar embarazo y anticoncepción, también en la pareja que puede embarazarse [28].'));
+  if(hv(p,'prog')) x.push(par('Con progresión o intolerancia a un inhibidor Hedgehog, la guía propone cemiplimab como segunda línea [1].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan para proponer una modalidad.'));
+  x.push('<span class="cf">Si es superficial de bajo riesgo → tópico o terapia fotodinámica; si es de alto riesgo o recurrente → Mohs; si es avanzado → inhibidor Hedgehog, y descarta embarazo antes [1][28].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE2(dc){
+  var s=sel(dc,'sit'),c=sel(dc,'con');
+  if(!(s.length||c.length)){
+    vacio(dc,'Elige la situación y las condiciones del paciente. El simulador propone la modalidad de tratamiento y el seguimiento; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(s,'qa')) x.push(par('<b>Queratosis actínica múltiple</b>: se trata como un campo; crioterapia, fluorouracilo tópico o imiquimod según número, localización y tolerancia [17][42]. Una lesión que se indura, crece o sangra se biopsia.'));
+  if(hv(s,'bajo')) x.push(par('<b>Espinocelular invasor de bajo riesgo</b>: escisión con margen de 4 mm [39][19].'));
+  if(hv(s,'alto')) x.push(par('<b>Espinocelular de alto riesgo</b>: escisión con margen de 6 mm o más, o Mohs, y estudio de la región ganglionar [39][19][18].'));
+  if(hv(s,'avan')) x.push(par('<b>Localmente avanzado o metastásico</b>: cemiplimab si no hay opción de cirugía o radioterapia curativas [40][41].'));
+  if(hv(c,'crit')) x.push(par('En un sitio crítico o un tumor recurrente se prefiere la cirugía de Mohs [19].'));
+  if(hv(c,'nocir')) x.push(par('Si no es candidato a cirugía: radioterapia [19].'));
+  if(hv(c,'imm')) x.push(par('La inmunosupresión eleva el riesgo de recurrencia y metástasis: seguimiento más frecuente de piel y ganglios [2][5].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan para proponer una modalidad.'));
+  x.push('<span class="cf">Si hay un campo de queratosis actínica → trata el campo; si es invasor de bajo riesgo → escisión con margen; si es de alto riesgo → margen amplio o Mohs; si es avanzado → cemiplimab [19][41].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE3(dc){
+  var b=num(dc,'bres'),u=sel(dc,'ulc'),f=sel(dc,'fr');
+  function p(t){return '<p>'+t+'</p>';}
+  function fm(x){return String(x).replace('.',',');}
+  function tcat(r,ul){
+    if(r<0.8)return ul?'T1b':'T1a';
+    if(r<=1.0)return 'T1b';
+    if(r<=2.0)return ul?'T2b':'T2a';
+    if(r<=4.0)return ul?'T3b':'T3a';
+    return ul?'T4b':'T4a';
+  }
+  if(isNaN(b)||b<0||!u.length){
+    out(dc,p('Escribe el grosor de Breslow en milímetros (0 si es in situ) y elige si hay ulceración. El simulador propone la categoría T de la AJCC 8.ª, el margen de escisión y si ofreces biopsia del ganglio centinela.'));
+    return;
+  }
+  var ul=u.indexOf('si')>-1,otro=f.indexOf('si')>-1;
+  var r=Math.round(b*10)/10;
+  var x=[];
+  if(r===0){
+    x.push(p('<b>Melanoma in situ (Tis)</b>: sin invasión de la dermis, no hay Breslow ni ulceración que clasificar.'));
+    x.push(p('<b>Margen</b>: de 5 a 10 mm, con el objetivo de lograr márgenes histológicos libres [64].'));
+    x.push(p('<b>Ganglio centinela</b>: no se ofrece; el umbral de la guía europea parte de 0,8 mm de grosor [53].'));
+    x.push('<span class="cf">Si el informe mostrara invasión con un grosor de 1,0 mm → T1b y centinela [53][52].</span>');
+    out(dc,x.join(''));
+    return;
+  }
+  var t=tcat(r,ul);
+  x.push(p('<b>Categoría T (AJCC 8.ª)</b>: '+t+' con '+fm(r)+' mm'+(ul?' y ulceración':' sin ulceración')+'. T1a es menor de 0,8 mm sin ulceración; T1b, de 0,8 a 1,0 mm o menor de 0,8 mm con ulceración [52]; T2, de más de 1,0 a 2,0 mm; T3, de más de 2,0 a 4,0 mm; T4, más de 4,0 mm [64].'));
+  var m;
+  if(r<=1.0)m='1 cm [64]';
+  else if(r<=2.0)m='de 1 a 2 cm [64][53]';
+  else if(r<=4.0)m='de 1 a 2 cm según la guía australiana; con más de 2 mm se suele usar 2 cm [64][10]';
+  else m='2 cm [64]';
+  x.push(p('<b>Margen de escisión amplia</b>: '+m+', medido desde el borde clínico o la cicatriz de la biopsia; la guía europea acepta de 1 a 2 cm [53].'));
+  var s;
+  if(r>=1.0)s='<b>Ganglio centinela</b>: se ofrece, porque el grosor es de 1,0 mm o más [53]. Hazlo antes de ampliar el margen [64]. Si es positivo, no hay linfadenectomía completa de rutina: MSLT-II no mejoró la supervivencia específica [65].';
+  else if(r>=0.8)s=(ul||otro)?'<b>Ganglio centinela</b>: se ofrece, porque el grosor es de 0,8 a 1,0 mm y hay un factor histológico de riesgo (ulceración u otro que informe el patólogo) [53].':'<b>Ganglio centinela</b>: con 0,8 a 1,0 mm solo se ofrece si hay factores histológicos de riesgo; aquí no se eligió ninguno, así que no se ofrece de rutina [53].';
+  else s=ul?'<b>Ganglio centinela</b>: es T1b por la ulceración, pero el umbral de la guía europea parte de 0,8 mm; la decisión se lleva al comité multidisciplinario [53][52].':'<b>Ganglio centinela</b>: por debajo de 0,8 mm sin ulceración no se ofrece de rutina; tampoco se piden imágenes [53][45].';
+  x.push(p(s));
+  if(r>0.8||ul)x.push(p('<b>Estudios</b>: ecografía ganglionar desde el estadio IB [45].'));
+  var alto=(r>4.0)||(r>2.0&&ul);
+  if(alto)x.push(p('<b>Alto riesgo</b>: con T3b o T4 y centinela negativo (población de KEYNOTE-716) se discute el adyuvante con anti-PD-1, y desde el estadio IIB se pide TC o PET-TC, RM cerebral y prueba de BRAF V600 [72][53][45].'));
+  var t2=tcat(r,!ul);
+  x.push('<span class="cf">Si la ulceración fuera '+(ul?'ausente':'presente')+' → '+t2+(t2===t?' (la categoría no cambia, pero la ulceración pesa en el pronóstico)':' y cambia el estadio y la conducta')+' [52].</span>');
+  out(dc,x.join(''));
+}
+</script>
+<!-- KIT_SCRIPT -->
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function rm(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function secK(k){return $('section.tab[data-tab="'+k+'"]')}
+function secOf(el){return el&&el.closest?el.closest('section.tab'):null}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(t,f,c){var b=mk('button',c||'chip',t);b.type='button';b.addEventListener('click',f);return b}
+function tx(el){return el.textContent.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
+
+/* ---------- API pública (los simuladores y las partes la usan) ---------- */
+window.show=function(k){var ns=secK(k);if(!ns)return;$$('.tb,.tab').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-tab')===k)});$$('.sd-g').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-tab')===k)});$$('.bn[data-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===k)});var sc=$('.bn-scroll'),bb=$('.bn[data-tab].on');if(sc&&bb){try{sc.scrollTo({left:bb.offsetLeft-(sc.clientWidth-bb.offsetWidth)/2,behavior:rm()?'auto':'smooth'})}catch(e){}}window.scrollTo({top:0,behavior:'instant'});closePop();spy()};
+window.ir=function(k,id){var el=document.getElementById(id),s=secOf(el);if(!s)return;var off=el.closest('.ol-off');if(off&&off._ordExit)off._ordExit();show(s.getAttribute('data-tab'));var a=el.closest('.acc');if(a)a.classList.add('op');el.scrollIntoView({block:'start'});el.classList.add('hl');setTimeout(function(){el.classList.remove('hl')},1500)};
+window.tog=function(b){var a=b.closest('.acc');if(a)a.classList.toggle('op')};
+window.sel=function(dc,g){return $$('.chip.on[data-g="'+g+'"]',dc).map(function(c){return c.getAttribute('data-v')})};
+window.num=function(dc,n){var i=$('input[data-n="'+n+'"]',dc);if(!i||i.value==='')return NaN;return parseFloat(String(i.value).replace(',','.'))};
+window.out=function(dc,h){var o=$('.out',dc);if(o)o.innerHTML=h};
+window.rd=function(x,d){var p=Math.pow(10,d||0);return Math.round(x*p)/p};
+function outErr(dc,e){var o=$('.out',dc);if(o)o.textContent='Error de cálculo: '+(e&&e.message?e.message:String(e))}
+function runDc(dc){var fn=window[dc.getAttribute('data-fn')];if(typeof fn==='function'){try{fn(dc)}catch(e){outErr(dc,e)}}}
+window.ch=function(el){var dc=el.closest('.dc');if(!dc)return;if(el.classList.contains('chip')){var g=el.getAttribute('data-g');if(el.getAttribute('data-m')==='1'){el.classList.toggle('on')}else{var was=el.classList.contains('on');$$('.chip[data-g="'+g+'"]',dc).forEach(function(c){c.classList.remove('on')});if(!was)el.classList.add('on')}}runDc(dc)};
+
+/* ---------- Cascada: título numerado de cada nodo ---------- */
+function initNodos(f){$$('ol.tl > li.nodo',f).forEach(function(n,i){var p=mk('b','paso'),pn=mk('span','pn',(i+1)+' ·'),pt=mk('span','pt',n.getAttribute('data-paso')||'');p.appendChild(pn);p.appendChild(pt);var ra=n.getAttribute('data-rama');if(ra){var b=mk('span','badge b-az rama',ra);p.appendChild(document.createTextNode(' '));p.appendChild(b)}n.insertBefore(p,n.firstChild)})}
+var TGT={'1.º':'clave','De elección':'clave','Confirma':'ok','Solo si':'cond','Escala':'cond','Reevalúa':'cond','No pidas':'no','Evita':'no','Alarma':'alarma'};
+function initTg(){$$('ol.tg span.tg').forEach(function(s){var v=TGT[tx(s)];if(v)s.setAttribute('data-t',v)})}
+/* tablas apiladas en <600 px: cada celda lleva la etiqueta de su columna (el CSS las apila) */
+function initStk(){$$('.tw table').forEach(function(tb){if(tb.classList.contains('vis'))return;var hs=$$('thead th',tb).map(tx);if(!hs.length)return;tb.classList.add('stk');$$('tbody tr',tb).forEach(function(tr){Array.prototype.slice.call(tr.children).forEach(function(c,i){if(c.tagName==='TD'&&hs[i])c.setAttribute('data-l',hs[i])})})})}
+
+/* ---------- Perlas de examen: chips por perla y filtro global ---------- */
+var EX=[['puce','PUCE'],['caces','CACES'],['usmle1','USMLE 1'],['usmle2','USMLE 2'],['mir','MIR'],['enarm','ENARM']];
+var exName={};EX.forEach(function(e){exName[e[0]]=e[1]});
+var exCur='';
+function codes(p){return(p.getAttribute('data-ex')||'').split(/\s+/).filter(function(c){return exName[c]})}
+function setEx(c){exCur=c||'';var tot=0,vis=0;$$('aside.perla').forEach(function(p){tot++;var hide=exCur&&codes(p).indexOf(exCur)<0;p.classList.toggle('oc',!!hide);if(!hide)vis++;$$('.ex',p).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ex')===exCur);b.setAttribute('aria-pressed',b.getAttribute('data-ex')===exCur?'true':'false')})});$$('.perla-filtro').forEach(function(f){$$('.pf-b',f).forEach(function(b){var on=(b.getAttribute('data-ex')||'')===exCur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});var n=$('.pf-n',f);if(n)n.textContent=exCur?(vis+' de '+tot+' perlas con '+exName[exCur]):(tot+' perlas de examen')});$$('.bn-f').forEach(function(b){b.classList.toggle('act',!!exCur)})}
+function mkFiltro(){var f=mk('div','perla-filtro');f.setAttribute('role','group');f.setAttribute('aria-label','Filtrar perlas por examen');f.appendChild(mk('div','pf-t','Perlas por examen'));[['','Todos']].concat(EX).forEach(function(e){var b=btn(e[1],function(){setEx(e[0])},'pf-b');b.setAttribute('data-ex',e[0]);f.appendChild(b)});f.appendChild(mk('div','pf-n',''));return f}
+function initPerlas(){$$('aside.perla').forEach(function(p){var cs=codes(p);if(!cs.length||$('.perla-ex',p))return;var w=mk('div','perla-ex');cs.forEach(function(c){var b=btn(exName[c],function(){setEx(exCur===c?'':c)},'ex');b.setAttribute('data-ex',c);b.title='Filtrar perlas de '+exName[c];w.appendChild(b)});p.appendChild(w)})}
+
+/* ---------- Navegación adaptable ---------- */
+var heads=[];
+function closePop(){var p=$('.bn-pop');if(p)p.classList.remove('open')}
+function buildNav(){
+var src=$('nav.tabs');if(!src)return;
+var tabs=$$('button.tb',src).map(function(b,i){return{k:b.getAttribute('data-tab'),name:tx(b),i:i}});if(!tabs.length)return;
+var h1=$('h1'),hasPerla=!!$('aside.perla');
+function ic(t){return t.k==='pan'?'P':String(t.i+(secK('pan')&&tabs[0].k==='pan'?0:1))}
+/* menú lateral (≥760 px) */
+var side=mk('nav','side');side.setAttribute('aria-label','Secciones del widget');
+if(h1)side.appendChild(mk('div','sd-brand',tx(h1)));
+var ul=mk('ul','sd-list');
+tabs.forEach(function(t){var li=mk('li','sd-g');li.setAttribute('data-tab',t.k);var b=mk('button','sd');b.type='button';b.setAttribute('data-tab',t.k);b.appendChild(mk('span','sd-i',ic(t)));b.appendChild(mk('span','sd-n',t.name));b.addEventListener('click',function(){show(t.k)});li.appendChild(b);var sec=secK(t.k),hs=sec?$$('h2',sec):[];if(!hs.length&&sec)hs=$$('.etapa h3',sec);if(hs.length){var ol=mk('ol','sd-h');hs.forEach(function(h,j){if(!h.id)h.id='h-'+t.k+'-'+j;var a=mk('a','sl',tx(h));a.href='#'+h.id;a.addEventListener('click',function(e){e.preventDefault();h.scrollIntoView({behavior:rm()?'auto':'smooth',block:'start'});$$('.sl',ol).forEach(function(x){x.classList.toggle('cur',x===a)})});var l=mk('li');l.appendChild(a);ol.appendChild(l);heads.push({h:h,a:a,k:t.k})});li.appendChild(ol)}ul.appendChild(li)});
+side.appendChild(ul);if(hasPerla)side.appendChild(mkFiltro());
+/* barra inferior (<760 px) */
+var bot=mk('nav','bottom');bot.setAttribute('aria-label','Pestañas');
+if(hasPerla){var fb=mk('button','bn bn-f');fb.type='button';fb.setAttribute('aria-label','Filtrar perlas por examen');fb.appendChild(mk('span','bn-i','★'));fb.appendChild(mk('span','bn-l','Perlas'));fb.addEventListener('click',function(e){e.stopPropagation();pop.classList.toggle('open')});bot.appendChild(fb);var pop=mk('div','bn-pop');pop.appendChild(mkFiltro());bot.appendChild(pop);document.addEventListener('click',function(e){if(!e.target.closest('.bn-pop'))closePop()});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()})}
+var sc=mk('div','bn-scroll');tabs.forEach(function(t){var b=mk('button','bn');b.type='button';b.setAttribute('data-tab',t.k);b.setAttribute('aria-label',t.name);b.title=t.name;b.appendChild(mk('span','bn-i',ic(t)));b.appendChild(mk('span','bn-l',t.name));b.addEventListener('click',function(){show(t.k)});sc.appendChild(b)});bot.appendChild(sc);
+document.body.appendChild(side);document.body.appendChild(bot);document.documentElement.classList.add('nv');
+var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;spy()})},{passive:true})}
+function spy(){var cur=null,k=($('.tab.on')||{getAttribute:function(){}}).getAttribute('data-tab');heads.forEach(function(x){if(x.k!==k||!x.h.offsetParent)return;if(x.h.getBoundingClientRect().top<=140)cur=x});heads.forEach(function(x){x.a.classList.toggle('cur',x===cur)})}
+
+/* ---------- Ejercicio «Ordenar» ---------- */
+function shuffle(a){var b=a.slice(),i,j,t;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t}return b}
+function rect(e){return e.getBoundingClientRect()}
+function flip(els,first,stagger,dur){if(rm())return;els.forEach(function(e,i){var a=first[i],b=rect(e),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy||!e.animate)return;e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:dur||280,delay:(stagger||0)*i,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}
+function cleanHtml(src){var d=document.createElement('div');d.innerHTML=src;$$('[id]',d).forEach(function(e){e.removeAttribute('id')});return d}
+function ordItems(ol){
+if(ol.classList.contains('tl')){var ns=Array.prototype.filter.call(ol.children,function(n){return n.classList.contains('nodo')&&n.getAttribute('data-paso')});if(ns.length<2||ns.length!==ol.children.length)return null;return ns.map(function(n){var det=$('.det',n);return{f:n.getAttribute('data-paso'),h:det?det.innerHTML:n.innerHTML}})}
+var ls=Array.prototype.filter.call(ol.children,function(n){return n.tagName==='LI'});if(ls.length<2||!ls.every(function(l){return l.getAttribute('data-paso')}))return null;return ls.map(function(l){return{f:l.getAttribute('data-paso'),h:l.innerHTML}})}
+function initOrd(){$$('section.tab ol.tl, section.tab ol.steps.tg').forEach(function(ol){var items=ordItems(ol);if(items)mkOrd(ol,items)})}
+function mkOrd(ol,items){
+var n=items.length,bar=mk('div','ord-bar'),go=btn('Ordenar',function(){box?close():open()},'chip ord-go');go.setAttribute('aria-expanded','false');bar.appendChild(go);bar.appendChild(mk('span','mini','Recuerdo activo: ordena de memoria los '+n+' pasos y revisa.'));ol.parentNode.insertBefore(bar,ol);
+var box=null,chips,slots,bank,st,sel,done,drag,lastDrag=0,bRev,rev;
+function open(){box=build();bar.parentNode.insertBefore(box,ol);ol.classList.add('ol-off');ol._ordExit=close;go.textContent='Salir';go.classList.add('on');go.setAttribute('aria-expanded','true')}
+function close(){if(box&&box.parentNode)box.parentNode.removeChild(box);box=null;ol.classList.remove('ol-off');ol._ordExit=null;go.textContent='Ordenar';go.classList.remove('on');go.setAttribute('aria-expanded','false')}
+function say(t){if(st)st.textContent=t}
+function build(){
+done=false;sel=null;drag=null;
+var b=mk('div','ord');b.appendChild(mk('div','ord-h','Ordena los '+n+' pasos'));b.appendChild(mk('p','mini','Arrastra cada frase a su hueco, o toca la frase y luego el hueco. «Revisar» corrige y explica cada paso. Nada se guarda.'));
+bank=mk('div','ord-bank');bank.setAttribute('aria-label','Frases por ordenar');
+chips=items.map(function(it,i){var c=mk('button','ord-chip',it.f);c.type='button';c.setAttribute('data-i',i);return c});
+slots=items.map(function(it,i){var li=mk('li','ord-slot');li.setAttribute('data-i',i);var nn=mk('span','ord-n',String(i+1));var d=mk('div','ord-drop');d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hueco '+(i+1));d.setAttribute('data-i',i);li.appendChild(nn);li.appendChild(d);return{li:li,drop:d}});
+var sl=mk('ol','ord-slots');slots.forEach(function(s){sl.appendChild(s.li)});
+var ob=mk('div','ord-btns');rev=btn('Revisar',review,'go');var rs=btn('Reiniciar',reset,'chip');ob.appendChild(rev);ob.appendChild(rs);
+st=mk('div','ord-st');st.setAttribute('aria-live','polite');
+b.appendChild(bank);b.appendChild(sl);b.appendChild(ob);b.appendChild(st);
+scramble(false);
+b.addEventListener('pointerdown',down);
+b.addEventListener('click',click);
+b.addEventListener('keydown',function(e){var d=e.target.closest&&e.target.closest('.ord-drop');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();click({target:d})}});
+b.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault()},{passive:false});
+return b}
+function scramble(anim){var first=chips.map(rect),o=chips.slice(),k=0;do{o=shuffle(chips);k++}while(k<6&&o.every(function(c,i){return c===chips[i]}));o.forEach(function(c){bank.appendChild(c)});if(anim&&box)flip(chips,first,25,320)}
+function put(c,target){if(done)return;var from=c.parentNode;if(target===from){return}var occ=target!==bank?target.firstElementChild:null,mv=[c];if(occ&&occ!==c)mv.push(occ);var first=mv.map(rect);c.style.transform='';c.classList.remove('drag');target.appendChild(c);if(occ&&occ!==c)from.appendChild(occ);flip(mv,first,0,260);mark()}
+function mark(){chips.forEach(function(c){var s=c===sel;c.classList.toggle('sel',s);c.setAttribute('aria-pressed',s?'true':'false')});var left=bank.children.length;if(!done)say(sel?'Frase elegida: toca el hueco donde va.':(left?'Faltan '+left+' frases por colocar.':'Todo colocado: pulsa Revisar.'))}
+function click(e){if(done||Date.now()-lastDrag<120)return;var t=e.target,c=t.closest&&t.closest('.ord-chip');
+if(c){if(sel&&sel!==c){var tg=c.parentNode;put(sel,tg===bank?bank:tg);sel=null;mark()}else{sel=sel===c?null:c;mark()}return}
+var d=t.closest&&t.closest('.ord-drop');if(!d){var sli=t.closest&&t.closest('.ord-slot');if(sli)d=$('.ord-drop',sli)}
+if(d&&sel){put(sel,d);sel=null;mark();return}
+if(t.closest&&t.closest('.ord-bank')&&sel){put(sel,bank);sel=null;mark()}}
+/* arrastre: ratón tras 5 px; táctil tras pulsar ~220 ms (antes de eso el dedo desplaza la página) */
+function down(e){if(done||e.button>0)return;var c=e.target.closest('.ord-chip');if(!c)return;var s={c:c,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==='touch'||e.pointerType==='pen',t:0};drag=s;if(s.touch)s.t=setTimeout(function(){if(drag===s&&!s.on)start(s)},220);document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cancel)}
+function start(s){s.on=true;sel=null;mark();s.sy=window.scrollY;s.c.classList.add('drag');s.px=s.x;s.py=s.y;auto()}
+function place(s){var dx=s.px-s.x,dy=s.py-s.y+(window.scrollY-s.sy);s.c.style.transform='translate('+dx+'px,'+dy+'px)';var tg=under(s.px,s.py);slots.forEach(function(x){x.li.classList.toggle('over',!!tg&&tg===x.drop)})}
+function auto(){var s=drag;if(!s||!s.on)return;var h=window.innerHeight,v=s.py<70?-14:(s.py>h-70?14:0);if(v){window.scrollBy({top:v,behavior:'instant'});place(s)}s.raf=requestAnimationFrame(auto)}
+function move(e){var s=drag;if(!s)return;var dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.on){var d=Math.hypot(dx,dy);if(s.touch){if(d>9){clearTimeout(s.t);end()}return}if(d>5)start(s);else return}
+s.px=e.clientX;s.py=e.clientY;place(s)}
+function under(x,y){var l=document.elementsFromPoint(x,y);for(var i=0;i<l.length;i++){var e=l[i];if(e.classList&&!e.classList.contains('ord-chip')){if(e.classList.contains('ord-drop'))return e;if(e.classList.contains('ord-slot'))return $('.ord-drop',e);if(e.classList.contains('ord-bank'))return e}}return null}
+function up(e){var s=drag;if(!s)return;if(s.on){lastDrag=Date.now();var tg=under(e.clientX,e.clientY),c=s.c;slots.forEach(function(x){x.li.classList.remove('over')});if(tg&&tg!==c.parentNode)put(c,tg);else{var f=[rect(c)];c.style.transform='';c.classList.remove('drag');flip([c],f,0,240)}}end()}
+function cancel(){var s=drag;if(s&&s.on){s.c.style.transform='';s.c.classList.remove('drag');slots.forEach(function(x){x.li.classList.remove('over')})}end()}
+function end(){if(drag){clearTimeout(drag.t);cancelAnimationFrame(drag.raf)}drag=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',cancel)}
+function review(){if(done)return;done=true;sel=null;box.classList.add('done');rev.disabled=true;
+var ok=0;chips.forEach(function(c){var p=c.parentNode;c._u=p.classList.contains('ord-drop')?parseInt(p.getAttribute('data-i'),10):-1;c.classList.remove('sel');c.disabled=true});
+var first=chips.map(rect);
+/* orden de huecos: cada frase vuelve a su sitio correcto */
+slots.forEach(function(s,i){var c=chips[i];s.drop.appendChild(c)});
+slots.forEach(function(s,i){var c=chips[i],good=c._u===i;if(good)ok++;s.li.classList.add(good?'ord-ok':'ord-ko');s.li.classList.remove('over');var m=mk('div','ord-mk',good?'✓ En su lugar':(c._u<0?'✗ Sin colocar · va en el paso '+(i+1):'✗ Lo habías puesto en el paso '+(c._u+1)+' · va en el paso '+(i+1)));s.li.insertBefore(m,null);var x=mk('div','ord-x');x.appendChild(cleanHtml(items[i].h));x.style.animationDelay=(i*90+220)+'ms';s.li.appendChild(x);s.drop.removeAttribute('tabindex');s.drop.removeAttribute('role')});
+flip(chips,first,90,520);
+say(ok+' de '+n+' en su lugar. '+(ok===n?'Orden completo.':'Las demás se recolocaron; lee la explicación de cada paso.'))}
+function reset(){if(!done&&!chips.some(function(c){return c.parentNode!==bank})){scramble(true);mark();return}
+done=false;sel=null;box.classList.remove('done');rev.disabled=false;slots.forEach(function(s){s.li.classList.remove('ord-ok','ord-ko');$$('.ord-mk,.ord-x',s.li).forEach(function(e){e.parentNode.removeChild(e)});s.drop.tabIndex=0;s.drop.setAttribute('role','button')});chips.forEach(function(c){c.disabled=false;c.classList.remove('sel')});scramble(true);mark()}
+}
+
+/* ---------- Arranque ---------- */
+function initRefs(){$$('ol.vanc > li').forEach(function(li){if($('.ref-links',li))return;var x=li.textContent,L=[],seen={};function add(u,l){if(seen[u])return;seen[u]=1;L.push([u,l])}
+var m,re1=/https?:\/\/[^\s<>"\]]+[^\s<>"\].,;)]/g;while((m=re1.exec(x)))add(m[0],/dailymed/.test(m[0])?'DailyMed':/salud\.gob\.ec/.test(m[0])?'MSP':/nice\.org\.uk/.test(m[0])?'NICE':'Página');
+var d=x.match(/\b(10\.\d{4,9}\/[^\s<>"]+?)(?=[.,;]?(\s|$|\[))/i);if(d)add('https://doi.org/'+d[1],'DOI');
+var p=x.match(/PMID:?\s*(\d{6,9})/i);if(p)add('https://pubmed.ncbi.nlm.nih.gov/'+p[1]+'/','PubMed');
+var sid=x.match(/Setid\s+([0-9a-f-]{36})/i);if(sid)add('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+sid[1],'DailyMed');
+if(!L.length){var q=x.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim().slice(0,180);add('https://scholar.google.com/scholar?q='+encodeURIComponent(q),'Buscar en Google Académico')}
+var w=mk('span','ref-links');L.forEach(function(e){var a=document.createElement('a');a.href=e[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent=e[1];w.appendChild(a)});li.appendChild(w)})}
+function init(){var f=$('.tb'),ph=[function(){$$('section.tab').forEach(initNodos)},initTg,initStk,initOrd,initPerlas,initRefs,buildNav,function(){setEx('')},function(){$$('.dc').forEach(runDc)},function(){show(secK('pan')?'pan':(f?f.getAttribute('data-tab'):''))}];ph.forEach(function(p){try{p()}catch(e){if(window.console)console.error('kit v11:',e)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>

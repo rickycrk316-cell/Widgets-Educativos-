@@ -1,0 +1,327 @@
+<script>
+function par(t){return '<p>'+t+'</p>';}
+function hv(a,v){return a.indexOf(v)>-1;}
+function vacio(dc,t){out(dc,par(t));}
+function f(n,d){return String(rd(n,d||0)).replace('.',',');}
+
+function dcVis(dc){
+  var e=sel(dc,'edad'),s=sel(dc,'esc'),p=sel(dc,'pru'),l=sel(dc,'loc'),a=sel(dc,'aco');
+  if(!(e.length||s.length||p.length||l.length||a.length)){
+    vacio(dc,'Elige la edad, el tipo de escama, el prurito, la localización y los datos acompañantes. El simulador propone la entidad compatible, el hallazgo que falta y la conducta inicial; no calcula probabilidades.');return;}
+  var x=[],n=0;
+  var koh=hv(a,'koh'),per=hv(s,'per');
+  var mic=koh||per;
+  var pso=!mic&&((hv(s,'nac'))||(hv(l,'ext')&&hv(a,'una')));
+  var seb=!mic&&!pso&&(hv(s,'gras')||(hv(l,'seb')&&!hv(p,'int')));
+  var con=!mic&&hv(a,'exp');
+  var da=!mic&&!pso&&!seb&&(hv(s,'fina')||hv(p,'int')||hv(l,'flex'))&&(hv(p,'int')||hv(a,'ato')||hv(l,'flex')||hv(e,'lact')||hv(e,'esc'));
+  if(hv(a,'ves')){
+    x.push(par('<b>Alerta: eccema herpético</b>. Vesículas uniformes con centro hundido, dolor y fiebre sobre un eccema son una urgencia dermatológica y se tratan con antivirales sistémicos sin esperar la confirmación [17][18]. Detalle en «Dermatitis atópica», Tratamiento.'));
+  }
+  if(da){n++;
+    x.push(par('<b>Dermatitis atópica</b>: eccema pruriginoso con distribución según la edad (mejillas y extensoras en el lactante, flexuras en el niño) y escama fina y seca [1][13]. Falta confirmar los criterios del UK Working Party (prurito más tres de cinco rasgos) y buscar signos de infección [13]. Conducta inicial: emolientes diarios y corticoide tópico según potencia y edad [19]. Detalle en «Dermatitis atópica».'));
+  }
+  if(seb){n++;
+    x.push(par('<b>Dermatitis seborreica</b>: escama untuosa amarillenta en zonas ricas en sebo, con prurito leve o ausente [2]. Falta confirmar la distribución (cuero cabelludo, cejas, pliegues nasogenianos) y descartar una tiña con KOH si hay duda [2][4]. Conducta inicial: antifúngico tópico y medidas de higiene. Detalle en «Dermatitis seborreica».'));
+  }
+  if(con){n++;
+    x.push(par('<b>Dermatitis de contacto</b>: la lesión toma la forma y el sitio del agente [11]. Falta la relación temporal con la exposición y, si se sospecha alérgica, la prueba del parche [11]. Conducta inicial: retirar el agente y usar corticoide tópico. Detalle en «Dermatitis de contacto».'));
+  }
+  if(pso){n++;
+    x.push(par('<b>Psoriasis</b>: placa bien delimitada con escama nacarada gruesa, típica de codos, rodillas y región sacra, con compromiso ungueal [3]. Falta confirmar la escama y las uñas; la biopsia solo si hay duda [3]. Conducta inicial: corticoide tópico; refiere si es extensa o grave. Detalle en «Psoriasis».'));
+  }
+  if(mic){n++;
+    x.push(par('<b>Micosis superficial</b>: borde activo con aclaramiento central y escama periférica sugiere tiña [4]. '+(koh?'El KOH positivo la confirma. ':'Falta confirmarla con examen directo con KOH; cultivo si hay duda. ')+'Conducta inicial: antifúngico tópico; oral en tiña capitis o enfermedad extensa [4]. No uses corticoide hasta descartarla. Detalle en «Micosis superficiales».'));
+  }
+  if(hv(a,'con')){
+    x.push(par('<b>Convivientes con prurito</b>: piensa en escabiosis (prurito nocturno, surcos y pápulas en pliegues) antes de rotular un eccema [5].'));
+  }
+  if(!n&&!hv(a,'ves')&&!hv(a,'con')) x.push(par('Los datos elegidos no bastan para sostener una entidad. Define el tipo de escama, la localización y si hay prurito o una exposición clara.'));
+  if(n>1) x.push(par('Se superponen varias entidades: la escama y la localización deciden, y el KOH descarta la micosis antes de cualquier corticoide [4].'));
+  x.push('<span class="cf">Si la escama fuera periférica con borde activo → micosis aunque haya prurito; si fuera nacarada y gruesa en codos y rodillas → psoriasis; si fuera fina y seca con prurito intenso en las flexuras → dermatitis atópica; si hubiera vesículas en sacabocado con fiebre → eccema herpético [4][3][17].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1d(dc){
+  var pr=sel(dc,'pru'),uk=sel(dc,'uk'),al=sel(dc,'ala');
+  var easi=num(dc,'easi'),A=num(dc,'sa'),B=num(dc,'sb'),C=num(dc,'sc');
+  var hayS=!(isNaN(A)&&isNaN(B)&&isNaN(C));
+  if(!pr.length&&!uk.length&&!al.length&&isNaN(easi)&&!hayS){
+    vacio(dc,'Marca si hay prurito, los rasgos del UK Working Party y los signos de alarma, y escribe el EASI o los tres componentes del SCORAD. El simulador dice si cumple criterios, la banda de gravedad y qué hacer; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(al,'sacab')) x.push(par('<b>Alarma: eccema herpético</b>. Vesículas en sacabocado con fiebre son una urgencia: antiviral sistémico y derivación, sin esperar cultivo ni prueba viral [17][18].'));
+  if(hv(al,'erit')) x.push(par('<b>Alarma: eritrodermia</b>. Eritema y descamación generalizados pueden requerir hospitalización [6].'));
+  if(hv(al,'melic')) x.push(par('<b>Sobreinfección bacteriana probable</b>: costras melicéricas o exudado creciente. Toma cultivo sin retrasar el tratamiento y trata con antibiótico [6][27].'));
+  if(pr.length||uk.length){
+    var n=uk.length;
+    if(hv(pr,'no')) x.push(par('<b>Sin prurito no se cumplen los criterios del UK Working Party</b>, que exigen una condición cutánea pruriginosa; duda del diagnóstico y busca otra causa [13].'));
+    else if(hv(pr,'si')){
+      if(n>=3) x.push(par('<b>Cumple los criterios del UK Working Party</b>: prurito más '+n+' de 5 rasgos. En 200 pacientes de consulta la sensibilidad fue de 69 % y la especificidad de 96 %; en 114 niños, 85 % y 96 % [13][12]. El diagnóstico sigue siendo clínico [1].'));
+      else x.push(par('Con prurito y '+n+' de 5 rasgos no se cumplen los criterios (se piden tres o más). Con sensibilidad de 69 % en adultos y niños, un resultado negativo no excluye la enfermedad: revisa los criterios de Hanifin-Rajka y la distribución por edad [13][12].'));
+    } else x.push(par('Marca si hay prurito: es obligatorio para los criterios del UK Working Party [13].'));
+  }
+  if(!isNaN(easi)){
+    if(easi<0||easi>72) x.push(par('El EASI va de 0 a 72: revisa el valor [28].'));
+    else {
+      var b=easi===0?'sin lesiones':(easi<=1?'casi sin lesiones':(easi<=7?'leve':(easi<=21?'moderada':(easi<=50?'grave':'muy grave'))));
+      var c=easi>7?'Sube de escalón o revisa la adherencia según el plan de tratamiento escalonado.':'Mantén emolientes y control tópico proactivo.';
+      x.push(par('<b>EASI de '+f(easi,1)+': enfermedad '+b+'</b> (0 sin lesiones; 0,1 a 1,0 casi sin lesiones; 1,1 a 7,0 leve; 7,1 a 21,0 moderada; 21,1 a 50,0 grave; 50,1 a 72,0 muy grave) [28]. '+c+' Detalle en «Tratamiento».'));
+    }
+  }
+  if(hayS){
+    if(isNaN(A)||isNaN(B)||isNaN(C)) x.push(par('Para el SCORAD escribe los tres componentes: la extensión A (0 a 100), la intensidad B (0 a 18) y los síntomas subjetivos C (0 a 20) [26].'));
+    else if(A<0||A>100||B<0||B>18||C<0||C>20) x.push(par('Revisa los rangos del SCORAD: A de 0 a 100, B de 0 a 18 y C de 0 a 20 [26].'));
+    else {
+      var sc=A/5+7*B/2+C;
+      x.push(par('<b>SCORAD de '+f(sc,1)+'</b> sobre un máximo de 103 (A/5 + 7B/2 + C) [26][29]. Úsalo para seguir la respuesta en cada control; las bandas de gravedad de este widget son las del EASI.'));
+    }
+  }
+  x.push('<span class="cf">Si hubiera vesículas en sacabocado con fiebre → eccema herpético y antiviral urgente, aunque el EASI sea leve; si no hubiera prurito → duda del diagnóstico y piensa en otra entidad (escabiosis, seborreica, psoriasis) [17][13].</span>');
+  out(dc,x.join(''));
+}
+
+function dupilumab(e,p){
+  if(isNaN(e)) return 'Escribe la edad para elegir la dosis de dupilumab.';
+  if(e<0.5) return 'Dupilumab está indicado desde los 6 meses de edad [34].';
+  if(e>=18) return 'Dupilumab: 600 mg SC al inicio (dos inyecciones de 300 mg) y luego 300 mg cada 2 semanas [34].';
+  if(isNaN(p)) return 'Escribe el peso para elegir la dosis de dupilumab, que se define por kilos [34].';
+  if(e<6){
+    if(p>=5&&p<15) return 'Dupilumab: 200 mg SC cada 4 semanas, sin dosis de carga (5 a menos de 15 kg) [34].';
+    if(p>=15&&p<30) return 'Dupilumab: 300 mg SC cada 4 semanas, sin dosis de carga (15 a menos de 30 kg) [34].';
+    return 'Con '+f(p,1)+' kg a esta edad la ficha no define dosis de dupilumab (cubre 5 a menos de 30 kg); consulta con dermatología pediátrica [34].';
+  }
+  if(p>=15&&p<30) return 'Dupilumab: 600 mg SC de carga (dos inyecciones de 300 mg) y luego 300 mg cada 4 semanas (15 a menos de 30 kg) [34].';
+  if(p>=30&&p<60) return 'Dupilumab: 400 mg SC de carga (dos inyecciones de 200 mg) y luego 200 mg cada 2 semanas (30 a menos de 60 kg) [34].';
+  if(p>=60) return 'Dupilumab: 600 mg SC de carga (dos inyecciones de 300 mg) y luego 300 mg cada 2 semanas (60 kg o más) [34].';
+  return 'Con '+f(p,1)+' kg a los 6 a 17 años la ficha no define dosis de dupilumab (cubre 15 kg o más); consulta con dermatología pediátrica [34].';
+}
+
+function dcE1t(dc){
+  var g=sel(dc,'grav'),c=sel(dc,'comp'),s=sel(dc,'sit'),e=num(dc,'edad'),p=num(dc,'peso');
+  if(!g.length&&!c.length&&!s.length&&isNaN(e)&&isNaN(p)){
+    vacio(dc,'Elige la gravedad, las complicaciones y la situación del tratamiento, y escribe la edad y el peso. El simulador propone el escalón con la posología y los topes de la ficha; no calcula probabilidades.');return;}
+  var x=[];
+  var ok=!isNaN(e)&&e>=0, pv=!isNaN(p)&&p>0;
+  if(!isNaN(e)&&(e<0||e>100)) {vacio(dc,'Revisa la edad: debe estar entre 0 y 100 años.');return;}
+  if(!isNaN(p)&&(p<=0||p>150)) {vacio(dc,'Revisa el peso: debe estar entre 1 y 150 kg.');return;}
+  var eh=hv(c,'eh'),er=hv(c,'erit'),ba=hv(c,'bact');
+  if(eh){
+    var dos,etiq;
+    if(!ok||!pv) dos='Escribe la edad y el peso para calcular la dosis.';
+    else if(e<12) dos='<b>Aciclovir '+f(10*p,0)+' mg IV</b> (10 mg/kg) en infusión de 1 h, cada 8 h por 7 días [43].';
+    else dos='<b>Aciclovir '+f(5*p,0)+' mg IV</b> (5 mg/kg) en infusión de 1 h, cada 8 h por 7 días [43].';
+    x.push(par('<b>Eccema herpético: urgencia</b>. Inicia el antiviral sistémico y deriva a hospital sin esperar la prueba viral [17][18]. '+dos+' Es la dosis de la ficha para herpes simple mucocutáneo en inmunocomprometidos, aplicada por extrapolación; en obesidad se usa el peso ideal [43].'));
+  }
+  if(er) x.push(par('<b>Eritrodermia</b>: eritema y descamación generalizados; puede requerir hospitalización [6].'));
+  if(ba){
+    if(!pv&&!(ok&&e>=15)) x.push(par('<b>Sobreinfección bacteriana</b>: indica cefalexina VO por 7 a 14 días [42]. Escribe el peso (y la edad) para calcular la dosis.'));
+    else if(ok&&e>=15) x.push(par('<b>Sobreinfección bacteriana</b>: cefalexina 250 mg VO cada 6 h o 500 mg cada 12 h por 7 a 14 días; el máximo es 4 g al día [42]. Toma cultivo sin retrasar el tratamiento [6].'));
+    else if(ok&&e<1) x.push(par('<b>Sobreinfección bacteriana</b>: la ficha de cefalexina define la dosis pediátrica desde 1 año; en menores de esa edad pide apoyo de pediatría [42].'));
+    else {
+      var lo=Math.min(25*p,4000),hi=Math.min(50*p,4000);
+      var t='<b>Sobreinfección bacteriana</b>: cefalexina VO por 7 a 14 días, '+f(lo,0)+' a '+f(hi,0)+' mg al día en dosis divididas iguales (25 a 50 mg/kg/día) [42].';
+      if(50*p>4000) t+=' El tope de 4 g al día de la ficha se aplicó.';
+      t+=' En infección grave la ficha permite 50 a 100 mg/kg/día. Toma cultivo sin retrasar el tratamiento [6][42].';
+      x.push(par(t));
+    }
+  }
+  var grave=hv(g,'grave'),mod=hv(g,'mod'),leve=hv(g,'leve'),fallo=hv(s,'fallo');
+  if(!(eh||er)){
+    if(leve) x.push(par('<b>Enfermedad leve</b>: emolientes diarios y corticoide tópico de baja potencia (hidrocortisona 1 %, clase VII) 1 a 2 veces al día sobre las lesiones, hasta mejorar [19]. Alternativa: crisaborol desde los 3 meses, 2 veces al día [32].'));
+    if(mod){
+      var t2='<b>Enfermedad moderada</b>: emolientes diarios y corticoide tópico de potencia media; el simulador propone mometasona 0,1 % crema 1 vez al día'+(ok&&e<2?', pero la ficha la permite desde los 2 años: en menores usa un corticoide de menor potencia [41]':' (desde los 2 años; en niños no más de 3 semanas continuas según la ficha) [41]')+'. Es un criterio docente, no una cifra de la guía; la clase se escoge del cuadro de potencias de la AAD [19]. ';
+      t2+='Como ahorrador de corticoide: tacrolimus 0,03 % 2 veces al día'+(ok&&e<2?' (uso fuera de indicación bajo 2 años, aceptado por la AAD)':(ok&&e>=16?' o 0,1 %':''))+' o pimecrolimus 1 % desde los 2 años [30][31][19]. Valora la envoltura húmeda en un brote [19].';
+      x.push(par(t2));
+    }
+    if(grave||fallo){
+      var t3='<b>'+(grave?'Enfermedad grave':'Sin respuesta al tratamiento tópico optimizado')+'</b>: antes de escalar revisa adherencia, miedo a los corticoides, infección, irritantes y diagnóstico [21]. Luego refiere a dermatología: envoltura húmeda en el brote (con corticoide medio o alto, una vez al día o diluido por el riesgo de supresión suprarrenal) [19] y fármacos sistémicos. ';
+      t3+=dupilumab(e,p)+' ';
+      if(ok&&e>=12) t3+='Inhibidor de JAK en dermatitis refractaria desde los 12 años: upadacitinib 15 mg VO al día (subir a 30 mg si no responde en menores de 65 años) o abrocitinib 100 mg VO al día (200 mg si no responde); advertencia en caja por infecciones graves, mortalidad, neoplasias, eventos cardiovasculares y trombosis [35][36]. ';
+      else if(ok) t3+='Los inhibidores de JAK de la ficha parten desde los 12 años: no son opción a esta edad [35][36]. ';
+      if(ok&&e>=18) t3+='La fototerapia tiene recomendación condicional a favor en adultos [20].';
+      x.push(par(t3));
+    }
+    if(!leve&&!mod&&!grave&&!fallo&&!ba) x.push(par('Elige la gravedad para proponer el escalón de tratamiento tópico o sistémico.'));
+  }
+  if(grave||mod||fallo||leve){
+    x.push(par('Clobetasol 0,05 % (clase I): la ficha no recomienda su uso en menores de 12 años; en mayores, no más de 2 semanas seguidas ni de 50 g por semana [37].'));
+  }
+  if(hv(s,'fobia')) x.push(par('<b>Corticofobia</b>: el miedo de la familia explica muchos fracasos; pregunta qué teme, explica la potencia, la zona y la duración, y entrega un plan de acción escrito [21][44][22].'));
+  x.push('<span class="cf">Si hubiera vesículas en sacabocado con fiebre → aciclovir IV y derivación, aunque la enfermedad parezca leve; si el niño tuviera menos de 12 años → sin clobetasol; si tuviera 12 años o más y fuera refractario → inhibidor de JAK posible, no antes [17][37][35].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE2(dc){
+  var ed=sel(dc,'edad'),zo=sel(dc,'zona'),gr=sel(dc,'grav'),s=sel(dc,'sit');
+  if(!(ed.length||zo.length||gr.length||s.length)){
+    vacio(dc,'Elige la edad, la zona principal, la gravedad y la situación. El simulador propone la conducta y el fármaco con su posología; no calcula probabilidades.');return;}
+  var x=[];
+  var lact=hv(ed,'lact'),men=hv(ed,'men12'),ad=hv(ed,'adult')||!ed.length;
+  var grave=hv(gr,'grave'),vih=hv(s,'vih'),park=hv(s,'park'),prur=hv(s,'prur'),fallo=hv(s,'fallo'),mant=hv(s,'mant');
+  var KCH='ketoconazol champú al 2 %, dos veces por semana por 4 semanas [47]';
+  var KCR='ketoconazol crema al 2 %, dos veces al día por 4 semanas [52]';
+  var CIC='ciclopirox champú al 1 %: 5 mL (hasta 10 mL si el cabello es largo) sobre el cuero cabelludo mojado, espuma 3 minutos, dos veces por semana con al menos 3 días entre aplicaciones, por 4 semanas [53]';
+  var HC='hidrocortisona crema al 1 % en capa fina, una vez al día por 4 semanas [47]';
+  var TCI='pimecrolimus crema al 1 % o tacrolimus ungüento al 0,03 % al 0,1 %, una o dos veces al día por 4 a 8 semanas, y una vez por semana como mantenimiento por 12 semanas; fuera de indicación [47]';
+  if(prur){
+    x.push(par('<b>Prurito intenso con antecedente atópico</b>: orienta más a dermatitis atópica que a seborreica, sobre todo en el lactante, y los casos graves de seborreica pueden superponerse con la atópica [45]. Detalle en «Visión de conjunto» y «Dermatitis atópica».'));
+  }
+  if(lact){
+    x.push(par('<b>Lactante</b>: la costra láctea suele resolverse sola hacia los 6 meses [45]. Conducta inicial: ablanda la escama con aceite mineral, retírala con un peine suave y lava con champú suave con emolientes [45][47].'));
+    if(grave||fallo||hv(zo,'pliegue')) x.push(par('Si el cuadro es extenso, resistente o parece solaparse con dermatitis atópica, se puede usar un antifúngico tópico o un corticoide de baja potencia, en pocas semanas y bajo supervisión; la evidencia en lactantes es escasa y la ficha del ketoconazol no establece seguridad en niños, por lo que no se fija una posología aquí [45][47][52].'));
+  } else if(men){
+    x.push(par('<b>Niño de 1 a 11 años</b>: no hay posología confirmada para este grupo en las fuentes del widget; el ketoconazol está aprobado desde los 12 años y el ciclopirox champú no tiene ensayos en menores de 16 [47][53]. Conducta inicial: higiene suave y emolientes, y derivación a pediatría o dermatología si no mejora [47].'));
+  } else if(ad){
+    var z=hv(zo,'cuero'),c=hv(zo,'cara')||hv(zo,'pliegue');
+    if(grave){
+      x.push(par('<b>Enfermedad extensa o resistente</b>: refiere a dermatología; antes, descarta VIH, deficiencias nutricionales, enfermedad neurológica y fármacos como litio o haloperidol [47][48]. El antifúngico oral y la fototerapia UVB los decide el especialista [47].'));
+    } else {
+      if(z||!zo.length) x.push(par('<b>Cuero cabelludo</b>: '+KCH+'; o '+CIC+'.'));
+      if(c||!zo.length) x.push(par('<b>Cara y pliegues</b>: '+KCR+'; o '+HC+'. El corticoide iguala al azol a corto plazo [50]; evita el uso prolongado por atrofia, telangiectasias y taquifilaxia [47].'));
+      if(c&&fallo) x.push(par('Si el corticoide debe evitarse o prolongarse: '+TCI+'; con más efectos locales que el corticoide a corto plazo [50].'));
+    }
+  }
+  if(vih) x.push(par('<b>VIH o inicio súbito grave</b>: ofrece la prueba de VIH. En el infectado, ketoconazol al 2 %, dos a tres veces por semana por 4 semanas y luego una vez por semana; si es moderada a grave, la respuesta es pobre y ayuda controlar los CD4 con antirretrovirales [47][48].'));
+  if(park) x.push(par('<b>Parkinson</b>: antifúngico tópico o corticoide o inhibidor de calcineurina tópicos, con limpieza diaria con detergentes sin aceite; evita los antifúngicos sistémicos por su neurotoxicidad [47].'));
+  if(fallo) x.push(par('<b>Sin mejoría a las 4 semanas</b>: redefine el diagnóstico (tiña, psoriasis, atópica) y busca infección secundaria, intertrigo o liquenificación; refiere si hay duda [52][48].'));
+  if(mant&&!lact) x.push(par('<b>Mantenimiento</b>: ketoconazol champú al 2 %, una vez por semana; previno recaídas hasta por 6 meses [47].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan. Define la edad y la zona principal.'));
+  x.push('<span class="cf">Si el prurito fuera intenso con antecedente atópico → piensa en dermatitis atópica y no en seborreica [45]; si el cuadro fuera extenso, súbito y grave en un adulto → descarta VIH [48].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE3(dc){
+  var b=num(dc,'bsa'),ed=sel(dc,'edad'),fa=sel(dc,'fase'),s=sel(dc,'sit');
+  if(isNaN(b)&&!ed.length&&!fa.length&&!s.length){
+    vacio(dc,'Escribe el porcentaje de superficie comprometida y marca la edad, la fase y la situación. El simulador propone la conducta y el fármaco con su posología; no calcula probabilidades.');return;}
+  var x=[],bad=false;
+  var nino=hv(ed,'nino'),cron=hv(fa,'cronica'),desc=hv(s,'desc'),fallo=hv(s,'fallo'),rhus=hv(s,'rhus'),ocup=hv(s,'ocup');
+  if(!isNaN(b)&&(b<0||b>100)){x.push(par('La superficie va de 0 a 100 %: revisa el dato.'));bad=true;}
+  if(!bad){
+    var ext=!isNaN(b)&&b>20;
+    x.push(par('<b>Primero</b>: identifica y retira la sustancia; la mejoría al evitarla confirma la relación causal, y prevenir la irritación previene la alergia [11][56].'));
+    if(ext){
+      if(nino) x.push(par('<b>Compromiso mayor del 20 % de la superficie en un niño</b>: requiere esteroide sistémico, pero la ficha de la prednisona no trae dosis por peso; la indica pediatría o dermatología, con descenso gradual [11][64].'));
+      else x.push(par('<b>Compromiso mayor del 20 % de la superficie</b>: esteroide sistémico, con alivio en 12 a 24 horas. Prednisona oral con dosis inicial entre 5 y 60 mg al día según la gravedad, descendida en decrementos pequeños, y en rhus grave en 2 a 3 semanas para evitar el rebote [11][64].'));
+    } else {
+      if(nino) x.push(par('<b>Lesión localizada en un niño</b>: corticoide tópico de potencia media, triamcinolona crema al 0,1 % en película fina, de dos a cuatro veces al día, en la menor cantidad compatible con eficacia; no uses clobetasol en menores de 12 años [11][55][37].'));
+      else x.push(par('<b>Lesión localizada</b>: corticoide tópico de potencia media o alta. Triamcinolona crema al 0,1 %, de dos a cuatro veces al día; o clobetasol crema al 0,05 %, dos veces al día, máximo 2 semanas seguidas y no más de 50 g por semana [11][55][37].'));
+    }
+    if(cron) x.push(par('<b>Fase crónica</b>: la liquenificación indica exposición persistente; sigue buscando el culpable y mantén la barrera con emolientes [11][61].'));
+    if(desc||fallo) x.push(par('<b>Culpable desconocido o falla del tratamiento</b>: prueba del parche con la serie estándar, leída a las 48 y a las 72 horas; el día 7 se decide caso por caso [11][58][57].'));
+    if(rhus) x.push(par('<b>Planta (rhus)</b>: si es grave o extensa, esteroide sistémico con descenso lento en 2 a 3 semanas [11].'));
+    if(ocup) x.push(par('<b>Eccema de manos laboral</b>: educación, medidas de prevención y emolientes; corticoide de alta potencia de elección, con inhibidores de calcineurina de mantenimiento; si no responde, fototerapia o tratamiento sistémico sin demorar la derivación [61].'));
+  }
+  x.push('<span class="cf">'+(!isNaN(b)&&b>20?'Si el compromiso fuera menor del 20 % y localizado → corticoide tópico de potencia media o alta en lugar del sistémico [11]':'Si el compromiso superara el 20 % de la superficie → esteroide sistémico con descenso en 2 a 3 semanas [11]')+'; si no hubiera relación con una zona de contacto → piensa en otra entidad del grupo: ver «Visión de conjunto».</span>');
+  out(dc,x.join(''));
+}
+
+function dcE4(dc){
+  var P=function(t){return '<p>'+t+'</p>';};
+  var H=function(a,v){return a.indexOf(v)>-1;};
+  var forma=sel(dc,'forma'),x=sel(dc,'x'),bsa=num(dc,'bsa'),kg=num(dc,'kg');
+  var hayBsa=!isNaN(bsa);
+  if(!(hayBsa||forma.length||x.length)){
+    out(dc,P('Elige la forma clínica, escribe la superficie corporal comprometida (BSA) y marca los datos que tengas. El simulador propone el escalón con su posología verificada; no calcula probabilidades.'));return;}
+  var r=[];
+  var zona=H(x,'zona'),art=H(x,'art'),nino=H(x,'nino'),emb=H(x,'emb'),cs=H(x,'cs');
+  if(H(forma,'grave')){
+    r.push(P('<b>Psoriasis pustulosa generalizada o eritrodérmica</b>: urgencia con riesgo de sepsis y falla orgánica; cerca de la mitad de los brotes pustulosos requiere hospitalización y la mortalidad notificada es de 2 % a 16 %. Deriva de inmediato a dermatología u hospital [71].'));
+    if(cs) r.push(P('<b>Corticoide sistémico en curso</b>: su retirada es un desencadenante reconocido de psoriasis pustulosa generalizada; no lo suspendas de golpe sin plan especializado [71].'));
+    r.push('<span class="cf">Si la forma fuera en placas con menos de 3 % de BSA y sin fiebre → bastaría un tópico en consulta externa [69][3].</span>');
+    out(dc,r.join(''));return;
+  }
+  var grado='';
+  if(hayBsa){
+    if(bsa>10||zona) grado='grave';
+    else if(bsa>=3) grado='moderada';
+    else grado='leve';
+    var txt=(grado==='grave')?'grave (BSA mayor de 10 % o zona especial)':(grado==='moderada'?'moderada (BSA de 3 % a 10 %)':'leve (BSA menor de 3 %)');
+    r.push(P('<b>Gravedad</b>: '+txt+' según AAD-NPF [69]. Con BSA mayor de 10 % o PASI o DLQI mayor de 10 se considera psoriasis grave actual [76].'));
+  } else if(zona){
+    grado='grave';
+    r.push(P('<b>Gravedad</b>: la zona especial se considera grave según AAD-NPF aunque la extensión sea pequeña; escribe el BSA para completar [69].'));
+  } else {
+    r.push(P('Escribe el BSA para clasificar la gravedad; la extensión y las zonas especiales deciden el escalón [69].'));
+  }
+  if(H(forma,'gutata')){
+    r.push(P('<b>Psoriasis en gotas</b>: busca una infección estreptocócica previa; puede remitir sola en 3 a 4 meses, pero 40 % a 50 % persiste y pasa a placas. En enfermedad leve, tópico; en moderada a grave, fototerapia UV como primera línea y sistémicos si falla [67].'));
+  }
+  if(grado==='leve'||(grado===''&&!hayBsa)){
+    if(nino) r.push(P('<b>Tópicos en menor de 12 años</b>: el clobetasol no se recomienda por debajo de 12 años y la seguridad del calcipotriol en niños no está establecida; elige el tópico con dermatología [37][86].'));
+    else r.push(P('<b>Tópicos</b>: clobetasol propionato 0,05 % ungüento, capa fina dos veces al día, máximo 2 semanas consecutivas y 50 g por semana [37]; calcipotriol crema, capa fina dos veces al día, con suspensión si sube el calcio sérico y sin uso en hipercalcemia [86]. Solos o en combinación [3].'));
+  }
+  if(grado==='moderada'){
+    r.push(P('<b>Moderada</b>: si la extensión impide el tópico, fototerapia NB-UVB (la más prescrita) indicada por dermatología; si falla o la enfermedad es moderada a grave, un sistémico o un biológico [3][81][70].'));
+  }
+  if(grado==='grave'){
+    var sis='<b>Grave</b>: sistémico o biológico indicado por dermatología. Biológicos anti-TNF, anti-IL-17 o anti-IL-23 son opción de primera línea [3][72].';
+    r.push(P(sis));
+    r.push(P('Metotrexato (ensayo METOP): 17,5 mg subcutáneos a la semana, con 22,5 mg tras 8 semanas si no alcanza PASI 50, más ácido fólico 5 mg a la semana [87]. Secukinumab: 300 mg subcutáneos en las semanas 0, 1, 2, 3 y 4 y luego cada 4 semanas, con tamizaje previo de tuberculosis [82].'));
+    if(!isNaN(kg)&&kg>0){
+      var lo=rd(2.5*kg,0),hi=rd(Math.max(2.5*kg,5*kg),0);
+      r.push(P('Ciclosporina: 2,5 a 5 mg/kg al día, es decir '+lo+' a '+hi+' mg al día para '+rd(kg,0)+' kg; el tope es 5 mg/kg al día ('+hi+' mg al día) y solo se supera en circunstancias excepcionales; ciclos de unas 12 semanas y menos de 2 años seguidos; mide creatinina y presión arterial [89].'));
+    } else {
+      r.push(P('Ciclosporina: 2,5 a 5 mg/kg al día; escribe el peso para calcular la dosis diaria y su tope [89].'));
+    }
+  }
+  if(art) r.push(P('<b>Dolor articular inflamatorio</b>: sospecha artritis psoriásica; los inhibidores de TNF-α, de IL-12/23 y de IL-17 están aprobados para ella, así que orienta la elección del biológico con reumatología [3].'));
+  if(emb) r.push(P('<b>Embarazo o deseo de embarazo</b>: la acitretina está contraindicada durante el tratamiento y al menos 3 años después de suspenderla; evítala [90].'));
+  if(cs&&!H(forma,'grave')) r.push(P('<b>Corticoide sistémico en curso</b>: no lo uses como tratamiento de fondo; su retirada puede desencadenar psoriasis pustulosa generalizada, aunque un estudio retrospectivo halló brotes en 1,42 % [71][85].'));
+  r.push('<span class="cf">Si la psoriasis ocupa solo el cuero cabelludo o las uñas pero afecta mucho la vida del paciente → se clasifica como grave por zona especial o repercusión emocional y se discute un sistémico [69].</span>');
+  out(dc,r.join(''));
+}
+
+function dcE5(dc){
+  var P=function(t){return '<p>'+t+'</p>';};
+  var H=function(a,v){return a.indexOf(v)>-1;};
+  var loc=sel(dc,'loc'),ag=sel(dc,'ag'),x=sel(dc,'x'),kg=num(dc,'kg');
+  if(!(loc.length||ag.length||x.length||!isNaN(kg))){
+    out(dc,P('Elige la localización y, si hay cultivo, el agente; escribe el peso del niño para calcular la dosis. El simulador propone el tratamiento con su posología verificada y lo que se evita; no calcula probabilidades.'));return;}
+  var r=[];
+  var cs=H(x,'cs'),liv=H(x,'liv'),ext=H(x,'ext'),adulto=H(x,'adulto');
+  var tiene=!isNaN(kg)&&kg>0;
+  if(cs) r.push(P('<b>Corticoide tópico previo</b>: sospecha tiña incógnita; suspéndelo, confirma con KOH y cultivo y trata el hongo; el corticoide enmascara la lesión y la extiende [91].'));
+  if(H(loc,'cuerpo')){
+    r.push(P('<b>Tiña del cuerpo o de la ingle</b>: antifúngico tópico. Terbinafina crema una vez al día durante 1 semana; menores de 12 años, con indicación médica [100]. Los azoles tópicos también curan, en la mayoría de los ensayos por 2 a 4 semanas [92]. No uses combinaciones con corticoide.'));
+  }
+  if(H(loc,'pie')){
+    r.push(P('<b>Tiña del pie</b>: terbinafina crema dos veces al día durante 1 semana entre los dedos o 2 semanas en planta y borde del pie; menores de 12 años, con indicación médica [100].'));
+  }
+  if(H(loc,'capitis')){
+    r.push(P('<b>Tiña del cuero cabelludo</b>: antifúngico oral más tópico adyuvante; el tópico solo no basta [79][94]. Confirma con KOH y cultivo y elige por la especie [79].'));
+    var tri=H(ag,'tricho'),mic=H(ag,'micro');
+    if(tri||(!mic)){
+      if(tiene&&!adulto){
+        var banda=(kg<20)?'62,5 mg al día (menos de 20 kg)':(kg<=40?'125 mg al día (20 a 40 kg)':'250 mg al día (más de 40 kg)');
+        r.push(P('Terbinafina oral'+(tri?' (de elección frente a Trichophyton)':' (si el agente es Trichophyton)')+': por banda de peso, '+banda+' para '+rd(kg,0)+' kg, durante unas 4 semanas frente a Trichophyton; uso fuera de indicación en niños según la guía alemana, con consentimiento informado [96].'));
+      } else if(adulto){
+        r.push(P('Terbinafina oral en adulto: 250 mg al día durante 4 a 6 semanas; la guía alemana la recomienda como primera línea en adultos con tiña capitis [96].'));
+      } else {
+        r.push(P('Terbinafina oral en niños: 62,5 mg al día si pesan menos de 20 kg, 125 mg de 20 a 40 kg y 250 mg si pesan más de 40 kg; escribe el peso para elegir la banda [96].'));
+      }
+    }
+    if(mic||(!tri)){
+      if(tiene&&!adulto){
+        var g=rd(Math.min(7.3*kg,375),0);
+        var tg=(7.3*kg>375)?' (tope de 375 mg al día aplicado)':'';
+        r.push(P('Griseofulvina ultramicrotamaño'+(mic?' (de elección frente a Microsporum, o itraconazol fuera de ficha)':' (si el agente es Microsporum)')+': cerca de 7,3 mg/kg al día, es decir '+g+' mg al día para '+rd(kg,0)+' kg'+tg+'; la ficha da 125 a 187,5 mg en niños de 16 a 27 kg y 187,5 a 375 mg si pesan más de 27 kg; 4 a 6 semanas según la ficha [102]; la guía alemana indica 10 a 15 mg/kg al día (20 a 25 mg/kg si es M. canis) por 8 a 12 semanas frente a Microsporum [96].'));
+      } else if(adulto){
+        r.push(P('Griseofulvina ultramicrotamaño en adulto: 375 mg al día, tope 375 mg al día, por 4 a 6 semanas en tiña capitis [102].'));
+      } else {
+        r.push(P('Griseofulvina ultramicrotamaño: cerca de 7,3 mg/kg al día con tope de 375 mg al día; escribe el peso para calcular la dosis [102].'));
+      }
+    }
+    if(!ag.length||H(ag,'nd')) r.push(P('Con agente sin identificar, espera el cultivo si el cuadro lo permite o empieza con un oral según el contexto; la terbinafina rinde más contra Trichophyton y la griseofulvina contra Microsporum [99].'));
+    r.push(P('Trata a portadores asintomáticos y a contactos y aplica medidas de higiene [96].'));
+  }
+  if(H(loc,'versicolor')){
+    r.push(P('<b>Pitiriasis versicolor</b>: tópico de primera línea (sulfuro de selenio, piritiona de zinc, imidazoles, alilaminas o ciclopirox); no uses terbinafina oral, que no es eficaz; itraconazol o fluconazol orales solo en casos graves o recalcitrantes, sin pauta confirmada en las fuentes leídas [97][98]. En recidivas, profilaxis tópica prolongada.'));
+  }
+  if(liv) r.push(P('<b>Hepatopatía crónica o activa</b>: la terbinafina oral está contraindicada por riesgo de falla hepática; elige otro oral con el especialista [101].'));
+  if(ext) r.push(P('<b>Extensa, refractaria o inmunosuprimido</b>: deriva a dermatología; vigila la resistencia antifúngica [94].'));
+  if(!loc.length) r.push(P('Elige también la localización para proponer el fármaco.'));
+  r.push('<span class="cf">Si la placa anular fuera en realidad un eccema numular sin hifas en el KOH → un antifúngico no ayuda y corresponde tratar la dermatitis; por eso el KOH va antes del corticoide [91].</span>');
+  out(dc,r.join(''));
+}
+</script>

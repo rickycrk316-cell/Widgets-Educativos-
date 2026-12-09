@@ -1,0 +1,131 @@
+<script>
+function par(t){return '<p>'+t+'</p>';}
+function hv(a,v){return a.indexOf(v)>-1;}
+function vacio(dc,t){out(dc,par(t));}
+
+function dcVis(dc){
+  var a=sel(dc,'asp'),d=sel(dc,'der'),t=sel(dc,'ter');
+  if(!(a.length||d.length||t.length)){
+    vacio(dc,'Elige el aspecto de la lesión, el hallazgo dermatoscópico y el terreno. El simulador propone el tumor compatible, el dato que falta y la conducta inicial; no calcula probabilidades.');return;}
+  var x=[],n=0;
+  var mel=hv(a,'pigm')||hv(d,'asi')||hv(t,'nev');
+  var cbc=!mel&&(hv(a,'perl')||hv(d,'arb'));
+  var cec=!mel&&!cbc&&(hv(a,'quer')||hv(t,'qa')||hv(t,'cic')||(hv(t,'imm')&&hv(t,'sol')));
+  if(mel){n++;
+    x.push(par('<b>Melanoma</b>: una lesión pigmentada que cambió, o que se distingue de los demás nevos, se trata como melanoma hasta que la histología diga otra cosa [3]. Falta la escisión con biopsia completa y la medida del espesor. Conducta inicial: dermatoscopia y escisión; no la rasures ni la dejes en observación. Detalle en «Melanoma».'));
+  }
+  if(cbc){n++;
+    x.push(par('<b>Carcinoma basocelular</b>: la pápula o el nódulo perlado con vasos arboriformes y estructuras blancas es su perfil [6]. Falta la histología si la lesión es equívoca, para fijar el subtipo [1]. Conducta inicial: escisión completa; el detalle por subtipo está en «Carcinoma basocelular».'));
+  }
+  if(cec){n++;
+    x.push(par('<b>Carcinoma espinocelular o queratosis actínica</b>: la placa o el nódulo áspero y escamoso, sobre una queratosis actínica, una cicatriz crónica o un terreno de inmunosupresión, apunta a este tumor [11][17]. Falta la biopsia con espesor e invasión perineural. Conducta inicial: biopsia y estratificación del riesgo; palpa los ganglios. Detalle en «Carcinoma espinocelular».'));
+  }
+  if(hv(d,'hor')) x.push(par('<b>Queratosis seborreica</b>: las aperturas tipo comedón y los quistes tipo milio son su perfil dermatoscópico y la apartan de un tumor maligno [24]. Si persiste una duda, biopsia.'));
+  if(hv(d,'col')) x.push(par('<b>Granuloma piógeno</b>: el área roja homogénea con collarette y líneas blancas lo sugiere, pero un melanoma amelánico puede imitarlo; ante la duda, la histología decide [21].'));
+  if(hv(a,'rojo')&&!hv(d,'col')) x.push(par('Una pápula roja de crecimiento rápido puede ser un granuloma piógeno, un queratoacantoma o un melanoma amelánico: no la clasifiques a simple vista y toma la histología [24][21].'));
+  if(hv(t,'imm')) x.push(par('La inmunosupresión sube el riesgo de cáncer de piel y de comportamiento agresivo: examina toda la piel con frecuencia [5].'));
+  if(!n&&!hv(d,'hor')&&!hv(d,'col')&&!hv(a,'rojo')) x.push(par('Los datos elegidos no bastan para sostener un tumor. Define el aspecto, el hallazgo con dermatoscopio y el terreno.'));
+  x.push('<span class="cf">Si la lesión pigmentada cambia o es un «patito feo» → melanoma hasta demostrar lo contrario; si es perlada con vasos arboriformes → basocelular; si es áspera sobre queratosis actínica o cicatriz crónica → espinocelular [3][6][11].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1(dc){
+  var d=sel(dc,'der'),s=sel(dc,'sit');
+  if(!(d.length||s.length)){
+    vacio(dc,'Marca los hallazgos dermatoscópicos y la situación clínica. El simulador propone el subtipo compatible, el dato que falta y el paso siguiente; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(d,'arb')||hv(d,'blan')||hv(d,'nido')){
+    x.push(par('Los vasos arboriformes, las estructuras blancas brillantes y los nidos azul-grisáceos son los hallazgos más comunes del basocelular [6]; los vasos arboriformes, las hojas y los nidos grandes fueron los parámetros más fiables [34].'));
+  }
+  if(hv(d,'sup')) x.push(par('<b>Subtipo superficial</b>: telangiectasias finas y cortas con erosiones pequeñas múltiples [6]. Si es de bajo riesgo, admite tópicos o terapias destructivas [1].'));
+  if(hv(d,'ulc')&&!hv(d,'sup')) x.push(par('<b>Subtipo nodular</b>: la ulceración con vasos arboriformes y nidos orienta al nodular [6]. La cirugía completa es la primera línea [1].'));
+  if(hv(d,'porc')) x.push(par('<b>Subtipo morfeiforme</b>: las áreas blanco porcelana con vasos arboriformes sugieren un tumor cuya extensión sobrepasa el borde visible; se prefiere el control de márgenes [6][1].'));
+  if(hv(s,'equi')) x.push(par('Con la lesión equívoca, la confirmación histológica es obligatoria antes de decidir el tratamiento [1].'));
+  if(hv(s,'tip')) x.push(par('En un basocelular típico bastan la clínica y la dermatoscopia; igual conviene la histología para el subtipo si se planea un tratamiento no quirúrgico [1][12].'));
+  if(hv(s,'dif')) x.push(par('Un tumor localmente avanzado, con recurrencias múltiples o metastásico es «difícil de tratar»: se discute en un comité multidisciplinar [1].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan para proponer un subtipo.'));
+  x.push('<span class="cf">Si la lesión es equívoca aunque tenga vasos arboriformes → biopsia; si es un tumor típico y el paciente va a cirugía → escisión completa; si es difícil de tratar → comité multidisciplinar [1].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE1t(dc){
+  var t=sel(dc,'tipo'),p=sel(dc,'pac');
+  if(!(t.length||p.length)){
+    vacio(dc,'Elige el tipo de basocelular y las condiciones del paciente. El simulador propone la modalidad de tratamiento y su precaución principal; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(t,'sup')) x.push(par('<b>Superficial de bajo riesgo</b>: imiquimod o fluorouracilo tópicos, o terapia fotodinámica; el 83,4 % y el 80,1 % estuvieron libres de tumor con imiquimod y fluorouracilo a los 3 y 12 meses [1][27]. La cirugía completa sigue siendo la opción de mayor control.'));
+  if(hv(t,'nod')) x.push(par('<b>Nodular pequeño y bien delimitado</b>: escisión convencional; un margen de 4 mm erradicó el tumor en más del 95 % [26][1].'));
+  if(hv(t,'alto')) x.push(par('<b>Alto riesgo, recurrente o en sitio crítico</b>: cirugía micrográfica de Mohs; en el recurrente facial redujo las recurrencias frente a la escisión [1][35].'));
+  if(hv(t,'avan')) x.push(par('<b>Localmente avanzado o metastásico</b>: inhibidor de la vía Hedgehog (vismodegib o sonidegib), con discusión en comité multidisciplinar [1].'));
+  if(hv(p,'nocir')) x.push(par('Si el paciente no es candidato a cirugía o la rechaza: radioterapia, sobre todo en el adulto mayor [1].'));
+  if(hv(p,'fer')) x.push(par('<b>Precaución</b>: los inhibidores Hedgehog causan muerte o malformaciones fetales graves; exigen descartar embarazo y anticoncepción, también en la pareja que puede embarazarse [28].'));
+  if(hv(p,'prog')) x.push(par('Con progresión o intolerancia a un inhibidor Hedgehog, la guía propone cemiplimab como segunda línea [1].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan para proponer una modalidad.'));
+  x.push('<span class="cf">Si es superficial de bajo riesgo → tópico o terapia fotodinámica; si es de alto riesgo o recurrente → Mohs; si es avanzado → inhibidor Hedgehog, y descarta embarazo antes [1][28].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE2(dc){
+  var s=sel(dc,'sit'),c=sel(dc,'con');
+  if(!(s.length||c.length)){
+    vacio(dc,'Elige la situación y las condiciones del paciente. El simulador propone la modalidad de tratamiento y el seguimiento; no calcula probabilidades.');return;}
+  var x=[];
+  if(hv(s,'qa')) x.push(par('<b>Queratosis actínica múltiple</b>: se trata como un campo; crioterapia, fluorouracilo tópico o imiquimod según número, localización y tolerancia [17][42]. Una lesión que se indura, crece o sangra se biopsia.'));
+  if(hv(s,'bajo')) x.push(par('<b>Espinocelular invasor de bajo riesgo</b>: escisión con margen de 4 mm [39][19].'));
+  if(hv(s,'alto')) x.push(par('<b>Espinocelular de alto riesgo</b>: escisión con margen de 6 mm o más, o Mohs, y estudio de la región ganglionar [39][19][18].'));
+  if(hv(s,'avan')) x.push(par('<b>Localmente avanzado o metastásico</b>: cemiplimab si no hay opción de cirugía o radioterapia curativas [40][41].'));
+  if(hv(c,'crit')) x.push(par('En un sitio crítico o un tumor recurrente se prefiere la cirugía de Mohs [19].'));
+  if(hv(c,'nocir')) x.push(par('Si no es candidato a cirugía: radioterapia [19].'));
+  if(hv(c,'imm')) x.push(par('La inmunosupresión eleva el riesgo de recurrencia y metástasis: seguimiento más frecuente de piel y ganglios [2][5].'));
+  if(!x.length) x.push(par('Los datos elegidos no bastan para proponer una modalidad.'));
+  x.push('<span class="cf">Si hay un campo de queratosis actínica → trata el campo; si es invasor de bajo riesgo → escisión con margen; si es de alto riesgo → margen amplio o Mohs; si es avanzado → cemiplimab [19][41].</span>');
+  out(dc,x.join(''));
+}
+
+function dcE3(dc){
+  var b=num(dc,'bres'),u=sel(dc,'ulc'),f=sel(dc,'fr');
+  function p(t){return '<p>'+t+'</p>';}
+  function fm(x){return String(x).replace('.',',');}
+  function tcat(r,ul){
+    if(r<0.8)return ul?'T1b':'T1a';
+    if(r<=1.0)return 'T1b';
+    if(r<=2.0)return ul?'T2b':'T2a';
+    if(r<=4.0)return ul?'T3b':'T3a';
+    return ul?'T4b':'T4a';
+  }
+  if(isNaN(b)||b<0||!u.length){
+    out(dc,p('Escribe el grosor de Breslow en milímetros (0 si es in situ) y elige si hay ulceración. El simulador propone la categoría T de la AJCC 8.ª, el margen de escisión y si ofreces biopsia del ganglio centinela.'));
+    return;
+  }
+  var ul=u.indexOf('si')>-1,otro=f.indexOf('si')>-1;
+  var r=Math.round(b*10)/10;
+  var x=[];
+  if(r===0){
+    x.push(p('<b>Melanoma in situ (Tis)</b>: sin invasión de la dermis, no hay Breslow ni ulceración que clasificar.'));
+    x.push(p('<b>Margen</b>: de 5 a 10 mm, con el objetivo de lograr márgenes histológicos libres [64].'));
+    x.push(p('<b>Ganglio centinela</b>: no se ofrece; el umbral de la guía europea parte de 0,8 mm de grosor [53].'));
+    x.push('<span class="cf">Si el informe mostrara invasión con un grosor de 1,0 mm → T1b y centinela [53][52].</span>');
+    out(dc,x.join(''));
+    return;
+  }
+  var t=tcat(r,ul);
+  x.push(p('<b>Categoría T (AJCC 8.ª)</b>: '+t+' con '+fm(r)+' mm'+(ul?' y ulceración':' sin ulceración')+'. T1a es menor de 0,8 mm sin ulceración; T1b, de 0,8 a 1,0 mm o menor de 0,8 mm con ulceración [52]; T2, de más de 1,0 a 2,0 mm; T3, de más de 2,0 a 4,0 mm; T4, más de 4,0 mm [64].'));
+  var m;
+  if(r<=1.0)m='1 cm [64]';
+  else if(r<=2.0)m='de 1 a 2 cm [64][53]';
+  else if(r<=4.0)m='de 1 a 2 cm según la guía australiana; con más de 2 mm se suele usar 2 cm [64][10]';
+  else m='2 cm [64]';
+  x.push(p('<b>Margen de escisión amplia</b>: '+m+', medido desde el borde clínico o la cicatriz de la biopsia; la guía europea acepta de 1 a 2 cm [53].'));
+  var s;
+  if(r>=1.0)s='<b>Ganglio centinela</b>: se ofrece, porque el grosor es de 1,0 mm o más [53]. Hazlo antes de ampliar el margen [64]. Si es positivo, no hay linfadenectomía completa de rutina: MSLT-II no mejoró la supervivencia específica [65].';
+  else if(r>=0.8)s=(ul||otro)?'<b>Ganglio centinela</b>: se ofrece, porque el grosor es de 0,8 a 1,0 mm y hay un factor histológico de riesgo (ulceración u otro que informe el patólogo) [53].':'<b>Ganglio centinela</b>: con 0,8 a 1,0 mm solo se ofrece si hay factores histológicos de riesgo; aquí no se eligió ninguno, así que no se ofrece de rutina [53].';
+  else s=ul?'<b>Ganglio centinela</b>: es T1b por la ulceración, pero el umbral de la guía europea parte de 0,8 mm; la decisión se lleva al comité multidisciplinario [53][52].':'<b>Ganglio centinela</b>: por debajo de 0,8 mm sin ulceración no se ofrece de rutina; tampoco se piden imágenes [53][45].';
+  x.push(p(s));
+  if(r>0.8||ul)x.push(p('<b>Estudios</b>: ecografía ganglionar desde el estadio IB [45].'));
+  var alto=(r>4.0)||(r>2.0&&ul);
+  if(alto)x.push(p('<b>Alto riesgo</b>: con T3b o T4 y centinela negativo (población de KEYNOTE-716) se discute el adyuvante con anti-PD-1, y desde el estadio IIB se pide TC o PET-TC, RM cerebral y prueba de BRAF V600 [72][53][45].'));
+  var t2=tcat(r,!ul);
+  x.push('<span class="cf">Si la ulceración fuera '+(ul?'ausente':'presente')+' → '+t2+(t2===t?' (la categoría no cambia, pero la ulceración pesa en el pronóstico)':' y cambia el estadio y la conducta')+' [52].</span>');
+  out(dc,x.join(''));
+}
+</script>
