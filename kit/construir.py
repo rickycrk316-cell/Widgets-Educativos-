@@ -10,12 +10,13 @@ Cada carpeta de widget tiene partes numeradas (*.html, se concatenan en orden
 alfabético) y un manifiesto.json con, además de los campos del validador:
   "titulo": texto del <title>
   "salida": ruta del HTML final, relativa a la carpeta del widget
-  "tipo":   "definiciones", "apertura" o "v11"
+  "tipo":   "definiciones", "apertura", "v11" o "repaso"
 v10:         (sin "tipo" o "v10") CONGELADO: el kit v10 se retiró; no se ensambla ni se toca el
              HTML final. Se informa y cuenta como OK. Para reconstruirlo hay que migrarlo a v11.
 definiciones: def_head.html (título sustituido) + partes                  → validar_definiciones.py
 apertura:     apertura_head.html (título sustituido) + partes             → validar_apertura.py <html> <manifiesto>
 v11:          v11/head.html (título; <html data-tema> desde "tema") + partes + v11/script.html → v11/validar.py
+repaso:       igual que v11 (mismo head y script) → v11/validar_repaso.py (repaso dirigido multitema)
 """
 import sys, json, pathlib, subprocess, tempfile
 
@@ -29,14 +30,14 @@ def construir(d: pathlib.Path, validar: bool) -> bool:
     if tipo == 'v10':
         print(f'== {d.relative_to(RAIZ) if d.is_relative_to(RAIZ) else d}: congelado (v10), no se reconstruye')
         return True
-    cab = {'definiciones': 'def_head.html', 'apertura': 'apertura_head.html', 'v11': 'v11/head.html'}[tipo]
+    cab = {'definiciones': 'def_head.html', 'apertura': 'apertura_head.html', 'v11': 'v11/head.html', 'repaso': 'v11/head.html'}[tipo]
     head = (KIT / cab).read_text(encoding='utf-8')
-    if tipo == 'v11':
+    if tipo in ('v11', 'repaso'):
         head = head.replace('<html lang="es">', f'<html lang="es" data-tema="{m.get("tema", "otro")}">', 1)
     head = head.replace('<title>@@TITULO@@</title>', f'<title>{m["titulo"]}</title>')
     partes = sorted(p for p in d.glob('*.html'))
     html = head + ''.join(p.read_text(encoding='utf-8') for p in partes)
-    if tipo == 'v11':
+    if tipo in ('v11', 'repaso'):
         html += (KIT / 'v11/script.html').read_text(encoding='utf-8')
     out = (d / m['salida']).resolve()
     out.write_text(html, encoding='utf-8')
@@ -51,6 +52,8 @@ def construir(d: pathlib.Path, validar: bool) -> bool:
         cmd = [sys.executable, str(KIT / 'validar_definiciones.py'), str(out), str(d / 'manifiesto.json')]
     elif tipo == 'apertura':
         cmd = [sys.executable, str(KIT / 'validar_apertura.py'), str(out), str(d / 'manifiesto.json')]
+    elif tipo == 'repaso':
+        cmd = [sys.executable, str(KIT / 'v11/validar_repaso.py'), str(out), str(d / 'manifiesto.json')]
     else:
         vcmd = KIT / 'v11/validar.py'
         # validar.py rechaza claves que no conoce: se le pasa el manifiesto sin las de ensamblaje.

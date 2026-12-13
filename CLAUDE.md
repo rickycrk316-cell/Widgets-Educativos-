@@ -19,6 +19,7 @@ Fuente de verdad del diseño y del contenido v11: `docs/DECISIONES_v11.md`. Si a
 | `"v11"` | `kit/v11/` (cabecera, script, validador, prueba de navegador) | widgets de enseñanza nuevos y migrados |
 | `"definiciones"` | `kit/def_head.html`, `validar_definiciones.py`, `auditar_definiciones.py`, `probar_definiciones.js` | paso 1 del ABP |
 | `"apertura"` | `kit/apertura_head.html`, `validar_apertura.py` (+ auditor y prueba de definiciones) | apertura del ABP |
+| `"repaso"` | `kit/v11/` (mismo head y script) + `kit/v11/validar_repaso.py` | repaso dirigido multitema (brechas de un simulacro, varias especialidades en un widget) |
 | sin `tipo` (o `"v10"`) | ninguno: **congelado** | 17 widgets de enseñanza v10 |
 
 **Congelado (v10)** = se conservan partes y HTML final versionados, pero no se reconstruyen ni se editan; el kit v10 se retiró. `construir.py` los reconoce (manifiesto sin `tipo`), lo informa y no toca el HTML. Migrar uno a v11 = reescribir sus partes con `tipo: "v11"` según `docs/DECISIONES_v11.md`, y recién entonces se construye.
@@ -34,6 +35,7 @@ Fuente de verdad del diseño y del contenido v11: `docs/DECISIONES_v11.md`. Si a
 | definiciones | `p01_nav` `p10_t1`…`p90_t9` `p95_tg` `p96_js` |
 | apertura | `p01_nav` `p05_c0` `p10_t1`…`p90_t9` `p91_pb` `p92_jq` `p93_hx` `p95_tg` `p96_js`; términos 10+ como `p90a_t10`, `p90b_t11` (manifiesto: `terminos` `problemas` `hipotesis` `diagramas`) |
 | v11 (multi/mono) | las mismas partes que multi/mono, con `div.nucleo`, `aside.perla`, `th>span.q+span.qx` y `li[data-paso]` (contrato en §10 de las decisiones) |
+| repaso | `01_nav` `02_pan` `1X_<k>` (una pestaña libre por tema o especialidad) `80_sin`; fuentes en `src/` con `{{ref:clave}}` y `refs/*.json`, resueltas por `ensamblar.py` del widget antes de `construir.py` (§15 de la skill `widget-ensenanza`) |
 
 Reglas del kit (todos): las partes no llevan `<style>`, estilos en línea, recursos remotos, `localStorage` ni `position:fixed`. Cifras con cita Vancouver `[n]`; **cero `[VERIFICAR EN FUENTE]`** en lo nuevo: se agotan PubMed, Consensus, fichas técnicas, GPC del MSP y web, y lo no confirmado se elimina (`fuentes/protocolo_verificacion.md`). Tablas de fármacos con columna «Mecanismo de acción». Sin preguntas de opción múltiple (van en Anki).
 

@@ -344,3 +344,13 @@ Autoverificación (no la muestres; corrige antes de entregar):
 4. Línea de aviso: «Verificados N de M datos; corregidos C; eliminados X»; conflictos de precedencia; discrepancias nuevas propuestas para el registro, como filas `| Tema | Fuente | Dice | Regla correcta | Ref. |`; `Núcleo (Anki): …` con los ítems de `nucleo`.
 
 Solo si Ricardo confirma una fila, escríbela en `registro-discrepancias.md` (créalo si falta). Sin introducción, resumen ni cierre.
+
+## 15 · Modo repaso (tipo `"repaso"`)
+
+Para cerrar brechas de un simulacro o preparar un examen de varias especialidades en **un solo widget**, cuando el router (§2) exigiría partir en varios. Pide que Ricardo lo solicite o que el material sean fallos de un simulacro.
+
+- **Estructura libre:** `pan` (mapa con `div.etapa` por pestaña) → una pestaña por tema o especialidad (`1X_<k>`) → `sin` (perlas de último minuto y `.acc.refs`). Sin `vis`, Feynman, simuladores ni filas-pregunta obligatorios.
+- **Se conserva de v11:** PG como primera caja, `div.nucleo` (3–6 `li`) en cada pestaña salvo `pan` y `sin`, `aside.perla` con `data-ex` según §7.2c, `ol.steps.tg` con `data-paso` para «Ordenar», tablas de fármacos con «Mecanismo de acción», cero marcas, Vancouver por primera aparición, sin estilos ni recursos remotos.
+- **Fallos primero:** cada pestaña con un fallo abre su detalle con `h2{Tu fallo: …}` + `div.hb.ro` (qué marcó, por qué no, `<b>Regla:</b>`) y la explicación extensa; después los temas de alta probabilidad del sílabo y un `hb ro` «Trampas de examen».
+- **Orquestación:** ejecutores escriben `src/1X_<k>.html` con citas `{{ref:clave}}` y `refs/<k>.json`; `ensamblar.py` del widget numera las citas y genera `80_sin.html`; luego `python3 kit/construir.py <carpeta>` (valida con `kit/v11/validar_repaso.py`).
+- **Manifiesto:** `titulo`, `salida`, `tipo:"repaso"`, `tema`, `tabs`, `sin_nucleo`, y opcionalmente `origen` y `fallos`.
