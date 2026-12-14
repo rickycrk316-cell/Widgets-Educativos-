@@ -1,0 +1,71 @@
+<script>
+function dcDx(dc){
+  var h=sel(dc,'h');
+  if(!h.length){out(dc,'<p>Elige al menos un hallazgo de lengua, pulso o síntomas para ver el patrón de los Ocho Principios según la MTC.</p>');return;}
+  var W={lpal:{fc:-1,de:-1},lroj:{fc:1},sama:{fc:1,de:1},spel:{fc:1,de:-1,yd:1},lhin:{de:-1,hu:1},prap:{fc:1},plen:{fc:-1},pdeb:{de:-1},pllen:{de:1},pflo:{ie:1},ppro:{ie:-1},sfrio:{fc:-1},ssed:{fc:1},scan:{de:-1},sini:{ie:1}};
+  var s={fc:0,de:0,ie:0},yd=0,hu=0,i,k;
+  for(i=0;i<h.length;i++){var w=W[h[i]];if(!w)continue;for(k in w){if(k==='yd')yd=1;else if(k==='hu')hu=1;else s[k]+=w[k];}}
+  function lab(v,p,n,z){return v>0?p:(v<0?n:z);}
+  var fc=lab(s.fc,'Calor','Frío','Calor o frío sin datos suficientes');
+  var de=lab(s.de,'Exceso','Deficiencia','Exceso o deficiencia sin datos suficientes');
+  var ie=lab(s.ie,'Externo','Interno','Externo o interno sin datos suficientes');
+  var yang=(s.fc>0?1:0)+(s.de>0?1:0)+(s.ie>0?1:0), yin=(s.fc<0?1:0)+(s.de<0?1:0)+(s.ie<0?1:0), yy;
+  if(yang>yin)yy='Yang';else if(yin>yang)yy='Yin';else yy='Yin y Yang sin predominio claro';
+  var extra='';
+  if(yd)extra+='<p><b>Matiz:</b> lengua sin saburra con signos de calor: la MTC lo interpreta como calor por deficiencia de yin [14].</p>';
+  if(hu)extra+='<p><b>Matiz:</b> lengua hinchada con marcas dentales: deficiencia de Qi de Bazo con humedad [14].</p>';
+  var cf='';
+  if(s.fc!==0)cf='Si el hallazgo dominante fuera de '+(s.fc>0?'frío':'calor')+' en lugar de '+(s.fc>0?'calor':'frío')+' → el patrón pasaría a '+(s.fc>0?'frío':'calor')+' y el principio terapéutico se invertiría de enfriar a calentar o al revés [14].';
+  else cf='Si añades un hallazgo de calor (lengua roja o pulso rápido) o de frío (lengua pálida o pulso lento) → se podría clasificar el eje frío/calor [14].';
+  out(dc,'<p><b>Patrón según la MTC:</b> '+fc+' · '+de+' · '+ie+' → '+yy+' [14].</p>'
+   +extra
+   +'<p><b>Qué aporta:</b> los Ocho Principios clasifican el patrón; el par yin/yang resume los otros tres [14]. Es un ejercicio de la doctrina, sin valor diagnóstico biomédico.</p>'
+   +'<p><b>Alarma:</b> dolor torácico, disnea, déficit neurológico agudo, hemorragia o fiebre persistente exigen evaluación biomédica urgente.</p>'
+   +'<span class="cf">'+cf+'</span>');
+}
+function dcTx(dc){
+  var p=sel(dc,'pt')[0], s=sel(dc,'sit');
+  if(!p){out(dc,'<p>Elige el patrón de la MTC para ver el principio terapéutico y la técnica según la doctrina.</p>');return;}
+  var T={
+   frdef:{pr:'Tonificar y calentar',el:'Acupuntura con técnica de tonificación',al:'Moxibustión, que calienta el meridiano y tonifica el yang',ev:'',cf:'Si el patrón fuera calor por exceso → se dispersaría y enfriaría, y la moxibustión quedaría contraindicada por la doctrina [14].'},
+   calex:{pr:'Dispersar y enfriar',el:'Acupuntura con técnica de dispersión',al:'Fitoterapia china de naturaleza fría, con especialista',ev:'Evita la moxibustión: calentaría un patrón de calor.',cf:'Si el cuadro fuera de frío por deficiencia → se tonificaría y calentaría, y entonces la moxibustión sería la alternativa [14].'},
+   caldef:{pr:'Nutrir el yin y enfriar con suavidad',el:'Acupuntura con técnica de tonificación suave',al:'Fitoterapia china para nutrir el yin, con especialista',ev:'Evita la moxibustión y la dispersión fuerte.',cf:'Si la lengua tuviera saburra amarilla espesa en lugar de estar pelada → se pensaría en calor por exceso y se dispersaría [14].'},
+   estan:{pr:'Mover el Qi y desbloquear',el:'Acupuntura con técnica de dispersión',al:'Ventosas o masaje tuina; para ventosas, evidencia baja a moderada en lumbalgia y cervicalgia [20]',ev:'',cf:'Si hubiera frío por deficiencia además del dolor → se añadiría moxibustión para calentar [14].'},
+   ext:{pr:'Expulsar el factor patógeno externo',el:'Acupuntura con técnica de dispersión',al:'Fitoterapia china con especialista; en viento-frío se calienta, en viento-calor no se usa moxibustión',ev:'',cf:'Si el pulso fuera profundo y no flotante → el patrón dejaría de ser externo y se trataría como interno [14].'}
+  }[p];
+  var h='<p><b>Principio terapéutico según la MTC:</b> '+T.pr+' [14].</p>'
+   +'<p><b>De elección:</b> '+T.el+' [14] [15].</p>'
+   +'<p><b>Alternativa:</b> '+T.al+' [14].</p>';
+  if(T.ev)h+='<p>'+T.ev+'</p>';
+  var pr='';
+  if(s.indexOf('coag')>=0)pr+='<li>Anticoagulación o trastorno hemorrágico: la guía de la OMS trata los trastornos hemorrágicos como una precaución; evita ventosas y punciones sin valoración del especialista [22].</li>';
+  if(s.indexOf('tum')>=0)pr+='<li>Tumor maligno: la guía de la OMS lo trata como una precaución para la acupuntura; coordina con el equipo oncológico [22].</li>';
+  if(s.indexOf('emb')>=0)pr+='<li>Embarazo: evita la moxibustión; se han descrito complicaciones como rotura prematura de membranas, contracciones y parto prematuro [18]. Deriva a un médico con formación en acupuntura.</li>';
+  if(s.indexOf('piel')>=0)pr+='<li>Piel lesionada: no apliques moxibustión ni ventosas sobre la zona; la moxibustión puede causar quemaduras, alergia e infecciones [18].</li>';
+  if(pr)h+='<p><b>Precauciones:</b></p><ul>'+pr+'</ul>';
+  h+='<p><b>Evidencia:</b> acupuntura en dolor crónico superior a simulada y a no acupuntura [6]; moxibustión con Cochrane en presentación podálica [17]; los mecanismos de la MTC son propuestos, no demostrados.</p>';
+  h+='<span class="cf">'+T.cf+'</span>';
+  out(dc,h);
+}
+function dcSeg(dc){
+  var f=sel(dc,'fa')[0], v=sel(dc,'vi')[0];
+  if(!f){out(dc,'<p>Elige el hallazgo predominante para ubicar la fase de la Tabla de Evolución de la Enfermedad según la doctrina de Reckeweg.</p>');return;}
+  var P={
+   exc:{n:'1. Excreción',l:'humoral',t:'drenaje: favorecer las vías de eliminación',nx:'inflamación'},
+   inf:{n:'2. Inflamación',l:'humoral',t:'inmunomodulación sin suprimir la respuesta',nx:'depósito'},
+   dep:{n:'3. Depósito',l:'humoral',t:'drenaje de los tejidos y apoyo para reactivar la eliminación',nx:'impregnación, al cruzar la división biológica'},
+   imp:{n:'4. Impregnación',l:'celular',t:'soporte celular, además de drenaje',nx:'degeneración'},
+   deg:{n:'5. Degeneración',l:'celular',t:'soporte celular y de órgano; el daño estructural es irreversible según la doctrina',nx:'desdiferenciación'},
+   des:{n:'6. Desdiferenciación',l:'celular',t:'derivación a oncología; la doctrina la describe como fase terminal de la tabla',nx:'—'}
+  }[f];
+  var h='<p><b>Fase según la TEE:</b> '+P.n+' [30].</p>'
+   +'<p><b>División biológica:</b> lado '+P.l+' ('+(P.l==='humoral'?'antes de la división biológica, más reversible':'después de la división biológica, daño celular')+') [30].</p>'
+   +'<p><b>Orientación de la terapia antihomotóxica:</b> '+P.t+' [30].</p>';
+  if(v==='prog')h+='<p><b>Vicariación progresiva:</b> la enfermedad habría pasado a una fase más profunda tras suprimir la expresión anterior [30].</p>';
+  if(v==='reg')h+='<p><b>Vicariación regresiva:</b> el organismo vuelve a una fase más superficial; la reaparición de síntomas antiguos se interpreta como favorable [30].</p>';
+  h+='<p><b>Evidencia:</b> los ensayos aleatorizados con placebo de la homotoxicología no demuestran eficacia [8]. Todo cuadro grave se evalúa y se trata con medicina basada en evidencia.</p>';
+  var cf=f==='des'?'Si el hallazgo fuera daño estructural sin células indiferenciadas → sería degeneración y no desdiferenciación [30].':'Si el hallazgo avanzara a la siguiente fase ('+P.nx+') → cambiarían el grupo humoral o celular y el énfasis del tratamiento [30].';
+  h+='<span class="cf">'+cf+'</span>';
+  out(dc,h);
+}
+</script>
