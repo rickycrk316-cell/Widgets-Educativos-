@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="cuidados-paliativos">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuidados paliativos: NECPAL, dolor, opioides y vía subcutánea</title>
+<style>
+/* Kit v11 · app de estudio moderna: tarjetas suaves, aire, jerarquía por tamaño y peso, acento por tema (html[data-tema]) */
+:root{
+--bg:#F4F5F7;--surface:#FFFFFF;--surface-2:#F1F2F5;--ink:#14161A;--ink-2:#3D424C;--ink-3:#626875;--line:#E3E5EA;--line-2:#CBCED6;
+--accent:#2F5FD0;--accent-ink:#2449A8;--accent-field:#EAF0FD;--on-accent:#FFFFFF;
+--am:#7A4A06;--am-f:#FBF1DF;--ro:#9E1F1F;--ro-f:#FBE9E7;--ve:#2F5E12;--ve-f:#EBF3E1;--pu:#4C3FA8;--pu-f:#EEECFB;--co:#8E3517;--co-f:#FAEDE6;--rs:#8A2C52;--rs-f:#FAEAF1;
+--f-sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--f-serif:var(--f-sans);
+--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--r:14px;--r-lg:18px;--r-sm:9px;
+--sh:0 1px 2px rgba(20,24,40,.05),0 2px 10px rgba(20,24,40,.04);--sh-up:0 6px 18px rgba(20,24,40,.12);
+/* alias de v10 */
+--paper:var(--bg);--paper-2:var(--surface-2);--rule:var(--line);--rule-strong:var(--line-2);--surface-0:var(--surface);--surface-1:var(--surface-2);--border:var(--line);--text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--ink-3)}
+:root[data-tema="pediatria-ortopedia"]{--accent:#1D6FB8;--accent-ink:#165A97;--accent-field:#E6F1FA;--on-accent:#FFFFFF}
+:root[data-tema="ginecologia"]{--accent:#B8245F;--accent-ink:#9C1B4E;--accent-field:#FCEAF1;--on-accent:#FFFFFF}
+:root[data-tema="salud-mental"]{--accent:#4F46C8;--accent-ink:#3D35A8;--accent-field:#EEEDFC;--on-accent:#FFFFFF}
+:root[data-tema="digestivo"]{--accent:#0F766E;--accent-ink:#0B5F58;--accent-field:#E3F4F2;--on-accent:#FFFFFF}
+:root[data-tema="urologia"]{--accent:#A25A06;--accent-ink:#864A04;--accent-field:#FBEFD9;--on-accent:#FFFFFF}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#0E0F12;--surface:#17191E;--surface-2:#1F2228;--ink:#ECEDF0;--ink-2:#C4C7CE;--ink-3:#9499A6;--line:#2A2D35;--line-2:#3B3F4A;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;--sh:0 0 0 1px rgba(255,255,255,.02);--sh-up:0 8px 22px rgba(0,0,0,.5);color-scheme:dark;--accent:#7FA2FF;--accent-ink:#A9C0FF;--accent-field:#16203F;--on-accent:#0B1230}
+:root:not([data-theme="light"])[data-tema="pediatria-ortopedia"]{--accent:#6BB6F2;--accent-ink:#9CCFF7;--accent-field:#12293D;--on-accent:#06192A}
+:root:not([data-theme="light"])[data-tema="ginecologia"]{--accent:#F27AA6;--accent-ink:#F7A3C2;--accent-field:#3A1626;--on-accent:#3A0A1F}
+:root:not([data-theme="light"])[data-tema="salud-mental"]{--accent:#A5A0FF;--accent-ink:#C2BFFF;--accent-field:#23214A;--on-accent:#15123D}
+:root:not([data-theme="light"])[data-tema="digestivo"]{--accent:#4FD1C5;--accent-ink:#85E3DA;--accent-field:#0F2E2B;--on-accent:#04201E}
+:root:not([data-theme="light"])[data-tema="urologia"]{--accent:#F0B04F;--accent-ink:#F5C77E;--accent-field:#33240B;--on-accent:#2B1A02}
+}
+:root[data-theme="dark"]{--bg:#0E0F12;--surface:#17191E;--surface-2:#1F2228;--ink:#ECEDF0;--ink-2:#C4C7CE;--ink-3:#9499A6;--line:#2A2D35;--line-2:#3B3F4A;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;--sh:0 0 0 1px rgba(255,255,255,.02);--sh-up:0 8px 22px rgba(0,0,0,.5);color-scheme:dark;--accent:#7FA2FF;--accent-ink:#A9C0FF;--accent-field:#16203F;--on-accent:#0B1230}
+:root[data-theme="dark"][data-tema="pediatria-ortopedia"]{--accent:#6BB6F2;--accent-ink:#9CCFF7;--accent-field:#12293D;--on-accent:#06192A}
+:root[data-theme="dark"][data-tema="ginecologia"]{--accent:#F27AA6;--accent-ink:#F7A3C2;--accent-field:#3A1626;--on-accent:#3A0A1F}
+:root[data-theme="dark"][data-tema="salud-mental"]{--accent:#A5A0FF;--accent-ink:#C2BFFF;--accent-field:#23214A;--on-accent:#15123D}
+:root[data-theme="dark"][data-tema="digestivo"]{--accent:#4FD1C5;--accent-ink:#85E3DA;--accent-field:#0F2E2B;--on-accent:#04201E}
+:root[data-theme="dark"][data-tema="urologia"]{--accent:#F0B04F;--accent-ink:#F5C77E;--accent-field:#33240B;--on-accent:#2B1A02}
+html{color-scheme:light dark;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--on-accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-sans);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;caret-color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:max(22px,env(safe-area-inset-top,0px)) 16px 40px}
+.nv .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+h1{font:700 28px/1.15 var(--f-sans);letter-spacing:-.022em;margin:6px 0 22px;text-wrap:balance}
+h2{font:680 21px/1.25 var(--f-sans);letter-spacing:-.015em;margin:44px 0 14px;text-wrap:balance}
+h3{font:650 17px/1.3 var(--f-sans);letter-spacing:-.01em;margin:22px 0 8px;text-wrap:balance}
+h4{font:650 15.5px/1.35 var(--f-sans);margin:0 0 6px}
+p{margin:0 0 12px;text-wrap:pretty}
+a{color:var(--accent-ink);text-underline-offset:3px}
+b,strong{font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out,box-shadow .2s ease-out,transform .2s ease-out}
+button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nodo,.signo,.qv,.dc,.etapa,h2,h3,.ord{scroll-margin-top:18px}
+/* pestañas (la barra original se oculta cuando el script construye la navegación adaptable) */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;min-height:44px;padding:9px 16px;border:0;border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 13.5px/1.2 var(--f-sans);white-space:nowrap;box-shadow:var(--sh)}
+.tb.on{background:var(--accent);color:var(--on-accent)}
+.nv nav.tabs{display:none}
+.tab{display:none}
+.tab.on{display:block;animation:tabin .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* navegación adaptable */
+nav.side,nav.bottom{display:none}
+.perla-filtro{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf-t{flex:1 0 100%;font:700 11px/1.3 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.pf-b{min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 12.5px/1.2 var(--f-sans)}
+.pf-b:hover{border-color:var(--accent);color:var(--accent-ink)}
+.pf-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pf-n{flex:1 0 100%;font-size:12px;color:var(--ink-3);line-height:1.3}
+@media (min-width:760px){
+.nv nav.side{display:flex;flex-direction:column;gap:18px;position:fixed;z-index:10;top:16px;bottom:16px;left:max(16px,calc((100vw - 1240px)/2 + 16px));width:232px;padding:18px 12px 16px;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);scrollbar-width:thin}
+.sd-brand{font:700 14px/1.3 var(--f-sans);letter-spacing:-.01em;padding:0 8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sd{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font:600 13.5px/1.3 var(--f-sans);text-align:left}
+.sd:hover{background:var(--surface-2);color:var(--ink)}
+.sd-g.on>.sd{background:var(--accent-field);color:var(--accent-ink)}
+.sd-i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--surface-2);font:700 11.5px/1 var(--f-sans);color:var(--ink-3)}
+.sd-g.on>.sd .sd-i{background:var(--accent);color:var(--on-accent)}
+.sd-h{display:none;list-style:none;margin:2px 0 8px 22px;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.sd-g.on>.sd-h{display:block}
+.sl{display:block;padding:5px 8px;border-radius:8px;font-size:12.5px;line-height:1.35;color:var(--ink-3);text-decoration:none}
+.sl:hover{color:var(--ink);background:var(--surface-2)}
+.sl.cur{color:var(--accent-ink);font-weight:650}
+.wrap{max-width:1240px;padding:28px 28px 64px 288px}
+.nv .wrap{padding-bottom:64px}
+h1{font-size:32px}
+}
+@media (min-width:760px) and (max-width:999px){
+.nv nav.side{width:204px}
+.wrap,.nv .wrap{padding-left:244px;padding-right:22px}
+}
+@media (max-width:759px){
+.nv nav.bottom{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px rgba(20,24,40,.08)}
+.bn-scroll{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.bn-scroll::-webkit-scrollbar{display:none}
+.bn{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:58px;padding:7px 4px 6px;border:0;background:transparent;color:var(--ink-3);font:600 10.5px/1.2 var(--f-sans);text-align:center;scroll-snap-align:start}
+.bn-i{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:999px;font:700 12px/1 var(--f-sans);transition:background-color .2s,color .2s}
+.bn-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
+.bn.on{color:var(--accent-ink)}
+.bn.on .bn-i{background:var(--accent);color:var(--on-accent)}
+.bn.bn-f{flex:0 0 66px;border-right:1px solid var(--line);color:var(--ink-2)}
+.bn.bn-f.on .bn-i,.bn.bn-f.act .bn-i{background:var(--accent-field);color:var(--accent-ink)}
+.bn-pop{display:none;position:absolute;left:10px;right:10px;bottom:calc(100% + 10px);padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-up)}
+.bn-pop.open{display:block;animation:tabin .2s ease-out both}
+}
+/* tarjetas y recuadros */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;font-size:15.5px;line-height:1.6;box-shadow:var(--sh)}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.mini{font-size:13px;color:var(--ink-3);line-height:1.5;margin:6px 0}
+.hb{border-radius:var(--r);padding:16px 18px;margin:16px 0;border:1px solid transparent;font-size:15.5px;line-height:1.6}
+.hb.az{background:var(--surface);border-color:var(--line);box-shadow:var(--sh)}
+.hb.am{background:var(--am-f);color:var(--am)}
+.hb.ro{background:var(--ro-f);color:var(--ro)}
+.hb.ve{background:var(--ve-f);color:var(--ve)}
+.hb.vi{background:var(--pu-f);color:var(--pu)}
+.hb.am .mini,.hb.ro .mini,.hb.ve .mini,.hb.vi .mini{color:inherit;opacity:.88}
+.hb-t{font:650 15px/1.35 var(--f-sans);margin-bottom:8px;text-wrap:balance}
+.hb.az .hb-t{color:var(--ink-2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.hb.az:not(:has(.pg)){background:var(--accent-field);border-color:transparent;box-shadow:none;font-size:17px;line-height:1.55;padding:20px 22px}
+.hb.az:not(:has(.pg)) .hb-t{color:var(--accent-ink)}
+.pg{margin:0;padding-left:0;list-style:none;counter-reset:pg}
+.pg li{counter-increment:pg;position:relative;margin:0;padding:9px 0 9px 34px;border-top:1px solid var(--line)}
+.pg li:first-child{border-top:0}
+.pg li::before{content:counter(pg);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent-field);color:var(--accent-ink);font:700 11.5px/22px var(--f-sans);text-align:center}
+.hb.az:has(.pg){margin-bottom:22px}
+h2+.card,h2+.hb,h2+.tw{margin-top:0}
+.badge{display:inline-block;font:650 11.5px/1.4 var(--f-sans);letter-spacing:.02em;padding:3px 10px;border-radius:12px;margin:0 4px 4px 0;vertical-align:middle}
+.b-az{background:var(--accent-field);color:var(--accent-ink)}
+.b-ro{background:var(--ro-f);color:var(--ro)}
+.b-am{background:var(--am-f);color:var(--am)}
+.b-ve{background:var(--ve-f);color:var(--ve)}
+.b-pu{background:var(--pu-f);color:var(--pu)}
+.badge.b-pu{display:block;width:fit-content;max-width:100%;white-space:normal;font-size:12.5px;line-height:1.5;font-weight:600;border-radius:var(--r-sm);padding:6px 12px;margin:14px 0}
+.b-co{background:var(--co-f);color:var(--co)}
+.b-rs{background:var(--rs-f);color:var(--rs)}
+.rem{display:inline-block;font-size:12.5px;background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:2px 10px;margin:4px 0}
+/* Feynman */
+.fey{background:var(--co-f);border-radius:var(--r-lg);padding:20px 22px;margin:22px 0 30px}
+.fey-t{display:block;font:680 15.5px/1.35 var(--f-sans);color:var(--co);margin-bottom:10px}
+.fey-b{margin:0 0 12px;font:400 17px/1.6 var(--f-sans);color:var(--ink)}
+.fey-c{margin:2px 0;color:var(--ink-2)}
+/* Panorama */
+.etapa{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px 18px;margin:14px 0;box-shadow:var(--sh)}
+.etapa h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+.res{margin:0 0 12px}
+.go{min-height:44px;padding:9px 18px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:650 14px/1.2 var(--f-sans)}
+.go:hover{filter:brightness(1.08)}
+/* núcleo: el 20 % */
+.nucleo{background:var(--accent-field);border:1.5px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px 12px;margin:18px 0 26px}
+.nucleo-t{display:inline-block;font:750 11.5px/1 var(--f-sans);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.nucleo ul{list-style:none;margin:0;padding:0;counter-reset:nu}
+.nucleo li{counter-increment:nu;position:relative;padding:5px 0 8px 36px;font-size:16.5px;line-height:1.5;font-weight:520;color:var(--ink)}
+.nucleo li::before{content:counter(nu);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12px/24px var(--f-sans);text-align:center}
+/* perlas de examen */
+.perla{margin:18px 0;padding:14px 18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.perla.oc{display:none}
+.perla-t{display:flex;align-items:center;gap:6px;font:750 11.5px/1.4 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.perla-t::before{content:"★";font-size:13px}
+.perla p{margin:0}
+p.perla{padding:10px 16px}
+p.perla::before{content:"★ Perla";display:inline-block;font:750 11px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;background:var(--accent-field);color:var(--accent-ink);border-radius:999px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.perla-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ex{position:relative;min-height:26px;padding:3px 10px;border:0;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);font:650 11px/1.3 var(--f-sans);letter-spacing:.03em}
+.ex::after{content:"";position:absolute;inset:-9px -3px}
+.ex.on{background:var(--accent);color:var(--on-accent)}
+/* tablas */
+.tw{overflow:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);max-height:min(74vh,720px);-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+td{min-width:112px}
+th{font-weight:650}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);font:700 11.5px/1.35 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-2);white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>*{background:var(--surface-2)}
+table.vis{min-width:640px}
+table.vis td{min-width:150px}
+table.vis tr>:first-child{position:sticky;left:0;z-index:1;background:var(--surface);min-width:170px;max-width:230px;border-right:1px solid var(--line)}
+table.vis thead tr>:first-child{z-index:3;background:var(--surface-2)}
+table.vis tbody tr:hover>:first-child{background:var(--surface-2)}
+th>span.q{display:block;font:650 14px/1.4 var(--f-sans);color:var(--ink)}
+th>span.qx{display:block;font:400 12.5px/1.4 var(--f-sans);color:var(--ink-3);margin-top:3px}
+.stats{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media (min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.stat b{display:block;font:720 26px/1.2 var(--f-sans);letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink-2);line-height:1.4;display:block;margin-top:2px}
+/* pasos */
+.steps{list-style:none;counter-reset:st;padding:0;margin:12px 0;display:grid;gap:10px}
+.steps>li{counter-increment:st;position:relative;padding:14px 16px 14px 56px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.steps>li::before{content:counter(st);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 13px/28px var(--f-sans);font-variant-numeric:tabular-nums;text-align:center}
+span.tg{display:inline-block;font:700 11px/1.4 var(--f-sans);letter-spacing:.03em;padding:2px 9px;margin:0 6px 2px 0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap;vertical-align:1px}
+span.tg[data-t="clave"]{background:var(--accent-field);color:var(--accent-ink)}
+span.tg[data-t="ok"]{background:var(--ve-f);color:var(--ve)}
+span.tg[data-t="cond"]{background:var(--am-f);color:var(--am)}
+span.tg[data-t="no"]{background:var(--rs-f);color:var(--rs)}
+span.tg[data-t="alarma"]{background:var(--ro-f);color:var(--ro)}
+/* cascada fisiopatológica */
+.tl{list-style:none;margin:16px 0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--line-2)}
+.nodo{position:relative;margin:0 0 12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.nodo::before{content:"";position:absolute;left:-26px;top:19px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.paso{display:block;font:650 16px/1.4 var(--f-sans);margin-bottom:6px;letter-spacing:-.005em}
+.pn{color:var(--accent-ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.man{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.signo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.signo h4{font-size:16.5px;margin-bottom:8px}
+.signo dl{margin:0}
+.signo dt{font:700 11.5px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.signo dd{margin:3px 0 0}
+.xref{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;margin:3px 6px 3px 0;border:0;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);font:650 13px/1.3 var(--f-sans);text-align:left}
+.xref:hover{background:var(--accent);color:var(--on-accent)}
+p .xref,td .xref,li .xref,dd .xref,.card .xref{display:inline;position:relative;min-height:0;padding:1px 8px;margin:0 2px;line-height:inherit;font-size:.9em;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+p .xref::after,td .xref::after,li .xref::after,dd .xref::after,.card .xref::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}
+.hl{outline:2px solid var(--accent);background:var(--accent-field)!important;transition:background .3s}
+.acc{border:1px solid var(--line);border-radius:var(--r);margin:14px 0;overflow:hidden;background:var(--surface);box-shadow:var(--sh)}
+.acc-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 18px;border:0;background:transparent;font:650 15px/1.35 var(--f-sans);text-align:left}
+.acc-h:hover{background:var(--surface-2)}
+.chev{transition:transform .2s;color:var(--accent-ink)}
+.acc.op .chev{transform:rotate(180deg)}
+.acc-b{display:none;padding:6px 18px 16px;font-size:14.5px;line-height:1.55}
+.acc.op .acc-b{display:block;animation:tabin .25s ease-out both}
+.vanc{font-size:13px;line-height:1.5;padding-left:26px}
+.vanc li{margin:6px 0;word-break:break-word}
+.vanc li::marker{font-variant-numeric:tabular-nums;color:var(--ink-3)}
+/* simulador */
+.dc{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;background:var(--surface);box-shadow:var(--sh)}
+.dc-t{font:680 17px/1.35 var(--f-sans);color:var(--accent-ink);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dc-g{margin:12px 0}
+.dc-l{font:700 11.5px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;display:block}
+.chip{min-height:44px;padding:8px 16px;margin:3px 6px 3px 0;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:550}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:650}
+.chip:disabled{cursor:default;opacity:.55}
+.dc input[type=number]{min-height:44px;width:130px;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:16px var(--f-sans);font-variant-numeric:tabular-nums}
+.out{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--surface-2);font-size:14.5px;line-height:1.6;min-height:48px}
+.tag{display:inline-block;font:650 11px/1.4 var(--f-sans);padding:2px 9px;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);margin:4px 4px 0 0}
+.qv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+.qv p{margin:0;padding:12px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:1.45;box-shadow:var(--sh)}
+.qv p::before{display:block;font:700 10.5px/1.4 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--ink-3)}
+.qv p[data-e="p"]{background:var(--accent-field);border-color:transparent;box-shadow:none}
+.qv p[data-e="p"]::before{content:"Presente";color:var(--accent-ink)}
+.qv p[data-e="v"]::before{content:"Variable"}
+.qv p[data-e="a"]{border:1px dashed var(--line-2);color:var(--ink-3);background:transparent;box-shadow:none}
+.qv p[data-e="a"]::before{content:"Ausente"}
+.qv p[data-e="k"]{grid-column:1/-1;border:1.5px solid var(--accent);background:var(--accent-field);font-size:15px;box-shadow:none}
+.qv p[data-e="k"]::before{content:"Signo clave";color:var(--accent-ink)}
+.cf{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2);font-style:italic;color:var(--ink-2)}
+.cf::before{content:"Contrafactual · ";font-style:normal;font-weight:700;color:var(--accent-ink)}
+.fig{margin:16px 0}
+.fig img{display:block;max-width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+.fig figcaption{font-size:13px;color:var(--ink-3);line-height:1.5;margin-top:6px}
+/* diagramas */
+.dg{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh);max-width:100%;overflow-wrap:anywhere}
+.dg-t{font:650 15.5px/1.35 var(--f-sans);margin:0 0 12px}
+.dg figcaption{margin-top:12px;font-size:13px;color:var(--ink-3);line-height:1.5}
+.dg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.dg-col{display:flex;flex-direction:column;gap:8px;flex:0 1 220px;min-width:0}
+.dg-n{border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);padding:9px 12px;font-size:13.5px;line-height:1.4;min-width:0;max-width:100%}
+.dg-row>.dg-n{flex:0 1 220px}
+.dg-n.b{background:var(--co-f);border-color:transparent;color:var(--co)}
+.dg-n.p{background:var(--pu-f);border-color:transparent;color:var(--pu)}
+.dg-n.s{background:var(--ve-f);border-color:transparent;color:var(--ve)}
+.dg-n.fr{background:var(--am-f);border-color:transparent;color:var(--am)}
+.dg-n.ac{background:var(--accent-field);border-color:transparent;color:var(--accent-ink)}
+.dg-n.ro{background:var(--ro-f);border-color:transparent;color:var(--ro)}
+.dg-ar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:28px;color:var(--ink-3)}
+.dg-ar::before{content:"→";order:2;font:400 22px/1 var(--f-sans);color:var(--ink-3)}
+.dg-lab{order:1;font-size:11.5px;line-height:1.3;color:var(--ink-3);text-align:center}
+.duo>*{min-width:0}
+.mini a{color:var(--accent-ink)}
+/* animación al elevar tarjetas */
+@media (hover:hover){.card,.nodo,.signo,.etapa,.dc,.stat,.perla,.steps>li,.qv p,.acc{transition:transform .2s ease-out,box-shadow .2s ease-out}.card:hover,.nodo:hover,.signo:hover,.etapa:hover,.dc:hover,.stat:hover,.perla:hover,.steps>li:hover,.qv p:hover,.acc:hover{transform:translateY(-2px);box-shadow:var(--sh-up)}}
+.nodo:active,.signo:active,.steps>li:active,.etapa:active{transform:translateY(-2px);box-shadow:var(--sh-up)}
+/* ejercicio de ordenar (generado por el script) */
+.ord-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.ord-bar .mini{margin:0;flex:1 1 220px}
+.ord-go{margin:0;font-weight:650;border-color:var(--accent);color:var(--accent-ink);background:var(--accent-field)}
+.ord-go.on{background:var(--accent);color:var(--on-accent)}
+.ol-off{display:none!important}
+.ord{margin:12px 0 18px;padding:18px;border-radius:var(--r-lg);background:var(--accent-field);animation:tabin .3s ease-out both}
+.ord-h{font:680 16px/1.35 var(--f-sans);color:var(--accent-ink)}
+.ord-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;margin:12px 0 16px;border-radius:var(--r);background:var(--surface);border:1.5px dashed var(--line-2)}
+.ord-bank:empty::before{content:"Todas las frases están en un hueco";align-self:center;color:var(--ink-3);font-size:13.5px}
+.ord-chip{position:relative;display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:9px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);font:550 14.5px/1.35 var(--f-sans);text-align:left;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:var(--sh);touch-action:manipulation}
+.ord-chip:hover{border-color:var(--accent)}
+.ord-chip.sel{border-color:var(--accent);background:var(--accent-field);outline:2px solid var(--accent);outline-offset:1px}
+.ord-chip.drag{z-index:60;cursor:grabbing;box-shadow:var(--sh-up);transition:none;touch-action:none;opacity:.96}
+.ord-slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-slot{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px;border-radius:var(--r);background:var(--surface);border:1.5px solid var(--line)}
+.ord-n{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:9px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12.5px/1 var(--f-sans)}
+.ord-drop{display:flex;align-items:center;min-height:48px;border-radius:11px;border:1.5px dashed var(--line-2);transition:background-color .15s,border-color .15s}
+.ord-drop:empty::before{content:"Suelta o toca aquí";color:var(--ink-3);font-size:13px;padding:0 14px}
+.ord-slot.over .ord-drop{border-color:var(--accent);background:var(--accent-field)}
+.ord-drop .ord-chip{width:100%;box-shadow:none;border-color:transparent;background:var(--surface-2)}
+.ord-drop .ord-chip.sel{border-color:var(--accent)}
+.ord-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ord-st{margin:10px 0 0;font-size:13.5px;color:var(--ink-2);min-height:20px}
+.ord.done .ord-chip{cursor:default;box-shadow:none}
+.ord-slot.ord-ok{border-color:var(--ve);background:var(--ve-f)}
+.ord-slot.ord-ko{border-color:var(--ro);background:var(--ro-f)}
+.ord-slot.ord-ok .ord-drop,.ord-slot.ord-ko .ord-drop{border-style:solid;border-color:transparent}
+.ord-slot.ord-ok .ord-n{background:var(--ve);color:var(--ve-f)}
+.ord-slot.ord-ko .ord-n{background:var(--ro);color:var(--ro-f)}
+.ord-mk{grid-column:2;font:700 12.5px/1.4 var(--f-sans);padding:0 2px}
+.ord-ok .ord-mk{color:var(--ve)}
+.ord-ko .ord-mk{color:var(--ro)}
+.ord-x{grid-column:1/-1;margin:2px 0 0;padding:12px 14px;border-radius:11px;background:var(--surface);color:var(--ink);font-size:14.5px;line-height:1.55;animation:ordx .45s ease-out both}
+.ord-x p:last-child{margin-bottom:0}
+@keyframes ordx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* iPhone: diagramas en vertical y tablas apiladas en fichas (el script etiqueta cada celda) */
+@media (max-width:599px){
+h1{font-size:26px}
+.etapa,.dc,.fey{padding-left:18px;padding-right:18px}
+.dg-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.dg-col,.dg-row>.dg-n{flex:0 0 auto;width:100%}
+.dg-ar{flex-direction:row;align-self:center;gap:6px}
+.dg-ar::before{content:"↓";order:0}
+.dg-row+.dg-row{border-top:1px dashed var(--line-2);padding-top:12px;margin-top:12px}
+.dg-row>.dg-col+.dg-col{border-top:1px dashed var(--line-2);padding-top:10px;margin-top:6px}
+.tw:has(table.stk){overflow:visible;max-height:none;border:0;background:transparent;box-shadow:none;border-radius:0}
+.tw table.stk,.tw table.stk tbody,.tw table.stk tr,.tw table.stk td,.tw table.stk tbody th{display:block;width:100%}
+.tw table.stk thead{display:none}
+.tw table.stk tr{border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;padding:10px 14px;background:var(--surface);box-shadow:var(--sh)}
+.tw table.stk td,.tw table.stk tbody th{border:0;padding:4px 0;text-align:left;min-width:0}
+.tw table.stk tbody tr:hover>*{background:transparent}
+.tw table.stk tbody th{font-weight:680;font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tw table.stk td[data-l]::before{content:attr(data-l);display:block;font:700 10.5px/1.3 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.steps>li{padding-left:52px}
+.ord-slot{grid-template-columns:26px minmax(0,1fr);padding:7px}
+.ord-n{width:24px;height:24px;font-size:11.5px}
+}
+/* Mac e iPad horizontal: prosa con línea legible y .duo en dos columnas */
+@media (min-width:1100px){
+section.tab p,section.tab dd,section.tab li{max-width:82ch}
+.tw p,.tw li,.dg p,.duo p,.duo li,.ord li,.ord p,.nucleo li,.steps>li{max-width:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:12px 0}
+.duo>.dg,.duo>.tw,.duo>.card,.duo>.fey{margin-top:0}
+}
+
+.det{min-width:0}
+.ref-links{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px;vertical-align:baseline}.ref-links a{font:600 11.5px/1.6 var(--f-sans,system-ui);color:var(--accent-ink);background:var(--accent-field);border-radius:999px;padding:1px 9px;text-decoration:none}.ref-links a:hover,.ref-links a:focus-visible{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- /KIT_HEAD -->
+<h1>Cuidados paliativos: NECPAL, dolor, opioides y vía subcutánea</h1>
+<nav class="tabs">
+<button type="button" class="tb" data-tab="pan" onclick="show('pan')">Panorama</button>
+<button type="button" class="tb" data-tab="def" onclick="show('def')">Paliativos</button>
+<button type="button" class="tb" data-tab="fis" onclick="show('fis')">Fisiopatología</button>
+<button type="button" class="tb" data-tab="cli" onclick="show('cli')">Clínica</button>
+<button type="button" class="tb" data-tab="dx" onclick="show('dx')">Evaluación</button>
+<button type="button" class="tb" data-tab="tx" onclick="show('tx')">Opioides</button>
+<button type="button" class="tb" data-tab="sc" onclick="show('sc')">Vía SC</button>
+<button type="button" class="tb" data-tab="seg" onclick="show('seg')">Seguimiento</button>
+</nav>
+<section class="tab" data-tab="pan">
+<div class="hb az"><div class="hb-t">El tema en una frase</div><p>En cuidados paliativos el dolor se trata por escalones según la EVA, con morfina oral como opioide de elección, rescates calculados y laxante desde el primer día.</p></div>
+
+<div class="etapa" data-go="def">
+<h3>Definición</h3>
+<p class="res">Los cuidados paliativos mejoran la calidad de vida de pacientes y familias frente a enfermedades que amenazan la vida, previniendo y aliviando el sufrimiento con identificación temprana y tratamiento del dolor y de otros problemas físicos, psicosociales y espirituales [1]. El dolor en este contexto es total: físico, emocional, social y espiritual a la vez [2]. NECPAL ayuda a identificar al paciente que necesita este enfoque: la pregunta sorpresa más al menos un parámetro objetivo [4]. Por eso no se reserva a la agonía y se ofrece desde el diagnóstico.</p>
+<p class="perla">NECPAL positivo exige la pregunta sorpresa y al menos un parámetro objetivo adicional [4].</p>
+<button type="button" class="go" data-go="def" onclick="show('def')">Ir a Paliativos →</button>
+</div>
+
+<div class="etapa" data-go="def">
+<h3>Epidemiología</h3>
+<p class="res">El dolor es uno de los síntomas más frecuentes en el cáncer avanzado y afecta a la mayoría de los pacientes, y una proporción importante lo sufre con intensidad moderada a severa [3]. Esta carga se asocia a infradiagnóstico y a tratamiento insuficiente, de modo que el primer paso es preguntar siempre por el dolor y medirlo. La guía ecuatoriana, de la que se toman las cifras y las dosis de este widget, parte de esa realidad para ordenar una analgesia escalonada y accesible desde el primer nivel de atención.</p>
+<p class="perla">Preguntar y medir el dolor en cada visita es la primera intervención, antes de cualquier fármaco [3].</p>
+<button type="button" class="go" data-go="def" onclick="show('def')">Ir a Paliativos →</button>
+</div>
+
+<div class="etapa" data-go="fis">
+<h3>Fisiopatología</h3>
+<p class="res">El dolor nace en el nociceptor, que activan los mediadores de la lesión, y viaja por fibras Aδ y C hasta el asta dorsal [7]. Desde allí sube al tálamo y a la corteza, donde se vuelve percepción, y al sistema límbico, donde se vuelve sufrimiento [2]. Una vía descendente frena el relevo medular, y los opioides actúan sobre esos receptores µ [8]. Cuando el nervio mismo se lesiona, la señal se sensibiliza y se dispara sola. Conocer dónde actúa cada fármaco explica por qué se combinan analgésicos y adyuvantes.</p>
+<p class="perla">El opioide activa receptores µ y frena la señal en el relevo medular y en el cerebro [8].</p>
+<button type="button" class="go" data-go="fis" onclick="show('fis')">Ir a Fisiopatología →</button>
+</div>
+
+<div class="etapa" data-go="cli">
+<h3>Clínica</h3>
+<p class="res">Según su origen, el dolor puede ser somático, visceral o neuropático, y cada tipo se describe con palabras distintas y pide una conducta distinta [3]. Además hay patrones en el tiempo: el dolor continuo, el irruptivo, el de fin de dosis y el incidental. El de fin de dosis expresa infradosificación de la dosis regular, mientras el irruptivo se cubre con rescates. Y siempre conviene preguntar por el sufrimiento emocional, social y espiritual, porque el dolor total no cede solo con analgésicos [2].</p>
+<p class="perla">El dolor de fin de dosis pide subir la dosis regular, no solo añadir rescates [3].</p>
+<button type="button" class="go" data-go="cli" onclick="show('cli')">Ir a Clínica →</button>
+</div>
+
+<div class="etapa" data-go="dx">
+<h3>Evaluación</h3>
+<p class="res">Evaluar es medir la intensidad con una escala, y la EVA define el escalón: del uno al tres, el primero; del cuatro al seis, el segundo; del siete al diez, el tercero [3]. Se completa con el tipo de dolor, el patrón, la repercusión funcional y las comorbilidades. En pacientes que no pueden responder se usan escalas por observación como DOLOPLUS-2, y se estima el riesgo de uso inadecuado de opioides con la herramienta ORT [3]. La evaluación se repite en cada visita, porque guía el ajuste de la dosis.</p>
+<p class="perla">Con dolor moderado a severo, el opioide es obligatorio, sea cual sea la causa [3].</p>
+<button type="button" class="go" data-go="dx" onclick="show('dx')">Ir a Evaluación →</button>
+</div>
+
+<div class="etapa" data-go="tx">
+<h3>Opioides</h3>
+<p class="res">La morfina oral de liberación inmediata es la primera elección en el tercer escalón: 5 a 10 mg cada 4 horas, y menos en el adulto mayor [3]. El rescate equivale a un sexto o a un décimo de la dosis de 24 horas y se ajusta cada día según su uso. Cuando el dolor se estabiliza se pasa a liberación prolongada cada 12 horas, y se prescribe un laxante desde el primer día. Existen alternativas y conversiones, pero las tablas son solo una referencia inicial y la dosis se individualiza.</p>
+<p class="perla">Rescate: un sexto a un décimo de la dosis diaria, y laxante desde el primer día [3].</p>
+<button type="button" class="go" data-go="tx" onclick="show('tx')">Ir a Opioides →</button>
+</div>
+
+<div class="etapa" data-go="sc">
+<h3>Vía subcutánea</h3>
+<p class="res">Cuando la vía oral falla por vómito, disfagia, obstrucción o agonía, la vía subcutánea es la alternativa más útil: se coloca una cánula bajo la piel y se administra el fármaco en bolos o en infusión [3]. La morfina subcutánea equivale a la mitad de la dosis oral, y la intravenosa a un tercio. En este widget solo se incluye lo confirmado en la guía y en la literatura; no se detallan sitios ni compatibilidades no verificados [14].</p>
+<p class="perla">De la vía oral a la subcutánea la dosis de morfina se divide entre dos [3].</p>
+<button type="button" class="go" data-go="sc" onclick="show('sc')">Ir a Vía SC →</button>
+</div>
+
+<div class="etapa" data-go="seg">
+<h3>Seguimiento</h3>
+<p class="res">Se anticipan los efectos adversos: el estreñimiento no se tolera con el tiempo y exige profilaxis, las náuseas y la sedación suelen ceder y la depresión respiratoria se vigila con la frecuencia y la cianosis [3]. Si la frecuencia es menor de ocho con cianosis, se aplica el protocolo de naloxona a dosis bajas. Cuando los efectos son intolerables o el dolor no cede, se rota de opioide con tablas orientativas, y la metadona se deja al especialista.</p>
+<p class="perla">Naloxona a dosis bajas y lentas, solo con frecuencia menor de 8 y cianosis [3].</p>
+<button type="button" class="go" data-go="seg" onclick="show('seg')">Ir a Seguimiento →</button>
+</div>
+
+<p class="mini">Esto es el mapa, no el territorio: cada párrafo y cada perla se justifican en su pestaña.</p>
+</section>
+<section class="tab" data-tab="def">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué la definición de cuidados paliativos toma el sufrimiento grave, y no solo el pronóstico, como criterio para ofrecerlos?</li>
+<li>¿Cómo el concepto de dolor total cambia lo que se evalúa y quiénes participan en el cuidado de un paciente con dolor?</li>
+<li>¿Qué combina el instrumento NECPAL para decidir quién necesita atención paliativa y por qué un diagnóstico oncológico no basta?</li>
+<li>¿Qué necesidades del paciente y de la familia, además de las físicas, se identifican desde el inicio y quién las atiende?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Cuidados paliativos: atención activa y holística de personas con sufrimiento grave relacionado con la salud por una enfermedad grave, sobre todo al final de la vida; mejora la calidad de vida del paciente, su familia y sus cuidadores [1].</li>
+<li>Dolor total (Saunders): el dolor incluye elementos físicos, psicológicos, sociales, emocionales y espirituales, y exige varias intervenciones y un equipo interdisciplinario [2] [3].</li>
+<li>NECPAL positivo = pregunta sorpresa positiva (no me sorprendería que muriera en el próximo año) más al menos un parámetro adicional positivo [4] [5] [6].</li>
+<li>El NECPAL es un cribado sensible pero poco específico: señala a quién ofrecer un enfoque paliativo, no fija el pronóstico individual [5].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: consenso IAHPC sobre cuidados paliativos 2020 [1]; GPC MSP Ecuador 2017 [3]; NECPAL CCOMS-ICO [4] [5]</span></p>
+<div class="hb am"><div class="hb-t">Alcance</div><p>Este widget cubre NECPAL, dolor, opioides y vía subcutánea del componente de cuidados paliativos del sílabo. La GPC MSP de cuidados paliativos 2014 y el artículo <i>All-consuming pain</i> (Block 2001) no se pudieron leer: no se citan sus páginas. La planificación anticipada de decisiones y la comunicación se desarrollan en el widget de comunicación al final de la vida.</p></div>
+
+<h2>Qué son los cuidados paliativos</h2>
+<div class="card"><b>Definición.</b> Cuidado activo y holístico de personas de todas las edades con sufrimiento grave relacionado con la salud a causa de una enfermedad grave, y en especial de quienes están cerca del final de la vida; busca mejorar la calidad de vida de pacientes, familias y cuidadores [1]. <span class="badge b-pu">IAHPC 2020, consenso que revisó los componentes de la definición de la OMS [1]</span>
+<p class="mini">El panel declaró que sus miembros interpretaban de forma distinta el alcance: para unos es aliviar todo el sufrimiento, para otros es el cuidado de quien tiene poco tiempo de vida [1].</p></div>
+<div class="card"><b>Sustrato normal.</b> El dolor es una función protectora: una señal sensorial y emocional desagradable que avisa de una lesión real o potencial. En la enfermedad avanzada esa señal deja de proteger y se vuelve un sufrimiento persistente que afecta el sueño, el ánimo y las relaciones [3]. <span class="rem">↪ Mecanismo en «Fisiopatología»</span></div>
+<div class="card"><b>Criterios para ofrecer un enfoque paliativo.</b> No existe una lista única de diagnósticos: se combinan (1) la percepción del equipo sobre el riesgo de muerte en el próximo año, (2) la demanda o necesidad de atención paliativa expresada por el paciente, la familia o el equipo, y (3) indicadores de gravedad y progresión de la enfermedad, generales y específicos, como en el cáncer avanzado o progresivo [4] [5] [6]. La necesidad paliativa incluye dolor, otros síntomas, sufrimiento emocional, carga familiar y decisiones anticipadas [3].</div>
+<div class="duo">
+<div class="card"><b>NECPAL CCOMS-ICO</b> (Necesidades Paliativas, Centro Colaborador de la OMS e Instituto Catalán de Oncología). Se aplica a cualquier persona con enfermedad crónica avanzada y combina la pregunta sorpresa con parámetros adicionales. Es positivo si la pregunta sorpresa es positiva y hay al menos un parámetro adicional positivo [4] [5].</div>
+<div class="tw"><table>
+<thead><tr><th>Componente</th><th>Qué explora</th><th>Cómo se lee</th></tr></thead>
+<tbody>
+<tr><th>Pregunta sorpresa</th><td>¿Le sorprendería que este paciente falleciera en los próximos 12 meses? [6]</td><td>«No me sorprendería» = positiva [6]</td></tr>
+<tr><th>Demanda y necesidad</th><td>Petición o necesidad de atención paliativa expresada por paciente, familia o equipo [6]</td><td>Un parámetro adicional positivo [4]</td></tr>
+<tr><th>Gravedad y progresión</th><td>Indicadores generales y específicos de la enfermedad, como cáncer avanzado o en progresión [6]</td><td>Un parámetro adicional positivo [4]</td></tr>
+</tbody></table></div>
+</div>
+<p class="mini">NECPAL: ver sensibilidad y valor predictivo negativo en «Evaluación». SQ: pregunta sorpresa.</p>
+<div class="tw"><table>
+<thead><tr><th>Entidad vecina</th><th>Qué comparte</th><th>Criterio que las separa</th></tr></thead>
+<tbody>
+<tr><th>Cuidados del final de la vida o de la agonía</th><td>Alivio de síntomas y acompañamiento</td><td>Los paliativos pueden empezar antes, junto al tratamiento de la enfermedad, y no dependen de que la muerte sea inminente [1]</td></tr>
+<tr><th>Medicina del dolor (algología)</th><td>Control del dolor con analgésicos e intervenciones</td><td>Los paliativos atienden además otros síntomas y las dimensiones psicológica, social y espiritual del paciente y su familia [1] [3]</td></tr>
+<tr><th>Atención oncológica con intención curativa</th><td>Misma persona, misma enfermedad</td><td>Los paliativos se centran en el sufrimiento y la calidad de vida; el tratamiento curativo se dirige a la enfermedad [1]</td></tr>
+</tbody></table></div>
+<div class="card"><b>Caso ancla.</b> Hombre de 68 años con cáncer de páncreas metastásico. Refiere dolor epigástrico que irradia a la espalda, duerme mal por el dolor, su esposa lleva semanas sin descansar y él pregunta si «esto ya no tiene cura». El oncólogo, al preguntarse si le sorprendería su muerte en el próximo año, responde que no.</div>
+<aside class="perla" data-ex="puce"><div class="perla-t">Perla de examen</div><p>El sílabo exige aplicar el NECPAL: pregunta sorpresa positiva más al menos un parámetro adicional positivo define a la persona con necesidad de atención paliativa [4] [5].</p></aside>
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — el dolor que tiene varios afluentes</span>
+<p class="fey-b">Imagina un río que se desborda. Si solo tapas una grieta de la orilla, el agua sigue entrando por otras: la tristeza, el miedo, la preocupación por la familia y las preguntas sobre el sentido de todo esto. El dolor de una persona muy enferma funciona igual. Por eso el médico no mira solo el cuerpo: escucha, pregunta a la familia y pide ayuda a otros profesionales para cerrar todas las grietas a la vez.</p>
+<p class="mini fey-c">En medicina esto se llama… dolor total (concepto de Cicely Saunders) y atención interdisciplinaria.</p>
+<p class="mini fey-c">Dónde falla la comparación: el agua solo se acumula, mientras que los componentes del dolor se influyen entre sí; el miedo, por ejemplo, baja la tolerancia al dolor físico [3].</p></div>
+
+<h2>Dolor total y necesidades del paciente y la familia</h2>
+<p>Cicely Saunders formuló el dolor total en sus escritos de 1958 a 1967, a partir de su trabajo con pacientes moribundos, como la suma de elementos físicos, psicológicos, sociales, emocionales y espirituales, y vio el dolor como una puerta hacia otros problemas que necesita varias intervenciones [2]. La GPC del MSP lo define como el sufrimiento que reúne problemas físicos, psicológicos, sociales, espirituales y los conflictos de la vida diaria de la persona con dolor [3].</p>
+<div class="tw"><table>
+<thead><tr><th>Dimensión</th><th>Qué buscar</th><th>Quién participa</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Física</th><td>Intensidad, tipo y efectos del dolor sobre el sueño, el apetito y las actividades</td><td>Médico, enfermería, fisioterapia, farmacología</td><td>[3]</td></tr>
+<tr><th>Psicológica</th><td>Ansiedad, depresión, miedo, ira; estos factores bajan la tolerancia al dolor</td><td>Psicología, médico de familia</td><td>[3]</td></tr>
+<tr><th>Social</th><td>Impacto económico, familia, aislamiento y cuidadores</td><td>Trabajo social, familia</td><td>[3]</td></tr>
+<tr><th>Espiritual</th><td>Significado del sufrimiento, culpa, pérdida de sentido</td><td>Consejero espiritual, equipo</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">La GPC enumera entre los profesionales implicados a médicos generales, oncólogos, anestesiólogos, geriatras, enfermeros, psicólogos, paliativistas, algólogos, consejeros espirituales y trabajadores sociales [3].</p>
+
+<h2>Epidemiología</h2>
+<div class="stats">
+<div class="stat"><b>80–90 %</b><span>de los pacientes con cáncer en estadios avanzados tienen dolor [3]</span></div>
+<div class="stat"><b>70–80 %</b><span>presentan dolor en las últimas cuatro semanas antes del fallecimiento [3]</span></div>
+<div class="stat"><b>7,00 %</b><span>de los mayores de 65 años de una población de Cataluña fueron NECPAL positivos [4]</span></div>
+<div class="stat"><b>≈75 %</b><span>de las personas en países de ingresos medios y altos mueren por enfermedades crónicas avanzadas [4]</span></div>
+</div>
+<p class="mini">La GPC añade que la OMS reportó en 2008 que cerca del 80 % de la población mundial no tiene acceso al tratamiento del dolor moderado y severo, y que en el Ecuador el cáncer suele diagnosticarse tarde [3]. No hay cifras nacionales de NECPAL.</p>
+</section>
+<section class="tab" data-tab="fis">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué un mismo tumor puede producir dolor nociceptivo y neuropático, y cómo cambia eso la elección de los adyuvantes?</li>
+<li>¿En qué paso de la cadena actúan el AINE, el opioide y los fármacos para el dolor neuropático, y qué efecto esperas de cada uno?</li>
+<li>¿Por qué el receptor µ explica a la vez la analgesia y los efectos adversos de la morfina?</li>
+<li>¿Cómo la modulación descendente y el componente emocional hacen que el mismo estímulo duela distinto en dos pacientes?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>El dolor nociceptivo, somático o visceral, nace de la excitación de nociceptores; el neuropático, de una lesión o enfermedad del sistema somatosensorial; ambos pueden coexistir en el mismo paciente [3].</li>
+<li>La cadena es transducción, transmisión, modulación y percepción; cada analgésico actúa en un paso distinto, de modo que combinarlos suma mecanismos.</li>
+<li>Los opioides clínicos son agonistas de los receptores µ (MOP), acoplados a proteína G: hiperpolarizan la célula y frenan la transmisión del dolor [7].</li>
+<li>La vía descendente del tronco encefálico frena el relevo medular; su disfunción favorece la cronificación del dolor y explica por qué antidepresivos que aumentan la noradrenalina espinal alivian el dolor neuropático [8].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: GPC MSP Ecuador 2017 [3]; farmacología de opioides: Pathan 2012 [7]; modulación descendente: Ossipov 2014 [8]</span></p>
+
+<h2>Causas y puntos de entrada</h2>
+<div class="tw"><table>
+<thead><tr><th>Causa / grupo</th><th>Cómo entra en la cascada</th><th>Nodo</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Infiltración tumoral de hueso, músculo o piel (somático)</th><td>El tumor y la inflamación liberan mediadores que activan nociceptores superficiales o profundos</td><td><button type="button" class="xref" data-ir="m-1" onclick="ir('fis','m-1')">Mediadores activan el nociceptor</button></td><td>[3]</td></tr>
+<tr><th>Distensión o infiltración de vísceras (visceral)</th><td>Se excitan nociceptores viscerales, cuya señal converge en la médula con la de la piel</td><td><button type="button" class="xref" data-ir="m-3" onclick="ir('fis','m-3')">Relevo medular y vía al tálamo</button></td><td>[3]</td></tr>
+<tr><th>Compresión o lesión de nervios por tumor o por tratamiento (neuropático)</th><td>La lesión del nervio altera el sistema somatosensorial y genera señal sin estímulo; el componente neuropático llega a observarse en hasta 40 % de los síndromes dolorosos del cáncer</td><td><button type="button" class="xref" data-ir="m-6" onclick="ir('fis','m-6')">Lesión nerviosa sensibiliza</button></td><td>[3]</td></tr>
+<tr><th>Otras entidades asociadas (artrosis, diabetes, herpes zoster)</th><td>El dolor del paciente con cáncer puede deberse a una comorbilidad y no al tumor</td><td><button type="button" class="xref" data-ir="m-1" onclick="ir('fis','m-1')">Mediadores activan el nociceptor</button></td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">Clasificación completa del dolor en «Clínica». AINE: antiinflamatorio no esteroideo.</p>
+
+<h2>De la lesión al sufrimiento: la cadena del dolor</h2>
+<ol class="tl">
+<li class="nodo" id="m-1" data-clin="0" data-paso="Mediadores activan el nociceptor"><div class="det"><p>Un nociceptor es la terminación libre de una neurona sensitiva que responde a estímulos que dañan o pueden dañar el tejido. La lesión o el tumor liberan mediadores inflamatorios, entre ellos prostaglandinas, que activan y sensibilizan esa terminación: esto es la transducción, la conversión del estímulo en señal eléctrica.</p>
+<p>Aquí actúan los AINE y los inhibidores de COX-2; junto al paracetamol son útiles en el dolor leve del cáncer y asociables a opioides, con riesgo gastrointestinal, renal y cardiovascular que obliga a valorar cada caso [3]. <span class="rem">↪ Posología en «Opioides»</span></p></div></li>
+<li class="nodo" id="m-2" data-clin="1" data-paso="Fibras Aδ y C conducen la señal"><div class="det"><p>Las fibras Aδ (mielínicas, finas) y las fibras C (amielínicas) conducen la señal desde la periferia hasta el asta dorsal de la médula: es la transmisión. Las Aδ dan un dolor rápido y bien localizado; las C, un dolor sordo y difuso.</p>
+<p>El dolor que se localiza con precisión y empeora con el movimiento o la presión es el patrón del dolor somático de hueso y partes blandas, que se reconoce en «Clínica» [3].</p>
+<p class="man">Se manifiesta como: dolor localizado que empeora al moverse <button type="button" class="xref" data-ir="s-1" onclick="ir('cli','s-1')">Dolor somático</button></p></div></li>
+<li class="nodo" id="m-3" data-clin="1" data-paso="Relevo medular y vía al tálamo"><div class="det"><p>En el asta dorsal, la neurona sensitiva libera neurotransmisores sobre la neurona de segundo orden, que cruza y asciende hasta el tálamo. Las aferencias viscerales convergen con las cutáneas sobre las mismas neuronas medulares, por lo que el cerebro asigna mal el origen: el dolor visceral es profundo, mal localizado y a veces referido a la piel.</p>
+<p class="man">Se manifiesta como: dolor profundo, mal localizado, con náusea <button type="button" class="xref" data-ir="s-2" onclick="ir('cli','s-2')">Dolor visceral</button></p></div></li>
+<li class="nodo" id="m-4" data-clin="1" data-paso="Corteza y sistema límbico dan sufrimiento"><div class="det"><p>El tálamo proyecta a la corteza somatosensorial, que ubica e interpreta la intensidad, y a la corteza cingulada, la ínsula y el sistema límbico, que dan el componente afectivo: miedo, tristeza y significado. La percepción es la suma de ambos componentes, no solo una medida de la lesión.</p>
+<p>Factores como el insomnio, la ansiedad, la ira o el aislamiento reducen la tolerancia al dolor; el alivio de los síntomas, el descanso, la explicación y el acompañamiento la aumentan [3]. Este es el nodo que sostiene el concepto de dolor total [2].</p>
+<p class="man">Se manifiesta como: dolor que no cede solo con analgésicos <button type="button" class="xref" data-ir="s-5" onclick="ir('cli','s-5')">Dolor total</button></p></div></li>
+<li class="nodo" id="m-5" data-clin="0" data-paso="Vía descendente frena el relevo medular"><div class="det"><p>Circuitos del tronco encefálico envían fibras descendentes que liberan noradrenalina, serotonina y opioides endógenos sobre el asta dorsal y reducen la transmisión: es la modulación. Estos circuitos reciben influencia de centros corticales y subcorticales de la emoción, la motivación y la cognición [8].</p>
+<p>Cuando el equilibrio se inclina hacia la facilitación y disminuye la inhibición descendente, el dolor tiende a cronificarse; por eso los fármacos que aumentan la noradrenalina espinal, como los inhibidores de la recaptación de serotonina y noradrenalina, alivian estados de dolor crónico [8]. En el dolor neuropático por cáncer la GPC recomienda antidepresivos tricíclicos (R: A) y propone gabapentina como adyuvante [3]. <span class="rem">↪ Posología en «Opioides»</span></p></div></li>
+<li class="nodo" id="m-6" data-clin="1" data-paso="Lesión nerviosa sensibiliza y dispara"><div class="det"><p>Cuando el nervio se comprime o se daña, las neuronas se vuelven hiperexcitables: disparan sin estímulo, responden de más a estímulos leves y la modulación descendente se altera. Es la base del dolor neuropático: el que se origina como consecuencia directa de una lesión o enfermedad que afecta al sistema somatosensorial y se percibe como quemazón u hormigueo [3].</p>
+<p>La alodinia es el dolor producido por un estímulo no nocivo en la piel y la hiperalgesia es la respuesta aumentada a un estímulo nocivo mínimo [3].</p>
+<p class="man">Se manifiesta como: quemazón, hormigueo y alodinia <button type="button" class="xref" data-ir="s-3" onclick="ir('cli','s-3')">Dolor neuropático</button></p></div></li>
+<li class="nodo" id="m-7" data-clin="1" data-paso="Opioide activa receptores µ y frena la señal"><div class="det"><p>Los opioides son agonistas de receptores acoplados a proteína G, de los cuales los µ (MOP, receptores de opioides tipo mu) son los principales para la analgesia clínica; se encuentran en el sistema nervioso central y periférico, y su activación hiperpolariza la célula y reduce su excitabilidad [7]. La morfina actúa así sobre las terminales del asta dorsal, el tronco encefálico y centros corticales.</p>
+<p>Dos consecuencias: la analgesia dura mientras haya fármaco ocupando el receptor, de modo que si el nivel cae antes de la siguiente dosis aparece dolor de fin de dosis; y los mismos receptores existen en el tubo digestivo y en el centro respiratorio, de ahí el estreñimiento y la depresión respiratoria <span class="rem">↪ En «Seguimiento»</span>.</p>
+<p class="man">Se manifiesta como: dolor que reaparece antes de la siguiente dosis <button type="button" class="xref" data-ir="s-4" onclick="ir('cli','s-4')">Dolor de fin de dosis</button></p></div></li>
+</ol>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>Los opioides clínicos actúan sobre receptores µ (MOP) acoplados a proteína G, en el sistema nervioso central y periférico; la hiperpolarización explica la analgesia [7].</p></aside>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>La disminución de la inhibición descendente favorece la cronificación del dolor; los inhibidores de la recaptación de serotonina y noradrenalina aumentan la noradrenalina espinal y alivian el dolor crónico [8].</p></aside>
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — el volumen del dolor</span>
+<p class="fey-b">Piensa en una radio con un botón de volumen. La lesión manda la canción, los nervios la llevan al cerebro y allí se escucha. Pero el cerebro también tiene una mano que baja el volumen cuando todo va bien. Si esa mano se cansa o el nervio está dañado, la radio suena fuerte aunque casi no haya canción. Los medicamentos son distintas formas de bajar el volumen: unos apagan la fuente, otros giran el botón.</p>
+<p class="mini fey-c">En medicina esto se llama… nocicepción, modulación descendente y dolor neuropático.</p>
+<p class="mini fey-c">Dónde falla la comparación: la radio solo transmite, pero el cerebro además agrega emoción y significado a la señal, y por eso el mismo estímulo duele distinto en dos personas [3].</p></div>
+
+<h2>Dónde actúa cada analgésico</h2>
+<div class="duo">
+<p>Cada grupo de fármacos interrumpe un paso distinto: los AINE actúan sobre la periferia y la inflamación y el paracetamol potencia la acción de los opioides [3]; los opioides, sobre los receptores µ del asta dorsal y del tronco encefálico [7]; los antidepresivos y anticonvulsivantes, sobre la modulación del dolor neuropático [3] [8]. Esa diversidad es la razón de la analgesia multimodal.</p>
+<figure class="dg"><div class="dg-t">Pasos de la cadena y fármacos que los interrumpen</div>
+<div class="dg-row"><div class="dg-n fr">Tumor o lesión</div><div class="dg-ar"><span class="dg-lab">libera</span></div><div class="dg-n b">Nociceptor y fibras Aδ y C</div><div class="dg-ar"><span class="dg-lab">conducen</span></div><div class="dg-n b">Asta dorsal</div><div class="dg-ar"><span class="dg-lab">proyecta</span></div><div class="dg-n p">Corteza y sistema límbico</div></div>
+<div class="dg-row"><div class="dg-col"><div class="dg-n ac">AINE</div><div class="dg-ar"><span class="dg-lab">actúan en</span></div><div class="dg-n s">Periferia</div></div><div class="dg-col"><div class="dg-n ac">Opioides</div><div class="dg-ar"><span class="dg-lab">activan µ</span></div><div class="dg-n s">Menos relevo medular</div></div><div class="dg-col"><div class="dg-n ac">Antidepresivos y gabapentina</div><div class="dg-ar"><span class="dg-lab">modulan</span></div><div class="dg-n s">Dolor neuropático</div></div></div>
+<figcaption class="mini">Se lee de izquierda a derecha en la fila superior; cada columna de la fila inferior es un grupo de fármacos y el paso que interrumpe.</figcaption></figure>
+</div>
+</section>
+<section class="tab" data-tab="cli">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Cómo distingues, por lo que cuenta el paciente, un dolor somático, visceral y neuropático, y qué clase de fármaco sugiere cada uno?</li>
+<li>¿Qué diferencia el dolor irruptivo, el incidental y el de fin de dosis, y por qué se corrigen de manera distinta?</li>
+<li>¿Por qué un dolor puede no ceder aunque se aumente el opioide y qué hallazgos orientan a un dolor total?</li>
+<li>¿Qué cambios del dolor obligan a reevaluar la enfermedad y no solo la dosis del analgésico?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>El dolor nociceptivo es somático (localizado, empeora con el movimiento) o visceral (profundo, mal localizado); el neuropático se describe como quemazón u hormigueo y puede acompañarse de alodinia [3].</li>
+<li>Dolor irruptivo: exacerbación súbita de gran intensidad (EVA mayor de 7) y corta duración, de menos de 20 a 30 minutos, sobre un dolor de fondo ya controlado (EVA menor de 5) [3].</li>
+<li>Dolor incidental: predecible, desencadenado por el movimiento o la tos; dolor de fin de dosis: aparece antes de la siguiente dosis y expresa infradosificación [3].</li>
+<li>Los dolores viscerales y somáticos responden bien a opioides; el óseo y la compresión de nervios, de forma parcial; el espasmo muscular y la infiltración de nervios, escasamente [3].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: GPC MSP Ecuador 2017 [3] (anexo 12, definiciones y recomendaciones de evaluación)</span></p>
+<div class="qv">
+<p data-e="p">Dolor de fondo persistente que limita el sueño y las actividades</p>
+<p data-e="p">Miedo, tristeza o insomnio que acompañan al dolor</p>
+<p data-e="v">Quemazón, hormigueo o alodinia en una zona del cuerpo</p>
+<p data-e="v">Exacerbaciones súbitas de corta duración sobre el dolor de fondo</p>
+<p data-e="a">Dolor que cede por completo sin ningún tratamiento</p>
+<p data-e="k"><button type="button" class="xref" data-ir="s-5" onclick="ir('cli','s-5')">Dolor continuo con componentes físico, psicológico, social y espiritual</button></p>
+</div>
+
+<h2>Rama somática y visceral: dolor nociceptivo</h2>
+<div class="signo" id="s-1"><h4>Dolor somático</h4>
+<dl>
+<dt>Cómo se reconoce</dt><dd>Dolor bien localizado, punzante o sordo, que empeora con el movimiento o la presión; es el patrón de las metástasis óseas y de la infiltración de partes blandas. Las localizaciones más frecuentes en pacientes con cáncer son la columna vertebral (36 %), el abdomen (27 %) y el tórax (24 %) [3].</dd>
+<dt>Por qué aparece</dt><dd>Los mediadores de la lesión excitan nociceptores somáticos superficiales o profundos y las fibras Aδ y C conducen una señal que el cerebro localiza con precisión. <button type="button" class="xref" data-ir="m-2" onclick="ir('fis','m-2')">← Fibras Aδ y C conducen la señal</button></dd>
+<dt>Qué significa</dt><dd>Responde bien a los opioides; el dolor óseo y el de compresión nerviosa responden solo parcialmente [3]. Los bifosfonatos se reservan para el dolor óseo metastásico cuando la radioterapia o la analgesia no bastan [3]. <span class="rem">↪ Posología en «Opioides»</span></dd>
+</dl></div>
+<div class="signo" id="s-2"><h4>Dolor visceral</h4>
+<dl>
+<dt>Cómo se reconoce</dt><dd>Dolor profundo, mal localizado, opresivo o en cólico, a veces referido a otra región y con náusea o sudoración; el paciente lo señala con la mano abierta y no con un dedo.</dd>
+<dt>Por qué aparece</dt><dd>Se excitan nociceptores viscerales y su señal converge en la médula con la de la piel, por lo que el cerebro asigna mal el origen. <button type="button" class="xref" data-ir="m-3" onclick="ir('fis','m-3')">← Relevo medular y vía al tálamo</button></dd>
+<dt>Qué significa</dt><dd>Se clasifica como nociceptivo visceral y responde bien a los opioides [3]. Un cólico por obstrucción tumoral necesita además tratar la causa.</dd>
+</dl></div>
+<aside class="perla" data-ex="caces"><div class="perla-t">Perla de examen</div><p>La GPC del MSP clasifica el dolor oncológico por fisiopatología en nociceptivo, neuropático o de presentación simultánea, antes llamado dolor mixto [3].</p></aside>
+
+<h2>Rama neuropática</h2>
+<div class="signo" id="s-3"><h4>Dolor neuropático</h4>
+<dl>
+<dt>Cómo se reconoce</dt><dd>Quemazón u hormigueo en la zona afectada, a veces dolor desencadenado por un roce (alodinia) o respuesta exagerada a un estímulo leve (hiperalgesia) [3]. Si se sospecha, el examen neurológico es detallado [3].</dd>
+<dt>Por qué aparece</dt><dd>La lesión o compresión del nervio vuelve hiperexcitables a las neuronas y altera la modulación descendente. <button type="button" class="xref" data-ir="m-6" onclick="ir('fis','m-6')">← Lesión nerviosa sensibiliza y dispara</button></dd>
+<dt>Qué significa</dt><dd>Se observa hasta en 40 % de los síndromes dolorosos del cáncer; los opioides solos pueden ser insuficientes y se añaden adyuvantes [3]. <span class="rem">↪ Posología en «Opioides»</span></dd>
+</dl></div>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>En el dolor neuropático por cáncer se recomiendan antidepresivos tricíclicos (R: A) y la combinación de opioide con gabapentina, que aumenta la boca seca, el estreñimiento y la sedación [3].</p></aside>
+
+<h2>Rama temporal: irruptivo, incidental y fin de dosis</h2>
+<div class="signo" id="s-4"><h4>Dolor de fin de dosis, irruptivo e incidental</h4>
+<dl>
+<dt>Cómo se reconoce</dt><dd>Fin de dosis: reaparece justo antes de la siguiente dosis programada. Irruptivo: exacerbación súbita y transitoria sobre un dolor de fondo ya controlado. Incidental: predecible y provocado por un estímulo, como moverse o toser, y por tanto evitable al suspender el estímulo [3].</dd>
+<dt>Por qué aparece</dt><dd>El efecto del opioide dura mientras ocupa el receptor µ; si el nivel cae antes de la siguiente dosis, el dolor vuelve. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Opioide activa receptores µ y frena la señal</button></dd>
+<dt>Qué significa</dt><dd>El fin de dosis expresa infradosificación y se corrige ajustando la dosis o el intervalo; el irruptivo necesita una dosis de rescate y puede indicar recrudecimiento de la enfermedad, por lo que obliga a reevaluar el tratamiento [3]. El incidental con dolor controlado en reposo exige recalcular la dosis con cautela por riesgo de toxicidad [3].</dd>
+</dl></div>
+<aside class="perla" data-ex="puce"><div class="perla-t">Perla de examen</div><p>El sílabo pide manejar el dolor irruptivo: su rescate es un opioide de vida media corta, y el dolor de fin de dosis expresa infradosificación de la dosis regular [3].</p></aside>
+
+<h2>Rama psicosocial: dolor total</h2>
+<div class="signo" id="s-5"><h4>Dolor total</h4>
+<dl>
+<dt>Cómo se reconoce</dt><dd>Dolor desproporcionado respecto de la lesión, con insomnio, fatiga, ansiedad, ira, aislamiento o pérdida de sentido; la GPC lo define como el sufrimiento que reúne problemas físicos, psicológicos, sociales y espirituales [3]. El dolor de origen psicosocial predominante se acompaña de aumentos constantes de dosis con escasa eficacia [3].</dd>
+<dt>Por qué aparece</dt><dd>La percepción suma un componente afectivo al sensorial; el miedo, la ira, la tristeza y el abandono social reducen la tolerancia al dolor [3]. <button type="button" class="xref" data-ir="m-4" onclick="ir('fis','m-4')">← Corteza y sistema límbico dan sufrimiento</button></dd>
+<dt>Qué significa</dt><dd>Subir el opioide no resuelve la parte emocional, social o espiritual: se evalúa de forma multidimensional y se involucra al equipo interdisciplinario [3] [2].</dd>
+</dl></div>
+
+<h2>Clasificación del dolor oncológico</h2>
+<div class="tw"><table>
+<thead><tr><th>Criterio</th><th>Tipos</th><th>Qué orienta</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Duración</th><td>Agudo (limitado en el tiempo); crónico (más de 3 meses)</td><td>El crónico lleva componente psicológico</td><td>[3]</td></tr>
+<tr><th>Patogenia</th><td>Nociceptivo (somático o visceral); neuropático; psicógeno</td><td>Elige adyuvantes y estrategia</td><td>[3]</td></tr>
+<tr><th>Curso</th><td>Continuo; irruptivo; incidental; de fin de dosis</td><td>Dosis regular frente a rescate</td><td>[3]</td></tr>
+<tr><th>Intensidad funcional</th><td>Leve: permite actividades; moderado: las interfiere; severo: interfiere con el descanso</td><td>Se relaciona con la escalera por EVA</td><td>[3]</td></tr>
+<tr><th>Sensibilidad a opioides</th><td>Buena: visceral y somático; parcial: óseo y compresión nerviosa; escasa: espasmo muscular e infiltración nerviosa</td><td>Predice la necesidad de adyuvantes</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">EVA: escala visual análoga; R: grado de recomendación de la GPC.</p>
+<p>Los sobrevivientes de cáncer pueden tener dolor como secuela del tratamiento oncológico, con las mismas pautas de control; las barreras para tratarlo son la falta de formación, el miedo a la adicción y a los efectos secundarios, y los problemas económicos [3].</p>
+</section>
+<section class="tab" data-tab="dx">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué el paciente, y no el equipo ni la familia, es el primer evaluador del dolor y qué haces si no puede comunicarse?</li>
+<li>¿Cómo se convierte un valor de EVA en un escalón de la escalera analgésica y qué más debe mirarse además del número?</li>
+<li>¿Qué datos de la historia, como el tipo de dolor, la comorbilidad y el riesgo de adicción, cambian la elección del fármaco?</li>
+<li>¿Qué mide el NECPAL como cribado y por qué su sensibilidad alta no lo convierte en un pronóstico?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>El paciente es el primer evaluador del dolor: el profesional tiende a subestimarlo y la familia a sobreestimarlo; la evaluación es multidimensional y se repite con frecuencia [3].</li>
+<li>Escalón según EVA: 1 a 3, primer escalón; 4 a 6, segundo; 7 a 10, tercero [3].</li>
+<li>Instrumentos validados en español: EVA y BPI; ESAS y PPS para síntomas y funcionalidad; DOLOPLUS-2 si hay deterioro cognitivo [3].</li>
+<li>Antes de iniciar opioides se estima el riesgo de adicción con el ORT: 3 o menos, bajo; 4 a 7, moderado; 8 o más, alto [3].</li>
+<li>NECPAL como cribado: sensibilidad de 87,5 % y valor predictivo negativo de 81,7 %, con especificidad baja: orienta a quién ofrecer atención paliativa, no el pronóstico individual [5].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: GPC MSP Ecuador 2017 [3]; NECPAL CCOMS-ICO: Gómez-Batiste 2017 [5]</span></p>
+<ol class="steps tg">
+<li data-paso="Preguntar al paciente la intensidad con EVA"><span class="tg">1.º</span> Pide al paciente que puntúe su dolor con la escala visual análoga (EVA): si es competente y puede comunicarse, él es el primer evaluador; la valoración se repite de forma regular y frecuente [3].</li>
+<li data-paso="Caracterizar con OPQRSTUV y clasificar"><span class="tg">Añade</span> Caracteriza el dolor con el acrónimo OPQRSTUV y clasifícalo como nociceptivo, neuropático o de presentación simultánea; si sospechas neuropático, haz un examen neurológico detallado [3].</li>
+<li data-paso="Historia del cáncer, fármacos y psicosocial"><span class="tg">Añade</span> Historia del cáncer, fármacos usados y su eficacia, comorbilidades (renal, hepática, cardiaca, respiratoria, deterioro cognitivo, abuso de sustancias), esfera psicosocial y familiograma; mide el deterioro funcional con el Barthel modificado [3].</li>
+<li data-paso="Estimar riesgo de adicción antes del opioide"><span class="tg">Añade</span> Antes de iniciar opioides, valora el riesgo de adicción con el Opioid Risk Tool (ORT) [3].</li>
+<li data-paso="Examen físico dirigido confirma el diagnóstico"><span class="tg">Confirma</span> El examen físico dirigido a las zonas dolorosas confirma el diagnóstico tras la anamnesis [3].</li>
+<li data-paso="DOLOPLUS-2 si hay deterioro cognitivo"><span class="tg">Solo si</span> El adulto mayor tiene deterioro cognitivo y dolor crónico: usa la escala DOLOPLUS-2 [3].</li>
+<li data-paso="La familia no sustituye al paciente competente"><span class="tg">No pidas</span> Que la familia puntúe el dolor si el paciente puede hacerlo: el equipo tiende a subestimarlo y la familia a sobreestimarlo [3].</li>
+<li data-paso="Dolor irruptivo nuevo: reevaluar la enfermedad"><span class="tg">Alarma</span> Un dolor irruptivo nuevo puede señalar recrudecimiento de la enfermedad: reevalúa el tratamiento previo [3].</li>
+</ol>
+
+<h2>Del número de EVA al escalón</h2>
+<div class="tw"><table>
+<thead><tr><th>EVA</th><th>Escalón de la OMS</th><th>Grupo de fármacos</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>1 a 3</th><td>Primer escalón</td><td>Paracetamol, AINE o inhibidores de COX-2, con o sin adyuvantes</td><td>[3]</td></tr>
+<tr><th>4 a 6</th><td>Segundo escalón</td><td>Opioide débil (codeína, tramadol) con no opioide; la GPC también contempla opioides fuertes para el dolor moderado</td><td>[3]</td></tr>
+<tr><th>7 a 10</th><td>Tercer escalón</td><td>Opioide fuerte; morfina por vía oral como primera elección</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">Un cuarto escalón de intervencionismo se plantea cuando los otros no han sido efectivos; todo paciente con dolor moderado a severo, sea cual sea su causa, debe recibir un opioide [3]. Con dolor no controlado con la dosis máxima de un escalón se sube al siguiente y no se cambia a otro analgésico equipotente [3]. COX-2: ciclooxigenasa 2. <span class="rem">↪ Posología en «Opioides»</span></p>
+<aside class="perla" data-ex="caces"><div class="perla-t">Perla de examen</div><p>GPC MSP 2017: EVA 1 a 3 corresponde al primer escalón, 4 a 6 al segundo y 7 a 10 al tercero; el tratamiento comienza en el escalón apropiado a la intensidad del dolor [3].</p></aside>
+<aside class="perla" data-ex="puce"><div class="perla-t">Perla de examen</div><p>El sílabo pide una evaluación precisa del dolor con la estrategia de la OMS: intensidad con EVA, tipo de dolor y escalón antes de elegir el fármaco [3].</p></aside>
+
+<h2>Instrumentos de evaluación y cribado</h2>
+<div class="tw"><table>
+<thead><tr><th>Prueba</th><th>S</th><th>E</th><th>VPP/VPN</th><th>Utilidad (descartar/confirmar)</th><th>Notas</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>EVA</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Cuantifica la intensidad; define el escalón</td><td>Validada en español; las caras de 0 a 5 ayudan a explicarla al paciente</td><td>[3]</td></tr>
+<tr><th>BPI (Brief Pain Inventory)</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Evaluación estructurada del dolor oncológico</td><td>Validado en español, junto con la EVA</td><td>[3]</td></tr>
+<tr><th>ESAS y PPS</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Síntomas y estado funcional</td><td>Se usan con atención al lenguaje y a la edad del paciente</td><td>[3]</td></tr>
+<tr><th>DOLOPLUS-2</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Dolor crónico en adulto mayor con deterioro cognitivo</td><td>Es la escala disponible más adecuada (R: B); faltan estudios de validez</td><td>[3]</td></tr>
+<tr><th>Opioid Risk Tool (ORT)</th><td>No establecida</td><td>No establecida</td><td>No establecida</td><td>Estima el riesgo de adicción</td><td>3 o menos, bajo; 4 a 7, moderado; 8 o más, alto</td><td>[3]</td></tr>
+<tr><th>NECPAL (cribado)</th><td>87,5 % (IC 95 % 84,3 a 90,7)</td><td>Baja; sin cifra en el resumen</td><td>VPN 81,7 % (IC 77,2 a 86,2); VPP bajo</td><td>Descarta con razonable confianza; no confirma</td><td>Mortalidad a 24 meses: 45,8 % en NECPAL positivos frente a 18,3 % en negativos</td><td>[5]</td></tr>
+<tr><th>Pregunta sorpresa sola</th><td>91,4 % (IC 88,7 a 94,1)</td><td>Baja; sin cifra en el resumen</td><td>VPN 84,2 % (IC 79,4 a 89,0); VPP bajo</td><td>Descarta; no confirma</td><td>Mortalidad a 24 meses: 44,6 % si positiva y 15,8 % si negativa</td><td>[5]</td></tr>
+</tbody></table></div>
+<p class="mini">S: sensibilidad; E: especificidad; VPP y VPN: valores predictivos positivo y negativo; IC: intervalo de confianza. La predicción de mortalidad del NECPAL fue ligeramente mejor que la de la pregunta sorpresa sola, con exactitud pronóstica de 55,2 % frente a 52,9 % [5]. ESAS: Edmonton Symptom Assessment Scale; PPS: Palliative Performance Scale.</p>
+
+<div class="dc" data-fn="dcDx"><div class="dc-t">Simulador · Decisión clínica — predice el escalón antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">EVA (0 a 10)</span><input type="number" data-n="eva" min="0" max="10" step="1" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Tipo de dolor</span>
+<button type="button" class="chip" data-g="tipo" data-v="noc" onclick="ch(this)">Nociceptivo</button>
+<button type="button" class="chip" data-g="tipo" data-v="neu" onclick="ch(this)">Neuropático</button>
+<button type="button" class="chip" data-g="tipo" data-v="amb" onclick="ch(this)">Ambos</button></div>
+<div class="dc-g"><span class="dc-l">Curso</span>
+<button type="button" class="chip" data-g="cur" data-v="cont" onclick="ch(this)">Continuo</button>
+<button type="button" class="chip" data-g="cur" data-v="irr" onclick="ch(this)">Con exacerbaciones irruptivas</button></div>
+<div class="dc-g"><span class="dc-l">Opioides previos</span>
+<button type="button" class="chip" data-g="op" data-v="naive" onclick="ch(this)">Nunca los ha usado</button>
+<button type="button" class="chip" data-g="op" data-v="ya" onclick="ch(this)">Ya los recibe</button></div>
+<div class="dc-g"><span class="dc-l">Situación asociada</span>
+<button type="button" class="chip" data-g="sit" data-v="mayor" data-m="1" onclick="ch(this)">Adulto mayor</button>
+<button type="button" class="chip" data-g="sit" data-v="ren" data-m="1" onclick="ch(this)">Insuficiencia renal</button>
+<button type="button" class="chip" data-g="sit" data-v="hep" data-m="1" onclick="ch(this)">Insuficiencia hepática grave</button>
+<button type="button" class="chip" data-g="sit" data-v="cog" data-m="1" onclick="ch(this)">Deterioro cognitivo</button>
+<button type="button" class="chip" data-g="sit" data-v="sero" data-m="1" onclick="ch(this)">Toma ISRS o tricíclico</button>
+<button type="button" class="chip" data-g="sit" data-v="conv" data-m="1" onclick="ch(this)">Convulsiones o metástasis cerebral</button></div>
+<div class="out"></div></div>
+</section>
+<section class="tab" data-tab="tx">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué la morfina oral es la primera elección en el dolor severo y cómo decides la dosis inicial según el paciente?</li>
+<li>¿Cómo se calcula la dosis de rescate y qué papel tiene en el ajuste de la dosis regular cada 24 horas?</li>
+<li>¿Cuándo pasas de una formulación de liberación inmediata a una prolongada o a un parche, y cuándo no debes hacerlo?</li>
+<li>¿Qué adyuvante eliges para el dolor neuropático y qué vigilas de cada uno?</li>
+<li>¿Por qué el laxante se prescribe desde el primer día y no cuando aparece el estreñimiento?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Principio de la OMS: por boca, por horario y por escalera, con dosis individualizada; se empieza en el escalón que corresponde a la EVA [3].</li>
+<li>Morfina oral de primera elección: 5 a 10 mg cada 4 horas si nunca recibió opioides; 2,5 a 5 mg cada 4 a 6 horas en el adulto mayor [3].</li>
+<li>Rescate: 1/6 a 1/10 de la dosis de 24 horas, siempre disponible; el aumento se hace cada 24 horas y no supera 33 a 50 % de la dosis de 24 horas [3].</li>
+<li>Con dosis de 24 horas estable se pasa a liberación prolongada cada 12 horas; los parches solo con dosis establecida y nunca en quien no ha recibido opioides [3].</li>
+<li>Laxante estimulante más osmótico desde el inicio; dolor neuropático: antidepresivo tricíclico o gabapentina como adyuvante [3].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: GPC MSP Ecuador 2017 [3]; EAPC 2012 [9] (solo resumen); farmacología: Pathan 2012 [7]</span></p>
+<ol class="steps tg">
+<li data-paso="Por boca, por horario y por escalera"><span class="tg">Principio</span> Administra los analgésicos por boca, por horario y por escalera analgésica, con dosis adicionales para el dolor irruptivo, y explica al paciente que el tratamiento continuo mejora los resultados [3].</li>
+<li data-paso="Morfina oral de liberación inmediata"><span class="tg">De elección</span> Morfina oral de liberación inmediata para titular, con el rescate disponible desde la primera dosis [3]. <span class="rem">↪ Posología en la tabla de esta pestaña</span></li>
+<li data-paso="Oxicodona o hidromorfona orales"><span class="tg">Alternativa</span> Oxicodona de liberación inmediata o hidromorfona oral cuando se prefiera otro opioide fuerte o no se tolere la morfina [3].</li>
+<li data-paso="Fentanilo o buprenorfina transdérmicos"><span class="tg">Alternativa</span> Fentanilo o buprenorfina transdérmicos si hay disfagia, náusea o vómito, o efectos adversos intolerables, siempre con dosis de 24 horas ya establecida [3].</li>
+<li data-paso="Laxante y antiemético desde el inicio"><span class="tg">Sintomático</span> Laxante estimulante más osmótico desde el primer día y antiemético disponible [3].</li>
+<li data-paso="Liberación prolongada con dosis estable"><span class="tg">Escala</span> Con dolor controlado y dosis de 24 horas estable, cambia a liberación prolongada cada 12 horas; si el dolor persiste con la dosis máxima, sube de escalón [3].</li>
+<li data-paso="Ajustar cada 24 horas según rescates"><span class="tg">Reevalúa</span> Reevalúa cada 24 horas contando cuántos rescates usó el paciente; aumenta la dosis regular sin exceder 33 a 50 % de la dosis de 24 horas [3].</li>
+<li data-paso="Metadona o dolor refractario con paliativista"><span class="tg">Especialista</span> La metadona y el dolor refractario o neuropático severo requieren supervisión del especialista en dolor o cuidados paliativos [3].</li>
+<li data-paso="No usar parche ni tramadol fuera de indicación"><span class="tg">Evita</span> Parche de fentanilo en quien nunca recibió opioides, y tramadol con ISRS, tricíclicos, convulsiones o sospecha de metástasis cerebrales [3].</li>
+</ol>
+
+<h2>Escalera de la OMS y principios del uso de opioides</h2>
+<div class="tw"><table>
+<thead><tr><th>Principio</th><th>Qué significa en la práctica</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Educar al paciente y la familia</th><td>Anticipar los efectos adversos: la sedación se tolera con rapidez, el estreñimiento no</td><td>[3]</td></tr>
+<tr><th>Adulto mayor o sin opioides previos</th><td>Dosis bajas y titulación lenta</td><td>[3]</td></tr>
+<tr><th>Liberación inmediata para titular y rescatar</th><td>La liberación sostenida es para el mantenimiento; no se fraccionan las presentaciones de acción sostenida</td><td>[3]</td></tr>
+<tr><th>Regular, con horario</th><td>El dolor continuo se trata con horario y no a libre demanda; siempre dosis adicional para el irruptivo</td><td>[3]</td></tr>
+<tr><th>Prevenir efectos adversos</th><td>Laxantes desde el inicio de la terapia con plan para el estreñimiento</td><td>[3]</td></tr>
+<tr><th>Función renal o hepática alterada</th><td>Consultar al especialista en dolor o cuidados paliativos para elegir opioide, dosis y vía</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">Con insuficiencia renal, el fentanilo, la metadona y la oxicodona de acción rápida son los opioides de elección y más seguros; con insuficiencia hepática severa, se reduce la dosis de opioides entre 25 y 50 % [3].</p>
+<aside class="perla" data-ex="caces"><div class="perla-t">Perla de examen</div><p>GPC MSP 2017: la morfina oral es el tratamiento de primera elección para el dolor oncológico severo (R: C); si nunca recibió opioides se inicia con 5 a 10 mg cada 4 horas, y 2,5 a 5 mg cada 4 a 6 horas en el adulto mayor [3].</p></aside>
+<aside class="perla" data-ex="caces puce"><div class="perla-t">Perla de examen</div><p>La dosis de rescate es de 1/6 a 1/10 de la dosis regular de 24 horas y debe estar siempre disponible; el aumento diario no excede 33 a 50 % de la dosis de 24 horas [3].</p></aside>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Antes de subir un opioide por dolor no controlado, se cuentan los rescates usados en 24 horas; un opioide transdérmico no se inicia en quien nunca recibió opioides por mayor riesgo de sobredosificación [3].</p></aside>
+
+<h2>Mecanismo de acción de los opioides y sus efectos</h2>
+<div class="duo">
+<p>La morfina y los demás opioides clínicos son agonistas de receptores µ acoplados a proteína G: hiperpolarizan la célula y frenan la transmisión nociceptiva [7]. Como estos receptores existen en el sistema nervioso central y periférico, el mismo mecanismo explica efectos esperables como la sedación y el estreñimiento, que la GPC pide anticipar [3] [7].</p>
+<figure class="dg"><div class="dg-t">Un receptor, un efecto terapéutico y varios efectos adversos</div>
+<div class="dg-row"><div class="dg-n ac">Opioide agonista µ</div><div class="dg-ar"><span class="dg-lab">activa</span></div><div class="dg-n b">Proteína G e hiperpolarización</div><div class="dg-ar"><span class="dg-lab">produce</span></div><div class="dg-n s">Menos transmisión del dolor</div></div>
+<div class="dg-row"><div class="dg-n ro">Sedación (sistema nervioso central)</div><div class="dg-n ro">Estreñimiento (tubo digestivo)</div><div class="dg-n ro">Depresión respiratoria (sobredosis)</div></div>
+<figcaption class="mini">La fila superior es el efecto buscado; la inferior, los efectos del mismo mecanismo que se anticipan y se previenen.</figcaption></figure>
+</div>
+
+<h2>Fármacos de la escalera, opioides y adyuvantes</h2>
+<div class="tw"><table>
+<thead><tr><th>Fármaco</th><th>Mecanismo de acción</th><th>Dosis</th><th>Vía</th><th>Frecuencia</th><th>Duración</th><th>Notas/ajustes</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Paracetamol</th><td>Analgésico no opioide del primer escalón que potencia la acción de los opioides; la fuente leída no detalla su blanco molecular. <button type="button" class="xref" data-ir="m-1" onclick="ir('fis','m-1')">← Paso</button></td><td>La GPC no fija miligramos; usar la ficha técnica</td><td>VO</td><td>Según ficha</td><td>Mientras haya dolor</td><td>Se puede asociar con fármacos del segundo y tercer escalón</td><td>[3]</td></tr>
+<tr><th>AINE</th><td>Inhiben la ciclooxigenasa y reducen las prostaglandinas que sensibilizan al nociceptor. <button type="button" class="xref" data-ir="m-1" onclick="ir('fis','m-1')">← Paso</button></td><td>Dosis mínima efectiva; la GPC no fija miligramos</td><td>VO</td><td>Según ficha</td><td>Periodos cortos; suspender si no sirven tras 1 semana</td><td>No usar dos AINE a la vez; con uso prolongado, protección gástrica (inhibidor de bomba de protones, anti-H2 a doble dosis o misoprostol); mayor riesgo en mayores de 65 años, úlcera péptica, insuficiencia renal, hepática o cardiaca</td><td>[3]</td></tr>
+<tr><th>Codeína</th><td>Opioide débil que actúa como agonista de receptores µ y frena la transmisión del dolor. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>30 a 60 mg para dolor; existe codeína/paracetamol 30 mg/500 mg</td><td>VO</td><td>Cada 4 h</td><td>Mientras haya dolor moderado</td><td>Estreñimiento; equivalencia: morfina oral = codeína dividida entre 10</td><td>[3]</td></tr>
+<tr><th>Tramadol</th><td>Opioide débil del segundo escalón; actúa sobre la vía opioide y se desaconseja con fármacos serotoninérgicos. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Presentaciones: 50 mg de acción inmediata; 100 a 150 mg de acción retardada</td><td>VO</td><td>Según presentación</td><td>Mientras haya dolor moderado</td><td>Evitar con ISRS o tricíclicos y con convulsiones o sospecha de metástasis cerebrales; vigilar glucemia por riesgo de hipoglucemia; equivalencia con morfina oral de 5:1 o 10:1</td><td>[3]</td></tr>
+<tr><th>Morfina de liberación inmediata</th><td>Agonista de receptores µ: hiperpolarización y menor transmisión del dolor. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>5 a 10 mg; adulto mayor 2,5 a 5 mg</td><td>VO</td><td>Cada 4 h (adulto mayor cada 4 a 6 h)</td><td>Titulación hasta 24 a 48 h de control</td><td>Rescate de 1/6 a 1/10 de la dosis de 24 h; aumento cada 24 h sin exceder 33 a 50 %; esperar 24 h antes de subir</td><td>[3]</td></tr>
+<tr><th>Morfina de liberación prolongada</th><td>Misma acción µ con liberación sostenida. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Dosis de 24 h ya establecida, repartida en dos tomas</td><td>VO</td><td>Cada 12 h</td><td>Mantenimiento</td><td>Tras control en 24 a 48 h con liberación inmediata; valorar 48 h antes de aumentar; no fraccionar</td><td>[3]</td></tr>
+<tr><th>Oxicodona</th><td>Agonista de receptores µ. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>5 a 10 mg de liberación inmediata; liberación prolongada de 10, 20 o 40 mg</td><td>VO</td><td>Inmediata cada 4 a 6 h; prolongada cada 12 h</td><td>Mantenimiento</td><td>Pasar a liberación prolongada con control a 24 h; sin techo terapéutico; precaución por acumulación; equivalencia morfina:oxicodona de 1,5:1 o 2:1</td><td>[3]</td></tr>
+<tr><th>Hidromorfona</th><td>Análogo de la morfina que actúa como agonista µ. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>1 mg en quien nunca recibió opioides; rescate de 0,25 a 0,5 mg; tabletas de 2,5 y 5 mg</td><td>VO</td><td>Cada 4 h; rescate cada hora</td><td>Mantenimiento</td><td>Alternativa si hay intolerancia; equivalencia morfina:hidromorfona de 5:1; sin techo terapéutico</td><td>[3]</td></tr>
+<tr><th>Fentanilo transdérmico</th><td>Opioide potente agonista µ liberado por parche. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Parche de 25 µg/h (4,2 mg); dosis según conversión de la morfina de 24 h</td><td>Transdérmica</td><td>Parche de liberación continua</td><td>Mantenimiento</td><td>Solo con dosis de 24 h ya establecida y dolor controlado; no en quien nunca recibió opioides; útil si hay disfagia, náusea o vómito; sin techo terapéutico</td><td>[3]</td></tr>
+<tr><th>Buprenorfina</th><td>Opioide que actúa sobre receptores µ con techo terapéutico relativo. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Parche de 35 µg/h; sublingual de 0,2 mg; SC, SL o IV de 0,1 a 0,3 mg</td><td>Transdérmica, sublingual, SC o IV</td><td>Parche continuo; bolos cada 8 a 12 h</td><td>Mantenimiento</td><td>Cuarta línea; indicada si hay efectos adversos intolerables, insuficiencia renal o mala adhesión oral; contraindicada en dolor agudo o titulación rápida; techo desde 70 µg/h</td><td>[3]</td></tr>
+<tr><th>Metadona</th><td>Agonista µ con propiedades no opioides y vida media larga, de 5 a 130 h frente a 2,5 h de la morfina. <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>5 mg cada 12 h como primer opioide fuerte (1 a 2,5 mg en ancianos); rescate de 5 mg cada 3 h</td><td>VO</td><td>Cada 12 h; rescate cada 3 h</td><td>Titular una vez por semana</td><td>Solo con supervisión del especialista; sin dosis equivalente única; acumulación; revisar interacciones; con más de 30 mg cada 12 h, el rescate pasa a 1/6 o 1/10 de la dosis de 24 h</td><td>[3]</td></tr>
+<tr><th>Amitriptilina</th><td>Antidepresivo tricíclico: aumenta la noradrenalina y la serotonina disponibles y refuerza la inhibición descendente. <button type="button" class="xref" data-ir="m-5" onclick="ir('fis','m-5')">← Paso</button></td><td>25 mg al acostarse, hasta 75 a 150 mg; adultos mayores frágiles desde 10 mg</td><td>VO</td><td>Al acostarse</td><td>Titular cada 3 a 7 días</td><td>Recomendado en dolor neuropático por cáncer (R: A); boca seca, sedación, retención urinaria; no usar con bloqueo cardiaco, arritmias o QT prolongado ni con ISRS; evitar en ancianos</td><td>[3] [8]</td></tr>
+<tr><th>Gabapentina</th><td>Anticonvulsivante que reduce la hiperexcitabilidad de las neuronas dañadas al unirse a la subunidad α2δ de los canales de calcio. <button type="button" class="xref" data-ir="m-6" onclick="ir('fis','m-6')">← Paso</button></td><td>100 a 300 mg una vez al día o tres veces al día; hasta 300 a 3 600 mg al día</td><td>VO</td><td>Una a tres veces al día</td><td>Titular cada 7 a 14 días</td><td>Sedación, edema periférico, ataxia; ajustar en falla renal; no suspender de forma súbita (1 a 2 semanas); con opioide aumenta boca seca, estreñimiento y sedación</td><td>[3]</td></tr>
+<tr><th>Dexametasona</th><td>Corticoide que reduce la inflamación y el edema alrededor del tumor o del nervio. <button type="button" class="xref" data-ir="m-1" onclick="ir('fis','m-1')">← Paso</button></td><td>4 a 16 mg al día</td><td>VO</td><td>Al día</td><td>Corto plazo</td><td>Poca evidencia en dolor óseo; valorar riesgo y beneficio; efectos cushingoides, sangrado digestivo, edema, agitación</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">VO: vía oral; SC: subcutánea; SL: sublingual; IV: intravenosa; ISRS: inhibidores selectivos de la recaptación de serotonina; QT: intervalo QT del electrocardiograma. Las dosis son las que cita la GPC del MSP 2017 [3]; el fármaco debe constar en el Cuadro Nacional de Medicamentos Básicos o justificarse según la norma vigente.</p>
+
+<div class="dc" data-fn="dcTx"><div class="dc-t">Simulador · Decisión clínica — predice la dosis antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Qué necesitas</span>
+<button type="button" class="chip" data-g="mod" data-v="ini" onclick="ch(this)">Iniciar morfina oral</button>
+<button type="button" class="chip" data-g="mod" data-v="aj" onclick="ch(this)">Ajustar la dosis regular</button>
+<button type="button" class="chip" data-g="mod" data-v="conv" onclick="ch(this)">Convertir a otro opioide o vía</button></div>
+<div class="dc-g"><span class="dc-l">Paciente</span>
+<button type="button" class="chip" data-g="edad" data-v="adulto" onclick="ch(this)">Adulto</button>
+<button type="button" class="chip" data-g="edad" data-v="mayor" onclick="ch(this)">Adulto mayor</button></div>
+<div class="dc-g"><span class="dc-l">Morfina oral de 24 h (mg)</span><input type="number" data-n="d24" min="0" step="1" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Rescates usados en 24 h</span><input type="number" data-n="resc" min="0" step="1" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Dosis de cada rescate (mg)</span><input type="number" data-n="rdose" min="0" step="0.5" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Destino de la conversión</span>
+<button type="button" class="chip" data-g="dest" data-v="sc" onclick="ch(this)">Morfina subcutánea</button>
+<button type="button" class="chip" data-g="dest" data-v="oxi" onclick="ch(this)">Oxicodona oral</button>
+<button type="button" class="chip" data-g="dest" data-v="hidro" onclick="ch(this)">Hidromorfona oral</button>
+<button type="button" class="chip" data-g="dest" data-v="fent" onclick="ch(this)">Fentanilo transdérmico</button>
+<button type="button" class="chip" data-g="dest" data-v="bup" onclick="ch(this)">Buprenorfina transdérmica</button></div>
+<div class="out"></div></div>
+</section>
+<section class="tab" data-tab="sc">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿En qué situaciones la vía subcutánea sustituye a la oral y qué ventaja tiene sobre la intravenosa?</li>
+<li>¿Cómo se convierte la dosis oral de morfina a subcutánea y cómo se calcula el rescate por esa vía?</li>
+<li>¿Qué cuidados del catéter y del sitio previenen las complicaciones locales y cómo se reconocen?</li>
+<li>¿Qué limita la mezcla de fármacos en una misma jeringa y por qué la evidencia sigue siendo escasa?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Si el paciente presenta vómito o disfagia, la GPC admite las vías transdérmica, subcutánea, transmucosa e intravenosa; la subcutánea se usa sobre todo cuando la oral o la intravenosa no son posibles [3] [10].</li>
+<li>La infusión subcutánea logró la misma analgesia que la intravenosa en un ensayo cruzado doble ciego, con 78 % de biodisponibilidad [11].</li>
+<li>Conversión: morfina oral de 24 horas dividida entre 2 es la dosis subcutánea de 24 horas; el rescate sigue siendo de 1/6 a 1/10 de esa dosis [3].</li>
+<li>Con EVA de 5 o más, la titulación rápida por vía subcutánea se hace con bolos de morfina y pausas, hasta un máximo de 30 mg; si no basta, se revisa la causa [3].</li>
+<li>Pocos fármacos tienen autorización subcutánea y la estabilidad de las mezclas está poco estudiada: mezclar solo con datos de compatibilidad confirmados [12] [10].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: GPC MSP Ecuador 2017 [3]; revisiones y estudios: Fonzo-Christe 2005 [10]; Broadhurst 2020 [13]</span></p>
+<div class="hb am"><div class="hb-t">Alcance</div><p>La GPC MSP de cuidados paliativos 2014 (anexo 6, fármacos por vía SC) no se pudo leer. No se tabulan sitios de inserción preferentes, ángulo, plazo de cambio del catéter, volúmenes máximos ni tablas de compatibilidad, porque no se confirmaron en una fuente accesible. El ejercicio «Ordenar» del kit solo admite pasos etiquetados en Evaluación y Opioides, de modo que la técnica va en una tabla.</p></div>
+
+<h2>Indicaciones y ventajas</h2>
+<div class="tw"><table>
+<thead><tr><th>Situación</th><th>Por qué la vía subcutánea</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Vómito o disfagia</th><td>La vía oral no se tolera; la GPC permite usar otras vías, entre ellas la subcutánea</td><td>[3]</td></tr>
+<tr><th>Vía oral o intravenosa imposible o inconveniente</th><td>En una encuesta geriátrica, la vía subcutánea se usaba sobre todo en pacientes paliativos o deshidratados cuando la oral o la intravenosa no eran posibles</td><td>[10]</td></tr>
+<tr><th>Dolor severo que requiere infusión continua</th><td>La infusión subcutánea de hidromorfona logró el mismo alivio, efectos adversos y rescates que la intravenosa; la biodisponibilidad fue 78 % de la intravenosa</td><td>[11]</td></tr>
+<tr><th>Hidratación del adulto mayor</th><td>La evidencia es fuerte para la hidratación subcutánea en adultos mayores e inconclusa en pacientes paliativos</td><td>[13]</td></tr>
+</tbody></table></div>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>La infusión subcutánea de un opioide equivale en analgesia y efectos adversos a la intravenosa (hidromorfona, ensayo cruzado doble ciego) y es más sencilla, con 78 % de biodisponibilidad [11].</p></aside>
+
+<h2>Dosificación por vía subcutánea</h2>
+<div class="tw"><table>
+<thead><tr><th>Conversión</th><th>Razón</th><th>Ejemplo de la GPC</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Morfina oral a morfina subcutánea</th><td>2:1 (dividir entre 2)</td><td>60 mg de morfina oral en 24 h equivalen a 30 mg subcutáneos en 24 h</td><td>[3]</td></tr>
+<tr><th>Oxicodona oral a subcutánea o intravenosa</th><td>1,5:1</td><td>30 mg orales equivalen a 20 mg en 24 h</td><td>[3]</td></tr>
+<tr><th>Hidromorfona oral a subcutánea o intravenosa</th><td>2:1</td><td>32 mg orales equivalen a 16 mg en 24 h</td><td>[3]</td></tr>
+<tr><th>Metadona oral a subcutánea o intravenosa</th><td>Dividir entre 2</td><td>10 mg orales equivalen a 5 mg en 24 h; por su vida media larga puede darse cada 8 o 12 h</td><td>[3]</td></tr>
+<tr><th>Morfina subcutánea a buprenorfina subcutánea</th><td>30 a 40:1</td><td>40 mg de morfina equivalen a 1 mg de buprenorfina en 24 h</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">Las tablas de conversión son solo parámetros de referencia inicial [3]. El rescate subcutáneo es de 1/6 a 1/10 de la dosis subcutánea de 24 horas. Posología de cada opioide en «Opioides».</p>
+<div class="card"><b>Titulación rápida subcutánea con morfina (EVA de 5 o más).</b> Se dan bolos de 2 mg cada 5 minutos hasta 10 mg, pausa de 10 minutos y se repite; hasta tres series (máximo de 30 mg en total), y si el dolor sigue se revisa la causa. La dosis efectiva se toma como la de cada 4 horas: por ejemplo, 9 mg efectivos equivalen a 54 mg en 24 horas por infusión, con rescate de 1/10 de esa dosis [3].</div>
+<aside class="perla" data-ex="caces puce"><div class="perla-t">Perla de examen</div><p>Morfina oral a subcutánea: dividir entre 2; y la titulación rápida subcutánea o intravenosa se recomienda en dolor moderado a severo con EVA de 5 o más (R: C) [3].</p></aside>
+
+<h2>Técnica de colocación y cuidados</h2>
+<div class="tw"><table>
+<thead><tr><th>Paso</th><th>Qué se hace</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><th>Indicación y fármacos</th><td>Confirma que la vía oral no sirve y que el fármaco tiene uso subcutáneo reconocido</td><td>Solo 13 de 34 fármacos revisados en un hospital geriátrico tenían licencia subcutánea [10]</td></tr>
+<tr><th>Material</th><td>Catéter plástico (en la práctica del sílabo, catlon n.º 22) y no aguja metálica rígida</td><td>En un estudio de 30 dispositivos, la cánula plástica alada de vialon tuvo 0 % de reacciones del sitio y de fallas mecánicas, frente a 50 % de reacciones con la aguja metálica, y duró más horas [14]</td></tr>
+<tr><th>Sitio</th><td>Piel sana, sin edema ni lesión, donde el paciente pueda moverse sin que se acode el catéter</td><td>Las complicaciones mecánicas medidas fueron el acodamiento y el desplazamiento [14]</td></tr>
+<tr><th>Colocación y fijación</th><td>Asepsia, inserción bajo la piel, retirada del mandril y fijación con apósito transparente</td><td>Evita desplazamiento y permite ver el sitio</td></tr>
+<tr><th>Purga y administración</th><td>Cargar el volumen muerto del sistema y administrar en bolos o infusión continua</td><td>Asegura que la dosis llegue al paciente y no se pierda en la línea</td></tr>
+<tr><th>Vigilancia y rotación</th><td>Revisar el sitio con regularidad y cambiarlo ante signos de reacción</td><td>Hematoma, edema, eritema y ampollas fueron las reacciones locales medidas [14]</td></tr>
+</tbody></table></div>
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — la reserva bajo la piel</span>
+<p class="fey-b">Imagina que la piel tiene un pequeño colchón de grasa justo debajo. Si dejas allí una gotita de medicina con un tubito delgado, el colchón la va soltando poco a poco hacia la sangre, como una esponja que se exprime despacio. Así no hace falta tragar pastillas cuando uno vomita o no puede tragar. Pero la esponja se irrita si se usa siempre el mismo lugar o si la mezcla es demasiado fuerte.</p>
+<p class="mini fey-c">En medicina esto se llama… absorción subcutánea y vía subcutánea.</p>
+<p class="mini fey-c">Dónde falla la comparación: la esponja suelta todo igual, pero el fármaco se absorbe a un ritmo que depende de la irrigación del tejido y de lo que se mezcle en la jeringa [10].</p></div>
+
+<h2>Complicaciones y qué hacer</h2>
+<div class="tw"><table>
+<thead><tr><th>Complicación</th><th>Cómo se reconoce</th><th>Conducta</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Reacción local del sitio</th><td>Hematoma, edema, eritema o ampollas alrededor del catéter</td><td>Cambiar el sitio de inserción</td><td>[14]</td></tr>
+<tr><th>Falla mecánica</th><td>Catéter acodado o desplazado: la infusión no avanza o el paciente vuelve a tener dolor</td><td>Recolocar el catéter y reevaluar el dolor</td><td>[14]</td></tr>
+<tr><th>Inyección dolorosa o inflamación local (por ejemplo, con metadona)</th><td>Dolor al administrar o inflamación en el sitio</td><td>Pasar a vía intravenosa o infusión continua</td><td>[3]</td></tr>
+<tr><th>Reacción dérmica por infusión continua de metadona</th><td>Reacción de la piel en el sitio de infusión</td><td>Diluir en 20 a 30 mL, cambiar el sitio cada día, hidrocortisona tópica al 1 % bajo vendaje oclusivo; valorar añadir dexametasona 1 mg si es compatible</td><td>[3]</td></tr>
+</tbody></table></div>
+
+<h2>Mezclas y estabilidad</h2>
+<p>La evidencia sobre la estabilidad de mezclas en infusiones subcutáneas es limitada: una revisión estructurada encontró 21 estudios con 32 combinaciones de 24 fármacos, casi todas compatibles, pero el mayor riesgo de degradación química correspondió al midazolam y casi no hay datos microbiológicos [12]. El estándar de práctica es limitar la infusión a 24 horas por falta de datos de estabilidad; la extensión a 48 horas no tiene evidencia suficiente [12].</p>
+<p>El haloperidol y el furosemide se usan fuera de indicación por esta vía, sin estudios bien diseñados que los respalden; solo la morfina y la hidratación estaban evaluadas en estudios de alto nivel [10]. Una revisión de revisiones identificó fármacos con evidencia sólida, otros con evidencia débil o inconclusa y cuatro no apropiados para la vía subcutánea [13]. Las velocidades de infusión de líquidos subcutáneos (hipodermoclisis) varían mucho y no hay consenso sobre sitio, modo, volumen ni ritmo [15].</p>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>No todo fármaco puede mezclarse ni administrarse por vía subcutánea: solo 13 de 34 fármacos de uso geriátrico tienen licencia y las mezclas con midazolam son las más expuestas a degradación química [12] [10].</p></aside>
+</section>
+<section class="tab" data-tab="seg">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué se espera que la sedación ceda con el tiempo pero el estreñimiento no, y cómo cambia eso lo que se prescribe desde el primer día?</li>
+<li>¿Cómo distingues una depresión respiratoria que exige naloxona de una que solo pide esperar y reducir la dosis, y por qué la naloxona se da diluida y lenta?</li>
+<li>¿Cuándo se rota de opioide y cómo se calcula la dosis nueva con las tablas de equianalgesia?</li>
+<li>¿Qué miedos sobre los opioides conviene aclarar con el paciente y la familia y cuándo se refiere a un nivel superior?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Los efectos adversos de los opioides son predecibles: la sedación suele tolerarse con rapidez, el estreñimiento no, por lo que el laxante estimulante más osmótico se prescribe desde el inicio [3].</li>
+<li>Naloxona solo si la frecuencia respiratoria es menor de 8 por minuto con cianosis o deterioro de conciencia: 400 µg en 10 mL de solución salina, 80 µg intravenosos lentos y luego 20 µg cada 2 minutos [3].</li>
+<li>Con frecuencia respiratoria mayor de 8, sin cianosis y que puede aumentar sola, la conducta es expectante y se reduce u omite la siguiente dosis de opioide [3].</li>
+<li>Las tablas de conversión son solo la referencia inicial para rotar: morfina oral a fentanilo o buprenorfina transdérmicos es 100:1, a hidromorfona 5:1 y a oxicodona 1,5:1 o 2:1; la metadona es variable y va con el especialista [3].</li>
+<li>Se estima el riesgo de adicción con el ORT antes de iniciar, pero el miedo a la adicción es una barrera para tratar el dolor y no un motivo para negar el opioide [3].</li>
+</ul></div>
+<p><span class="badge b-pu">Guía rectora: GPC MSP Ecuador 2017 [3]; farmacología de receptores: Pathan 2012 [7]; opioides en cáncer: EAPC 2012 [9] (solo resumen)</span></p>
+
+<h2>Efectos adversos por mecanismo</h2>
+<div class="tw"><table>
+<thead><tr><th>Efecto</th><th>Mecanismo</th><th>Prevención y manejo</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Estreñimiento</th><td>Los receptores µ también están en el sistema nervioso periférico y el tubo digestivo, donde reducen la motilidad; no se tolera con el tiempo <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Profilaxis en todo paciente con opioide regular: estimulante (senna o bisacodilo) más osmótico (lactulosa o polietilenglicol 3350); metilnaltrexona si no responde, contraindicada si se sospecha obstrucción intestinal</td><td>[3] [7]</td></tr>
+<tr><th>Náusea y vómito</th><td>Efecto adverso predecible del opioide</td><td>Antiemético accesible desde el inicio del tratamiento; no hay diferencias significativas entre antieméticos</td><td>[3]</td></tr>
+<tr><th>Sedación</th><td>Efecto central del agonista µ; suele tolerarse rápido <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Anticiparla y educar al paciente; en adultos mayores y sin opioides previos, dosis bajas y titulación lenta; la combinación con gabapentina la aumenta</td><td>[3] [7]</td></tr>
+<tr><th>Depresión respiratoria</th><td>Sobredosis o acumulación de un agonista µ <button type="button" class="xref" data-ir="m-7" onclick="ir('fis','m-7')">← Paso</button></td><td>Naloxona a dosis bajas según el protocolo siguiente; suspender el opioide y vigilar</td><td>[3]</td></tr>
+<tr><th>Acumulación en insuficiencia hepática o renal</th><td>En la insuficiencia hepática moderada a severa se acumulan el fármaco y sus metabolitos y se prolonga la vida media</td><td>Hepática severa: reducir la dosis de opioide entre 25 y 50 %; renal: dosis y frecuencias menores y preferir fentanilo, metadona u oxicodona de acción rápida</td><td>[3]</td></tr>
+<tr><th>Neurotoxicidad</th><td>Toxicidad del opioide previo que la GPC contempla al rotar a metadona</td><td>Si hay neurotoxicidad con el opioide anterior, usar una dosis apropiada de otro opioide fuerte</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">µ: receptor opioide mu. En el neuroaxial la GPC añade mioclonía, prurito y retención urinaria entre las complicaciones; la analgesia intratecal o epidural requiere equipo interdisciplinario [3].</p>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>Los receptores µ existen en el sistema nervioso central y periférico: el mismo agonista que alivia el dolor produce sedación y estreñimiento, y a dosis excesivas depresión respiratoria [7] [3].</p></aside>
+<aside class="perla" data-ex="caces"><div class="perla-t">Perla de examen</div><p>GPC MSP 2017: todo paciente con opioide regular recibe profilaxis del estreñimiento combinando un estimulante de la motilidad y un laxante osmótico (R: C) [3].</p></aside>
+
+<h2>Protocolo de naloxona</h2>
+<div class="tw"><table>
+<thead><tr><th>Situación o paso</th><th>Acción según la GPC</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Frecuencia respiratoria mayor de 8, sin cianosis</th><td>Conducta expectante; considerar reducir u omitir la siguiente dosis de opioide; si hay infusión continua, suspenderla</td><td>[3]</td></tr>
+<tr><th>Frecuencia respiratoria menor de 8 con cianosis o deterioro de conciencia: 1</th><td>Detener la administración de opioides</td><td>[3]</td></tr>
+<tr><th>2</th><td>Diluir una ampolla de naloxona (400 µg) en 10 mL de solución salina al 0,9 %: 40 µg/mL</td><td>[3]</td></tr>
+<tr><th>3</th><td>80 µg (2 mL) por vía intravenosa lenta; lavar la vía con solución salina</td><td>[3]</td></tr>
+<tr><th>4</th><td>20 µg (0,5 mL) cada 2 minutos según la mejoría de la frecuencia respiratoria, lavando la vía tras cada dosis</td><td>[3]</td></tr>
+<tr><th>5</th><td>Esperar respuesta: suelen bastar 80 a 160 µg (2 a 4 mL), con aumento de la frecuencia y del estado de conciencia; por su vida media corta pueden necesitarse más bolos</td><td>[3]</td></tr>
+<tr><th>6</th><td>Esperar mejoría sostenida antes de reiniciar el opioide; sin respuesta, buscar otras causas tóxico-metabólicas</td><td>[3]</td></tr>
+<tr><th>Opioide de acción prolongada</th><td>Monitorizar al paciente al menos 24 horas más y repetir la dosis según el cuadro</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">La administración lenta busca evitar el antagonismo completo y la aparición súbita del dolor o un síndrome de abstinencia aguda en quien tiene dependencia física [3].</p>
+<div class="fey"><span class="fey-t">Explícalo como a un niño de 10 años — el freno de mano</span>
+<p class="fey-b">Piensa en un carro cuyo freno se pega de más y casi lo detiene. Si sueltas el freno de golpe, el carro sale disparado y se va de lado. Por eso la medicina que revierte el efecto del analgésico se da en gotas pequeñas, esperando entre una y otra: se afloja el freno lo justo para que el paciente vuelva a respirar bien, sin que el dolor regrese de golpe.</p>
+<p class="mini fey-c">En medicina esto se llama… antagonista opioide y dosis titulada de naloxona.</p>
+<p class="mini fey-c">Dónde falla la comparación: el freno no se desgasta con el tiempo, pero la naloxona dura menos que muchos opioides, de modo que el efecto del opioide puede volver y hay que seguir observando [3].</p></div>
+<aside class="perla" data-ex="usmle2 mir enarm caces"><div class="perla-t">Perla de examen</div><p>La naloxona revierte la depresión respiratoria por opioides y se da a dosis bajas y lentas para evitar el antagonismo completo, el dolor súbito y la abstinencia aguda; con opioides de acción prolongada se vigila al menos 24 horas más [3].</p></aside>
+
+<h2>Rotación de opioides y equianalgesia</h2>
+<div class="tw"><table>
+<thead><tr><th>Conversión</th><th>Razón</th><th>Cálculo</th><th>Ejemplo de la GPC</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Codeína a morfina oral</th><td>10:1</td><td>Dividir la dosis de 24 h entre 10</td><td>240 mg de codeína = 24 mg de morfina</td><td>[3]</td></tr>
+<tr><th>Tramadol a morfina oral</th><td>5:1 (10:1 por preferencia médica)</td><td>Dividir entre 5 o entre 10</td><td>400 mg de tramadol = 80 mg (o 40 mg) de morfina</td><td>[3]</td></tr>
+<tr><th>Morfina a hidromorfona oral</th><td>5:1</td><td>Dividir entre 5</td><td>60 mg de morfina = 12 mg de hidromorfona</td><td>[3]</td></tr>
+<tr><th>Morfina a oxicodona oral</th><td>1,5:1 o 2:1</td><td>Dividir entre 1,5 o entre 2</td><td>60 mg de morfina = 40 mg (o 30 mg) de oxicodona</td><td>[3]</td></tr>
+<tr><th>Morfina oral a fentanilo transdérmico</th><td>100:1</td><td>Multiplicar los mg de 24 h por 10 para µg en 24 h y dividir entre 24 para µg/h</td><td>300 mg de morfina = 3 000 µg/24 h = 125 µg/h</td><td>[3]</td></tr>
+<tr><th>Morfina oral a buprenorfina transdérmica</th><td>100:1</td><td>Igual que el anterior</td><td>84 mg de morfina = 840 µg/24 h = 35 µg/h</td><td>[3]</td></tr>
+<tr><th>Morfina oral a subcutánea o intravenosa</th><td>2:1 o 3:1</td><td>Dividir entre 2 (subcutánea) o entre 3 (intravenosa)</td><td>60 mg orales = 30 mg SC = 20 mg IV</td><td>[3]</td></tr>
+<tr><th>Morfina a metadona</th><td>Variable (método de Ripamonti 4:1, 8:1 o 12:1 según la morfina de 24 h)</td><td>Dividir entre 4, 8 o 12; solo con especialista</td><td>Morfina de 24 h de 30 a 90 mg: 4:1; de 90 a 300 mg: 8:1; más de 300 mg: 12:1</td><td>[3]</td></tr>
+</tbody></table></div>
+<p class="mini">Las tablas de conversión son solo parámetros de referencia iniciales; la terapia se individualiza [3]. La buprenorfina transdérmica tiene techo relativo desde 70 µg/h y se considera cuarta línea; el fentanilo transdérmico no va en quien nunca recibió opioides [3].</p>
+<aside class="perla" data-ex="puce usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Rotación morfina oral a fentanilo transdérmico: mg de 24 horas por 10 dan µg en 24 horas, y entre 24 dan µg/h; 60 mg de morfina oral corresponden a 25 µg/h [3].</p></aside>
+
+<h2>Mitos, adicción y precauciones universales</h2>
+<div class="tw"><table>
+<thead><tr><th>Mito o miedo</th><th>Qué dice la GPC</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>«Los opioides son solo para el final»</th><td>Son tratamiento de primera línea en el dolor moderado a severo, con efectos adversos predecibles y varias vías de administración</td><td>[3]</td></tr>
+<tr><th>«Me van a volver adicto»</th><td>Se valora el riesgo con el ORT y se aplican precauciones universales; el miedo a la adicción es una barrera para el control del dolor</td><td>[3]</td></tr>
+<tr><th>«Me van a dejar dormido»</th><td>La sedación se anticipa y se tolera con rapidez, a diferencia del estreñimiento</td><td>[3]</td></tr>
+<tr><th>«Si el dolor vuelve, es que ya no hace efecto»</th><td>Un dolor irruptivo puede indicar recrudecimiento de la enfermedad: se reevalúa el tratamiento y se cuentan los rescates</td><td>[3]</td></tr>
+</tbody></table></div>
+<div class="card"><b>Precauciones universales y las cinco «A».</b> Diagnóstico diferencial adecuado, evaluación psicológica con riesgo de adicción, consentimiento informado, aceptación del tratamiento, evaluación del dolor antes y después, reevaluación del nivel funcional, revisión periódica y documentación. Se evalúan regularmente Analgesia, Actividad, Ambiente hostil, efectos Adversos y Afectividad [3].</div>
+
+<h2>Cuándo referir</h2>
+<div class="tw"><table>
+<thead><tr><th>Nivel</th><th>Qué hace</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Primer nivel</th><td>Tratamiento inicial y de seguimiento del dolor, con la escalera de la OMS; refiere si no logra el control</td><td>[3]</td></tr>
+<tr><th>Segundo nivel</th><td>Identifica la causa que prolonga el dolor, interconsulta a la unidad del dolor o cuidados paliativos y contacta al tercer nivel si el dolor es refractario</td><td>[3]</td></tr>
+<tr><th>Tercer nivel</th><td>Trata el dolor no controlado y aplica intervencionismo del cuarto escalón; contrarreferencia al lograr alivio y tratar la causa</td><td>[3]</td></tr>
+</tbody></table></div>
+
+<div class="dc" data-fn="dcSeg"><div class="dc-t">Simulador · Decisión clínica — predice la conducta antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Problema</span>
+<button type="button" class="chip" data-g="ef" data-v="resp" onclick="ch(this)">Posible depresión respiratoria</button>
+<button type="button" class="chip" data-g="ef" data-v="estre" onclick="ch(this)">Estreñimiento</button>
+<button type="button" class="chip" data-g="ef" data-v="nau" onclick="ch(this)">Náusea o vómito</button>
+<button type="button" class="chip" data-g="ef" data-v="sed" onclick="ch(this)">Sedación</button>
+<button type="button" class="chip" data-g="ef" data-v="rot" onclick="ch(this)">Efectos intolerables o dolor no controlado</button>
+<button type="button" class="chip" data-g="ef" data-v="ren" onclick="ch(this)">Insuficiencia renal</button>
+<button type="button" class="chip" data-g="ef" data-v="hep" onclick="ch(this)">Insuficiencia hepática severa</button></div>
+<div class="dc-g"><span class="dc-l">Frecuencia respiratoria (por minuto)</span><input type="number" data-n="fr" min="0" step="1" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Otros datos</span>
+<button type="button" class="chip" data-g="sig" data-v="cian" data-m="1" onclick="ch(this)">Cianosis o deterioro de conciencia</button>
+<button type="button" class="chip" data-g="sig" data-v="lp" data-m="1" onclick="ch(this)">Opioide de acción prolongada</button>
+<button type="button" class="chip" data-g="sig" data-v="obs" data-m="1" onclick="ch(this)">Sospecha de obstrucción intestinal</button>
+<button type="button" class="chip" data-g="sig" data-v="inf" data-m="1" onclick="ch(this)">Infusión continua de opioide</button></div>
+<div class="out"></div></div>
+
+<div class="acc refs"><button type="button" class="acc-h" onclick="tog(this)">Referencias (Vancouver) <span class="chev">▾</span></button><div class="acc-b"><ol class="vanc">
+<li>Radbruch L, De Lima L, Knaul F, Wenk R, Ali Z, Bhatnaghar S, et al. Redefining palliative care: a new consensus-based definition. J Pain Symptom Manage. 2020;60(4):754-764. PMID: 32387576. doi:10.1016/j.jpainsymman.2020.04.027. <span class="mini">[Consenso]</span></li>
+<li>Clark D. 'Total pain', disciplinary power and the body in the work of Cicely Saunders, 1958-1967. Soc Sci Med. 1999;49(6):727-736. PMID: 10459885. doi:10.1016/s0277-9536(99)00098-2. <span class="mini">[Estudio histórico]</span></li>
+<li>Ministerio de Salud Pública del Ecuador. Tratamiento del dolor oncológico en adultos. Guía de Práctica Clínica. Quito: Dirección Nacional de Normatización; 2017. Disponible en: https://www.salud.gob.ec/wp-content/uploads/2017/06/Dolor-oncol%C3%B3gico-GPC-final-12-12-2016-1.pdf <span class="mini">[Guía]</span></li>
+<li>Gómez-Batiste X, Martínez-Muñoz M, Blay C, Amblàs J, Vila L, Costa X, et al. Identifying patients with chronic conditions in need of palliative care in the general population: development of the NECPAL tool and preliminary prevalence rates in Catalonia. BMJ Support Palliat Care. 2013;3(3):300-308. PMID: 24644748. doi:10.1136/bmjspcare-2012-000211. <span class="mini">[Desarrollo de la herramienta]</span></li>
+<li>Gómez-Batiste X, Martínez-Muñoz M, Blay C, Amblàs J, Vila L, Costa X, et al. Utility of the NECPAL CCOMS-ICO tool and the Surprise Question as screening tools for early palliative care and to predict mortality in patients with advanced chronic conditions: a cohort study. Palliat Med. 2017;31(8):754-763. PMID: 27815556. doi:10.1177/0269216316676647. <span class="mini">[Cohorte prospectiva]</span></li>
+<li>López-Alba JA, Jaramillo-García DM, Reina-Gamba NC. Content validity of the NECPAL CCOMS-ICO© in Spanish to identify palliative needs in children and adolescents with cancer. Invest Educ Enferm. 2022;40(1):e06. PMID: 35485619. doi:10.17533/udea.iee.v40n1e06. <span class="mini">[Validación de contenido, población pediátrica]</span></li>
+<li>Pathan H, Williams J. Basic opioid pharmacology: an update. Br J Pain. 2012;6(1):11-16. PMID: 26516461. doi:10.1177/2049463712438493. <span class="mini">[Revisión]</span></li>
+<li>Ossipov MH, Morimura K, Porreca F. Descending pain modulation and chronification of pain. Curr Opin Support Palliat Care. 2014;8(2):143-151. PMID: 24752199. doi:10.1097/SPC.0000000000000055. <span class="mini">[Revisión]</span></li>
+<li>Caraceni A, Hanks G, Kaasa S, Bennett MI, Brunelli C, Cherny N, et al. Use of opioid analgesics in the treatment of cancer pain: evidence-based recommendations from the EAPC. Lancet Oncol. 2012;13(2):e58-e68. PMID: 22300860. doi:10.1016/S1470-2045(12)70040-2. <span class="mini">[Guía; solo resumen]</span></li>
+<li>Fonzo-Christe C, Vukasovic C, Wasilewski-Rasca AF, Bonnabry P. Subcutaneous administration of drugs in the elderly: survey of practice and systematic literature review. Palliat Med. 2005;19(3):208-219. PMID: 15920935. doi:10.1191/0269216304pm1006oa. <span class="mini">[Encuesta y revisión]</span></li>
+<li>Moulin DE, Kreeft JH, Murray-Parsons N, Bouquillon AI. Comparison of continuous subcutaneous and intravenous hydromorphone infusions for management of cancer pain. Lancet. 1991;337(8739):465-468. PMID: 1704089. doi:10.1016/0140-6736(91)93401-t. <span class="mini">[Ensayo cruzado doble ciego]</span></li>
+<li>Baker J, Dickman A, Mason S, Ellershaw J. The current evidence base for the feasibility of 48-hour continuous subcutaneous infusions (CSCIs): a systematically-structured review. PLoS One. 2018;13(3):e0194236. PMID: 29538455. doi:10.1371/journal.pone.0194236. <span class="mini">[Revisión sistemática]</span></li>
+<li>Broadhurst D, Cooke M, Sriram D, Gray B. Subcutaneous hydration and medications infusions (effectiveness, safety, acceptability): a systematic review of systematic reviews. PLoS One. 2020;15(8):e0237572. PMID: 32833979. doi:10.1371/journal.pone.0237572. <span class="mini">[Revisión de revisiones]</span></li>
+<li>Neo SH, Khemlani MH, Sim LK, Seah AST. Winged metal needles versus plastic winged and nonwinged cannulae for subcutaneous infusions in palliative care: a quality improvement project to enhance patient care and medical staff safety in a Singaporean hospital. J Palliat Med. 2016;19(3):318-322. PMID: 26583758. doi:10.1089/jpm.2015.0085. <span class="mini">[Proyecto de mejora, 30 dispositivos]</span></li>
+<li>Forbat L, Kunicki N, Chapman M, Lovell C. How and why are subcutaneous fluids administered in an advanced illness population: a systematic review. J Clin Nurs. 2017;26(9-10):1204-1216. PMID: 27982484. doi:10.1111/jocn.13683. <span class="mini">[Revisión sistemática]</span></li>
+</ol></div></div>
+</section>
+<script>
+function r5(x){return Math.round(x*2)/2;}
+function fm(x){var v=r5(x);return String(v).replace('.',',');}
+function dcDx(dc){
+  var e=num(dc,'eva'), t=sel(dc,'tipo')[0], c=sel(dc,'cur')[0], o=sel(dc,'op')[0], s=sel(dc,'sit'), h='', esc;
+  if(isNaN(e)){out(dc,'<p>Indica el valor de EVA (0 a 10), el tipo de dolor y la situación del paciente para ver el escalón y el plan.</p>');return;}
+  if(e<0||e>10||e!==Math.floor(e)){out(dc,'<p>Usa un número entero de 0 a 10 para la EVA.</p>');return;}
+  if(e===0){out(dc,'<p><b>Sin dolor (EVA 0):</b> no hay indicación de analgesia; reevalúa de forma regular y frecuente [3].</p><span class="cf">Si la EVA fuera de 1 a 3 → primer escalón de la escalera de la OMS [3].</span>');return;}
+  var opioid;
+  if(e<=3){esc=1;h+='<p><b>Primer escalón (EVA '+e+'):</b> paracetamol, AINE o inhibidor de COX-2, con o sin adyuvantes [3].</p>';opioid=false;}
+  else if(e<=6){esc=2;h+='<p><b>Segundo escalón (EVA '+e+'):</b> opioide débil (codeína o tramadol) combinado con un no opioide; la GPC también incluye a los opioides fuertes para el dolor moderado [3].</p>';opioid=true;}
+  else{esc=3;h+='<p><b>Tercer escalón (EVA '+e+'):</b> opioide fuerte; la morfina por vía oral es la primera elección [3].</p>';opioid=true;}
+  if(e>=4){h+='<p>Todo paciente con dolor moderado a severo, sea cual sea la causa, debe recibir tratamiento opioide [3].</p>';}
+  if(e>=5){h+='<p>Con EVA de 5 o más, la titulación rápida de morfina por vía intravenosa o subcutánea está recomendada (R: C) [3].</p>';}
+  if(t==='neu'||t==='amb'){h+='<p><b>Componente neuropático:</b> añade un adyuvante; los antidepresivos tricíclicos (R: A) y la gabapentina son las opciones, y el opioide más gabapentina aumenta la boca seca, el estreñimiento y la sedación [3]. <span class="rem">↪ Posología en «Opioides»</span></p>';}
+  if(t==='noc'){h+='<p>Dolor nociceptivo: somático o visceral; responde bien a los opioides [3].</p>';}
+  if(c==='irr'){h+='<p><b>Dolor irruptivo:</b> dosis de rescate de un opioide de vida media corta, siempre disponible; un irruptivo nuevo puede señalar recrudecimiento de la enfermedad y obliga a reevaluar [3].</p>';}
+  if(opioid){
+    if(o==='naive'){h+='<p><b>Sin opioides previos:</b> dosis bajas y titulación lenta; los parches transdérmicos no se inician en este grupo [3].</p>';}
+    h+='<p><b>Prevención:</b> laxante estimulante más osmótico y antiemético disponible desde el inicio [3].</p>';
+    var tr=(t!=='neu')?'':'';
+    if(s.indexOf('sero')>=0||s.indexOf('conv')>=0){h+='<p><b>Evita el tramadol:</b> no se recomienda con ISRS o tricíclicos ni con convulsiones o sospecha de metástasis cerebrales; prefiere codeína o morfina a dosis bajas [3].</p>';}
+  }
+  if(s.indexOf('mayor')>=0&&opioid){h+='<p><b>Adulto mayor:</b> dosis inicial más baja y titulación lenta [3].</p>';}
+  if(s.indexOf('ren')>=0&&opioid){h+='<p><b>Insuficiencia renal:</b> dosis y frecuencias disminuidas; el fentanilo, la metadona y la oxicodona de acción rápida son los más seguros [3].</p>';}
+  if(s.indexOf('hep')>=0&&opioid){h+='<p><b>Insuficiencia hepática severa:</b> reduce la dosis de opioide entre 25 y 50 % [3].</p>';}
+  if(s.indexOf('cog')>=0){h+='<p><b>Deterioro cognitivo:</b> evalúa el dolor con DOLOPLUS-2 si es un adulto mayor con dolor crónico [3].</p>';}
+  h+='<p>Si el dolor no se controla con las dosis máximas del escalón, sube al siguiente y no cambies a otro analgésico equipotente [3].</p>';
+  h+='<span class="cf">'+(esc===1?'Si la EVA subiera a 4 o más → segundo escalón con opioide [3].':(esc===2?'Si la EVA fuera de 7 o más → tercer escalón con morfina oral [3].':'Si la EVA bajara a 3 o menos → primer escalón con no opioides [3].'))+'</span>';
+  out(dc,h);
+}
+function dcTx(dc){
+  var m=sel(dc,'mod')[0], ed=sel(dc,'edad')[0], d=num(dc,'d24'), rc=num(dc,'resc'), rd_=num(dc,'rdose'), ds=sel(dc,'dest')[0], h='';
+  if(!m){out(dc,'<p>Elige qué necesitas: iniciar morfina, ajustar la dosis regular o convertir a otro opioide o vía.</p>');return;}
+  if(m==='ini'){
+    if(!ed){out(dc,'<p>Indica si el paciente es adulto o adulto mayor.</p>');return;}
+    var lo=ed==='mayor'?2.5:5, hi=ed==='mayor'?5:10, itv=ed==='mayor'?'cada 4 a 6 horas':'cada 4 horas', n=ed==='mayor'?4:6;
+    var tlo=lo*n, thi=hi*n;
+    h='<p><b>Morfina oral de liberación inmediata:</b> '+fm(lo)+' a '+fm(hi)+' mg '+itv+' en quien nunca recibió opioides [3].</p>';
+    h+='<p>Dosis de 24 horas esperada: unos '+fm(tlo)+' a '+fm(thi)+' mg si se completan las tomas (cálculo con '+n+' tomas).</p>';
+    h+='<p><b>Rescate:</b> 1/6 a 1/10 de la dosis de 24 horas, es decir, de '+fm(tlo/10)+' a '+fm(thi/6)+' mg, siempre disponible [3].</p>';
+    h+='<p>Reevalúa a las 24 horas contando los rescates; el aumento no excede 33 a 50 % de la dosis de 24 horas. Con dolor controlado en 24 a 48 horas, pasa a liberación prolongada cada 12 horas [3].</p>';
+    h+='<p>Prescribe un laxante estimulante más un osmótico desde el primer día y deja un antiemético accesible [3].</p>';
+    h+='<span class="cf">Si el adulto fuera '+(ed==='mayor'?'más joven → la dosis inicial sería de 5 a 10 mg cada 4 horas':'adulto mayor → la dosis inicial bajaría a 2,5 a 5 mg cada 4 a 6 horas')+' [3].</span>';
+    out(dc,h);return;
+  }
+  if(isNaN(d)||d<=0){out(dc,'<p>Indica la dosis regular de morfina oral de 24 horas (mg) del paciente.</p>');return;}
+  if(m==='aj'){
+    if(isNaN(rc)||rc<0){out(dc,'<p>Indica cuántos rescates usó en las últimas 24 horas.</p>');return;}
+    var rl=d/10, rh=d/6;
+    h='<p><b>Rescate correcto para esta dosis:</b> de '+fm(rl)+' a '+fm(rh)+' mg (1/10 a 1/6 de '+fm(d)+' mg) [3].</p>';
+    if(rc<=2){
+      h+='<p><b>Conducta:</b> con '+rc+' rescates en 24 horas se mantiene la dosis regular y se reevalúa; el criterio de aumento es el uso de más de 2 rescates al día [3].</p>';
+      h+='<span class="cf">Si necesitara más de 2 rescates en 24 horas → se aumentaría la dosis regular al día siguiente [3].</span>';
+    } else {
+      if(isNaN(rd_)||rd_<=0){out(dc,'<p>Indica la dosis de cada rescate (mg) para calcular el requerimiento total.</p>');return;}
+      var req=d+rc*rd_, tope=d*1.5, nuevo=Math.min(req,tope), q4=nuevo/6;
+      h+='<p><b>Requerimiento de 24 horas:</b> '+fm(d)+' mg regulares más '+rc+' rescates de '+fm(rd_)+' mg = '+fm(req)+' mg [3].</p>';
+      h+='<p><b>Nueva dosis regular:</b> '+fm(nuevo)+' mg en 24 horas ('+fm(q4)+' mg cada 4 horas)'+(req>tope?'; el requerimiento supera el tope de aumento y se alcanza por pasos, pues el incremento diario no excede 33 a 50 % de la dosis de 24 horas (aquí se usa el 50 %: máximo '+fm(tope)+' mg)':'')+' [3].</p>';
+      h+='<p>Espera 24 horas de dosificación regular más rescates antes de volver a aumentar. Con dosis estable, la liberación prolongada sería de '+fm(nuevo/2)+' mg cada 12 horas [3].</p>';
+      h+='<p><b>Nuevo rescate:</b> de '+fm(nuevo/10)+' a '+fm(nuevo/6)+' mg [3].</p>';
+      h+='<span class="cf">Si usara 2 rescates o menos → se mantendría la dosis regular y se reevaluaría [3].</span>';
+    }
+    out(dc,h);return;
+  }
+  if(!ds){out(dc,'<p>Elige el opioide o la vía de destino.</p>');return;}
+  h='<p><b>Dosis de partida:</b> morfina oral de '+fm(d)+' mg en 24 horas [3].</p>';
+  if(ds==='sc'){
+    var sc=d/2;
+    h+='<p><b>Morfina subcutánea:</b> '+fm(sc)+' mg en 24 horas (relación 2:1) [3], es decir, '+fm(sc/6)+' mg cada 4 horas.</p><p><b>Rescate subcutáneo:</b> de '+fm(sc/10)+' a '+fm(sc/6)+' mg, 1/6 a 1/10 de la dosis subcutánea de 24 horas [3].</p>';
+    h+='<span class="cf">Si la vía fuera intravenosa → la relación es 3:1 y la dosis de 24 horas sería de '+fm(d/3)+' mg [3].</span>';
+  } else if(ds==='oxi'){
+    h+='<p><b>Oxicodona oral:</b> de '+fm(d/2)+' mg (relación 2:1) a '+fm(d/1.5)+' mg (relación 1,5:1) en 24 horas; la relación de 1,5:1 se aplica por preferencia médica según los efectos adversos [3].</p>';
+    h+='<span class="cf">Si hubiera insuficiencia renal o hepática → se considera el riesgo de acumulación y se usa la presentación de acción rápida [3].</span>';
+  } else if(ds==='hidro'){
+    h+='<p><b>Hidromorfona oral:</b> '+fm(d/5)+' mg en 24 horas (relación 5:1) [3].</p>';
+    h+='<span class="cf">Si fuera la vía subcutánea o intravenosa → la relación oral a parenteral de hidromorfona es 2:1 [3].</span>';
+  } else {
+    var ug=d*10, uh=ug/24, nm=(ds==='fent'?'fentanilo':'buprenorfina');
+    h+='<p><b>'+(ds==='fent'?'Fentanilo':'Buprenorfina')+' transdérmico:</b> '+fm(d)+' mg × 10 = '+Math.round(ug)+' µg en 24 horas = '+(Math.round(uh*10)/10).toString().replace('.',',')+' µg/h (relación 100:1) [3].</p>';
+    h+='<p>Solo con dosis de 24 horas ya establecida y dolor controlado; no se inicia en quien nunca recibió opioides, y es útil si hay disfagia, náusea o vómito [3].</p>';
+    if(ds==='bup'&&uh>=70){h+='<p><b>Atención:</b> la buprenorfina tiene techo terapéutico relativo desde 70 µg/h por efectos arritmogénicos; considera rotar a otro opioide [3].</p>';}
+    h+='<span class="cf">Si el dolor fuera agudo o necesitara titulación rápida → el parche de '+nm+' no sirve y se usa un opioide de liberación inmediata [3].</span>';
+  }
+  h+='<p class="mini">Las tablas de conversión son solo parámetros iniciales; individualiza la dosis [3].</p>';
+  out(dc,h);
+}
+function dcSeg(dc){
+  var ef=sel(dc,'ef')[0], fr=num(dc,'fr'), sg=sel(dc,'sig'), cian=sg.indexOf('cian')>=0, lp=sg.indexOf('lp')>=0, ob=sg.indexOf('obs')>=0, inf=sg.indexOf('inf')>=0, h='';
+  if(!ef){out(dc,'<p>Elige el problema del paciente (y, si hay posible depresión respiratoria, la frecuencia respiratoria) para ver la conducta.</p>');return;}
+  if(ef==='resp'){
+    if(isNaN(fr)){out(dc,'<p>Indica la frecuencia respiratoria por minuto.</p>');return;}
+    if(fr<8&&cian){
+      h='<p><b>Conducta: naloxona a dosis bajas</b> [3].</p><ol><li>Detén la administración de opioides.</li><li>Diluye una ampolla de naloxona (400 µg) en 10 mL de solución salina al 0,9 %: 40 µg/mL.</li><li>Administra 80 µg (2 mL) por vía intravenosa lenta y lava la vía con solución salina.</li><li>Luego 20 µg (0,5 mL) cada 2 minutos según la frecuencia respiratoria, lavando la vía tras cada dosis.</li><li>Suelen bastar 80 a 160 µg (2 a 4 mL); como la vida media es corta, pueden hacer falta más bolos.</li><li>Espera mejoría sostenida antes de reiniciar el opioide; sin respuesta, busca otras causas tóxico-metabólicas.</li></ol>';
+      if(lp){h+='<p>Opioide de acción prolongada: monitoriza al menos 24 horas más y repite la dosis según el cuadro [3].</p>';}
+      h+='<p>La administración lenta evita el antagonismo completo y la aparición súbita del dolor [3].</p>';
+      h+='<span class="cf">Si la frecuencia fuera mayor de 8, sin cianosis → conducta expectante y reducir u omitir la siguiente dosis [3].</span>';
+    } else if(fr<8){
+      h='<p><b>Frecuencia menor de 8 sin cianosis ni deterioro de conciencia:</b> la naloxona de la GPC se reserva para frecuencia menor de 8 con cianosis o deterioro cognitivo; aquí detén el opioide, vigila de cerca y aplica el protocolo si aparece cianosis o deterioro [3].</p>';
+      h+='<span class="cf">Si hubiera cianosis o deterioro de conciencia → naloxona 80 µg IV lenta y luego 20 µg cada 2 minutos [3].</span>';
+    } else if(cian){
+      h='<p><b>Cianosis o deterioro con frecuencia de '+fr+' por minuto:</b> no cumple el criterio de la GPC (frecuencia menor de 8); evalúa otras causas tóxico-metabólicas y vigila de forma estrecha [3].</p>';
+      h+='<span class="cf">Si la frecuencia fuera menor de 8 → protocolo de naloxona a dosis bajas [3].</span>';
+    } else {
+      h='<p><b>Conducta expectante:</b> frecuencia mayor de 8, sin cianosis y con posibilidad de aumentar sola [3].</p><ul><li>Considera reducir u omitir la siguiente dosis de opioide.</li>'+(inf?'<li>Hay infusión continua: suspéndela [3].</li>':'')+'</ul>';
+      h+='<span class="cf">Si la frecuencia cayera a menos de 8 con cianosis → naloxona a dosis bajas [3].</span>';
+    }
+    out(dc,h);return;
+  }
+  if(ef==='estre'){
+    h='<p><b>Estreñimiento por opioide:</b> es el único efecto que no se tolera con el tiempo; todo paciente con opioide regular recibe profilaxis con un estimulante (senna o bisacodilo) más un osmótico (lactulosa o polietilenglicol 3350) [3].</p>';
+    if(ob){h+='<p><b>Sospecha de obstrucción:</b> la metilnaltrexona está contraindicada; estudia la obstrucción [3].</p>';}
+    else {h+='<p>Si no responde a otras combinaciones y no hay obstrucción, la metilnaltrexona es útil [3].</p>';}
+    h+='<span class="cf">Si el paciente aún no tuviera laxante → se indica desde el primer día de opioide [3].</span>';
+  } else if(ef==='nau'){
+    h='<p><b>Náusea o vómito por opioide:</b> el paciente debe tener acceso a antieméticos desde el inicio del opioide; no hay diferencias significativas entre ellos [3].</p>';
+    h+='<p>Si el vómito impide la vía oral, usa otra vía: transdérmica, subcutánea, transmucosa o intravenosa [3].</p>';
+    h+='<span class="cf">Si el vómito persistiera → cambia a la vía subcutánea o a un parche [3].</span>';
+  } else if(ef==='sed'){
+    h='<p><b>Sedación:</b> se anticipa y suele tolerarse con rapidez; en adultos mayores y sin opioides previos, se inicia con dosis bajas y titulación lenta [3].</p>';
+    h+='<p>Si es excesiva, revisa la dosis y las comorbilidades (renal y hepática) y la combinación con otros sedantes; opioide más gabapentina aumenta la sedación [3].</p>';
+    h+='<span class="cf">Si hubiera frecuencia respiratoria menor de 8 con cianosis → protocolo de naloxona [3].</span>';
+  } else if(ef==='rot'){
+    h='<p><b>Efectos intolerables o dolor no controlado:</b> rota de opioide; las tablas de conversión son solo referencia inicial y se individualiza [3].</p><ul><li>Efectos intolerables (náusea, estreñimiento, alucinaciones, disfagia), insuficiencia renal o mala adhesión oral: buprenorfina transdérmica, cuarta línea [3].</li><li>Neurotoxicidad con el opioide previo: dosis apropiada de otro opioide fuerte [3].</li><li>Metadona: solo con especialista; la dosis varía mucho y se ajusta cada semana [3].</li></ul>';
+    h+='<span class="cf">Si fuera dolor no controlado con la dosis máxima de un escalón → se pasa al escalón siguiente, sin cambiar a un analgésico equipotente [3].</span>';
+  } else if(ef==='ren'){
+    h='<p><b>Insuficiencia renal:</b> opioides con precaución, con dosis y frecuencias disminuidas; el fentanilo, la metadona y la oxicodona de acción rápida son los de elección y más seguros [3].</p>';
+    h+='<p>La buprenorfina transdérmica podría ser beneficiosa porque se excreta sobre todo por heces; queda a criterio del médico; en hemodiálisis se dan dosis adicionales previas o durante el procedimiento [3].</p>';
+    h+='<span class="cf">Si la función renal fuera normal → la morfina oral sigue siendo la primera elección [3].</span>';
+  } else if(ef==='hep'){
+    h='<p><b>Insuficiencia hepática severa:</b> morfina, codeína, oxicodona y tramadol pueden acumularse; reduce la dosis de opioide entre 25 y 50 % de forma individual [3].</p>';
+    h+='<p>El ondansetrón no debe pasar de 8 mg al día; la carbamazepina no se administra y midazolam o diazepam prolongan su vida media; amitriptilina y metoclopramida no requieren corrección [3].</p>';
+    h+='<span class="cf">Si la insuficiencia hepática fuera leve → no hay reducción sistemática y se titula con vigilancia [3].</span>';
+  }
+  out(dc,h);
+}
+</script>
+<!-- KIT_SCRIPT -->
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function rm(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function secK(k){return $('section.tab[data-tab="'+k+'"]')}
+function secOf(el){return el&&el.closest?el.closest('section.tab'):null}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(t,f,c){var b=mk('button',c||'chip',t);b.type='button';b.addEventListener('click',f);return b}
+function tx(el){return el.textContent.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
+
+/* ---------- API pública (los simuladores y las partes la usan) ---------- */
+window.show=function(k){var ns=secK(k);if(!ns)return;$$('.tb,.tab').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-tab')===k)});$$('.sd-g').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-tab')===k)});$$('.bn[data-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===k)});var sc=$('.bn-scroll'),bb=$('.bn[data-tab].on');if(sc&&bb){try{sc.scrollTo({left:bb.offsetLeft-(sc.clientWidth-bb.offsetWidth)/2,behavior:rm()?'auto':'smooth'})}catch(e){}}window.scrollTo({top:0,behavior:'instant'});closePop();spy()};
+window.ir=function(k,id){var el=document.getElementById(id),s=secOf(el);if(!s)return;var off=el.closest('.ol-off');if(off&&off._ordExit)off._ordExit();show(s.getAttribute('data-tab'));var a=el.closest('.acc');if(a)a.classList.add('op');el.scrollIntoView({block:'start'});el.classList.add('hl');setTimeout(function(){el.classList.remove('hl')},1500)};
+window.tog=function(b){var a=b.closest('.acc');if(a)a.classList.toggle('op')};
+window.sel=function(dc,g){return $$('.chip.on[data-g="'+g+'"]',dc).map(function(c){return c.getAttribute('data-v')})};
+window.num=function(dc,n){var i=$('input[data-n="'+n+'"]',dc);if(!i||i.value==='')return NaN;return parseFloat(String(i.value).replace(',','.'))};
+window.out=function(dc,h){var o=$('.out',dc);if(o)o.innerHTML=h};
+window.rd=function(x,d){var p=Math.pow(10,d||0);return Math.round(x*p)/p};
+function outErr(dc,e){var o=$('.out',dc);if(o)o.textContent='Error de cálculo: '+(e&&e.message?e.message:String(e))}
+function runDc(dc){var fn=window[dc.getAttribute('data-fn')];if(typeof fn==='function'){try{fn(dc)}catch(e){outErr(dc,e)}}}
+window.ch=function(el){var dc=el.closest('.dc');if(!dc)return;if(el.classList.contains('chip')){var g=el.getAttribute('data-g');if(el.getAttribute('data-m')==='1'){el.classList.toggle('on')}else{var was=el.classList.contains('on');$$('.chip[data-g="'+g+'"]',dc).forEach(function(c){c.classList.remove('on')});if(!was)el.classList.add('on')}}runDc(dc)};
+
+/* ---------- Cascada: título numerado de cada nodo ---------- */
+function initNodos(f){$$('ol.tl > li.nodo',f).forEach(function(n,i){var p=mk('b','paso'),pn=mk('span','pn',(i+1)+' ·'),pt=mk('span','pt',n.getAttribute('data-paso')||'');p.appendChild(pn);p.appendChild(pt);var ra=n.getAttribute('data-rama');if(ra){var b=mk('span','badge b-az rama',ra);p.appendChild(document.createTextNode(' '));p.appendChild(b)}n.insertBefore(p,n.firstChild)})}
+var TGT={'1.º':'clave','De elección':'clave','Confirma':'ok','Solo si':'cond','Escala':'cond','Reevalúa':'cond','No pidas':'no','Evita':'no','Alarma':'alarma'};
+function initTg(){$$('ol.tg span.tg').forEach(function(s){var v=TGT[tx(s)];if(v)s.setAttribute('data-t',v)})}
+/* tablas apiladas en <600 px: cada celda lleva la etiqueta de su columna (el CSS las apila) */
+function initStk(){$$('.tw table').forEach(function(tb){if(tb.classList.contains('vis'))return;var hs=$$('thead th',tb).map(tx);if(!hs.length)return;tb.classList.add('stk');$$('tbody tr',tb).forEach(function(tr){Array.prototype.slice.call(tr.children).forEach(function(c,i){if(c.tagName==='TD'&&hs[i])c.setAttribute('data-l',hs[i])})})})}
+
+/* ---------- Perlas de examen: chips por perla y filtro global ---------- */
+var EX=[['puce','PUCE'],['caces','CACES'],['usmle1','USMLE 1'],['usmle2','USMLE 2'],['mir','MIR'],['enarm','ENARM']];
+var exName={};EX.forEach(function(e){exName[e[0]]=e[1]});
+var exCur='';
+function codes(p){return(p.getAttribute('data-ex')||'').split(/\s+/).filter(function(c){return exName[c]})}
+function setEx(c){exCur=c||'';var tot=0,vis=0;$$('aside.perla').forEach(function(p){tot++;var hide=exCur&&codes(p).indexOf(exCur)<0;p.classList.toggle('oc',!!hide);if(!hide)vis++;$$('.ex',p).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ex')===exCur);b.setAttribute('aria-pressed',b.getAttribute('data-ex')===exCur?'true':'false')})});$$('.perla-filtro').forEach(function(f){$$('.pf-b',f).forEach(function(b){var on=(b.getAttribute('data-ex')||'')===exCur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});var n=$('.pf-n',f);if(n)n.textContent=exCur?(vis+' de '+tot+' perlas con '+exName[exCur]):(tot+' perlas de examen')});$$('.bn-f').forEach(function(b){b.classList.toggle('act',!!exCur)})}
+function mkFiltro(){var f=mk('div','perla-filtro');f.setAttribute('role','group');f.setAttribute('aria-label','Filtrar perlas por examen');f.appendChild(mk('div','pf-t','Perlas por examen'));[['','Todos']].concat(EX).forEach(function(e){var b=btn(e[1],function(){setEx(e[0])},'pf-b');b.setAttribute('data-ex',e[0]);f.appendChild(b)});f.appendChild(mk('div','pf-n',''));return f}
+function initPerlas(){$$('aside.perla').forEach(function(p){var cs=codes(p);if(!cs.length||$('.perla-ex',p))return;var w=mk('div','perla-ex');cs.forEach(function(c){var b=btn(exName[c],function(){setEx(exCur===c?'':c)},'ex');b.setAttribute('data-ex',c);b.title='Filtrar perlas de '+exName[c];w.appendChild(b)});p.appendChild(w)})}
+
+/* ---------- Navegación adaptable ---------- */
+var heads=[];
+function closePop(){var p=$('.bn-pop');if(p)p.classList.remove('open')}
+function buildNav(){
+var src=$('nav.tabs');if(!src)return;
+var tabs=$$('button.tb',src).map(function(b,i){return{k:b.getAttribute('data-tab'),name:tx(b),i:i}});if(!tabs.length)return;
+var h1=$('h1'),hasPerla=!!$('aside.perla');
+function ic(t){return t.k==='pan'?'P':String(t.i+(secK('pan')&&tabs[0].k==='pan'?0:1))}
+/* menú lateral (≥760 px) */
+var side=mk('nav','side');side.setAttribute('aria-label','Secciones del widget');
+if(h1)side.appendChild(mk('div','sd-brand',tx(h1)));
+var ul=mk('ul','sd-list');
+tabs.forEach(function(t){var li=mk('li','sd-g');li.setAttribute('data-tab',t.k);var b=mk('button','sd');b.type='button';b.setAttribute('data-tab',t.k);b.appendChild(mk('span','sd-i',ic(t)));b.appendChild(mk('span','sd-n',t.name));b.addEventListener('click',function(){show(t.k)});li.appendChild(b);var sec=secK(t.k),hs=sec?$$('h2',sec):[];if(!hs.length&&sec)hs=$$('.etapa h3',sec);if(hs.length){var ol=mk('ol','sd-h');hs.forEach(function(h,j){if(!h.id)h.id='h-'+t.k+'-'+j;var a=mk('a','sl',tx(h));a.href='#'+h.id;a.addEventListener('click',function(e){e.preventDefault();h.scrollIntoView({behavior:rm()?'auto':'smooth',block:'start'});$$('.sl',ol).forEach(function(x){x.classList.toggle('cur',x===a)})});var l=mk('li');l.appendChild(a);ol.appendChild(l);heads.push({h:h,a:a,k:t.k})});li.appendChild(ol)}ul.appendChild(li)});
+side.appendChild(ul);if(hasPerla)side.appendChild(mkFiltro());
+/* barra inferior (<760 px) */
+var bot=mk('nav','bottom');bot.setAttribute('aria-label','Pestañas');
+if(hasPerla){var fb=mk('button','bn bn-f');fb.type='button';fb.setAttribute('aria-label','Filtrar perlas por examen');fb.appendChild(mk('span','bn-i','★'));fb.appendChild(mk('span','bn-l','Perlas'));fb.addEventListener('click',function(e){e.stopPropagation();pop.classList.toggle('open')});bot.appendChild(fb);var pop=mk('div','bn-pop');pop.appendChild(mkFiltro());bot.appendChild(pop);document.addEventListener('click',function(e){if(!e.target.closest('.bn-pop'))closePop()});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()})}
+var sc=mk('div','bn-scroll');tabs.forEach(function(t){var b=mk('button','bn');b.type='button';b.setAttribute('data-tab',t.k);b.setAttribute('aria-label',t.name);b.title=t.name;b.appendChild(mk('span','bn-i',ic(t)));b.appendChild(mk('span','bn-l',t.name));b.addEventListener('click',function(){show(t.k)});sc.appendChild(b)});bot.appendChild(sc);
+document.body.appendChild(side);document.body.appendChild(bot);document.documentElement.classList.add('nv');
+var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;spy()})},{passive:true})}
+function spy(){var cur=null,k=($('.tab.on')||{getAttribute:function(){}}).getAttribute('data-tab');heads.forEach(function(x){if(x.k!==k||!x.h.offsetParent)return;if(x.h.getBoundingClientRect().top<=140)cur=x});heads.forEach(function(x){x.a.classList.toggle('cur',x===cur)})}
+
+/* ---------- Ejercicio «Ordenar» ---------- */
+function shuffle(a){var b=a.slice(),i,j,t;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t}return b}
+function rect(e){return e.getBoundingClientRect()}
+function flip(els,first,stagger,dur){if(rm())return;els.forEach(function(e,i){var a=first[i],b=rect(e),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy||!e.animate)return;e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:dur||280,delay:(stagger||0)*i,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}
+function cleanHtml(src){var d=document.createElement('div');d.innerHTML=src;$$('[id]',d).forEach(function(e){e.removeAttribute('id')});return d}
+function ordItems(ol){
+if(ol.classList.contains('tl')){var ns=Array.prototype.filter.call(ol.children,function(n){return n.classList.contains('nodo')&&n.getAttribute('data-paso')});if(ns.length<2||ns.length!==ol.children.length)return null;return ns.map(function(n){var det=$('.det',n);return{f:n.getAttribute('data-paso'),h:det?det.innerHTML:n.innerHTML}})}
+var ls=Array.prototype.filter.call(ol.children,function(n){return n.tagName==='LI'});if(ls.length<2||!ls.every(function(l){return l.getAttribute('data-paso')}))return null;return ls.map(function(l){return{f:l.getAttribute('data-paso'),h:l.innerHTML}})}
+function initOrd(){$$('section.tab ol.tl, section.tab ol.steps.tg').forEach(function(ol){var items=ordItems(ol);if(items)mkOrd(ol,items)})}
+function mkOrd(ol,items){
+var n=items.length,bar=mk('div','ord-bar'),go=btn('Ordenar',function(){box?close():open()},'chip ord-go');go.setAttribute('aria-expanded','false');bar.appendChild(go);bar.appendChild(mk('span','mini','Recuerdo activo: ordena de memoria los '+n+' pasos y revisa.'));ol.parentNode.insertBefore(bar,ol);
+var box=null,chips,slots,bank,st,sel,done,drag,lastDrag=0,bRev,rev;
+function open(){box=build();bar.parentNode.insertBefore(box,ol);ol.classList.add('ol-off');ol._ordExit=close;go.textContent='Salir';go.classList.add('on');go.setAttribute('aria-expanded','true')}
+function close(){if(box&&box.parentNode)box.parentNode.removeChild(box);box=null;ol.classList.remove('ol-off');ol._ordExit=null;go.textContent='Ordenar';go.classList.remove('on');go.setAttribute('aria-expanded','false')}
+function say(t){if(st)st.textContent=t}
+function build(){
+done=false;sel=null;drag=null;
+var b=mk('div','ord');b.appendChild(mk('div','ord-h','Ordena los '+n+' pasos'));b.appendChild(mk('p','mini','Arrastra cada frase a su hueco, o toca la frase y luego el hueco. «Revisar» corrige y explica cada paso. Nada se guarda.'));
+bank=mk('div','ord-bank');bank.setAttribute('aria-label','Frases por ordenar');
+chips=items.map(function(it,i){var c=mk('button','ord-chip',it.f);c.type='button';c.setAttribute('data-i',i);return c});
+slots=items.map(function(it,i){var li=mk('li','ord-slot');li.setAttribute('data-i',i);var nn=mk('span','ord-n',String(i+1));var d=mk('div','ord-drop');d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hueco '+(i+1));d.setAttribute('data-i',i);li.appendChild(nn);li.appendChild(d);return{li:li,drop:d}});
+var sl=mk('ol','ord-slots');slots.forEach(function(s){sl.appendChild(s.li)});
+var ob=mk('div','ord-btns');rev=btn('Revisar',review,'go');var rs=btn('Reiniciar',reset,'chip');ob.appendChild(rev);ob.appendChild(rs);
+st=mk('div','ord-st');st.setAttribute('aria-live','polite');
+b.appendChild(bank);b.appendChild(sl);b.appendChild(ob);b.appendChild(st);
+scramble(false);
+b.addEventListener('pointerdown',down);
+b.addEventListener('click',click);
+b.addEventListener('keydown',function(e){var d=e.target.closest&&e.target.closest('.ord-drop');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();click({target:d})}});
+b.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault()},{passive:false});
+return b}
+function scramble(anim){var first=chips.map(rect),o=chips.slice(),k=0;do{o=shuffle(chips);k++}while(k<6&&o.every(function(c,i){return c===chips[i]}));o.forEach(function(c){bank.appendChild(c)});if(anim&&box)flip(chips,first,25,320)}
+function put(c,target){if(done)return;var from=c.parentNode;if(target===from){return}var occ=target!==bank?target.firstElementChild:null,mv=[c];if(occ&&occ!==c)mv.push(occ);var first=mv.map(rect);c.style.transform='';c.classList.remove('drag');target.appendChild(c);if(occ&&occ!==c)from.appendChild(occ);flip(mv,first,0,260);mark()}
+function mark(){chips.forEach(function(c){var s=c===sel;c.classList.toggle('sel',s);c.setAttribute('aria-pressed',s?'true':'false')});var left=bank.children.length;if(!done)say(sel?'Frase elegida: toca el hueco donde va.':(left?'Faltan '+left+' frases por colocar.':'Todo colocado: pulsa Revisar.'))}
+function click(e){if(done||Date.now()-lastDrag<120)return;var t=e.target,c=t.closest&&t.closest('.ord-chip');
+if(c){if(sel&&sel!==c){var tg=c.parentNode;put(sel,tg===bank?bank:tg);sel=null;mark()}else{sel=sel===c?null:c;mark()}return}
+var d=t.closest&&t.closest('.ord-drop');if(!d){var sli=t.closest&&t.closest('.ord-slot');if(sli)d=$('.ord-drop',sli)}
+if(d&&sel){put(sel,d);sel=null;mark();return}
+if(t.closest&&t.closest('.ord-bank')&&sel){put(sel,bank);sel=null;mark()}}
+/* arrastre: ratón tras 5 px; táctil tras pulsar ~220 ms (antes de eso el dedo desplaza la página) */
+function down(e){if(done||e.button>0)return;var c=e.target.closest('.ord-chip');if(!c)return;var s={c:c,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==='touch'||e.pointerType==='pen',t:0};drag=s;if(s.touch)s.t=setTimeout(function(){if(drag===s&&!s.on)start(s)},220);document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cancel)}
+function start(s){s.on=true;sel=null;mark();s.sy=window.scrollY;s.c.classList.add('drag');s.px=s.x;s.py=s.y;auto()}
+function place(s){var dx=s.px-s.x,dy=s.py-s.y+(window.scrollY-s.sy);s.c.style.transform='translate('+dx+'px,'+dy+'px)';var tg=under(s.px,s.py);slots.forEach(function(x){x.li.classList.toggle('over',!!tg&&tg===x.drop)})}
+function auto(){var s=drag;if(!s||!s.on)return;var h=window.innerHeight,v=s.py<70?-14:(s.py>h-70?14:0);if(v){window.scrollBy({top:v,behavior:'instant'});place(s)}s.raf=requestAnimationFrame(auto)}
+function move(e){var s=drag;if(!s)return;var dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.on){var d=Math.hypot(dx,dy);if(s.touch){if(d>9){clearTimeout(s.t);end()}return}if(d>5)start(s);else return}
+s.px=e.clientX;s.py=e.clientY;place(s)}
+function under(x,y){var l=document.elementsFromPoint(x,y);for(var i=0;i<l.length;i++){var e=l[i];if(e.classList&&!e.classList.contains('ord-chip')){if(e.classList.contains('ord-drop'))return e;if(e.classList.contains('ord-slot'))return $('.ord-drop',e);if(e.classList.contains('ord-bank'))return e}}return null}
+function up(e){var s=drag;if(!s)return;if(s.on){lastDrag=Date.now();var tg=under(e.clientX,e.clientY),c=s.c;slots.forEach(function(x){x.li.classList.remove('over')});if(tg&&tg!==c.parentNode)put(c,tg);else{var f=[rect(c)];c.style.transform='';c.classList.remove('drag');flip([c],f,0,240)}}end()}
+function cancel(){var s=drag;if(s&&s.on){s.c.style.transform='';s.c.classList.remove('drag');slots.forEach(function(x){x.li.classList.remove('over')})}end()}
+function end(){if(drag){clearTimeout(drag.t);cancelAnimationFrame(drag.raf)}drag=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',cancel)}
+function review(){if(done)return;done=true;sel=null;box.classList.add('done');rev.disabled=true;
+var ok=0;chips.forEach(function(c){var p=c.parentNode;c._u=p.classList.contains('ord-drop')?parseInt(p.getAttribute('data-i'),10):-1;c.classList.remove('sel');c.disabled=true});
+var first=chips.map(rect);
+/* orden de huecos: cada frase vuelve a su sitio correcto */
+slots.forEach(function(s,i){var c=chips[i];s.drop.appendChild(c)});
+slots.forEach(function(s,i){var c=chips[i],good=c._u===i;if(good)ok++;s.li.classList.add(good?'ord-ok':'ord-ko');s.li.classList.remove('over');var m=mk('div','ord-mk',good?'✓ En su lugar':(c._u<0?'✗ Sin colocar · va en el paso '+(i+1):'✗ Lo habías puesto en el paso '+(c._u+1)+' · va en el paso '+(i+1)));s.li.insertBefore(m,null);var x=mk('div','ord-x');x.appendChild(cleanHtml(items[i].h));x.style.animationDelay=(i*90+220)+'ms';s.li.appendChild(x);s.drop.removeAttribute('tabindex');s.drop.removeAttribute('role')});
+flip(chips,first,90,520);
+say(ok+' de '+n+' en su lugar. '+(ok===n?'Orden completo.':'Las demás se recolocaron; lee la explicación de cada paso.'))}
+function reset(){if(!done&&!chips.some(function(c){return c.parentNode!==bank})){scramble(true);mark();return}
+done=false;sel=null;box.classList.remove('done');rev.disabled=false;slots.forEach(function(s){s.li.classList.remove('ord-ok','ord-ko');$$('.ord-mk,.ord-x',s.li).forEach(function(e){e.parentNode.removeChild(e)});s.drop.tabIndex=0;s.drop.setAttribute('role','button')});chips.forEach(function(c){c.disabled=false;c.classList.remove('sel')});scramble(true);mark()}
+}
+
+/* ---------- Arranque ---------- */
+function initRefs(){$$('ol.vanc > li').forEach(function(li){if($('.ref-links',li))return;var x=li.textContent,L=[],seen={};function add(u,l){if(seen[u])return;seen[u]=1;L.push([u,l])}
+var m,re1=/https?:\/\/[^\s<>"\]]+[^\s<>"\].,;)]/g;while((m=re1.exec(x)))add(m[0],/dailymed/.test(m[0])?'DailyMed':/salud\.gob\.ec/.test(m[0])?'MSP':/nice\.org\.uk/.test(m[0])?'NICE':'Página');
+var d=x.match(/\b(10\.\d{4,9}\/[^\s<>"]+?)(?=[.,;]?(\s|$|\[))/i);if(d)add('https://doi.org/'+d[1],'DOI');
+var p=x.match(/PMID:?\s*(\d{6,9})/i);if(p)add('https://pubmed.ncbi.nlm.nih.gov/'+p[1]+'/','PubMed');
+var sid=x.match(/Setid\s+([0-9a-f-]{36})/i);if(sid)add('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+sid[1],'DailyMed');
+if(!L.length){var q=x.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim().slice(0,180);add('https://scholar.google.com/scholar?q='+encodeURIComponent(q),'Buscar en Google Académico')}
+var w=mk('span','ref-links');L.forEach(function(e){var a=document.createElement('a');a.href=e[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent=e[1];w.appendChild(a)});li.appendChild(w)})}
+function init(){var f=$('.tb'),ph=[function(){$$('section.tab').forEach(initNodos)},initTg,initStk,initOrd,initPerlas,initRefs,buildNav,function(){setEx('')},function(){$$('.dc').forEach(runDc)},function(){show(secK('pan')?'pan':(f?f.getAttribute('data-tab'):''))}];ph.forEach(function(p){try{p()}catch(e){if(window.console)console.error('kit v11:',e)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
