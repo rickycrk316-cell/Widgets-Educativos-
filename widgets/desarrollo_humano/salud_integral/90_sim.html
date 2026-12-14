@@ -30,7 +30,7 @@ function dcTx(dc){
    frdef:{pr:'Tonificar y calentar',el:'Acupuntura con técnica de tonificación',al:'Moxibustión, que calienta el meridiano y tonifica el yang',ev:'',cf:'Si el patrón fuera calor por exceso → se dispersaría y enfriaría, y la moxibustión quedaría contraindicada por la doctrina [14].'},
    calex:{pr:'Dispersar y enfriar',el:'Acupuntura con técnica de dispersión',al:'Fitoterapia china de naturaleza fría, con especialista',ev:'Evita la moxibustión: calentaría un patrón de calor.',cf:'Si el cuadro fuera de frío por deficiencia → se tonificaría y calentaría, y entonces la moxibustión sería la alternativa [14].'},
    caldef:{pr:'Nutrir el yin y enfriar con suavidad',el:'Acupuntura con técnica de tonificación suave',al:'Fitoterapia china para nutrir el yin, con especialista',ev:'Evita la moxibustión y la dispersión fuerte.',cf:'Si la lengua tuviera saburra amarilla espesa en lugar de estar pelada → se pensaría en calor por exceso y se dispersaría [14].'},
-   estan:{pr:'Mover el Qi y desbloquear',el:'Acupuntura con técnica de dispersión',al:'Ventosas o masaje tuina; para ventosas, evidencia baja a moderada en lumbalgia y cervicalgia [20]',ev:'',cf:'Si hubiera frío por deficiencia además del dolor → se añadiría moxibustión para calentar [14].'},
+   estan:{pr:'Mover el Qi y desbloquear',el:'Acupuntura con técnica de dispersión',al:'Ventosas o masaje tuina; para ventosas, evidencia baja a moderada en lumbalgia y cervicalgia [19]',ev:'',cf:'Si hubiera frío por deficiencia además del dolor → se añadiría moxibustión para calentar [14].'},
    ext:{pr:'Expulsar el factor patógeno externo',el:'Acupuntura con técnica de dispersión',al:'Fitoterapia china con especialista; en viento-frío se calienta, en viento-calor no se usa moxibustión',ev:'',cf:'Si el pulso fuera profundo y no flotante → el patrón dejaría de ser externo y se trataría como interno [14].'}
   }[p];
   var h='<p><b>Principio terapéutico según la MTC:</b> '+T.pr+' [14].</p>'
@@ -38,12 +38,12 @@ function dcTx(dc){
    +'<p><b>Alternativa:</b> '+T.al+' [14].</p>';
   if(T.ev)h+='<p>'+T.ev+'</p>';
   var pr='';
-  if(s.indexOf('coag')>=0)pr+='<li>Anticoagulación o trastorno hemorrágico: la guía de la OMS trata los trastornos hemorrágicos como una precaución; evita ventosas y punciones sin valoración del especialista [22].</li>';
-  if(s.indexOf('tum')>=0)pr+='<li>Tumor maligno: la guía de la OMS lo trata como una precaución para la acupuntura; coordina con el equipo oncológico [22].</li>';
-  if(s.indexOf('emb')>=0)pr+='<li>Embarazo: evita la moxibustión; se han descrito complicaciones como rotura prematura de membranas, contracciones y parto prematuro [18]. Deriva a un médico con formación en acupuntura.</li>';
-  if(s.indexOf('piel')>=0)pr+='<li>Piel lesionada: no apliques moxibustión ni ventosas sobre la zona; la moxibustión puede causar quemaduras, alergia e infecciones [18].</li>';
+  if(s.indexOf('coag')>=0)pr+='<li>Anticoagulación o trastorno hemorrágico: la guía de la OMS trata los trastornos hemorrágicos como una precaución; evita ventosas y punciones sin valoración del especialista [21].</li>';
+  if(s.indexOf('tum')>=0)pr+='<li>Tumor maligno: la guía de la OMS lo trata como una precaución para la acupuntura; coordina con el equipo oncológico [21].</li>';
+  if(s.indexOf('emb')>=0)pr+='<li>Embarazo: evita la moxibustión; se han descrito complicaciones como rotura prematura de membranas, contracciones y parto prematuro [22]. Deriva a un médico con formación en acupuntura.</li>';
+  if(s.indexOf('piel')>=0)pr+='<li>Piel lesionada: no apliques moxibustión ni ventosas sobre la zona; la moxibustión puede causar quemaduras, alergia e infecciones [22].</li>';
   if(pr)h+='<p><b>Precauciones:</b></p><ul>'+pr+'</ul>';
-  h+='<p><b>Evidencia:</b> acupuntura en dolor crónico superior a simulada y a no acupuntura [6]; moxibustión con Cochrane en presentación podálica [17]; los mecanismos de la MTC son propuestos, no demostrados.</p>';
+  h+='<p><b>Evidencia:</b> acupuntura en dolor crónico superior a simulada y a no acupuntura [6]; moxibustión con Cochrane en presentación podálica [18]; los mecanismos de la MTC son propuestos, no demostrados.</p>';
   h+='<span class="cf">'+T.cf+'</span>';
   out(dc,h);
 }
