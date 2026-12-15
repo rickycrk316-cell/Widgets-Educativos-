@@ -58,4 +58,4 @@ Ids DOM con prefijo de pestaña (`e3-…`). Citas `[n]` dentro del rango asignad
 
 ## Estado
 - [x] Fase 0: sílabo leído, pruebas extraídas, principios y plan.
-- [x] Fase 1 kit · [~] Fase 2 contenido (vis, e1, e3, e4, e5, e6 listos; falta e2) · [ ] Fase 3 pan/sin · [ ] Fase 4 ensamblaje · [ ] Fase 5 publicación
+- [x] Fase 1 kit · [x] Fase 2 contenido · [ ] Fase 3 pan/sin · [ ] Fase 4 ensamblaje · [ ] Fase 5 publicación
