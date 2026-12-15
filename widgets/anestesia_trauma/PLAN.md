@@ -96,4 +96,4 @@ Referencias nuevas: cada agente usa **su tramo** (A 100–119, B 120–139, C 14
 
 - [x] Sílabo extraído · fuentes de ATLS 11 (compendio) leídas · referencias maestras verificadas en PubMed
 - [x] K: modo temario en kit/skill/docs (commit) · [x] A · [x] B · [x] C · [x] D · [x] E · [ ] H (en curso) · [x] 02_pan y manifiesto (orquestador) · [ ] I: integrador sonnet (80_sin, 90_sim, construir, renumerar, probar, aplicar H)
-- [x] H · [x] I · [x] ensamblado y validado (OK, 0 errores, 8 avisos) · [x] pruebas de navegador (OK) · [x] commit y push · [ ] artefacto publicado
+- [x] H · [x] I · [x] ensamblado y validado (OK, 0 errores, 8 avisos) · [x] pruebas de navegador (OK) · [x] commit y push · [x] artefacto publicado (claude.ai/artifact/UXLfmeLjwAd4N83wipQt5u, slug dee32d93-4939-42fd-b588-f33d048f20f0)
