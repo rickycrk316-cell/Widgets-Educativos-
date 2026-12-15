@@ -1,8 +1,9 @@
 <script>
 function dcE1a(dc){
   var z=num(dc,'wz0'), p=num(dc,'wz1'), o=sel(dc,'wotro')[0];
-  if(isNaN(z)||isNaN(p)||!o){
-    out(dc,'<p>Escribe el control actual y el anterior en desviaciones estándar (por ejemplo −2,3 o 1,1) y elige dónde cayó el control del otro nivel.</p>');return;}
+  if(isNaN(z)||!o){
+    out(dc,'<p>Escribe el control actual en desviaciones estándar (por ejemplo −2,3 o 1,1), el anterior si lo tienes, y elige dónde cayó el control del otro nivel.</p>');return;}
+  if(isNaN(p))p=0;
   function t(x){return (Math.round(x*10)/10).toString().replace('.',',');}
   var rech=[], err=[], aviso='';
   if(Math.abs(z)>3){rech.push('1<sub>3s</sub>: el control actual ('+t(z)+' DE) está fuera de ±3 DE'); err.push('aleatorio');}
