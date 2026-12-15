@@ -1,0 +1,389 @@
+<script>
+function dcNeu1(dc){
+  var cons=sel(dc,'cons'),sitio=sel(dc,'sitio'),coag=sel(dc,'coag'),hemo=sel(dc,'hemo'),pic=sel(dc,'pic'),rel=sel(dc,'rel'),nivel=sel(dc,'nivel');
+  if(!cons.length||!sitio.length||!coag.length||!hemo.length||!pic.length||!nivel.length){
+    out(dc,'<p>Elige una opción en cada grupo (las relativas son opcionales) para clasificar al candidato.</p>');return;
+  }
+  var abs=[];
+  if(cons[0]==='rechaza')abs.push('rechazo informado del paciente [1][4]');
+  if(sitio[0]==='infeccion')abs.push('infección en el sitio de punción [1]');
+  if(coag[0]==='alterada')abs.push('coagulopatía o antitrombótico reciente: el intervalo seguro depende del fármaco y se consulta en la guía ASRA [3]');
+  if(hemo[0]==='hipovolemia')abs.push('hipovolemia grave no corregida [1]');
+  if(pic[0]==='hic')abs.push('efecto de masa intracraneal: riesgo de herniación con la punción dural [1]');
+  var rl={sepsis:'sepsis o bacteriemia',valvular:'estenosis valvular grave',neuro:'enfermedad neurológica previa',columna:'deformidad o cirugía de columna'};
+  var rtxt=rel.map(function(k){return rl[k];});
+  var h='';
+  if(abs.length){
+    h='<p><b>Contraindicación absoluta.</b> No se realiza el bloqueo neuroaxial.</p><ul>'+abs.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul>';
+    h+='<p><b>Conducta:</b> ofrecer la alternativa (anestesia general, sedación o bloqueo periférico si cubre la cirugía) y documentar la decisión';
+    if(hemo[0]==='hipovolemia')h+='; reanimar y reevaluar antes de reconsiderar [1]';
+    if(coag[0]==='alterada')h+='; corregir o esperar el intervalo según la guía ASRA [3]';
+    h+='.</p>';
+  }else if(rtxt.length){
+    h='<p><b>Contraindicación relativa.</b> Pesar riesgo y beneficio de forma individual: '+rtxt.join(', ')+' [1].</p>';
+    h+='<p><b>Conducta:</b> considerar la alternativa; si se procede, informar el riesgo adicional y vigilar de cerca la presión y el estado neurológico.</p>';
+  }else{
+    h='<p><b>Candidato apto.</b> Sin contraindicación absoluta ni relativa en los datos dados [1].</p>';
+    h+='<p><b>Conducta:</b> consentimiento informado documentado, monitorización y técnica estéril.</p>';
+  }
+  if(nivel[0]==='alto'){
+    h+='<p><b>Nivel de punción:</b> L1–L2 o más arriba queda a la altura del cono medular del adulto: para la subaracnoidea elegir L3–L4 o L4–L5, por debajo del cono [1][2].</p>';
+  }else if(!abs.length){
+    h+='<p><b>Nivel de punción:</b> L3–L4 o L4–L5 queda por debajo del cono medular del adulto: adecuado para la subaracnoidea [1].</p>';
+  }
+  var cf;
+  if(cons[0]==='acepta'&&!abs.length&&!rtxt.length)cf='<span class="cf">Si el paciente rechaza tras una información adecuada → contraindicación absoluta, aunque todo lo demás sea favorable [1].</span>';
+  else if(cons[0]==='rechaza')cf='<span class="cf">Si acepta tras una información completa y sin presión, y no hay otra contraindicación → apto para el bloqueo [1].</span>';
+  else if(abs.length)cf='<span class="cf">Si se corrige la contraindicación absoluta (por ejemplo, se espera el intervalo seguro del antitrombótico o se reanima la volemia) → se reevalúa como candidato [3][1].</span>';
+  else cf='<span class="cf">Si aparece una contraindicación absoluta (infección local, antitrombótico reciente o rechazo) → se suspende el bloqueo y se ofrece la alternativa [1].</span>';
+  out(dc,h+cf);
+}
+
+function dcAcc1(dc){
+  var e=sel(dc,'esc'),lim=sel(dc,'lim');
+  if(!e.length){out(dc,'<p>Elige un escenario (las limitaciones son opcionales) para proponer el acceso y el calibre.</p>');return;}
+  var s=e[0],h='',cf='';
+  var fist=lim.indexOf('fistula')>=0,coag=lim.indexOf('coag')>=0,sineco=lim.indexOf('sineco')>=0,cuello=lim.indexOf('cuello')>=0;
+  var prefijo='';
+  if(fist)prefijo+='<li>Usar el miembro contrario: la fístula o la linfadenectomía excluyen el miembro afectado [1].</li>';
+  if(s==='hemorragia'){
+    h='<p><b>Dos vías periféricas del mayor calibre posible, cortas</b>, en miembros superiores sanos; si no se logran con rapidez, acceso intraóseo [11][1].</p>';
+    h+='<p>El catéter venoso central estándar no es la vía de reanimación: es largo y de luz estrecha, y entrega menos flujo que un periférico ancho (Poiseuille) [1][7]. Se coloca después, con la ecografía, si hace falta vasopresor o monitorización.</p>';
+    cf='<span class="cf">Si no se logra ninguna vía periférica en poco tiempo → acceso intraóseo y, en paralelo, vía central o femoral guiada por ecografía [11][8].</span>';
+  }else if(s==='menor'){
+    h='<p><b>Un catéter periférico de calibre medio</b> en el dorso de la mano o el antebrazo del miembro no dominante, evitando flexuras [1].</p>';
+    h+='<p>No hay indicación de acceso central: el periférico basta para hidratación y medicación habitual [1].</p>';
+    cf='<span class="cf">Si la cirugía crece y se anticipa pérdida de sangre importante → agregar un segundo periférico ancho y corto, no un central [1][7].</span>';
+  }else if(s==='vasopresor'){
+    h='<p><b>Catéter venoso central</b> para la infusión de vasopresores o inotrópicos; puente temporal con un periférico proximal grande mientras se coloca [1][8].</p>';
+    cf='<span class="cf">Si el vasopresor es de dosis baja y breve → puede iniciarse por una vía periférica proximal vigilada hasta colocar el central [1].</span>';
+  }else if(s==='irritante'){
+    h='<p><b>Catéter venoso central</b> (o central de inserción periférica) para soluciones irritantes o hipertónicas; en una vena fina dañan el endotelio y se extravasan [1][8].</p>';
+    cf='<span class="cf">Si el tratamiento es corto y de baja osmolaridad → un periférico podría bastar, con vigilancia del sitio [1].</span>';
+  }else{
+    h='<p><b>Catéter venoso central guiado por ecografía</b> (o intraóseo si es urgente) cuando no hay venas periféricas accesibles [1][8].</p>';
+    cf='<span class="cf">Si hay una vena periférica visible con ecografía → se canaliza el periférico antes de recurrir al central [1][8].</span>';
+  }
+  if(s==='vasopresor'||s==='irritante'||s==='dificil'){
+    var sit='<p><b>Sitio central:</b> preferir yugular interna o subclavia (parte superior del cuerpo) y reservar la femoral para urgencia o cuello no disponible [8][1].';
+    if(cuello)sit='<p><b>Sitio central:</b> cuello no disponible por trauma cervical → subclavia o femoral según riesgo [8][1].';
+    h+=sit+'</p>';
+    h+='<p><b>Técnica:</b> Seldinger con ecografía en tiempo real, Trendelenburg, confirmar posición venosa antes de dilatar y radiografía de tórax al terminar [8].</p>';
+  }
+  var ul='';
+  if(coag)ul+='<li>Coagulopatía: elegir un sitio compresible (yugular interna o femoral) y usar la ecografía para reducir la punción arterial y el hematoma [8][9].</li>';
+  if(sineco&&(s==='vasopresor'||s==='irritante'||s==='dificil'))ul+='<li>Sin ecógrafo: usar puntos de referencia anatómicos con mayor riesgo de punción arterial; la ASA recomienda la guía ecográfica en la yugular interna [8][9].</li>';
+  if(prefijo)ul+=prefijo;
+  if(ul)h+='<ul>'+ul+'</ul>';
+  out(dc,h+cf);
+}
+
+function dcVia1(dc){
+  var p=[].concat(sel(dc,'p')||[]), c=[].concat(sel(dc,'c')||[]);
+  var has=function(a,k){return a.indexOf(k)>=0;};
+  var itd=has(p,'itd'), vmd=has(p,'vmd'), asp=has(p,'asp'), des=has(p,'des'), obs=has(p,'obs'), trau=has(p,'trau');
+  var nocoop=has(c,'nocoop');
+  if(!p.length){out(dc,'<p>Elige los predictores presentes y si el paciente colabora para ver el plan de vía aérea.</p>');return;}
+  var otros=vmd||asp||des;
+  var h='';
+  if(obs){
+    h='<b>Vía invasiva planeada.</b> Con obstrucción crítica de la vía, inducir y perder la ventilación espontánea es peligroso: se prepara el acceso invasivo (cricotirotomía o traqueostomía) con anestesia local, con cirujano y equipo presentes, y se intenta la intubación despierto solo si es segura [12][2]. En «no puedo intubar, no puedo oxigenar» la vía quirúrgica se completa una vez indicada [11].';
+  } else if(itd&&otros){
+    if(nocoop){
+      h='<b>Plan dormido, de alto riesgo.</b> Hay intubación difícil más otro riesgo, lo que favorece el despierto [13], pero el paciente no colabora y la tópica y la sedación mínima no son viables [14]. Se induce con el mejor operador, videolaringoscopio, bougie y supraglótico listos, preoxigenación y oxigenación apneica, y el equipo para la vía quirúrgica abierto y el sitio marcado; si falla, pedir ayuda y limitar los intentos [11][12].';
+    } else {
+      h='<b>Plan despierto.</b> Riesgo de intubación difícil más ventilación difícil, aspiración o desaturación rápida: se intuba despierto con tópica, sedación mínima titulada, antisialagogo, oxígeno suplementario y fibrobroncoscopio o videolaringoscopio, conservando la ventilación espontánea [13][14][12].';
+    }
+  } else if(itd){
+    h='<b>Plan dormido con rescate preparado.</b> Se prevé intubación difícil sin otros riesgos: puede inducirse con videolaringoscopio, bougie, supraglótico como conducto o rescate y plan de vía quirúrgica declarado; se considera el despierto si el criterio clínico lo prefiere [12][13].';
+  } else if(otros){
+    h='<b>Plan dormido, vía protegida.</b> No se prevé intubación difícil: se induce con preoxigenación';
+    if(asp) h+=' y secuencia rápida (el riesgo de aspiración exige proteger la vía)';
+    if(des) h+=', oxigenación apneica y posición que favorezca la reserva (la desaturación será rápida)';
+    if(vmd) h+='; si la mascarilla falla se pasa al supraglótico y se pide ayuda';
+    h+=' [11][12][2].';
+  } else {
+    h='<b>Plan dormido estándar.</b> Sin predictores de dificultad: inducción habitual con preoxigenación, videolaringoscopio disponible y confirmación del tubo con CO₂ espirado [12][11].';
+  }
+  if(trau){
+    h+='</p><p><b>Trauma.</b> Toda vía aérea es potencialmente difícil: secuencia rápida con restricción de movimiento cervical y tracción mandibular, videolaringoscopio, volumen antes y vasopresor en bolo si hay hipotensión, y CO₂ sostenido en al menos siete respiraciones [11]. Tras tres intentos fallidos se cambia de técnica u operador [11].';
+  }
+  h+='</p><p><span class="cf">Si desaparecen el riesgo de aspiración, de ventilación difícil y de desaturación rápida → la intubación difícil aislada ya no obliga al despierto y se induce con videolaringoscopio y rescate preparado [13][12].</span>';
+  out(dc,'<p>'+h+'</p>');
+}
+
+function dcFar1(dc){
+  var f=[].concat(sel(dc,'f')||[])[0], d=[].concat(sel(dc,'d')||[])[0], w=num(dc,'peso');
+  if(!f||!d||isNaN(w)||w<=0){out(dc,'<p>Elige el bloqueante, la respuesta al estimulador y el peso real para calcular la reversión.</p>');return;}
+  var h='', cf='';
+  if(f==='suc'){
+    h='<b>La succinilcolina no se revierte con fármaco.</b> Su efecto termina por hidrólisis (colinesterasa plasmática) y la recuperación con una dosis única llega en unos 4 a 6 minutos; se ventila hasta que la función neuromuscular vuelva, y si el bloqueo se prolonga se piensa en colinesterasa plasmática baja o en bloqueo fase II [17]. La neostigmina prolonga el bloqueo de fase I y el sugammadex no tiene indicación para succinilcolina [17][21].';
+    cf='Si el bloqueante fuera rocuronio o vecuronio → se elige entre sugammadex y neostigmina según T1 y PTC [19][21].';
+  } else {
+    var neo=null, sug=null, sugNote='';
+    if(d==='ptc'){
+      sug=4;
+      h+='<p><b>Neostigmina: no.</b> Sin respuesta al TOF no hay T1 de al menos 10 % de la basal que exige la ficha [19].</p>';
+    } else if(d==='t1'){
+      neo=0.07;
+      sugNote='La ficha del sugammadex define dosis para PTC 1–2 sin TOF y para la reaparición de T2; con solo T1 no da una dosis específica: se reevalúa con TOF o PTC y se elige el nivel documentado [21].';
+    } else if(d==='t2'){
+      neo=0.03; sug=2;
+    } else {
+      if(f==='roc'){ sug=16; }
+      else sugNote='El sugammadex de 16 mg/kg no se estudió con vecuronio [21].';
+      h+='<p><b>Neostigmina: no.</b> En la reversión inmediata no hay recuperación espontánea previa suficiente; la ficha lo plantea solo con sugammadex tras rocuronio [21][19].</p>';
+    }
+    if(sug){
+      var ds=rd(sug*w);
+      h+='<p><b>Sugammadex '+sug+' mg/kg</b> por peso real: <b>'+ds+' mg</b> IV en bolo único, en unos 10 segundos [21].</p>';
+    } else if(sugNote){
+      h+='<p><b>Sugammadex:</b> '+sugNote+'</p>';
+    }
+    if(neo!==null){
+      var nd=Math.min(rd(neo*w),5);
+      var tope=(neo*w>5)?' (tope de la ficha: 5 mg o 0.07 mg/kg, el menor)':' (máximo de la ficha: 5 mg o 0.07 mg/kg, el menor)';
+      var gl=rd(nd*0.2);
+      h+='<p><b>Neostigmina '+neo+' mg/kg</b>: <b>'+nd+' mg</b> IV lento, en al menos 1 minuto'+tope+', con <b>glicopirrolato '+gl+' mg</b> (0.2 mg por cada 1.0 mg de neostigmina) antes o a la vez; si hay bradicardia, el anticolinérgico va primero [19][20].</p>';
+    }
+    h+='<p>Antes de extubar se documenta una relación TOF de al menos 0.9 con monitor objetivo [22].';
+    if(f==='vec' && d==='inm') h+=' La reversión inmediata se describe para rocuronio.';
+    h+='</p>';
+    if(d==='ptc') cf='Si reaparece la respuesta T2 → bastan 2 mg/kg de sugammadex y la neostigmina pasa a ser posible según T1 [21][19].';
+    else if(d==='t2') cf='Si el bloqueo se profundiza hasta PTC 1–2 sin respuesta al TOF → 4 mg/kg de sugammadex y la neostigmina deja de ser opción [21][19].';
+    else if(d==='t1') cf='Si reaparece T2 con T1 claramente sobre 10 % → neostigmina baja a 0.03 mg/kg y el sugammadex a 2 mg/kg [19][21].';
+    else if(f==='roc') cf='Si el bloqueante fuera vecuronio → la dosis de 16 mg/kg no está estudiada y la reversión se dosifica por profundidad (PTC o T2) [21].';
+    else cf='Si el bloqueante fuera rocuronio → 16 mg/kg de sugammadex para reversión inmediata [21].';
+  }
+  out(dc,h+'<p><span class="cf">'+cf+'</span></p>');
+}
+
+function dcCap1(dc){
+  var s=sel(dc,'sexo'), t=num(dc,'talla');
+  if(!s.length||isNaN(t)){out(dc,'<p>Elige el sexo e ingresa la talla en cm para calcular el peso predicho y el volumen corriente.</p>');return;}
+  if(t<120||t>230){out(dc,'<p>Ingresa una talla entre 120 y 230 cm.</p>');return;}
+  var base=(s[0]==='m')?50:45.5;
+  var pbw=base+0.91*(t-152.4);
+  var v6=Math.round(pbw*6), v8=Math.round(pbw*8);
+  var dif=0.91*10;
+  var h='<p><b>Peso corporal predicho: '+pbw.toFixed(1)+' kg</b> ('+(s[0]==='m'?'varón':'mujer')+', '+t+' cm) [26].</p>';
+  h+='<p><b>VT a 6 mL/kg: '+v6+' mL</b> · VT a 8 mL/kg: '+v8+' mL. Rango protector: 6–8 mL/kg de peso predicho, nunca del peso real [27].</p>';
+  h+='<p>Inicia con PEEP de 5 cmH₂O e individualízala después; mantén la presión meseta en 30 cmH₂O o menos [26][27].</p>';
+  h+='<span class="cf">Si el paciente mide 10 cm menos con el mismo peso real → el PBW baja unos '+dif.toFixed(1)+' kg y el VT de 6–8 mL/kg baja unos '+Math.round(dif*6)+'–'+Math.round(dif*8)+' mL; el peso real no entra en el cálculo.</span>';
+  out(dc,h);
+}
+
+function dcXab1(dc){
+  var s=sel(dc,'h');
+  var ord=['x','a','b','c','d','e'];
+  var acc={
+    x:['x','Control de la hemorragia externa exanguinante: presión directa, empaquetamiento o torniquete antes de abrir la vía aérea [11].'],
+    a:['A','Vía aérea con tracción mandibular y restricción del movimiento cervical; decide si hace falta vía definitiva; todo paciente de trauma es de vía potencialmente difícil [11].'],
+    b:['B','Ventilación y oxigenación: busca neumotórax a tensión o hemotórax masivo y trátalo en el acto; ver «Tórax» [11].'],
+    c:['C','Circulación: controla la hemorragia y repone con sangre y hemoderivados, no con cristaloide; ver «Choque» [11].'],
+    d:['D','Estado neurológico: posible neuroagravamiento crítico; mantén PAS de 100 mmHg o más y escala las medidas; ver «TCE» [11].'],
+    e:['E','Exposición: desviste, busca lesiones y previene la hipotermia [11].']
+  };
+  if(!s.length){out(dc,'<p>Marca los hallazgos presentes para ver qué letra del xABCDE se trata primero.</p>');return;}
+  var first=null,rest=[];
+  for(var i=0;i<ord.length;i++){ if(s.indexOf(ord[i])>=0){ if(first===null)first=ord[i]; else rest.push(ord[i]); } }
+  var h='<p><b>Prioridad: '+acc[first].slice()[0]+'.</b> '+acc[first].slice()[1]+'</p>';
+  if(rest.length){
+    var l=[];for(var j=0;j<rest.length;j++)l.push(acc[rest[j]].slice()[0]);
+    h+='<p>Después, sin esperar a terminar y con reanimación simultánea: '+l.join(' → ')+'. Reevalúa tras cada intervención [30][11].</p>';
+  } else {
+    h+='<p>No hay otros hallazgos: completa la evaluación primaria y reevalúa tras cada intervención [30][11].</p>';
+  }
+  var cf;
+  if(rest.length){ cf='Si desaparece el hallazgo de '+acc[first].slice()[0]+' → la prioridad pasa a '+acc[rest[0]].slice()[0]+'.'; }
+  else if(first==='x'){ cf='Si el sangrado externo queda controlado → la prioridad pasa a A.'; }
+  else { cf='Si además hubiera sangrado externo exanguinante → la prioridad pasa a x, antes que '+acc[first].slice()[0]+'.'; }
+  h+='<span class="cf">'+cf+'</span>';
+  out(dc,h);
+}
+
+function dcCho1(dc){
+  var fc=num(dc,'fc'), pas=num(dc,'pas');
+  var con=sel(dc,'con')[0], tce=sel(dc,'tce')[0], resp=sel(dc,'resp')[0];
+  if(isNaN(fc)||isNaN(pas)||pas<=0||!con||!tce||!resp){
+    out(dc,'<p class="mini">Escribe frecuencia cardíaca y presión sistólica y elige conciencia, TCE o lesión medular y respuesta a la reanimación para ver gravedad, fluido y conducta.</p>');
+    return;
+  }
+  var si=fc/pas, sis=(Math.round(si*100)/100).toFixed(2);
+  var alto=si>=0.9, alt=(con==='alterado');
+  var grav, gcl;
+  if(resp==='transitoria'||resp==='minima'||(alt&&alto)){
+    grav='Hemorragia mayor'; gcl='ro';
+  } else if(alto||alt){
+    grav='Hemorragia moderada'; gcl='am';
+  } else {
+    grav='Hemorragia leve'; gcl='ve';
+  }
+  var isTxt=alto
+    ? 'índice de choque '+sis+', en o por encima del umbral de 0.9–1.0 que se asocia con transfusión e intervención [31]'
+    : 'índice de choque '+sis+', por debajo de 0.9; el rango normal es 0.5–0.7 [31]';
+  var meta=(tce==='si')
+    ? 'No aplicar hipotensión permisiva: con TCE o lesión medular se sostiene la presión (en TCE grave, presión arterial media ≥80 mmHg) [31].'
+    : 'Reposición restringida con hipotensión permisiva: sistólica de 80–90 mmHg (media de 50–60 mmHg) hasta controlar el sangrado [31].';
+  var fl, c, cf;
+  if(grav==='Hemorragia leve'){
+    fl='Cristaloide limitado (solución salina 0.9 % o balanceada) solo si hace falta; sin sangre de entrada [31].';
+    c='Controlar la fuente, dos accesos de gran calibre, calentar y reevaluar con frecuencia; el índice de choque puede subir antes que la presión caiga [11][31].';
+    cf='Si el índice de choque pasa de 0.9 o se altera la conciencia → tratarlo como hemorragia moderada o mayor [31].';
+  } else if(grav==='Hemorragia moderada'){
+    fl='Sangre y hemoderivados como fluido preferido; cristaloide mínimo [11][31].';
+    c='Control de la fuente, tipificar y cruzar, tener hemoderivados listos, ácido tranexámico 1 g en 10 min y después 1 g en 8 h si el sangrado es significativo y han pasado menos de 3 h de la lesión [32][31]. Reevaluar la respuesta y el lactato.';
+    cf='Si la respuesta es transitoria o mínima → hemorragia mayor: protocolo de transfusión masiva y control quirúrgico [11][31].';
+  } else {
+    fl='Hematíes, plasma y plaquetas como fluido (relación 1:1:1 según PROPPR o plasma a hematíes ≥1:2) y fibrinógeno si hace falta [31][33]; no cristaloide en volumen.';
+    c='Activar el protocolo de transfusión masiva; ácido tranexámico 1 g en 10 min y después 1 g en 8 h si han pasado menos de 3 h de la lesión [32][31]; calcio ionizado en rango normal con cloruro de calcio IV lento (200–1000 mg en adulto) [31][35]; calentar y buscar la fuente con eFAST y radiografías de tórax y pelvis. ';
+    if(resp==='minima') c+='Respuesta mínima: quirófano o angioembolización inmediata; el líquido no sustituye al control de la fuente [11][31].';
+    else if(resp==='transitoria') c+='Respuesta transitoria: hemorragia activa, control quirúrgico o angiográfico sin demora [11][31].';
+    else c+='Reevaluar la respuesta tras cada bolo de sangre y preparar el control quirúrgico [11].';
+    cf='Si la presión se sostiene tras la reanimación (respuesta rápida) y el lactato baja → vigilar y planificar el control definitivo [11][31].';
+  }
+  out(dc,
+    '<p><span class="badge b-'+gcl+'">'+grav+'</span> '+isTxt+'.</p>'+
+    '<p><b>Fluido:</b> '+fl+'</p>'+
+    '<p><b>Meta de presión:</b> '+meta+'</p>'+
+    '<p><b>Conducta:</b> '+c+'</p>'+
+    '<span class="cf">'+cf+'</span>');
+}
+
+function dcTor1(dc){
+  var ru=sel(dc,'ruid')[0], pe=sel(dc,'perc')[0], pa=sel(dc,'pa')[0];
+  var ve=sel(dc,'vena')[0]||'normal', to=sel(dc,'tono')[0]||'normal', pw=sel(dc,'pared')[0]||'normal';
+  if(!ru||!pe||!pa){
+    out(dc,'<p class="mini">Elige ruidos respiratorios, percusión y presión arterial (y, si los tienes, venas del cuello, tonos y pared) para ver el diagnóstico y la conducta.</p>');
+    return;
+  }
+  var hipo=(pa==='hipo'), ab=(ru==='abolidos');
+  var d, c, cf, cl='ro';
+  if(pw==='herida'){
+    d='Neumotórax abierto';
+    c='Cubrir la herida con un apósito oclusivo fijado por tres lados (válvula que deja salir el aire), colocar un tubo torácico por otro sitio, oxígeno y analgesia; reevaluar la ventilación [30][11].';
+    cf='Si el apósito se fija por los cuatro lados → se convierte en neumotórax a tensión: se retira un borde y se descomprime [30].';
+  } else if(ab&&pe==='timpanica'&&hipo){
+    d='Neumotórax a tensión';
+    c='Diagnóstico clínico: descompresión inmediata con aguja, preferentemente en el sitio axilar, sin esperar la radiografía; después toracostomía con dedo y tubo [30][11]. Reevaluar la presión y la oxigenación.';
+    if(ve==='planas') c+=' Las venas planas no lo descartan si hay hemorragia asociada: puede coexistir hipovolemia [11].';
+    cf='Si la percusión fuera mate en lugar de timpánica → hemotórax masivo: tubo torácico y reposición con sangre, no aguja [11][31].';
+  } else if(ab&&pe==='mate'&&hipo){
+    d='Hemotórax masivo';
+    c='Tubo torácico y reposición con sangre y hemoderivados; activar el protocolo de transfusión masiva y avisar a cirugía, porque un drenaje inicial alto o persistente indica toracotomía [30][11][31].';
+    cf='Si la percusión fuera timpánica con venas distendidas → neumotórax a tensión: descompresión inmediata [11].';
+  } else if(!ab&&hipo&&ve==='distendidas'&&to==='apagados'){
+    d='Taponamiento cardíaco';
+    c='eFAST con ventana subxifoidea para confirmar hemopericardio; descompresión pericárdica como puente y cirugía; reposición con sangre mientras tanto [30][31].';
+    cf='Si los ruidos respiratorios estuvieran abolidos con timpanismo → neumotórax a tensión: tratar la B primero [11].';
+  } else if(pw==='paradoja'){
+    d='Tórax inestable con contusión pulmonar probable';
+    c='Oxígeno, analgesia eficaz (el dolor limita la ventilación) y vigilancia de la oxigenación; ventilación asistida si falla [11]. Descartar neumotórax o hemotórax asociados con eFAST y radiografía [31].';
+    cf='Si aparece hipotensión con ausencia de ruidos → buscar neumotórax a tensión o hemotórax masivo [11].';
+    cl='am';
+  } else if(ab&&pe==='timpanica'){
+    d='Neumotórax sin repercusión hemodinámica';
+    c='Con presión normal no es a tensión: oxígeno, eFAST y radiografía; tubo torácico si es grande o si hay ventilación con presión positiva, con vigilancia estrecha [30][11].';
+    cf='Si aparece hipotensión → se trata como neumotórax a tensión: descompresión inmediata [11].';
+    cl='am';
+  } else if(ab&&pe==='mate'){
+    d='Hemotórax sin choque';
+    c='Tubo torácico y control del débito; reponer según la respuesta hemodinámica y avisar a cirugía si el drenaje es alto o persistente [30][11].';
+    cf='Si aparece hipotensión → hemotórax masivo: sangre y evaluación quirúrgica inmediata [11].';
+    cl='am';
+  } else {
+    d='Sin lesión torácica letal evidente con estos hallazgos';
+    c='Continuar el xABCDE; eFAST y radiografía de tórax como complementos, y reevaluar. Si hay hipotensión, buscar otra causa de choque: hemorragia abdominal, pélvica o de huesos largos [11][31].';
+    cf='Si aparece ausencia de ruidos con hipotensión → descartar neumotórax a tensión o hemotórax masivo [11].';
+    cl='ve';
+  }
+  out(dc,
+    '<p><span class="badge b-'+cl+'">'+d+'</span></p>'+
+    '<p><b>Conducta:</b> '+c+'</p>'+
+    '<span class="cf">'+cf+'</span>');
+}
+
+function dcAbd1(dc){
+  var e=sel(dc,'est')[0], f=sel(dc,'fast')[0], m=sel(dc,'mec')[0];
+  if(!e||!f||!m){ out(dc,'<p class="mini">Elige estado hemodinámico, resultado del FAST y mecanismo para ver la conducta.</p>'); return; }
+  var t='', c='', cf='';
+  if(m==='pen'){
+    if(e==='ins'){
+      t='Herida penetrante con inestabilidad';
+      c='Laparotomía de control de hemorragia sin pasar por TC; activar el protocolo de transfusión masiva si el puntaje ABC es ≥2 y no retirar objetos empalados en urgencias [30][11].';
+      cf='Si pasa a estable y sin peritonitis → exploración y observación seriada por cirugía, con imagen según el trayecto [30].';
+    } else if(e==='tra'){
+      t='Herida penetrante con respuesta transitoria';
+      c='Tratarlo como inestable: quirófano. La respuesta transitoria indica hemorragia activa que la reanimación no controla [30][11].';
+      cf='Si la respuesta se vuelve sostenida y no hay peritonitis → vigilancia estrecha por cirugía [30].';
+    } else {
+      t='Herida penetrante en paciente estable';
+      c='Examen completo con dibujo de las heridas; laparotomía si hay peritonitis o evisceración; si no, evaluación por cirugía con imagen u observación seriada. Un FAST no descarta lesión de víscera hueca [30][11][37].';
+      cf='Si aparece inestabilidad o peritonitis durante la observación → laparotomía [30].';
+    }
+  } else {
+    if(e==='ins'){
+      if(f==='pos'){
+        t='Trauma cerrado, inestable, líquido libre';
+        c='Hemorragia intraabdominal hasta demostrar lo contrario: laparotomía de control de hemorragia sin TC; radiografía de pelvis y cincha si hay sospecha de fractura pélvica [30][11].';
+        cf='Si el FAST fuera negativo → buscar otra fuente (tórax, pelvis, huesos largos, hemorragia externa) y repetir el FAST [30][37].';
+      } else if(f==='neg'){
+        t='Trauma cerrado, inestable, FAST sin líquido';
+        c='Buscar otra fuente: eFAST de tórax, radiografías de tórax y pelvis, huesos largos y hemorragia externa; cincha si la pelvis es inestable; repetir el FAST. El LPD es opción si no se localiza la fuente [30][11][37].';
+        cf='Si el FAST fuera positivo → laparotomía de control de hemorragia [30].';
+      } else {
+        t='Trauma cerrado, inestable, sin FAST';
+        c='Realizar eFAST de inmediato junto a la cama, junto con radiografías de tórax y pelvis; si no hay ecografía, considerar LPD. No trasladar a TC [30][11].';
+        cf='Si el FAST muestra líquido libre → laparotomía [30].';
+      }
+    } else if(e==='tra'){
+      if(f==='neg'){
+        t='Trauma cerrado, respuesta transitoria, FAST sin líquido';
+        c='Respuesta transitoria significa hemorragia activa: seguir buscando la fuente (pelvis, tórax, retroperitoneo), repetir FAST y avisar a cirugía; preparar sangre [30][11][37].';
+        cf='Si el FAST fuera positivo → quirófano [30].';
+      } else {
+        t='Trauma cerrado, respuesta transitoria';
+        c='Quirófano para control de hemorragia; no gastar tiempo en TC si el FAST es positivo o no se realizó. Radiografía de pelvis y cincha si procede [30][11].';
+        cf='Si la respuesta fuera sostenida y estable → TC con contraste [30].';
+      }
+    } else {
+      if(f==='pos'){
+        t='Trauma cerrado, estable, líquido libre';
+        c='TC con contraste para identificar el órgano; manejo no operatorio con monitorización y exámenes seriados si no hay peritonitis; embolización si hay extravasación en lesión esplénica y estabilidad [30][39].';
+        cf='Si se vuelve inestable → laparotomía [30].';
+      } else {
+        t='Trauma cerrado, estable';
+        c='Observación con examen abdominal seriado y repetición del FAST; TC con contraste si hay dolor persistente, hallazgos abdominales o mecanismo importante [30][37].';
+        cf='Si aparece inestabilidad o peritonitis → quirófano [30].';
+      }
+    }
+  }
+  out(dc,'<p><b>'+t+'</b></p><p>'+c+'</p><span class="cf">Si '+cf.replace(/^Si /,'')+'</span>');
+}
+
+function dcTce1(dc){
+  var e=+sel(dc,'e')[0], v=+sel(dc,'v')[0], m=+sel(dc,'m')[0], p=sel(dc,'pup')[0], a=sel(dc,'ac')[0];
+  if(!e||!v||!m||!p||!a){ out(dc,'<p class="mini">Elige E, V, M, las pupilas y si toma anticoagulante para ver la gravedad y la conducta.</p>'); return; }
+  var g=e+v+m, gr=g<=8?'grave (3–8)':(g<=12?'moderado (9–12)':'leve (13–15)');
+  var h='<p><b>GCS '+g+' (E'+e+' V'+v+' M'+m+') · TCE '+gr+'</b> [30]</p>', c='', cf='';
+  var nw=(p!=='n');
+  if(nw){
+    c='Neuroagravamiento crítico: cambio pupilar. Intubación y ventilación controlada, cabecera 30–45° con columna neutra, aflojar el collarín si aprieta, hiperventilación transitoria hasta PaCO₂ 30–35, analgesia y sedación, bolo hiperosmolar y normotermia; TC urgente y neurocirugía [11]. Meta de PAS ≥100 mm Hg [11].';
+    cf='Si las pupilas fueran simétricas y reactivas y el GCS no cayera → seguir la valoración seriada sin escalonamiento [11].';
+  } else if(g<=8){
+    c='TCE grave: asegurar vía aérea definitiva con ventilación controlada, evitar hipoxia e hipotensión (PAS ≥100 mm Hg), TC urgente, neurocirugía y profilaxis anticonvulsiva [11][42]. Ácido tranexámico en las primeras 3 h puede valorarse según CRASH-3, cuyo beneficio fue claro en el leve-moderado [40].';
+    cf='Si el GCS fuera 13–15 → aplicar la Canadian CT Head Rule [43].';
+  } else if(g<=12){
+    c='TCE moderado: TC urgente, vigilancia neurológica seriada en un servicio con neurocirugía, evitar hipoxia e hipotensión (PAS ≥100 mm Hg) y ácido tranexámico dentro de las 3 h si no hay hemorragia extracraneal mayor [11][40].';
+    cf='Si el GCS bajara a 8 o menos → vía aérea definitiva y profilaxis anticonvulsiva [11].';
+  } else {
+    c='TCE leve (GCS 13–15): decidir la TC con la Canadian CT Head Rule: GCS menor de 15 a las 2 h, fractura abierta, signos de base de cráneo, vómito más de 2 veces o edad mayor de 65 años (alto riesgo); amnesia previa mayor de 30 min o mecanismo peligroso (riesgo medio) [43]. Ácido tranexámico dentro de las 3 h reduce la muerte por TCE leve-moderado [40].';
+    cf='Si apareciera anisocoria o cayera el GCS → neuroagravamiento y escalonamiento [11].';
+  }
+  if(a==='si'){
+    c+=' Anticoagulado: la regla no lo resuelve; la coagulopatía aumenta la probabilidad de lesión intracraneal, por lo que se baja el umbral de TC y se revierte según la tabla de ATLS 11 [11][44][45].';
+    if(!nw && g>=13) cf='Si no tomara anticoagulante y no cumpliera ningún factor de la regla → la TC puede omitirse [43].';
+  }
+  out(dc,h+'<p>'+c+'</p><span class="cf">'+cf+'</span>');
+}
+</script>
