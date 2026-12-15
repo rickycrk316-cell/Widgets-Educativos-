@@ -57,12 +57,6 @@
 <tr><th>Medida</th><td>Sensibilidad = VP / (VP + FN)</td><td>Especificidad = VN / (VN + FP)</td><td>Prevalencia = (VP + FN) / total</td></tr>
 </tbody></table></div>
 <p>La sensibilidad es la capacidad de detectar a los enfermos (útil para descartar si es alta y la prueba es negativa); la especificidad, la de descartar a los sanos (útil para confirmar si es alta y la prueba es positiva). Los valores predictivos responden a la pregunta del paciente: dado este resultado, ¿cuál es la probabilidad de enfermar? Por eso dependen de la prevalencia: con la misma prueba, el VPP sube cuando la prevalencia sube y el VPN baja, y al revés cuando la prevalencia es baja, como en un cribado poblacional [27].</p>
-<div class="dc" data-fn="dcE1a"><div class="dc-t">Simulador · Decisión clínica — calculadora 2×2 y efecto de la prevalencia</div>
-<div class="dc-g"><span class="dc-l">Verdaderos positivos (VP)</span><input type="number" data-n="vp" min="0" step="1" oninput="ch(this)"></div>
-<div class="dc-g"><span class="dc-l">Falsos positivos (FP)</span><input type="number" data-n="fp" min="0" step="1" oninput="ch(this)"></div>
-<div class="dc-g"><span class="dc-l">Falsos negativos (FN)</span><input type="number" data-n="fn" min="0" step="1" oninput="ch(this)"></div>
-<div class="dc-g"><span class="dc-l">Verdaderos negativos (VN)</span><input type="number" data-n="vn" min="0" step="1" oninput="ch(this)"></div>
-<div class="out"></div></div>
 <div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
 <p>Patrón: una tabla con cuatro cifras y un enunciado que termina en «el valor predictivo positivo es…» o una pregunta sobre qué cambia al pasar de un hospital a una campaña de cribado. Distractores: intercambiar la fila y la columna (dividir entre el total de enfermos en lugar de los positivos) o decir que la sensibilidad cambia con la prevalencia. Regla para elegir: la sensibilidad y la especificidad se calculan por columnas; los valores predictivos, por filas.</p></div>
 <aside class="perla" data-ex="usmle2 mir enarm puce"><div class="perla-t">Perla de examen</div>
@@ -78,6 +72,14 @@
 <tr><th>Advertencia</th><td>Un control fuera de ±2 DE</td><td>Regla 1<sub>2s</sub>: revisa con las demás reglas antes de rechazar la corrida</td></tr>
 <tr><th>Control externo</th><td>Comparación periódica con otros laboratorios o un programa de evaluación externa</td><td>Mide exactitud frente al grupo de pares; el interno vigila la repetibilidad día a día</td></tr>
 </tbody></table></div>
+<div class="dc" data-fn="dcE1a"><div class="dc-t">Simulador · Decisión clínica — ¿acepto o rechazo la corrida? (reglas de Westgard)</div>
+<div class="dc-g"><span class="dc-l">Control actual (DE)</span><input type="number" data-n="wz0" min="-6" max="6" step="0.1" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Control anterior (DE)</span><input type="number" data-n="wz1" min="-6" max="6" step="0.1" oninput="ch(this)"></div>
+<div class="dc-g"><span class="dc-l">Control del otro nivel en esta corrida</span>
+<button type="button" class="chip" data-g="wotro" data-v="in" onclick="ch(this)">Dentro de ±2 DE</button>
+<button type="button" class="chip" data-g="wotro" data-v="mas" onclick="ch(this)">+2 DE o más</button>
+<button type="button" class="chip" data-g="wotro" data-v="menos" onclick="ch(this)">−2 DE o menos</button></div>
+<div class="out"></div></div>
 <p class="mini">DE: desviación estándar. Nota: en cualquier regla de rechazo, la corrida no se informa hasta resolver el fallo; un control fuera de límite invalida los resultados de pacientes de esa corrida.</p>
 <div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
 <p>Patrón: un gráfico descrito con palabras (varios controles seguidos del mismo lado de la media) y la pregunta «qué tipo de error sugiere». Distractores: confundir sistemático con aleatorio, o decir que se informe y se repita después. Regla para elegir: tendencia o desplazamiento es sistemático; un solo punto lejano o gran dispersión es aleatorio; con control fuera de límite no se informan resultados.</p></div>
