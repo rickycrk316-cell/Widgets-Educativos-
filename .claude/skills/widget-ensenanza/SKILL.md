@@ -1,6 +1,6 @@
 ---
 name: "widget-ensenanza"
-description: "Genera un widget HTML de estudio médico (v11) sobre cualquier tema: modo mono (1–2 entidades) o multi (3–5 con presentación común). Regla 20/80 con núcleo por pestaña, perlas por examen (PUCE, CACES, USMLE, MIR, ENARM), ejercicio de ordenar pasos, diseño tipo app, kit v11 y cero marcas de verificación."
+description: "Genera un widget HTML de estudio médico (v11) sobre cualquier tema: modo mono (1–2 entidades), multi (3–5 con presentación común) o temario (sílabo de procedimientos y escenarios). Regla 20/80 con núcleo por pestaña, perlas por examen (PUCE, CACES, USMLE, MIR, ENARM), ejercicio de ordenar pasos, diseño tipo app, kit v11 y cero marcas de verificación."
 ---
 
 # Widget de enseñanza médica — v11
@@ -11,7 +11,7 @@ v11 respecto a v10.2: propósito 20/80 con `div.nucleo` por pestaña y perlas et
 
 **Propósito.** El widget condensa muchas fuentes. Primero rige la **regla 20/80**: el 20 % de la información que hace entender el otro 80 %. Sobre esa base va lo específico que se toma en exámenes: **Examen Integral PUCE, habilitación CACES (Ecuador), USMLE Step 1 y Step 2 CK, MIR (España) y ENARM (México)**, más los requisitos del sílabo cuando el tema está en él. **No se recorta: se reordena** (núcleo arriba, detalle completo debajo). Sin preguntas de práctica de opción múltiple: eso va en Anki.
 
-**Entrada.** `Widget v11 · Tema: … · Modo: mono|multi · Enfoque: … · Guía: … · Bibliografía: … · Contexto local: … · Adjuntos: …`
+**Entrada.** `Widget v11 · Tema: … · Modo: mono|multi|temario · Enfoque: … · Guía: … · Bibliografía: … · Contexto local: … · Adjuntos: …`
 
 Solo `Tema` es obligatorio; si falta, pregunta solo por él y detente. Valores por defecto, declarados en el manifiesto: enfoque equilibrado; guía = la internacional vigente más específica (sociedad, año) más la GPC del MSP si existe; contexto Ecuador (MSP, GPC, INEC, Quito ~2 850 m) solo con datos sostenibles; adjuntos = fuente prioritaria (un widget HTML adjunto activa el modo edición, §12.7).
 
@@ -37,8 +37,9 @@ Solo existe la ruta del repo (`kit/` en el directorio de trabajo); si falta, dil
 - Tema = presentación sin entidades («Síndrome confusional en el adulto mayor», «Lesiones dérmicas»): elige 3–5 por frecuencia y letalidad en ese terreno, preferentemente las del sílabo, y decláralas.
 - 1–2 entidades → **mono**. Segunda entidad: si es otra fase de un mismo proceso (TVP/TEP), en la pestaña adicional; si es un diferencial, en «No confundir con…».
 - 3–5 que **comparten una presentación de entrada** ante la que hay que discriminarlas → **multi**; sin presentación común → propone widgets mono separados y **detente**.
-- ≥6 → propone la partición mínima en widgets válidos (mono o multi; pueden ser más de 2), con el porqué, y **detente**.
-- `Modo: mono|multi` gana siempre (override), salvo `Modo: multi` con <3 entidades: aplica mono y escribe `Override: rechazado`.
+- ≥6 **sin** presentación común, pero tema = lista de un sílabo de procedimientos o escenarios que el examen pregunta por separado (3–12 temas, 20/80 compartido) → **temario** (ver «Layout temario»).
+- ≥6 entidades de una enfermedad → propone la partición mínima en widgets válidos (mono o multi; pueden ser más de 2), con el porqué, y **detente**.
+- `Modo: mono|multi|temario` gana siempre (override), salvo `Modo: multi` con <3 entidades: aplica mono y escribe `Override: rechazado`.
 - **Principal** = `e1`: la más frecuente en el terreno clínico del caso; si es diagnóstico de exclusión, la de conducta más decisiva. Ordena `e2…eN` por el eje del grupo (benigna → grave o proximal → distal), declarado.
 - **Amenaza** = la que, no reconocida, causa antes muerte o secuela irreversible evitable. Si no es `e1`, sus pasos `Alarma` y `Evita` son obligatorios y su bandera abre el `hb ro` de `vis`.
 - Primera línea del manifiesto: `Modo: … · Entidades: e1=… (principal), e2=… · Amenaza: eK · Override: sí|no|rechazado` (mono: `e1=<Tema>`, `e2=` si hay segunda, `Amenaza: —`).
@@ -47,24 +48,24 @@ Solo existe la ruta del repo (`kit/` en el directorio de trabajo); si falta, dil
 
 «Pestaña de contenido» = toda salvo `pan`.
 
-| Parámetro | mono | multi |
-|---|---|---|
-| Pestañas (orden de barra) | `pan def fis cli dx tx seg` + ≤1 adicional | `pan vis e1 … eN sin` (N 3–5) |
-| Partes | `01_nav 02_pan 10_def 11_fis 12_cli 13_dx 14_tx 15_seg [16x_clave] 90_sim` | `01_nav 02_pan 05_vis 21_e1 … 2N_eN 80_sin 90_sim` |
-| Ids · enlace | `m-n` · `s-n`: `ir('fis','m-3')` · `ir('cli','s-2')` | `eK-m-n` · `eK-s-n` (desde 1 en cada entidad): `ir('eK','eK-m-3')` |
-| Timeline `ol.tl` | `fis` | cada `eK`, bajo «Cadena» |
-| `.signo` · `.qv` | `cli` · opcional, solo en `cli` | «Qué verás» de cada `eK` · obligatoria, una |
-| `ol.steps.tg` | inicio de `dx` y de `tx` | `vis` (dx); inicio de «Diagnóstico» y «Tratamiento» de cada `eK` |
-| `span.rem` posología · S/E | `↪ Posología en «Plan de tratamiento»` · `↪ Propiedades en «Plan diagnóstico»` | `↪ Posología en «Tratamiento»` · `↪ Propiedades en «Diagnóstico»` |
-| Sustrato normal · `Alcance` · Sílabo | `def` | lo común en `vis`; lo propio en «Qué es» |
-| `.acc.refs` | al final de `seg` | al final de `sin` |
-| PG | 3–5 por pestaña de contenido | `vis` 3–5 · `e1` 3–5 · secundarias 3 · `sin` 0 |
-| `div.nucleo` | 1 por pestaña de contenido (3–5 `li`) | 1 en `vis`, 1 en cada `eK` (3–5 `li`); `sin` 0 |
-| Feynman | 1 por segmento cardinal; `def` exactamente 1; en `cli` solo si su mecanismo no tiene ya Feynman en `fis`; ≈8 en total | `e1` exactamente 2 (tras «Cadena» y tras «Qué verás») · secundarias exactamente 1 (tras «Cadena») · `vis` y `sin` 0 |
-| Simuladores | 1 al final de `dx`, `tx` y `seg` | `vis` 1 (diferencial) · `e1` bajo «Diagnóstico» y «Tratamiento» (+«Seguimiento» opcional) · secundarias ≥1 bajo «Tratamiento» |
-| Ordenar | `ol.tl` de `fis`, `ol.steps.tg` de `dx` y de `tx` | `ol.tl`, dx y tx de cada `eK` (+ dx de `vis`) |
-| Núcleo Anki (`nucleo` del manifiesto) | ≤12 (lista) | `vis` ≤5 (los ejes) + ≤7 por entidad |
-| Presupuesto | ≈16 llamadas | ≈21 llamadas |
+| Parámetro | mono | multi | temario |
+|---|---|---|---|
+| Pestañas (orden de barra) | `pan def fis cli dx tx seg` + ≤1 adicional | `pan vis e1 … eN sin` (N 3–5) | `pan` · 3–12 claves `[a-z]{2,4}` de tema · `sin` |
+| Partes | `01_nav 02_pan 10_def 11_fis 12_cli 13_dx 14_tx 15_seg [16x_clave] 90_sim` | `01_nav 02_pan 05_vis 21_e1 … 2N_eN 80_sin 90_sim` | `01_nav 02_pan 10_<k> … 2N_<k> 80_sin 90_sim` |
+| Ids · enlace | `m-n` · `s-n`: `ir('fis','m-3')` · `ir('cli','s-2')` | `eK-m-n` · `eK-s-n` (desde 1 en cada entidad): `ir('eK','eK-m-3')` | `<k>-m-n` · `<k>-s-n` (desde 1 en cada pestaña; enlaces recíprocos dentro de ella) |
+| Timeline `ol.tl` | `fis` | cada `eK`, bajo «Cadena» | cualquier pestaña de tema (opcional) |
+| `.signo` · `.qv` | `cli` · opcional, solo en `cli` | «Qué verás» de cada `eK` · obligatoria, una | opcionales en cualquier pestaña de tema |
+| `ol.steps.tg` | inicio de `dx` y de `tx` | `vis` (dx); inicio de «Diagnóstico» y «Tratamiento» de cada `eK` | cualquier pestaña de tema (DX ∪ TX ∪ PROC) |
+| `span.rem` posología · S/E | `↪ Posología en «Plan de tratamiento»` · `↪ Propiedades en «Plan diagnóstico»` | `↪ Posología en «Tratamiento»` · `↪ Propiedades en «Diagnóstico»` | igual que multi, con el `h2` de la tabla: `↪ Posología en «<h2>»` |
+| Sustrato normal · `Alcance` · Sílabo | `def` | lo común en `vis`; lo propio en «Qué es» | lo común en `pan` y en el 20 % compartido de cada tema |
+| `.acc.refs` | al final de `seg` | al final de `sin` | al final de `sin` |
+| PG | 3–5 por pestaña de contenido | `vis` 3–5 · `e1` 3–5 · secundarias 3 · `sin` 0 | 3–5 por pestaña de tema · `sin` 0 |
+| `div.nucleo` | 1 por pestaña de contenido (3–5 `li`) | 1 en `vis`, 1 en cada `eK` (3–5 `li`); `sin` 0 | 1 por pestaña de tema (3–5 `li` ≤35 palabras); `pan` y `sin` 0 |
+| Feynman | 1 por segmento cardinal; `def` exactamente 1; en `cli` solo si su mecanismo no tiene ya Feynman en `fis`; ≈8 en total | `e1` exactamente 2 (tras «Cadena» y tras «Qué verás») · secundarias exactamente 1 (tras «Cadena») · `vis` y `sin` 0 | 1–2 por pestaña de tema (cifra en `fey` del manifiesto); `pan` y `sin` 0 |
+| Simuladores | 1 al final de `dx`, `tx` y `seg` | `vis` 1 (diferencial) · `e1` bajo «Diagnóstico» y «Tratamiento» (+«Seguimiento» opcional) · secundarias ≥1 bajo «Tratamiento» | opcionales por pestaña de tema (`dc`); `pan` y `sin` 0 |
+| Ordenar | `ol.tl` de `fis`, `ol.steps.tg` de `dx` y de `tx` | `ol.tl`, dx y tx de cada `eK` (+ dx de `vis`) | `ol.tl` y `ol.steps.tg` de cualquier pestaña |
+| Núcleo Anki (`nucleo` del manifiesto) | ≤12 (lista) | `vis` ≤5 (los ejes) + ≤7 por entidad | ≤5 por pestaña de tema |
+| Presupuesto | ≈16 llamadas | ≈21 llamadas | ≈3 por pestaña de tema |
 
 ## 4 · Rol y tarea
 
@@ -255,6 +256,16 @@ Segmento 1 sin tratamiento, pronóstico ni plan diagnóstico. Segmento 2 · Epid
 
 **`sin`.** Solo `div.hb.ro` con `hb-t` `Errores que no se pueden cometer` (del grupo) y `.acc.refs`. Nada más.
 
+## Layout temario
+
+Para un sílabo de procedimientos y escenarios sin presentación común (p. ej. anestesia y trauma): un widget, 3–12 pestañas de tema, agrupables con `data-grupo`.
+- **Manifiesto**: `modo:"temario"`, `tabs`, `grupos` (grupo → claves; opcional), `pg`, `fey`, `dc`, `nucleo` (clave → ≤5 frases literales), `nodos` y `signos` (objeto por clave, 0 si no hay), `tema`.
+- **Barra**: `pan`, claves de tema, `sin`. `nav.tabs>button.tb[data-grupo]` pinta un rótulo de grupo en el menú lateral y un separador en la barra inferior; sin `data-grupo` no cambia nada.
+- **Pestaña de tema**: PG (1.ª caja) → `div.nucleo` → `span.badge.b-pu` → ≥2 `h2` libres por relevancia → ≥2 `aside.perla` junto al tema → Feynman → simulador opcional. `ol.tl`, `.signo`, `.qv` y `ol.steps.tg` donde sirvan.
+- **PROC**: `ol.steps.tg` de técnica con etiquetas `Prepara · Posiciona · Localiza · Ejecuta · Verifica · Fija · Vigila` (además de DX y TX), `li[data-paso]` ≤10 palabras, ≥3 pasos, sin dosis.
+- **`pan`**: `hb az` «El temario en una frase» → una `div.etapa[data-go]` por pestaña de tema → cierre literal. **`sin`**: `hb ro` «Errores que no se pueden cometer» + `.acc.refs`.
+- Aviso por pestaña >3 000 palabras; el resto de reglas del kit (fármacos con «Mecanismo de acción», posología única, cero marcas) se aplican igual.
+
 ## 10 · Fuentes y Vancouver
 
 - **Hipervínculos (v11):** cada `li` de `ol.vanc` lleva, cuando existan, `doi:…`, `PMID: n`, `Setid <id>` (DailyMed) o `Disponible en: <URL>`; el script del kit los convierte en enlaces a la página de la fuente (doi.org, PubMed, DailyMed, URL). Sin identificador (libros), enlace a búsqueda en Google Académico. No escribas `<a>` en las partes.
@@ -272,7 +283,7 @@ Segmento 1 sin tratamiento, pronóstico ni plan diagnóstico. Segmento 2 · Epid
 ## 11 · Contrato de marcado
 
 No inventes clases. Emmet (`{…}`=texto); todo `button` con `type="button"`; `k` = data-tab.
-- Nav `h1`+`nav.tabs>button.tb[data-tab=k][onclick="show('k')"]` (el script construye `nav.side`, `nav.bottom` y `.perla-filtro`; no los escribas)
+- Nav `h1`+`nav.tabs>button.tb[data-tab=k][data-grupo?][onclick="show('k')"]` (temario: `data-grupo` opcional, contiguo; el script construye `nav.side`, `nav.bottom` y `.perla-filtro`; no los escribas)
 - `section.tab[data-tab=k]`·`div.hb.az|am|ro|ve|vi>div.hb-t+…`·PG `div.hb.az>div.hb-t+ol.pg>li` = 1.ª caja
 - Núcleo `div.nucleo>div.nucleo-t{Núcleo}+ul>li`×3–5, justo tras las PG
 - Perla de examen `aside.perla[data-ex="puce caces usmle1 usmle2 mir enarm"(una o varias)]>div.perla-t{Perla de examen}+p`
@@ -284,7 +295,7 @@ No inventes clases. Emmet (`{…}`=texto); todo `button` con `type="button"`; `k
 - Nodo `section>ol.tl>li.nodo#ID[data-clin=0|1][data-paso][data-rama?]>div.det>…+p.man{Se manifiesta como: xref}`
 - Signo `div.signo#ID>h4+dl>dt{Cómo se reconoce}+dd+dt{Por qué aparece}+dd{…xref}+dt{Qué significa}+dd`
 - Xref `button.xref[data-ir=ID][onclick="ir('k','ID')"]` (k del destino)
-- Pasos `ol.steps.tg>li[data-paso]>span.tg{etiqueta}+texto`; dx `1.º·Añade·Confirma·Solo si·No pidas·Alarma` (un `1.º`); tx `Principio·De elección·Alternativa·Sintomático·Escala·Reevalúa·Especialista·Evita` (un `De elección`); sin dosis
+- Pasos `ol.steps.tg>li[data-paso]>span.tg{etiqueta}+texto`; dx `1.º·Añade·Confirma·Solo si·No pidas·Alarma` (un `1.º`); temario: DX ∪ TX ∪ PROC `Prepara·Posiciona·Localiza·Ejecuta·Verifica·Fija·Vigila` (≥3 `li`, sin regla de 1.º/De elección); tx `Principio·De elección·Alternativa·Sintomático·Escala·Reevalúa·Especialista·Evita` (un `De elección`); sin dosis
 - Qué verás `div.qv>p[data-e=p|v|a]`×≥4`+p[data-e=k]{signo xref}`
 - Discrepancia `div.hb.vi>div.hb-t{Discrepancia: …}+p{… [n] <b>regla</b>}`
 - Simulador `div.dc[data-fn=dcX]>div.dc-t{Simulador · Decisión clínica — …}+div.dc-g>span.dc-l+(button.chip[data-g][data-v][data-m=1?][onclick="ch(this)"]|input[type=number][data-n][oninput="ch(this)"])` `+div.out`; salida acaba en `span.cf{Si … → …}`

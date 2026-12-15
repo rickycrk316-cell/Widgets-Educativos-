@@ -82,3 +82,12 @@ Solo donde aclaran más que el texto (sin mínimos por pestaña). Mismo vocabula
 | `nav.side`, `nav.bottom`, `.perla-filtro` | generadas por el script a partir de `nav.tabs` | navegación adaptable |
 
 Las partes siguen escribiendo `nav.tabs>button.tb` (01_nav) y el script construye la navegación adaptable a partir de ella.
+
+## 11 · Modo temario (acordado con Ricardo, 2026-12-15)
+
+Tercer modo v11 para un sílabo de procedimientos y escenarios que el examen pregunta por separado y comparten un 20 % (p. ej. anestesia y trauma). No sustituye a mono ni a multi: se usa cuando no hay una enfermedad ni una presentación común.
+- **Estructura**: barra `pan` · 3–12 claves de tema `[a-z]{2,4}` · `sin`; manifiesto `modo:"temario"` con `grupos` opcional (grupo → claves), `data-grupo` en los botones (rótulo en el menú lateral, separador en la barra inferior).
+- **Pestaña de tema**: PG 3–5 → `div.nucleo` 3–5 `li` ≤35 palabras → `span.badge.b-pu` → ≥2 `h2` libres → ≥2 `aside.perla` → Feynman 1–2 (cifra en `fey`) → simulador opcional. Ids `<clave>-m-n` y `<clave>-s-n` desde 1 en cada pestaña, enlaces recíprocos dentro de la pestaña; `ol.tl`, `.signo` y `.qv` opcionales en cualquiera.
+- **`ol.steps.tg`** en cualquier pestaña de tema con etiquetas DX ∪ TX ∪ PROC (`Prepara · Posiciona · Localiza · Ejecuta · Verifica · Fija · Vigila`), `li[data-paso]` ≤10 palabras, ≥3 pasos, sin dosis y sin la regla de un único `1.º` / `De elección`.
+- **`pan`**: `hb az` «El temario en una frase», una etapa por pestaña de tema (70–110 palabras), cierre literal. **`sin`**: `hb ro` «Errores que no se pueden cometer» + `.acc.refs`. Sin núcleo, perlas ni simuladores en ambos.
+- Aviso por pestaña >3 000 palabras. Las reglas generales (fármacos con «Mecanismo de acción», posología solo en su tabla, cero marcas, Vancouver) no cambian.

@@ -40,6 +40,12 @@ const VIS = `(e => { if (!e) return false; const s = getComputedStyle(e), r = e.
     else if (movil && (!nv.bottom || nv.side)) fails.push(`${v.name}: <760 px debe verse nav.bottom (${nv.bottom}) y no nav.side (${nv.side})`);
     else if (!movil && (nv.bottom || !nv.side)) fails.push(`${v.name}: ≥760 px debe verse nav.side (${nv.side}) y no nav.bottom (${nv.bottom})`);
     if (!nv.filtro) fails.push(`${v.name}: falta .perla-filtro`);
+    const ng = await page.locator('button.tb[data-grupo]').count();
+    if (ng) { // temario con grupos: rótulos en el menú lateral y separadores en la barra inferior
+      const gs = await page.evaluate(() => ({ g: new Set([...document.querySelectorAll('button.tb[data-grupo]')].map(b => b.dataset.grupo)).size, lab: document.querySelectorAll('nav.side .sd-grp').length, sep: document.querySelectorAll('nav.bottom .bn-sep').length }));
+      if (gs.lab !== gs.g) fails.push(`${v.name}: ${gs.lab} rótulos de grupo en nav.side (esperados ${gs.g})`);
+      if (gs.sep < gs.g - 1) fails.push(`${v.name}: ${gs.sep} separadores en nav.bottom (esperados ≥${gs.g - 1})`);
+    }
 
     for (const k of tabs) {
       await page.evaluate(k => show(k), k);

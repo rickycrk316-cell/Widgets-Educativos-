@@ -10,7 +10,7 @@ Cada carpeta de widget tiene partes numeradas (*.html, se concatenan en orden
 alfabético) y un manifiesto.json con, además de los campos del validador:
   "titulo": texto del <title>
   "salida": ruta del HTML final, relativa a la carpeta del widget
-  "tipo":   "definiciones", "apertura" o "v11"
+  "tipo":   "definiciones", "apertura" o "v11" (v11 con "modo": mono, multi o temario)
 v10:         (sin "tipo" o "v10") CONGELADO: el kit v10 se retiró; no se ensambla ni se toca el
              HTML final. Se informa y cuenta como OK. Para reconstruirlo hay que migrarlo a v11.
 definiciones: def_head.html (título sustituido) + partes                  → validar_definiciones.py
