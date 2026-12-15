@@ -73,4 +73,4 @@ Pestañas: pan · vis «Tu intento» (resultado, patrón de error, regla de los 
 Ponderación: T1 4 · T2 3 · T3 5 · T4 4 · T5 4 · T6 5 · T7 4 · T8 5 · T9 4 · T10 4 · T11 4 · T12 4. Sin repetir L01–L50 (ni enunciado ni situación); prioriza subtemas del sílabo no preguntados aún; más «aplicar/analizar»; 3–4 preguntas donde la opción absoluta SÍ es la correcta (regla absoluta real) para entrenar el discernimiento; distractores más cercanos. Hechos solo del widget `integral/` (y `repaso/` si ya existe).
 
 ## Estado (cont.)
-- [ ] Fase 7 repaso · [ ] Fase 8 simulacro final
+- [ ] Fase 7 repaso · [x] Fase 8 simulacro final: https://claude.ai/artifact/5Go3zwSsb4MuGuD5pRBmw7 (slug 22991770-9d2c-48d3-8d9d-d8427eeb76e2, db+user declarados; fuente en simulacro_final/)
