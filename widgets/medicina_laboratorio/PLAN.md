@@ -60,3 +60,17 @@ Ids DOM con prefijo de pestaña (`e3-…`). Citas `[n]` dentro del rango asignad
 - [x] Fase 0: sílabo leído, pruebas extraídas, principios y plan.
 - [x] Fase 1 kit · [x] Fase 2 contenido · [x] Fase 3 pan/sin · [x] Fase 4 ensamblaje · [x] Fase 5 publicación (artefacto https://claude.ai/artifact/2mNanhWjS1tyKNyrUfALzs)
 - [x] Fase 6 simulacro de 50 preguntas (artefacto https://claude.ai/artifact/TKPPgkMT7qFqAFBa7aSAc3; fuente en `simulacro/`): shell del «Simulacro IDIS 9» + `preguntas.json` (25 por unidad, hechos solo del widget, estilo del docente), artefacto aparte; el kit no admite opción múltiple dentro del widget.
+
+## Intento 1 del simulacro (2026-12-15) · análisis del orquestador
+47/50 (94 %) en 762 s (~15 s por pregunta). Bloques: Calidad 11/12, Cervicovaginal 6/7, Líquidos 4/5, resto 100 %. Tipos: directa 20/22, viñeta 25/26. Niveles: aplicar 20/22, comprender 9/10.
+Fallos: **L10** (tema 3, K⁺↑ + Ca²⁺↓ → contaminación por EDTA; marcó torniquete prolongado: par que se confunde), **L24** (tema 6, Amsel ≥3/4 basta; marcó «solo si el Gram confirma necesariamente con Nugent»: absoluto), **L32** (tema 8, tubo de LCR para células = el último/menos hemático; marcó «cualquiera»: absoluto).
+Lectura: 2 de 3 errores son absolutos respondidos en 12–22 s. Regla a reforzar: el absoluto es trampa salvo cuando la regla del analito es absoluta (bilirrubina en tira: cualquier color es positivo; hCG: cualquier línea T en ventana; drogas: cualquier línea T = negativo). Ritmo: leer las 4 opciones completas.
+
+## Fase 7 · Widget de repaso (`widgets/medicina_laboratorio/repaso/`, v11 curso)
+Pestañas: pan · vis «Tu intento» (resultado, patrón de error, regla de los absolutos con lista de absolutos verdaderos y falsos del curso) · e1 «Interferencias preanalíticas» (EDTA, torniquete, hemólisis, contaminación por infusión, orden de tubos: patrón K⁺/Ca²⁺/proteínas) · e2 «Flujo vaginal: Amsel, Nugent y el fresco» · e3 «Tubos de LCR y sangre en el LCR» (asignación de tubos, punción traumática vs HSA, corrección de leucocitos si está en las partes) · sin. Hechos: primero de las partes de `integral/` (verificadas); lo nuevo solo verificado. Citas por rango (vis 101–, e1 201–, e2 301–, e3 401–) en `refs/<tab>.tsv`, ensamblaje como en Fase 4.
+
+## Fase 8 · Simulacro final (50 preguntas nuevas, artefacto con db + user)
+Ponderación: T1 4 · T2 3 · T3 5 · T4 4 · T5 4 · T6 5 · T7 4 · T8 5 · T9 4 · T10 4 · T11 4 · T12 4. Sin repetir L01–L50 (ni enunciado ni situación); prioriza subtemas del sílabo no preguntados aún; más «aplicar/analizar»; 3–4 preguntas donde la opción absoluta SÍ es la correcta (regla absoluta real) para entrenar el discernimiento; distractores más cercanos. Hechos solo del widget `integral/` (y `repaso/` si ya existe).
+
+## Estado (cont.)
+- [ ] Fase 7 repaso · [ ] Fase 8 simulacro final
