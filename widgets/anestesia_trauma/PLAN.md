@@ -97,3 +97,14 @@ Referencias nuevas: cada agente usa **su tramo** (A 100–119, B 120–139, C 14
 - [x] Sílabo extraído · fuentes de ATLS 11 (compendio) leídas · referencias maestras verificadas en PubMed
 - [x] K: modo temario en kit/skill/docs (commit) · [x] A · [x] B · [x] C · [x] D · [x] E · [ ] H (en curso) · [x] 02_pan y manifiesto (orquestador) · [ ] I: integrador sonnet (80_sin, 90_sim, construir, renumerar, probar, aplicar H)
 - [x] H · [x] I · [x] ensamblado y validado (OK, 0 errores, 8 avisos) · [x] pruebas de navegador (OK) · [x] commit y push · [x] artefacto publicado (claude.ai/artifact/UXLfmeLjwAd4N83wipQt5u, slug dee32d93-4939-42fd-b588-f33d048f20f0)
+
+## 9 · Simulacro (pedido 2026-12-15: «prueba simuladora… qué me falta estudiar antes del integral»)
+
+Formato = artefacto «Simulacro Medicina de Laboratorio» (slug d51ecac3…): `index.html` reutilizado (reloj global 60 s/pregunta, corrección al final, explicación por opción, resultados por `caso`, `tipo`, `nivel`) + `preguntas.json`. Trabajo en `$SCR/simx/` (`$SCR`=/tmp/claude-0/s/841958001102/scratchpad).
+Esquema por pregunta: `id, caso, subtema, tipo (vineta|directa|excepto), nivel (recordar|comprender|aplicar|analizar), enunciado, opciones[4], correcta 0–3, explicacion, distractores[4] ("Correcta" o "Incorrecta: motivo"), perla, fuentes[], visto:true`.
+- S1 (sonnet): 28 de anestesia, `caso` = Neuroeje·Accesos·Vía aérea·Fármacos y AG·Consulta y cirugía segura (≈6/6/6/6/4), cubre cada viñeta de la guía ECOE (fuentes/syllabus…md §Guía) → `simx/q_an.json`, ids A01…
+- S2 (sonnet): 22 de trauma, `caso` = Evaluación primaria (xABCDE)·Choque y líquidos·Tórax·Abdomen·TCE (≈4/5/5/4/4) → `simx/q_tr.json`, ids T01…
+- Reglas: solo datos presentes en las partes del widget (ya verificados); ≥55 % viñetas, 2–3 EXCEPTO, posición de la correcta balanceada, distractores plausibles, sin «todas/ninguna».
+- H2 (haiku): recorre ambas listas contra el widget, informa claves dudosas → orquestador corrige.
+- Orquestador: une, ajusta textos de `index.html`, publica con `publish_files`, registra slug aquí.
+- [ ] S1 · [ ] S2 · [ ] H2 · [ ] publicado
