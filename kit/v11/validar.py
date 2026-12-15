@@ -124,7 +124,8 @@ if pan:
     else:
         gos = TEM if MODE == 'temario' else ['vis'] + ENT
         if [e.get('data-go') for e in et] != gos: err('panorama', f'etapas data-go {[e.get("data-go") for e in et]} → deben ser {gos} ' + ('(una por pestaña de tema, en orden)' if MODE == 'temario' else '(eje primero, luego una por entidad)'))
-    if words(txt(pan)) > 900: err('panorama', f'{words(txt(pan))} palabras (>900)')
+    lim = max(900, 100 * len(et) + 200) if MODE == 'temario' else 900  # temario: 10 etapas de 70–110 palabras no caben en 900
+    if words(txt(pan)) > lim: err('panorama', f'{words(txt(pan))} palabras (>{lim})')
     for i, e in enumerate(et, 1):
         rs, pe = e.select_one('.res'), e.select_one('.perla')
         if not rs or not pe: err('panorama', f'etapa {i}: falta p.res o p.perla'); continue
