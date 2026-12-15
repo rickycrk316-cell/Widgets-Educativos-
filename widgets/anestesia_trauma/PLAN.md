@@ -95,5 +95,5 @@ Referencias nuevas: cada agente usa **su tramo** (A 100–119, B 120–139, C 14
 ## 8 · Estado
 
 - [x] Sílabo extraído · fuentes de ATLS 11 (compendio) leídas · referencias maestras verificadas en PubMed
-- [ ] K: modo temario en kit/skill/docs · [ ] A · [ ] B · [ ] C · [ ] D · [ ] E · [ ] H
+- [x] K: modo temario en kit/skill/docs (commit) · [ ] A · [ ] B · [ ] C · [ ] D · [ ] E · [ ] H
 - [ ] ensamblado y validado · [ ] pruebas de navegador · [ ] commit y push · [ ] artefacto publicado
