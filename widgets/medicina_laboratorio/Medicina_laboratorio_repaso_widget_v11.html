@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="otro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso dirigido · Medicina de Laboratorio</title>
+<style>
+/* Kit v11 · app de estudio moderna: tarjetas suaves, aire, jerarquía por tamaño y peso, acento por tema (html[data-tema]) */
+:root{
+--bg:#F4F5F7;--surface:#FFFFFF;--surface-2:#F1F2F5;--ink:#14161A;--ink-2:#3D424C;--ink-3:#626875;--line:#E3E5EA;--line-2:#CBCED6;
+--accent:#2F5FD0;--accent-ink:#2449A8;--accent-field:#EAF0FD;--on-accent:#FFFFFF;
+--am:#7A4A06;--am-f:#FBF1DF;--ro:#9E1F1F;--ro-f:#FBE9E7;--ve:#2F5E12;--ve-f:#EBF3E1;--pu:#4C3FA8;--pu-f:#EEECFB;--co:#8E3517;--co-f:#FAEDE6;--rs:#8A2C52;--rs-f:#FAEAF1;
+--f-sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--f-serif:var(--f-sans);
+--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--r:14px;--r-lg:18px;--r-sm:9px;
+--sh:0 1px 2px rgba(20,24,40,.05),0 2px 10px rgba(20,24,40,.04);--sh-up:0 6px 18px rgba(20,24,40,.12);
+/* alias de v10 */
+--paper:var(--bg);--paper-2:var(--surface-2);--rule:var(--line);--rule-strong:var(--line-2);--surface-0:var(--surface);--surface-1:var(--surface-2);--border:var(--line);--text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--ink-3)}
+:root[data-tema="pediatria-ortopedia"]{--accent:#1D6FB8;--accent-ink:#165A97;--accent-field:#E6F1FA;--on-accent:#FFFFFF}
+:root[data-tema="ginecologia"]{--accent:#B8245F;--accent-ink:#9C1B4E;--accent-field:#FCEAF1;--on-accent:#FFFFFF}
+:root[data-tema="salud-mental"]{--accent:#4F46C8;--accent-ink:#3D35A8;--accent-field:#EEEDFC;--on-accent:#FFFFFF}
+:root[data-tema="digestivo"]{--accent:#0F766E;--accent-ink:#0B5F58;--accent-field:#E3F4F2;--on-accent:#FFFFFF}
+:root[data-tema="urologia"]{--accent:#A25A06;--accent-ink:#864A04;--accent-field:#FBEFD9;--on-accent:#FFFFFF}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#0E0F12;--surface:#17191E;--surface-2:#1F2228;--ink:#ECEDF0;--ink-2:#C4C7CE;--ink-3:#9499A6;--line:#2A2D35;--line-2:#3B3F4A;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;--sh:0 0 0 1px rgba(255,255,255,.02);--sh-up:0 8px 22px rgba(0,0,0,.5);color-scheme:dark;--accent:#7FA2FF;--accent-ink:#A9C0FF;--accent-field:#16203F;--on-accent:#0B1230}
+:root:not([data-theme="light"])[data-tema="pediatria-ortopedia"]{--accent:#6BB6F2;--accent-ink:#9CCFF7;--accent-field:#12293D;--on-accent:#06192A}
+:root:not([data-theme="light"])[data-tema="ginecologia"]{--accent:#F27AA6;--accent-ink:#F7A3C2;--accent-field:#3A1626;--on-accent:#3A0A1F}
+:root:not([data-theme="light"])[data-tema="salud-mental"]{--accent:#A5A0FF;--accent-ink:#C2BFFF;--accent-field:#23214A;--on-accent:#15123D}
+:root:not([data-theme="light"])[data-tema="digestivo"]{--accent:#4FD1C5;--accent-ink:#85E3DA;--accent-field:#0F2E2B;--on-accent:#04201E}
+:root:not([data-theme="light"])[data-tema="urologia"]{--accent:#F0B04F;--accent-ink:#F5C77E;--accent-field:#33240B;--on-accent:#2B1A02}
+}
+:root[data-theme="dark"]{--bg:#0E0F12;--surface:#17191E;--surface-2:#1F2228;--ink:#ECEDF0;--ink-2:#C4C7CE;--ink-3:#9499A6;--line:#2A2D35;--line-2:#3B3F4A;--am:#F2C27A;--am-f:#2C2112;--ro:#FF9D93;--ro-f:#341716;--ve:#A9D88A;--ve-f:#1A2A12;--pu:#BDB4FF;--pu-f:#221D44;--co:#F4AE8E;--co-f:#33201A;--rs:#F3A2C3;--rs-f:#331A26;--sh:0 0 0 1px rgba(255,255,255,.02);--sh-up:0 8px 22px rgba(0,0,0,.5);color-scheme:dark;--accent:#7FA2FF;--accent-ink:#A9C0FF;--accent-field:#16203F;--on-accent:#0B1230}
+:root[data-theme="dark"][data-tema="pediatria-ortopedia"]{--accent:#6BB6F2;--accent-ink:#9CCFF7;--accent-field:#12293D;--on-accent:#06192A}
+:root[data-theme="dark"][data-tema="ginecologia"]{--accent:#F27AA6;--accent-ink:#F7A3C2;--accent-field:#3A1626;--on-accent:#3A0A1F}
+:root[data-theme="dark"][data-tema="salud-mental"]{--accent:#A5A0FF;--accent-ink:#C2BFFF;--accent-field:#23214A;--on-accent:#15123D}
+:root[data-theme="dark"][data-tema="digestivo"]{--accent:#4FD1C5;--accent-ink:#85E3DA;--accent-field:#0F2E2B;--on-accent:#04201E}
+:root[data-theme="dark"][data-tema="urologia"]{--accent:#F0B04F;--accent-ink:#F5C77E;--accent-field:#33240B;--on-accent:#2B1A02}
+html{color-scheme:light dark;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--accent);color:var(--on-accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-sans);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;caret-color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:max(22px,env(safe-area-inset-top,0px)) 16px 40px}
+.nv .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+h1{font:700 28px/1.15 var(--f-sans);letter-spacing:-.022em;margin:6px 0 22px;text-wrap:balance}
+h2{font:680 21px/1.25 var(--f-sans);letter-spacing:-.015em;margin:44px 0 14px;text-wrap:balance}
+h3{font:650 17px/1.3 var(--f-sans);letter-spacing:-.01em;margin:22px 0 8px;text-wrap:balance}
+h4{font:650 15.5px/1.35 var(--f-sans);margin:0 0 6px}
+p{margin:0 0 12px;text-wrap:pretty}
+a{color:var(--accent-ink);text-underline-offset:3px}
+b,strong{font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out,box-shadow .2s ease-out,transform .2s ease-out}
+button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nodo,.signo,.qv,.dc,.etapa,h2,h3,.ord{scroll-margin-top:18px}
+/* pestañas (la barra original se oculta cuando el script construye la navegación adaptable) */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;min-height:44px;padding:9px 16px;border:0;border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 13.5px/1.2 var(--f-sans);white-space:nowrap;box-shadow:var(--sh)}
+.tb.on{background:var(--accent);color:var(--on-accent)}
+.nv nav.tabs{display:none}
+.tab{display:none}
+.tab.on{display:block;animation:tabin .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* navegación adaptable */
+nav.side,nav.bottom{display:none}
+.perla-filtro{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf-t{flex:1 0 100%;font:700 11px/1.3 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.pf-b{min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:600 12.5px/1.2 var(--f-sans)}
+.pf-b:hover{border-color:var(--accent);color:var(--accent-ink)}
+.pf-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pf-n{flex:1 0 100%;font-size:12px;color:var(--ink-3);line-height:1.3}
+@media (min-width:760px){
+.nv nav.side{display:flex;flex-direction:column;gap:18px;position:fixed;z-index:10;top:16px;bottom:16px;left:max(16px,calc((100vw - 1240px)/2 + 16px));width:232px;padding:18px 12px 16px;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);scrollbar-width:thin}
+.sd-brand{font:700 14px/1.3 var(--f-sans);letter-spacing:-.01em;padding:0 8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sd{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:11px;background:transparent;color:var(--ink-2);font:600 13.5px/1.3 var(--f-sans);text-align:left}
+.sd:hover{background:var(--surface-2);color:var(--ink)}
+.sd-g.on>.sd{background:var(--accent-field);color:var(--accent-ink)}
+.sd-i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--surface-2);font:700 11.5px/1 var(--f-sans);color:var(--ink-3)}
+.sd-g.on>.sd .sd-i{background:var(--accent);color:var(--on-accent)}
+.sd-h{display:none;list-style:none;margin:2px 0 8px 22px;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.sd-g.on>.sd-h{display:block}
+.sl{display:block;padding:5px 8px;border-radius:8px;font-size:12.5px;line-height:1.35;color:var(--ink-3);text-decoration:none}
+.sl:hover{color:var(--ink);background:var(--surface-2)}
+.sl.cur{color:var(--accent-ink);font-weight:650}
+.wrap{max-width:1240px;padding:28px 28px 64px 288px}
+.nv .wrap{padding-bottom:64px}
+h1{font-size:32px}
+}
+@media (min-width:760px) and (max-width:999px){
+.nv nav.side{width:204px}
+.wrap,.nv .wrap{padding-left:244px;padding-right:22px}
+}
+@media (max-width:759px){
+.nv nav.bottom{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px rgba(20,24,40,.08)}
+.bn-scroll{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.bn-scroll::-webkit-scrollbar{display:none}
+.bn{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:58px;padding:7px 4px 6px;border:0;background:transparent;color:var(--ink-3);font:600 10.5px/1.2 var(--f-sans);text-align:center;scroll-snap-align:start}
+.bn-i{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:999px;font:700 12px/1 var(--f-sans);transition:background-color .2s,color .2s}
+.bn-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
+.bn.on{color:var(--accent-ink)}
+.bn.on .bn-i{background:var(--accent);color:var(--on-accent)}
+.bn.bn-f{flex:0 0 66px;border-right:1px solid var(--line);color:var(--ink-2)}
+.bn.bn-f.on .bn-i,.bn.bn-f.act .bn-i{background:var(--accent-field);color:var(--accent-ink)}
+.bn-pop{display:none;position:absolute;left:10px;right:10px;bottom:calc(100% + 10px);padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-up)}
+.bn-pop.open{display:block;animation:tabin .2s ease-out both}
+}
+/* tarjetas y recuadros */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;font-size:15.5px;line-height:1.6;box-shadow:var(--sh)}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.mini{font-size:13px;color:var(--ink-3);line-height:1.5;margin:6px 0}
+.hb{border-radius:var(--r);padding:16px 18px;margin:16px 0;border:1px solid transparent;font-size:15.5px;line-height:1.6}
+.hb.az{background:var(--surface);border-color:var(--line);box-shadow:var(--sh)}
+.hb.am{background:var(--am-f);color:var(--am)}
+.hb.ro{background:var(--ro-f);color:var(--ro)}
+.hb.ve{background:var(--ve-f);color:var(--ve)}
+.hb.vi{background:var(--pu-f);color:var(--pu)}
+.hb.am .mini,.hb.ro .mini,.hb.ve .mini,.hb.vi .mini{color:inherit;opacity:.88}
+.hb-t{font:650 15px/1.35 var(--f-sans);margin-bottom:8px;text-wrap:balance}
+.hb.az .hb-t{color:var(--ink-2);font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.hb.az:not(:has(.pg)){background:var(--accent-field);border-color:transparent;box-shadow:none;font-size:17px;line-height:1.55;padding:20px 22px}
+.hb.az:not(:has(.pg)) .hb-t{color:var(--accent-ink)}
+.pg{margin:0;padding-left:0;list-style:none;counter-reset:pg}
+.pg li{counter-increment:pg;position:relative;margin:0;padding:9px 0 9px 34px;border-top:1px solid var(--line)}
+.pg li:first-child{border-top:0}
+.pg li::before{content:counter(pg);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent-field);color:var(--accent-ink);font:700 11.5px/22px var(--f-sans);text-align:center}
+.hb.az:has(.pg){margin-bottom:22px}
+h2+.card,h2+.hb,h2+.tw{margin-top:0}
+.badge{display:inline-block;font:650 11.5px/1.4 var(--f-sans);letter-spacing:.02em;padding:3px 10px;border-radius:12px;margin:0 4px 4px 0;vertical-align:middle}
+.b-az{background:var(--accent-field);color:var(--accent-ink)}
+.b-ro{background:var(--ro-f);color:var(--ro)}
+.b-am{background:var(--am-f);color:var(--am)}
+.b-ve{background:var(--ve-f);color:var(--ve)}
+.b-pu{background:var(--pu-f);color:var(--pu)}
+.badge.b-pu{display:block;width:fit-content;max-width:100%;white-space:normal;font-size:12.5px;line-height:1.5;font-weight:600;border-radius:var(--r-sm);padding:6px 12px;margin:14px 0}
+.b-co{background:var(--co-f);color:var(--co)}
+.b-rs{background:var(--rs-f);color:var(--rs)}
+.rem{display:inline-block;font-size:12.5px;background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:2px 10px;margin:4px 0}
+/* Feynman */
+.fey{background:var(--co-f);border-radius:var(--r-lg);padding:20px 22px;margin:22px 0 30px}
+.fey-t{display:block;font:680 15.5px/1.35 var(--f-sans);color:var(--co);margin-bottom:10px}
+.fey-b{margin:0 0 12px;font:400 17px/1.6 var(--f-sans);color:var(--ink)}
+.fey-c{margin:2px 0;color:var(--ink-2)}
+/* Panorama */
+.etapa{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px 18px;margin:14px 0;box-shadow:var(--sh)}
+.etapa h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+.res{margin:0 0 12px}
+.go{min-height:44px;padding:9px 18px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:650 14px/1.2 var(--f-sans)}
+.go:hover{filter:brightness(1.08)}
+/* núcleo: el 20 % */
+.nucleo{background:var(--accent-field);border:1.5px solid var(--accent);border-radius:var(--r-lg);padding:18px 20px 12px;margin:18px 0 26px}
+.nucleo-t{display:inline-block;font:750 11.5px/1 var(--f-sans);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.nucleo ul{list-style:none;margin:0;padding:0;counter-reset:nu}
+.nucleo li{counter-increment:nu;position:relative;padding:5px 0 8px 36px;font-size:16.5px;line-height:1.5;font-weight:520;color:var(--ink)}
+.nucleo li::before{content:counter(nu);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12px/24px var(--f-sans);text-align:center}
+/* perlas de examen */
+.perla{margin:18px 0;padding:14px 18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.perla.oc{display:none}
+.perla-t{display:flex;align-items:center;gap:6px;font:750 11.5px/1.4 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.perla-t::before{content:"★";font-size:13px}
+.perla p{margin:0}
+p.perla{padding:10px 16px}
+p.perla::before{content:"★ Perla";display:inline-block;font:750 11px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;background:var(--accent-field);color:var(--accent-ink);border-radius:999px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.perla-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ex{position:relative;min-height:26px;padding:3px 10px;border:0;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);font:650 11px/1.3 var(--f-sans);letter-spacing:.03em}
+.ex::after{content:"";position:absolute;inset:-9px -3px}
+.ex.on{background:var(--accent);color:var(--on-accent)}
+/* tablas */
+.tw{overflow:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);max-height:min(74vh,720px);-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+td{min-width:112px}
+th{font-weight:650}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);font:700 11.5px/1.35 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line-2);white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>*{background:var(--surface-2)}
+table.vis{min-width:640px}
+table.vis td{min-width:150px}
+table.vis tr>:first-child{position:sticky;left:0;z-index:1;background:var(--surface);min-width:170px;max-width:230px;border-right:1px solid var(--line)}
+table.vis thead tr>:first-child{z-index:3;background:var(--surface-2)}
+table.vis tbody tr:hover>:first-child{background:var(--surface-2)}
+th>span.q{display:block;font:650 14px/1.4 var(--f-sans);color:var(--ink)}
+th>span.qx{display:block;font:400 12.5px/1.4 var(--f-sans);color:var(--ink-3);margin-top:3px}
+.stats{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media (min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.stat b{display:block;font:720 26px/1.2 var(--f-sans);letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink-2);line-height:1.4;display:block;margin-top:2px}
+/* pasos */
+.steps{list-style:none;counter-reset:st;padding:0;margin:12px 0;display:grid;gap:10px}
+.steps>li{counter-increment:st;position:relative;padding:14px 16px 14px 56px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.steps>li::before{content:counter(st);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 13px/28px var(--f-sans);font-variant-numeric:tabular-nums;text-align:center}
+span.tg{display:inline-block;font:700 11px/1.4 var(--f-sans);letter-spacing:.03em;padding:2px 9px;margin:0 6px 2px 0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap;vertical-align:1px}
+span.tg[data-t="clave"]{background:var(--accent-field);color:var(--accent-ink)}
+span.tg[data-t="ok"]{background:var(--ve-f);color:var(--ve)}
+span.tg[data-t="cond"]{background:var(--am-f);color:var(--am)}
+span.tg[data-t="no"]{background:var(--rs-f);color:var(--rs)}
+span.tg[data-t="alarma"]{background:var(--ro-f);color:var(--ro)}
+/* cascada fisiopatológica */
+.tl{list-style:none;margin:16px 0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--line-2)}
+.nodo{position:relative;margin:0 0 12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.nodo::before{content:"";position:absolute;left:-26px;top:19px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.paso{display:block;font:650 16px/1.4 var(--f-sans);margin-bottom:6px;letter-spacing:-.005em}
+.pn{color:var(--accent-ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.man{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.signo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:var(--sh);font-size:15px;line-height:1.55}
+.signo h4{font-size:16.5px;margin-bottom:8px}
+.signo dl{margin:0}
+.signo dt{font:700 11.5px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.signo dd{margin:3px 0 0}
+.xref{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;margin:3px 6px 3px 0;border:0;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);font:650 13px/1.3 var(--f-sans);text-align:left}
+.xref:hover{background:var(--accent);color:var(--on-accent)}
+p .xref,td .xref,li .xref,dd .xref,.card .xref{display:inline;position:relative;min-height:0;padding:1px 8px;margin:0 2px;line-height:inherit;font-size:.9em;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+p .xref::after,td .xref::after,li .xref::after,dd .xref::after,.card .xref::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}
+.hl{outline:2px solid var(--accent);background:var(--accent-field)!important;transition:background .3s}
+.acc{border:1px solid var(--line);border-radius:var(--r);margin:14px 0;overflow:hidden;background:var(--surface);box-shadow:var(--sh)}
+.acc-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 18px;border:0;background:transparent;font:650 15px/1.35 var(--f-sans);text-align:left}
+.acc-h:hover{background:var(--surface-2)}
+.chev{transition:transform .2s;color:var(--accent-ink)}
+.acc.op .chev{transform:rotate(180deg)}
+.acc-b{display:none;padding:6px 18px 16px;font-size:14.5px;line-height:1.55}
+.acc.op .acc-b{display:block;animation:tabin .25s ease-out both}
+.vanc{font-size:13px;line-height:1.5;padding-left:26px}
+.vanc li{margin:6px 0;word-break:break-word}
+.vanc li::marker{font-variant-numeric:tabular-nums;color:var(--ink-3)}
+/* simulador */
+.dc{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;background:var(--surface);box-shadow:var(--sh)}
+.dc-t{font:680 17px/1.35 var(--f-sans);color:var(--accent-ink);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dc-g{margin:12px 0}
+.dc-l{font:700 11.5px/1.4 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;display:block}
+.chip{min-height:44px;padding:8px 16px;margin:3px 6px 3px 0;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:550}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:650}
+.chip:disabled{cursor:default;opacity:.55}
+.dc input[type=number]{min-height:44px;width:130px;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:16px var(--f-sans);font-variant-numeric:tabular-nums}
+.out{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--surface-2);font-size:14.5px;line-height:1.6;min-height:48px}
+.tag{display:inline-block;font:650 11px/1.4 var(--f-sans);padding:2px 9px;border-radius:999px;background:var(--accent-field);color:var(--accent-ink);margin:4px 4px 0 0}
+.qv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+.qv p{margin:0;padding:12px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:1.45;box-shadow:var(--sh)}
+.qv p::before{display:block;font:700 10.5px/1.4 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--ink-3)}
+.qv p[data-e="p"]{background:var(--accent-field);border-color:transparent;box-shadow:none}
+.qv p[data-e="p"]::before{content:"Presente";color:var(--accent-ink)}
+.qv p[data-e="v"]::before{content:"Variable"}
+.qv p[data-e="a"]{border:1px dashed var(--line-2);color:var(--ink-3);background:transparent;box-shadow:none}
+.qv p[data-e="a"]::before{content:"Ausente"}
+.qv p[data-e="k"]{grid-column:1/-1;border:1.5px solid var(--accent);background:var(--accent-field);font-size:15px;box-shadow:none}
+.qv p[data-e="k"]::before{content:"Signo clave";color:var(--accent-ink)}
+.cf{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2);font-style:italic;color:var(--ink-2)}
+.cf::before{content:"Contrafactual · ";font-style:normal;font-weight:700;color:var(--accent-ink)}
+.fig{margin:16px 0}
+.fig img{display:block;max-width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+.fig figcaption{font-size:13px;color:var(--ink-3);line-height:1.5;margin-top:6px}
+/* diagramas */
+.dg{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh);max-width:100%;overflow-wrap:anywhere}
+.dg-t{font:650 15.5px/1.35 var(--f-sans);margin:0 0 12px}
+.dg figcaption{margin-top:12px;font-size:13px;color:var(--ink-3);line-height:1.5}
+.dg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.dg-col{display:flex;flex-direction:column;gap:8px;flex:0 1 220px;min-width:0}
+.dg-n{border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);padding:9px 12px;font-size:13.5px;line-height:1.4;min-width:0;max-width:100%}
+.dg-row>.dg-n{flex:0 1 220px}
+.dg-n.b{background:var(--co-f);border-color:transparent;color:var(--co)}
+.dg-n.p{background:var(--pu-f);border-color:transparent;color:var(--pu)}
+.dg-n.s{background:var(--ve-f);border-color:transparent;color:var(--ve)}
+.dg-n.fr{background:var(--am-f);border-color:transparent;color:var(--am)}
+.dg-n.ac{background:var(--accent-field);border-color:transparent;color:var(--accent-ink)}
+.dg-n.ro{background:var(--ro-f);border-color:transparent;color:var(--ro)}
+.dg-ar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:28px;color:var(--ink-3)}
+.dg-ar::before{content:"→";order:2;font:400 22px/1 var(--f-sans);color:var(--ink-3)}
+.dg-lab{order:1;font-size:11.5px;line-height:1.3;color:var(--ink-3);text-align:center}
+.duo>*{min-width:0}
+.mini a{color:var(--accent-ink)}
+/* animación al elevar tarjetas */
+@media (hover:hover){.card,.nodo,.signo,.etapa,.dc,.stat,.perla,.steps>li,.qv p,.acc{transition:transform .2s ease-out,box-shadow .2s ease-out}.card:hover,.nodo:hover,.signo:hover,.etapa:hover,.dc:hover,.stat:hover,.perla:hover,.steps>li:hover,.qv p:hover,.acc:hover{transform:translateY(-2px);box-shadow:var(--sh-up)}}
+.nodo:active,.signo:active,.steps>li:active,.etapa:active{transform:translateY(-2px);box-shadow:var(--sh-up)}
+/* ejercicio de ordenar (generado por el script) */
+.ord-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.ord-bar .mini{margin:0;flex:1 1 220px}
+.ord-go{margin:0;font-weight:650;border-color:var(--accent);color:var(--accent-ink);background:var(--accent-field)}
+.ord-go.on{background:var(--accent);color:var(--on-accent)}
+.ol-off{display:none!important}
+.ord{margin:12px 0 18px;padding:18px;border-radius:var(--r-lg);background:var(--accent-field);animation:tabin .3s ease-out both}
+.ord-h{font:680 16px/1.35 var(--f-sans);color:var(--accent-ink)}
+.ord-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;margin:12px 0 16px;border-radius:var(--r);background:var(--surface);border:1.5px dashed var(--line-2)}
+.ord-bank:empty::before{content:"Todas las frases están en un hueco";align-self:center;color:var(--ink-3);font-size:13.5px}
+.ord-chip{position:relative;display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:9px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);font:550 14.5px/1.35 var(--f-sans);text-align:left;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:var(--sh);touch-action:manipulation}
+.ord-chip:hover{border-color:var(--accent)}
+.ord-chip.sel{border-color:var(--accent);background:var(--accent-field);outline:2px solid var(--accent);outline-offset:1px}
+.ord-chip.drag{z-index:60;cursor:grabbing;box-shadow:var(--sh-up);transition:none;touch-action:none;opacity:.96}
+.ord-slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-slot{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px;border-radius:var(--r);background:var(--surface);border:1.5px solid var(--line)}
+.ord-n{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:9px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12.5px/1 var(--f-sans)}
+.ord-drop{display:flex;align-items:center;min-height:48px;border-radius:11px;border:1.5px dashed var(--line-2);transition:background-color .15s,border-color .15s}
+.ord-drop:empty::before{content:"Suelta o toca aquí";color:var(--ink-3);font-size:13px;padding:0 14px}
+.ord-slot.over .ord-drop{border-color:var(--accent);background:var(--accent-field)}
+.ord-drop .ord-chip{width:100%;box-shadow:none;border-color:transparent;background:var(--surface-2)}
+.ord-drop .ord-chip.sel{border-color:var(--accent)}
+.ord-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ord-st{margin:10px 0 0;font-size:13.5px;color:var(--ink-2);min-height:20px}
+.ord.done .ord-chip{cursor:default;box-shadow:none}
+.ord-slot.ord-ok{border-color:var(--ve);background:var(--ve-f)}
+.ord-slot.ord-ko{border-color:var(--ro);background:var(--ro-f)}
+.ord-slot.ord-ok .ord-drop,.ord-slot.ord-ko .ord-drop{border-style:solid;border-color:transparent}
+.ord-slot.ord-ok .ord-n{background:var(--ve);color:var(--ve-f)}
+.ord-slot.ord-ko .ord-n{background:var(--ro);color:var(--ro-f)}
+.ord-mk{grid-column:2;font:700 12.5px/1.4 var(--f-sans);padding:0 2px}
+.ord-ok .ord-mk{color:var(--ve)}
+.ord-ko .ord-mk{color:var(--ro)}
+.ord-x{grid-column:1/-1;margin:2px 0 0;padding:12px 14px;border-radius:11px;background:var(--surface);color:var(--ink);font-size:14.5px;line-height:1.55;animation:ordx .45s ease-out both}
+.ord-x p:last-child{margin-bottom:0}
+@keyframes ordx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* iPhone: diagramas en vertical y tablas apiladas en fichas (el script etiqueta cada celda) */
+@media (max-width:599px){
+h1{font-size:26px}
+.etapa,.dc,.fey{padding-left:18px;padding-right:18px}
+.dg-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.dg-col,.dg-row>.dg-n{flex:0 0 auto;width:100%}
+.dg-ar{flex-direction:row;align-self:center;gap:6px}
+.dg-ar::before{content:"↓";order:0}
+.dg-row+.dg-row{border-top:1px dashed var(--line-2);padding-top:12px;margin-top:12px}
+.dg-row>.dg-col+.dg-col{border-top:1px dashed var(--line-2);padding-top:10px;margin-top:6px}
+.tw:has(table.stk){overflow:visible;max-height:none;border:0;background:transparent;box-shadow:none;border-radius:0}
+.tw table.stk,.tw table.stk tbody,.tw table.stk tr,.tw table.stk td,.tw table.stk tbody th{display:block;width:100%}
+.tw table.stk thead{display:none}
+.tw table.stk tr{border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;padding:10px 14px;background:var(--surface);box-shadow:var(--sh)}
+.tw table.stk td,.tw table.stk tbody th{border:0;padding:4px 0;text-align:left;min-width:0}
+.tw table.stk tbody tr:hover>*{background:transparent}
+.tw table.stk tbody th{font-weight:680;font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tw table.stk td[data-l]::before{content:attr(data-l);display:block;font:700 10.5px/1.3 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.steps>li{padding-left:52px}
+.ord-slot{grid-template-columns:26px minmax(0,1fr);padding:7px}
+.ord-n{width:24px;height:24px;font-size:11.5px}
+}
+/* Mac e iPad horizontal: prosa con línea legible y .duo en dos columnas */
+@media (min-width:1100px){
+section.tab p,section.tab dd,section.tab li{max-width:82ch}
+.tw p,.tw li,.dg p,.duo p,.duo li,.ord li,.ord p,.nucleo li,.steps>li{max-width:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:12px 0}
+.duo>.dg,.duo>.tw,.duo>.card,.duo>.fey{margin-top:0}
+}
+
+.det{min-width:0}
+.ref-links{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px;vertical-align:baseline}.ref-links a{font:600 11.5px/1.6 var(--f-sans,system-ui);color:var(--accent-ink);background:var(--accent-field);border-radius:999px;padding:1px 9px;text-decoration:none}.ref-links a:hover,.ref-links a:focus-visible{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- /KIT_HEAD -->
+<h1>Repaso dirigido · Medicina de Laboratorio</h1>
+<nav class="tabs">
+<button type="button" class="tb" data-tab="pan" onclick="show('pan')">Panorama</button>
+<button type="button" class="tb" data-tab="vis" onclick="show('vis')">Tu intento</button>
+<button type="button" class="tb" data-tab="e1" onclick="show('e1')">Interferencias preanalíticas</button>
+<button type="button" class="tb" data-tab="e2" onclick="show('e2')">Flujo vaginal</button>
+<button type="button" class="tb" data-tab="e3" onclick="show('e3')">Tubos de LCR</button>
+<button type="button" class="tb" data-tab="sin" onclick="show('sin')">Errores</button>
+</nav>
+<section class="tab" data-tab="pan">
+<div class="hb az"><div class="hb-t">El repaso en una frase</div>
+<p>Tus tres errores salieron de dos hábitos: confundir dos pares que suenan igual y aceptar un absoluto sin preguntar si la regla del analito lo permite.</p>
+<div class="stats">
+<div class="stat"><b>47/50</b><span>aciertos del intento 1</span></div>
+<div class="stat"><b>94 %</b><span>del simulacro</span></div>
+<div class="stat"><b>≈ 15 s</b><span>por pregunta (762 s)</span></div>
+</div></div>
+<div class="etapa" data-go="vis"><h3>Tu intento</h3>
+<p class="res">Muestra el resultado y lo que tienen en común los tres errores: dos fueron absolutos respondidos en 12 y 22 segundos, y uno fue un par confundido, EDTA frente a torniquete. La regla central es que un absoluto casi siempre es el distractor, salvo cuando la regla del analito es absoluta: bilirrubina en tira, hCG dentro de la ventana, hemocultivo sin refrigerar o sangre entera sin congelar. La pestaña lista ambos grupos lado a lado y propone un método de lectura de 45 a 60 segundos. Con la regla clara, el primer error se estudia a fondo: la interferencia preanalítica.</p>
+<p class="perla">Si el absoluto describe un analito con ventana, es verdadero; si generaliza una conducta, es trampa.</p>
+<button type="button" class="go" data-go="vis" onclick="show('vis')">Ir a Tu intento →</button></div>
+<div class="etapa" data-go="e1"><h3>Interferencias preanalíticas</h3>
+<p class="res">Separa los cinco motivos por los que un resultado sale falso aunque el analizador funcione: EDTA, hemólisis, torniquete prolongado, infusión en el brazo y puño cerrado. La regla que más se pregunta es el patrón del EDTA: potasio alto con calcio bajo y sin hemólisis. El torniquete concentra la sangre y favorece la hemólisis, pero no baja el calcio. La infusión diluye lo que el fluido no contiene, y el puño cerrado libera potasio del músculo. El orden de llenado de los tubos evita arrastrar aditivos. Sigue el segundo error, una vaginosis resuelta con criterios clínicos.</p>
+<p class="perla">Potasio alto más calcio bajo sin hemólisis: EDTA, no torniquete.</p>
+<button type="button" class="go" data-go="e1" onclick="show('e1')">Ir a Interferencias preanalíticas →</button></div>
+<div class="etapa" data-go="e2"><h3>Flujo vaginal</h3>
+<p class="res">Ordena los tres exámenes que se mezclan en la pregunta: Amsel, Nugent y el fresco con KOH y aminas. La regla que más se pregunta es que tres de los cuatro criterios de Amsel bastan para diagnosticar vaginosis, sin Gram. Nugent es el Gram con puntaje de 0 a 10 y sirve de patrón de referencia, pero no es obligatorio en el consultorio. El docente lo pregunta con una viñeta y un distractor que exige «necesariamente» el Gram. También se repasa la tabla de vaginosis, candidiasis y tricomoniasis y la técnica de rodar el hisopo. El último error trata de otro líquido: el LCR.</p>
+<p class="perla">Amsel diagnostica con tres de cuatro; el Gram no es requisito.</p>
+<button type="button" class="go" data-go="e2" onclick="show('e2')">Ir a Flujo vaginal →</button></div>
+<div class="etapa" data-go="e3"><h3>Tubos de LCR</h3>
+<p class="res">Cierra los tres errores con la asignación de los tubos de LCR y con la sangre que puede traer. La regla que más se pregunta es que el recuento celular va en el último tubo, el menos hemático, y que el tubo de microbiología nunca se refrigera. Para separar una punción traumática de una hemorragia subaracnoidea se comparan los tubos y se busca xantocromía en el sobrenadante. El distractor típico es «cualquier tubo sirve», un absoluto falso. Con esto termina el repaso dirigido: revisa los errores que no se pueden cometer.</p>
+<p class="perla">El recuento celular va en el último tubo; «cualquiera» es la trampa.</p>
+<button type="button" class="go" data-go="e3" onclick="show('e3')">Ir a Tubos de LCR →</button></div>
+<p class="mini">Esto es el mapa, no el territorio: cada párrafo y cada perla se justifican en su pestaña.</p>
+</section>
+<section class="tab" data-tab="vis">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Qué tienen en común tus tres errores y qué cambio en el modo de leer la pregunta los habría evitado?</li>
+<li>¿Por qué un absoluto es trampa en la mayoría de los enunciados y qué lo vuelve verdadero cuando la regla del analito es absoluta?</li>
+<li>¿Cómo distingues, dentro de una opción, si el absoluto describe una regla del analito o un exceso del distractor?</li>
+<li>¿Qué haces en los primeros segundos de una pregunta para no responder por simple reconocimiento de un término?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Fallaste tres de 50 preguntas: un par confundido (EDTA frente a torniquete) y dos absolutos aceptados sin validar («necesariamente» con Nugent y «cualquiera» para el tubo del recuento).</li>
+<li>Un absoluto es falso cuando generaliza una conducta y verdadero cuando la regla del analito no admite excepción dentro de su ventana o principio.</li>
+<li>Absolutos verdaderos del curso: bilirrubina en tira, cualquier color es positivo; hCG, cualquier línea T en ventana es positiva; drogas, cualquier línea T es negativa; hemocultivo y LCR para cultivo nunca se refrigeran; sangre entera nunca se congela.</li>
+<li>Los dos errores por absoluto salieron en 12 y 22 segundos: el promedio de 15 s alcanzó para 94 %, pero no para leer las cuatro opciones completas.</li>
+</ul></div>
+<p><span class="badge b-pu">Intento 1 del simulacro IDIS (15/12/2026) · sílabo PUCE 2026-01 [1]</span></p>
+
+<h2>Resultado</h2>
+<div class="stats">
+<div class="stat"><b>47/50</b><span>respuestas correctas</span></div>
+<div class="stat"><b>94 %</b><span>del simulacro</span></div>
+<div class="stat"><b>762 s</b><span>en total, ≈ 15 s por pregunta</span></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Bloque</th><th>Aciertos</th><th>Dónde cayó el error</th></tr></thead>
+<tbody>
+<tr><th>Calidad y preanalítica</th><td>11/12</td><td>Tema 3: contaminación por EDTA</td></tr>
+<tr><th>Cervicovaginal y micosis</th><td>6/7</td><td>Tema 6: vaginosis, Amsel y Nugent</td></tr>
+<tr><th>Líquidos corporales</th><td>4/5</td><td>Tema 8: tubos de LCR</td></tr>
+<tr><th>Resto de los bloques</th><td>26/26</td><td>Sin errores</td></tr>
+</tbody></table></div>
+<p class="mini">El resto de los bloques suma 26 de 26: el contenido está sólido; lo que falla es el método de lectura.</p>
+
+<h2>Tus tres errores</h2>
+<div class="card"><b>1. Potasio alto y calcio bajo (tema 3).</b> <b>Pregunta:</b> la causa más probable de potasio alto con calcio bajo, sin hemólisis, en un paciente asintomático. <b>Elegiste:</b> torniquete mantenido 3 minutos. <b>Por qué tentó:</b> el torniquete prolongado sí altera la toma y su número, 3 minutos, parece una maniobra errónea concreta. <b>Regla:</b> el EDTA potásico aporta potasio y quela calcio, magnesio y hierro; el torniquete concentra la sangre y favorece la hemólisis, pero no explica el calcio bajo [2] [3]. <span class="rem">↪ Detalle en «Interferencias preanalíticas»</span></div>
+<div class="card"><b>2. Flujo fino homogéneo con aminas positivas (tema 6).</b> <b>Pregunta:</b> pH mayor de 4,5, aminas positivas y células clave en el fresco. <b>Elegiste:</b> vaginosis solo si el Gram confirma necesariamente con Nugent. <b>Por qué tentó:</b> Nugent sí es el patrón de referencia y «confirma» suena riguroso. <b>Regla:</b> tres de los cuatro criterios de Amsel bastan para diagnosticar vaginosis bacteriana, sin Gram; el absoluto «solo si… necesariamente» es la firma del distractor [4] [5]. <span class="rem">↪ Detalle en «Flujo vaginal»</span></div>
+<div class="card"><b>3. Tubo del recuento celular (tema 8).</b> <b>Pregunta:</b> en una punción lumbar con tres tubos numerados en el orden de salida, el tubo destinado al recuento celular y diferencial. <b>Elegiste:</b> cualquiera, porque la sangre de la punción no afecta el recuento. <b>Por qué tentó:</b> el recuento parece un dato independiente del tubo. <b>Regla:</b> la sangre de la punción infla el recuento; se usa el último tubo, el menos hemático, y el de microbiología no se refrigera [6] [7]. <span class="rem">↪ Detalle en «Tubos de LCR»</span></div>
+<aside class="perla" data-ex="puce"><div class="perla-t">Perla de examen</div><p>Dos de tus tres errores fueron opciones con «necesariamente» o «cualquiera»: antes de aceptar una opción así, pregunta si la regla del analito es realmente absoluta.</p></aside>
+
+<h2>La regla de los absolutos</h2>
+<div class="tw"><table class="vis" id="vis-absolutos"><thead><tr><th>Pregunta</th><th>Absoluto falso (distractor)</th><th>Absoluto verdadero (regla del analito)</th></tr></thead>
+<tbody>
+<tr><th><span class="q">¿Qué vale un color tenue en la bilirrubina de la tira?</span><span class="qx">El umbral de la reacción es bajo.</span></th><td>«Un color tenue es negativo»</td><td>Cualquier color es positivo</td></tr>
+<tr><th><span class="q">¿Cuándo vale la línea T de la hCG?</span><span class="qx">Principio sándwich con ventana de lectura.</span></th><td>«A los 15 minutos la lectura sigue valiendo»</td><td>Cualquier línea T dentro del tiempo es positiva [8] [9]</td></tr>
+<tr><th><span class="q">¿Qué vale una línea T tenue en un panel de drogas?</span><span class="qx">Principio competitivo: la lógica se invierte.</span></th><td>«Dos líneas, aunque la T sea tenue, es negativo»</td><td>Cualquier línea T, por tenue que sea, es negativa [8] [9]</td></tr>
+<tr><th><span class="q">¿Se refrigera un hemocultivo que demora?</span><span class="qx">Hay bacterias lábiles que mueren con el frío.</span></th><td>«Se refrigera hasta incubarlo»</td><td>Nunca se refrigera [10] [11]</td></tr>
+<tr><th><span class="q">¿Se congela la sangre entera?</span><span class="qx">El congelado rompe los eritrocitos.</span></th><td>«Congelar conserva la muestra»</td><td>Nunca se congela sangre entera [3]</td></tr>
+<tr><th><span class="q">¿Se refrigera el LCR para cultivo?</span><span class="qx">Meningococo, neumococo y <i>H. influenzae</i> son lábiles.</span></th><td>«Se refrigera el tubo de microbiología»</td><td>Nunca se refrigera el LCR para cultivo [6] [12]</td></tr>
+<tr><th><span class="q">¿En qué tubo va el recuento celular del LCR?</span><span class="qx">Regla de tu error 3.</span></th><td>«Cualquiera: la sangre de la punción no afecta»</td><td>Siempre en el último, el menos hemático [6] [7]</td></tr>
+<tr><th><span class="q">¿Hace falta el Gram para diagnosticar vaginosis?</span><span class="qx">Regla de tu error 2.</span></th><td>«Solo si el Gram confirma necesariamente con Nugent»</td><td>Tres de cuatro criterios de Amsel bastan, sin Gram [4] [5]</td></tr>
+<tr><th><span class="q">¿Confirma una inmunocromatografía el consumo de una droga?</span><span class="qx">Tamizaje frente a confirmatorio.</span></th><td>«Un resultado positivo lo confirma»</td><td>El confirmatorio es siempre GC/MS [8]</td></tr>
+</tbody></table></div>
+<p class="mini">GC/MS: cromatografía de gases con espectrometría de masas.</p>
+<div class="card"><b>Prueba del absoluto.</b> Pregunta de qué habla la opción: si es una propiedad física o un principio de la prueba con ventana (color de tira, línea T, temperatura que mata bacterias lábiles), el absoluto puede ser verdadero. Si es una conducta clínica o un diagnóstico («descarta completamente», «necesariamente», «confirma», «cualquiera»), casi siempre es el distractor.</div>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: enunciado que termina en «debe…:» o «La interpretación más adecuada es:». Familia de distractores: opciones con «necesariamente», «completamente», «cualquiera», «solo si» o un tiempo extremo (6 h, 12 h). Regla para elegir: no descartes una opción por tener un absoluto; descártala si el absoluto sobrepasa lo que la regla del analito afirma.</p></div>
+<aside class="perla" data-ex="puce"><div class="perla-t">Perla de examen</div><p>«Cualquier color», «cualquier línea T» y «nunca refrigerar» son frases correctas del curso: no las descartes solo por ser absolutas.</p></aside>
+
+<h2>Ritmo</h2>
+<ol class="steps tg">
+<li data-paso="Lee primero la última frase"><span class="tg">Pedido</span> De 0 a 8 segundos: ¿qué pide la pregunta, causa, técnica, interpretación o conducta?</li>
+<li data-paso="Subraya el dato decisivo del caso"><span class="tg">Dato</span> De 8 a 20 segundos: el número, el tiempo, el analito o el aditivo que decide.</li>
+<li data-paso="Predice la respuesta sin mirar opciones"><span class="tg">Predicción</span> De 20 a 30 segundos: formula la regla en una frase antes de que las opciones te la contaminen.</li>
+<li data-paso="Lee las cuatro opciones completas"><span class="tg">Lectura</span> De 30 a 45 segundos: llega hasta el final de cada una; la trampa suele estar en la última palabra.</li>
+<li data-paso="Marca absolutos y valida ambas mitades"><span class="tg">Filtro</span> De 45 a 55 segundos: pregunta si el absoluto es regla del analito y si las dos mitades de la opción son ciertas.</li>
+<li data-paso="Elige, marca si dudas y avanza"><span class="tg">Cierre</span> Antes de 60 segundos: decide; si dudas, marca y vuelve, no te detengas.</li>
+</ol>
+<p class="mini">Método para leer una pregunta en 45 a 60 segundos: las etiquetas son libres; el orden lo reconstruyes con «Ordenar».</p>
+</section>
+<section class="tab" data-tab="e1">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Qué dato de un resultado separa la contaminación por EDTA del torniquete prolongado cuando ambos pueden dejar el potasio alto?</li>
+<li>¿Por qué la hemólisis y el puño cerrado elevan el potasio sin que el paciente tenga hiperpotasemia real?</li>
+<li>¿Cómo reconoces que una muestra se diluyó con una infusión y por qué el patrón cambia según el fluido?</li>
+<li>¿Qué principio ordena el llenado de los tubos y qué arrastre evita cuando se respeta?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Potasio alto con calcio bajo y sin hemólisis es contaminación por EDTA: el EDTA potásico aporta potasio y quela calcio, magnesio y hierro [2].</li>
+<li>La hemólisis es la principal causa de rechazo de muestras (más del 60 %) y eleva el potasio de forma falsa; el torniquete de más de un minuto y el tubo medio lleno la favorecen [3] [13].</li>
+<li>El torniquete prolongado causa estasis y hemoconcentración y sube el hematocrito; el calcio bajo apunta a EDTA, no al torniquete [3] [14] [2].</li>
+<li>El puño cerrado durante la toma libera potasio del músculo del antebrazo y produce seudohiperpotasemia sin hemólisis [15] [16].</li>
+<li>La contaminación por infusión diluye los analitos que el fluido no contiene, y el orden de tubos evita arrastrar aditivos [17] [18].</li>
+</ul></div>
+<p><span class="badge b-pu">Fuente principal: CLSI GP41 [18] · Cadamuro 2015 [2] · Simundic 2020 [13] · Rios Campillo 2023 [17]</span></p>
+
+<h2>EDTA frente a hemólisis: dos huellas de un potasio alto</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: viñeta con potasio alto y calcio bajo, muestra sin hemólisis, y «la causa más probable es:». Familia de distractores: hemólisis in vitro, falla del analizador, torniquete mantenido 3 minutos. Regla para elegir: sin hemólisis y con calcio bajo, el único que explica ambos datos es el EDTA; un distractor que explica solo el potasio queda corto.</p></div>
+<div class="duo">
+<div class="card"><b>Contaminación por EDTA.</b> El EDTA potásico produce potasio elevado y calcio bajo, y también magnesio y hierro bajos, por quelación; los efectos se demostraron con volúmenes pequeños de EDTA añadidos in vitro [2]. La muestra no tiene por qué estar hemolizada.</div>
+<div class="card"><b>Hemólisis.</b> Es la principal causa de rechazo de muestras, más del 60 %, y casi siempre se evita en la toma [13]. El torniquete de más de un minuto y el tubo lleno menos de la mitad se asocian a más hemólisis y a un potasio falsamente alto [3].</div>
+</div>
+<div class="hb vi"><div class="hb-t">Discrepancia: el orden de tubos protege del EDTA, pero el arrastre real es poco probable</div>
+<p>La cátedra y CLSI GP41 enseñan el orden de tubos para evitar el arrastre de aditivos [18]. En sistemas cerrados de vacío no se detectó arrastre de EDTA con la técnica correcta, y un arrastre real exigiría más de 10 µL de sangre con EDTA; sí se alteran potasio, calcio y magnesio si se contamina de forma deliberada [2] [19]. <b>Regla correcta: responde el orden CLSI y, ante potasio alto con calcio bajo sin hemólisis, contaminación por EDTA.</b></p></div>
+<aside class="perla" data-ex="usmle2 mir enarm puce"><div class="perla-t">Perla de examen</div><p>Hiperpotasemia sin cambios en el electrocardiograma, sin causa renal y con hemólisis o EDTA en la toma es seudohiperpotasemia: se repite la muestra, no se trata [13] [2].</p></aside>
+
+<h2>Torniquete prolongado y puño cerrado</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «Un paciente con torniquete mantenido o que apretó el puño durante la toma presenta un potasio alto; la interpretación más adecuada es:». Familia de distractores: hiperpotasemia real tratada de inmediato, falla del equipo, o atribuir el calcio bajo al torniquete. Regla para elegir: toma defectuosa produce un valor falso; se repite la toma sin puño ni torniquete prolongado.</p></div>
+<div class="card"><b>Torniquete.</b> Más de un minuto provoca estasis y hemoconcentración; eso eleva el hematocrito [14] y, en la misma toma, se asocia a más hemólisis [3]. <b>Puño cerrado.</b> El músculo del antebrazo ejercitado libera potasio y el torniquete impide que se lave, de modo que el potasio sale falsamente alto sin que haya hemólisis [15] [16].</div>
+<aside class="perla" data-ex="usmle1"><div class="perla-t">Perla de examen</div><p>La seudohiperpotasemia puede nacer sin que el eritrocito se rompa: el potasio sale del músculo que se ejercita durante la flebotomía [16].</p></aside>
+
+<h2>Contaminación por infusión</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: paciente con una infusión intravenosa cuyos analitos de rutina salen bajos a la vez; se pide la causa. Familia de distractores: falla analítica o descompensación súbita. Regla para elegir: la bajada simultánea de analitos que el fluido no contiene es dilución por contaminación; la muestra se repite.</p></div>
+<p>Contaminar la sangre con líquido de infusión es un error frecuente. No todos los fluidos tienen la misma composición, así que los valores aberrantes dependen del líquido infundido; lo constante es la dilución de los analitos que el fluido no contiene [17].</p>
+
+<h2>Los cinco patrones de un vistazo</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: la misma viñeta de potasio alto con una variante: calcio bajo, muestra hemolizada, torniquete, puño o infusión. Regla para elegir: lee primero qué más cambió, no el potasio.</p></div>
+<div class="tw"><table>
+<thead><tr><th>Causa</th><th>Mecanismo</th><th>Qué cambia en el resultado</th><th>Qué la separa</th><th>Ref.</th></tr></thead>
+<tbody>
+<tr><th>Contaminación por EDTA</th><td>El EDTA potásico aporta potasio y quela cationes</td><td>Potasio alto; calcio, magnesio y hierro bajos</td><td>Calcio bajo, sin hemólisis</td><td>[2]</td></tr>
+<tr><th>Hemólisis</th><td>Ruptura de eritrocitos por toma traumática</td><td>Potasio falsamente alto</td><td>Muestra hemolizada</td><td>[3] [13]</td></tr>
+<tr><th>Torniquete prolongado</th><td>Estasis y hemoconcentración</td><td>Hematocrito alto; más hemólisis</td><td>Torniquete mayor de 1 minuto en la toma</td><td>[3] [14]</td></tr>
+<tr><th>Contaminación por infusión</th><td>Dilución con el fluido infundido</td><td>Baja la concentración de analitos que el fluido no contiene</td><td>Infusión en curso y varios analitos bajos a la vez</td><td>[17]</td></tr>
+<tr><th>Puño cerrado</th><td>El músculo ejercitado libera potasio</td><td>Potasio falsamente alto</td><td>Sin hemólisis ni calcio bajo; puño apretado</td><td>[15] [16]</td></tr>
+</tbody></table></div>
+<div class="dc" data-fn="dcR1a"><div class="dc-t">Simulador · Decisión clínica — interferente de un resultado raro: predice la causa antes de pulsar</div>
+<div class="dc-g"><span class="dc-l">Potasio</span>
+<button type="button" class="chip" data-g="r1k" data-v="alto" onclick="ch(this)">Alto</button>
+<button type="button" class="chip" data-g="r1k" data-v="norm" onclick="ch(this)">Normal</button></div>
+<div class="dc-g"><span class="dc-l">Calcio</span>
+<button type="button" class="chip" data-g="r1ca" data-v="bajo" onclick="ch(this)">Bajo</button>
+<button type="button" class="chip" data-g="r1ca" data-v="norm" onclick="ch(this)">Normal</button></div>
+<div class="dc-g"><span class="dc-l">Muestra hemolizada</span>
+<button type="button" class="chip" data-g="r1h" data-v="si" onclick="ch(this)">Sí</button>
+<button type="button" class="chip" data-g="r1h" data-v="no" onclick="ch(this)">No</button></div>
+<div class="dc-g"><span class="dc-l">Varios analitos de rutina bajos a la vez</span>
+<button type="button" class="chip" data-g="r1d" data-v="si" onclick="ch(this)">Sí</button>
+<button type="button" class="chip" data-g="r1d" data-v="no" onclick="ch(this)">No</button></div>
+<div class="dc-g"><span class="dc-l">Dato de la toma</span>
+<button type="button" class="chip" data-g="r1t" data-v="torn" onclick="ch(this)">Torniquete mayor de 1 minuto</button>
+<button type="button" class="chip" data-g="r1t" data-v="puno" onclick="ch(this)">Puño cerrado</button>
+<button type="button" class="chip" data-g="r1t" data-v="nada" onclick="ch(this)">Sin dato especial</button></div>
+<div class="out"></div></div>
+
+<h2>Orden de llenado de los tubos</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «El orden correcto de llenado, o el tubo que va primero, es:». Familia de distractores: mover el tubo de EDTA o el de citrato de lugar, o llenar primero el de fluoruro. Regla para elegir: el hemocultivo va primero por asepsia, el citrato se llena exacto, y los aditivos que contaminan, EDTA y fluoruro, van al final.</p></div>
+<div class="tw"><table>
+<thead><tr><th>Tubo (tapa)</th><th>Aditivo</th><th>Mecanismo</th><th>Usos típicos</th></tr></thead>
+<tbody>
+<tr><th>Frasco de hemocultivo (estéril)</th><td>Caldo con resinas</td><td>Cultivo del microorganismo</td><td>Bacteriemia</td></tr>
+<tr><th>Celeste</th><td>Citrato de sodio, relación 9:1</td><td>Quela calcio, reversible</td><td>Coagulación</td></tr>
+<tr><th>Rojo o dorado (gel)</th><td>Activador del coágulo, con o sin gel</td><td>Activa la coagulación; suero</td><td>Química, serología, hormonas</td></tr>
+<tr><th>Verde</th><td>Heparina de litio o sodio</td><td>Potencia la antitrombina; plasma</td><td>Química urgente, gasometría (litio)</td></tr>
+<tr><th>Lila</th><td>EDTA (K<sub>2</sub> o K<sub>3</sub>)</td><td>Quela calcio de forma irreversible</td><td>Biometría hemática</td></tr>
+<tr><th>Gris</th><td>Fluoruro de sodio y oxalato de potasio</td><td>Inhibe la glucólisis</td><td>Glucosa, lactato</td></tr>
+</tbody></table></div>
+<p class="mini">Orden según CLSI GP41 [18]. El color depende del fabricante; el aditivo es lo que se valida.</p>
+<ol class="steps tg">
+<li data-paso="Frasco de hemocultivo estéril"><span class="tg">Asepsia</span> Se llena primero el hemocultivo para no contaminar un cultivo con tubos ya manipulados [18].</li>
+<li data-paso="Tubo de citrato, llenado exacto"><span class="tg">Proporción</span> El citrato se llena hasta la marca para respetar 9:1; un tubo corto diluye la muestra y alarga los tiempos de coagulación [18].</li>
+<li data-paso="Tubo de suero con activador"><span class="tg">Coágulo</span> Tubo de suero con o sin gel.</li>
+<li data-paso="Tubo con heparina"><span class="tg">Plasma</span> Tubo con heparina.</li>
+<li data-paso="Tubo con EDTA"><span class="tg">Quelante</span> El EDTA quela calcio, magnesio y hierro y aporta potasio si es potásico; por eso va tarde [18] [2].</li>
+<li data-paso="Tubo con fluoruro y oxalato"><span class="tg">Glucólisis</span> El tubo con inhibidor de la glucólisis va al final.</li>
+</ol>
+<aside class="perla" data-ex="puce usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Tubo de citrato corto es dilución; potasio alto con calcio bajo es EDTA; hemólisis es toma traumática [18] [2] [3].</p></aside>
+</section>
+<section class="tab" data-tab="e2">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué tres criterios de Amsel bastan para diagnosticar vaginosis y en qué situación se pide el Gram?</li>
+<li>¿Qué mide el puntaje de Nugent que no mide Amsel y por qué se considera el patrón de referencia del Gram?</li>
+<li>¿Qué separa a la vaginosis de la candidiasis y de la tricomoniasis cuando comparten un dato, como las aminas positivas?</li>
+<li>¿Cómo se toma y se extiende la secreción para el Gram y qué cambia si se hace de otro modo?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Amsel exige al menos 3 de 4 criterios: flujo fino homogéneo, células clave, pH mayor de 4,5 y test de aminas positivo; con tres no hace falta Gram [4] [5].</li>
+<li>Nugent es el Gram con puntaje de 0 a 10: 0 a 3 flora normal, 4 a 6 intermedia y 7 a 10 vaginosis [4] [20].</li>
+<li>El fresco en salina busca células clave y tricomonas móviles; el KOH al 10 % da el olor a pescado (aminas) y deja ver levaduras y pseudohifas [4].</li>
+<li>Con pH normal y levaduras piensa en candidiasis; con células clave y pH alto, vaginosis; con protozoo móvil, tricomoniasis [4].</li>
+<li>Para el Gram, el espéculo va humedecido solo con agua, la secreción sale de la pared vaginal y el hisopo se rueda en el centro de la placa [21].</li>
+</ul></div>
+<p><span class="badge b-pu">Fuente principal: CDC 2021 [4] · Amsel 1983 [5] · Nugent 1991 [20] · Henry, 24.ª ed. 2023 [21]</span></p>
+
+<h2>Amsel: cuatro criterios, tres bastan</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: viñeta con flujo fino y homogéneo, pH mayor de 4,5, aminas positivas y células clave, y «La interpretación más adecuada es:». Familia de distractores: tricomoniasis por las aminas, candidiasis por la célula clave, o «vaginosis solo si el Gram confirma necesariamente con Nugent». Regla para elegir: cuenta los criterios; con tres o más ya es vaginosis, y un «necesariamente» sobre el Gram es un absoluto falso.</p></div>
+<div class="tw"><table>
+<thead><tr><th>Criterio de Amsel</th><th>Qué se mira</th><th>Cómo se obtiene</th></tr></thead>
+<tbody>
+<tr><th>Flujo</th><td>Fino y homogéneo</td><td>Inspección de la secreción [4]</td></tr>
+<tr><th>Células clave</th><td>Células epiteliales con borde borrado por bacterias</td><td>Fresco en salina [4]</td></tr>
+<tr><th>pH</th><td>Mayor de 4,5</td><td>Tira sobre el hisopo [4]</td></tr>
+<tr><th>Test de aminas</th><td>Olor a pescado inmediato</td><td>Gota de KOH al 10 % [4]</td></tr>
+</tbody></table></div>
+<aside class="perla" data-ex="usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Tres criterios de Amsel bastan para diagnosticar vaginosis sin Gram; con el Gram, el patrón de referencia es Nugent [4] [5].</p></aside>
+
+<h2>Nugent: el Gram con puntaje</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «El método que da un puntaje de 0 a 10 a partir del Gram es:». Familia de distractores: Amsel, pH, test de aminas o cultivo. Regla para elegir: Amsel se cuenta en la consulta; Nugent exige Gram y se lee en el laboratorio.</p></div>
+<div class="card"><b>Amsel y Nugent.</b> Frente a Nugent, Amsel tiene sensibilidad de 37 a 70 % y especificidad de 94 a 99 % [4]. Nugent pesa lactobacilos, <i>Gardnerella</i> o <i>Bacteroides</i> y bacilos curvos <i>Mobiluncus</i>: 0 a 3 flora de lactobacilos, 4 a 6 intermedia, 7 a 10 vaginosis [4] [20].</div>
+<div class="tw"><table>
+<thead><tr><th>Dato</th><th>Amsel</th><th>Nugent</th></tr></thead>
+<tbody>
+<tr><th>Dónde se hace</th><td>Consultorio</td><td>Laboratorio, con Gram</td></tr>
+<tr><th>Qué da</th><td>Diagnóstico con 3 de 4 criterios</td><td>Puntaje de 0 a 10</td></tr>
+<tr><th>Papel</th><td>Criterio clínico de consultorio</td><td>Patrón de referencia con Gram</td></tr>
+<tr><th>Ref.</th><td>[4] [5]</td><td>[4] [20]</td></tr>
+</tbody></table></div>
+
+<h2>Fresco, KOH y aminas</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «Al agregar KOH a la secreción se percibe olor a pescado; esto indica:». Familia de distractores: candidiasis, que da aminas negativas, o atribuir el olor solo a tricomonas. Regla para elegir: aminas positivas aparecen en vaginosis y en tricomoniasis; la célula clave orienta a vaginosis.</p></div>
+<ol class="steps tg">
+<li data-paso="Medir pH con tira sobre el hisopo"><span class="tg">Tira</span> Un pH mayor de 4,5 es frecuente en vaginosis bacteriana y tricomoniasis; no es muy específico [4].</li>
+<li data-paso="Diluir una muestra en solución salina"><span class="tg">Salina</span> Busca tricomonas móviles y células clave [4].</li>
+<li data-paso="Segunda muestra en KOH al 10 %"><span class="tg">Hidróxido</span> El olor a pescado inmediato (test de aminas) sugiere vaginosis o tricomoniasis; el KOH deja ver levaduras y pseudohifas [4].</li>
+<li data-paso="Contar cuántos criterios de Amsel hay"><span class="tg">Cuenta</span> Con tres de cuatro criterios se diagnostica vaginosis [4] [5].</li>
+<li data-paso="Gram con Nugent solo si hay duda"><span class="tg">Gram</span> El Gram con puntaje de Nugent resuelve la duda; no es requisito cuando Amsel ya se cumple [4] [20].</li>
+</ol>
+<aside class="perla" data-ex="puce usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>El fresco en salina pierde sensibilidad con rapidez, de 44 a 68 % frente al cultivo y cerca de 20 % tras una hora, por eso se lee al instante [4].</p></aside>
+
+<h2>Vaginosis, candidiasis y tricomoniasis</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: viñeta con pH, olor y hallazgo microscópico, y «el diagnóstico más probable es:». Familia de distractores: la entidad vecina con un dato en común. Regla para elegir: el pH normal descarta casi toda vaginosis y orienta a <i>Candida</i>; la célula clave orienta a vaginosis; el protozoo móvil, a <i>Trichomonas</i>.</p></div>
+<div class="tw"><table>
+<thead><tr><th>Dato</th><th>Vaginosis bacteriana</th><th>Candidiasis</th><th>Tricomoniasis</th></tr></thead>
+<tbody>
+<tr><th>pH</th><td>Mayor de 4,5</td><td>Normal</td><td>Mayor de 4,5 (puede ser normal)</td></tr>
+<tr><th>Test de aminas con KOH</th><td>Positivo</td><td>Negativo</td><td>Positivo o negativo</td></tr>
+<tr><th>Fresco en salina</th><td>Células clave</td><td>Levaduras en gemación, pseudohifas</td><td><i>Trichomonas</i> móviles</td></tr>
+<tr><th>Flujo</th><td>Fino, homogéneo</td><td>Grumoso, adherente</td><td>Variable</td></tr>
+<tr><th>Ref.</th><td>[4] [5]</td><td>[4]</td><td>[4]</td></tr>
+</tbody></table></div>
+<aside class="perla" data-ex="puce usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>Un fresco o un KOH negativos no descartan tricomoniasis ni candidiasis: la microscopía tiene una sensibilidad aproximada de 50 % frente a amplificación de ácidos nucleicos o cultivo [4].</p></aside>
+
+<h2>Gram rodado en el centro de la placa</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «Para el Gram de secreción vaginal, el error preanalítico es:». Familia de distractores: espéculo con gel, hisopo frotado o extendido en toda la placa, toma del fondo de saco. Regla para elegir: agua, pared vaginal y rodar el hisopo en el centro; nunca frotar.</p></div>
+<ol class="steps tg">
+<li data-paso="Espéculo humedecido solo con agua"><span class="tg">Agua</span> El espéculo va humedecido solo con agua, sin gel [21].</li>
+<li data-paso="Tomar la secreción de la pared vaginal"><span class="tg">Sitio</span> La muestra sale de la pared vaginal con el hisopo [21].</li>
+<li data-paso="Rodar el hisopo en el centro de la placa"><span class="tg">Extensión</span> El hisopo se rueda, no se frota, en el centro de la lámina [21].</li>
+<li data-paso="Procesar la muestra de inmediato"><span class="tg">Reloj</span> La muestra se procesa sin demora [4].</li>
+</ol>
+<div class="hb vi"><div class="hb-t">Discrepancia: técnica de toma que el docente pregunta</div>
+<p>La clave del examen es espéculo con agua, secreción de la pared vaginal y Gram extendido rodando el hisopo en el centro de la lámina. Estos tres puntos vienen del texto base [21]; sobre el lubricante, una revisión sistemática reciente lo estudió en la citología [22]. <b>Regla: en el examen elige agua, pared vaginal y rodar el hisopo en el centro.</b></p></div>
+</section>
+<section class="tab" data-tab="e3">
+<div class="hb az"><div class="hb-t">Preguntas guía — qué debes poder responder al terminar esta pestaña</div>
+<ol class="pg">
+<li>¿Por qué cada tubo de LCR va a un destino distinto y qué le pasaría al resultado si se intercambian?</li>
+<li>¿Por qué el recuento celular se hace en el último tubo y no en el primero?</li>
+<li>¿Cómo separas una punción traumática de una hemorragia subaracnoidea cuando hay sangre en el LCR?</li>
+<li>¿Por qué el tubo de microbiología no se refrigera y qué le ocurre a la glucosa si el LCR espera?</li>
+</ol></div>
+<div class="nucleo"><div class="nucleo-t">Núcleo</div>
+<ul>
+<li>Tres tubos estériles numerados en el orden de salida: el primero va a química y serología, el de microbiología a temperatura ambiente y el último a recuento celular [6].</li>
+<li>El recuento celular va en el último tubo, el menos hemático, porque la sangre de la punción infla el recuento; «cualquier tubo» es el absoluto falso [6] [7].</li>
+<li>Si la sangre se aclara del tubo 1 al 3 es punción traumática; si es uniforme y el sobrenadante es xantocrómico, hemorragia subaracnoidea [6] [23].</li>
+<li>El LCR para cultivo se mantiene a temperatura ambiente y nunca se refrigera: meningococo, neumococo y <i>H. influenzae</i> mueren con el frío [6] [12].</li>
+</ul></div>
+<p><span class="badge b-pu">Fuente principal: Henry, 24.ª ed. 2023 [6] · ESCMID 2016 [12] (solo resumen) · Cruickshank 2008 [7]</span></p>
+
+<h2>Asignación y orden de los tubos</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «En una punción lumbar con tres tubos numerados en el orden de salida, el tubo destinado a… es:». Familia de distractores: el primero «por tener más volumen», el segundo «porque se refrigera», «cualquiera». Regla para elegir: primero química, segundo microbiología sin enfriar, último recuento celular.</p></div>
+<div class="tw"><table>
+<thead><tr><th>Tubo</th><th>Destino</th><th>Por qué en ese orden</th><th>Conservación</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Química y serología (glucosa, proteínas, antígenos)</td><td>El primero arrastra sangre de la punción; no importa para química</td><td>Se puede enfriar</td></tr>
+<tr><th>2</th><td>Microbiología (Gram, cultivo, PCR)</td><td>Intermedio, limpio de sangre traumática y estéril</td><td>Temperatura ambiente, nunca refrigerar</td></tr>
+<tr><th>3</th><td>Hematología (recuento celular y diferencial)</td><td>El más limpio: el recuento no se infla con la sangre de la punción</td><td>Procesar de inmediato, las células se lisan</td></tr>
+</tbody></table></div>
+<p class="mini">PCR: reacción en cadena de la polimerasa. Si hay un cuarto tubo, se reserva para estudios adicionales [6].</p>
+<div class="hb vi"><div class="hb-t">Discrepancia: numeración de los tubos</div>
+<p>Los textos reparten los tubos de forma distinta (microbiología en el 1 o en el 2; recuento en el 3 o en el 4) [6]. <b>Regla correcta: sigue el protocolo del laboratorio; lo constante es que el tubo del recuento es el último y el de microbiología no se enfría.</b></p></div>
+<ol class="steps tg">
+<li data-paso="Punción y tubos numerados en orden"><span class="tg">Toma</span> Se punciona, se mide la presión de apertura y se recoge el líquido en tubos estériles rotulados 1, 2 y 3 en el orden de salida [6].</li>
+<li data-paso="Primer tubo a química"><span class="tg">Uno</span> El primer tubo va a química y serología, porque la sangre de la punción lo contamina y no altera la glucosa ni la proteína de forma relevante [6].</li>
+<li data-paso="Segundo tubo a microbiología sin enfriar"><span class="tg">Dos</span> El segundo tubo va a microbiología a temperatura ambiente, sin refrigerar, para no matar bacterias lábiles [6] [12].</li>
+<li data-paso="Último tubo a recuento celular"><span class="tg">Tres</span> El último tubo va a hematología para el recuento celular, el más limpio de sangre traumática [6].</li>
+<li data-paso="Todos al laboratorio de inmediato"><span class="tg">Entrega</span> La espera lisa las células y el metabolismo celular consume la glucosa, con falsa hipoglucorraquia [6].</li>
+</ol>
+<aside class="perla" data-ex="puce usmle2 mir"><div class="perla-t">Perla de examen</div><p>No se refrigera el LCR destinado a cultivo: meningococo, neumococo y <i>H. influenzae</i> mueren con el frío y el cultivo sale negativo en una meningitis real [6] [12].</p></aside>
+
+<h2>Recuento celular: por qué el último tubo</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «El tubo destinado al recuento celular y diferencial es:». Familia de distractores: el primero por el volumen, el segundo por refrigerar las células, y «cualquiera, porque la sangre de la punción no afecta el recuento». Regla para elegir: la sangre de la punción infla el recuento y el tubo más limpio es el último; el absoluto «cualquiera» es falso.</p></div>
+<div class="duo">
+<div class="card"><b>Por qué el último.</b> Los primeros mililitros arrastran sangre de la punción; el último tubo es el menos contaminado y el recuento no se infla [6]. La guía británica para xantocromía pide enviar también el tubo menos hemático, protegido de la luz [7].</div>
+<div class="tw"><table>
+<thead><tr><th>Opción de la pregunta</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><th>El primero, por el volumen</th><td>Falso: arrastra sangre de la punción</td></tr>
+<tr><th>El último, el más limpio</th><td>Verdadero [6]</td></tr>
+<tr><th>El segundo, refrigerado</th><td>Falso: es de microbiología y no se refrigera</td></tr>
+<tr><th>Cualquiera</th><td>Falso: la sangre infla el recuento</td></tr>
+</tbody></table></div>
+</div>
+
+<h2>Punción traumática o hemorragia subaracnoidea</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «LCR hemorrágico en los tres tubos con sobrenadante amarillo; el diagnóstico más probable es:». Familia de distractores: punción traumática, meningitis bacteriana y «xantocromía en las primeras horas». Regla para elegir: sangre uniforme más xantocromía es hemorragia subaracnoidea; sangre que se aclara es punción traumática.</p></div>
+<div class="tw"><table>
+<thead><tr><th>Hallazgo</th><th>Hemorragia subaracnoidea</th><th>Punción traumática</th></tr></thead>
+<tbody>
+<tr><th>Tres tubos</th><td>Sangre uniforme</td><td>Se aclara del tubo 1 al 3</td></tr>
+<tr><th>Sobrenadante tras centrifugar</th><td>Xantocrómico (amarillo)</td><td>Incoloro</td></tr>
+<tr><th>Coágulo</th><td>Ausente: la sangre estaba antes de la punción</td><td>Puede formarse</td></tr>
+<tr><th>Origen del pigmento</th><td>Hemoglobina degradada a bilirrubina</td><td>No hubo tiempo de degradación</td></tr>
+</tbody></table></div>
+<ol class="steps tg">
+<li data-paso="Comparar el primer y el último tubo"><span class="tg">Comparar</span> Mira si la sangre se aclara del tubo 1 al 3 [6].</li>
+<li data-paso="Centrifugar y mirar el sobrenadante"><span class="tg">Centrifugar</span> El sobrenadante amarillo indica hemoglobina degradada; se prefiere la espectrofotometría a la inspección visual [7].</li>
+<li data-paso="Aclaramiento más sobrenadante incoloro, traumática"><span class="tg">Decidir</span> Si se aclara y el sobrenadante es incoloro, punción traumática; si es uniforme y xantocrómico, hemorragia subaracnoidea [6] [23].</li>
+</ol>
+<aside class="perla" data-ex="puce usmle1 usmle2 mir enarm"><div class="perla-t">Perla de examen</div><p>La xantocromía exige que pasen más de 12 horas desde el inicio de los síntomas antes de la punción; la bilirrubina sigue positiva hasta 2 semanas. Se envía el tubo menos hemático, protegido de la luz [7].</p></aside>
+
+<h2>Conservación y tiempo</h2>
+<div class="hb am"><div class="hb-t">Así lo pregunta el docente</div>
+<p>Patrón: «Un LCR se mantuvo en refrigeración antes de procesarse; la consecuencia más probable es:». Familia de distractores: contaminación, falsa hiperproteinorraquia, o términos de orina y gasometría. Regla para elegir: refrigerado y para cultivo, pérdida de viabilidad de bacterias lábiles; en espera sin control, la glucosa baja por metabolismo celular.</p></div>
+<div class="card"><b>Dos relojes.</b> Para cultivo, el LCR va a temperatura ambiente y de inmediato al laboratorio, porque el frío mata meningococo, neumococo y <i>H. influenzae</i> y negativiza el cultivo [6] [12]. Para química y recuento, la espera lisa las células y baja la glucosa por el consumo celular [6].</div>
+</section>
+<section class="tab" data-tab="sin">
+<div class="hb ro"><div class="hb-t">Errores que no se pueden cometer</div>
+<ul>
+<li>Elegir potasio alto con calcio bajo y sin hemólisis como torniquete prolongado: el calcio bajo apunta a contaminación por EDTA [2] [3].</li>
+<li>Tratar como hiperpotasemia real un potasio alto de una toma con hemólisis, torniquete de más de un minuto o puño cerrado, en lugar de repetir la muestra [13] [15] [16].</li>
+<li>Interpretar varios analitos bajos a la vez en un paciente con infusión como enfermedad y no como dilución por contaminación [17].</li>
+<li>Llenar los tubos en un orden que arrastre aditivos: el hemocultivo primero y el EDTA y el fluoruro al final [18].</li>
+<li>Exigir el Gram, «necesariamente» con Nugent, para diagnosticar vaginosis cuando ya se cumplen tres de los cuatro criterios de Amsel [4] [5].</li>
+<li>Atribuir las aminas positivas solo a <i>Trichomonas</i>, o la célula clave a candidiasis: las aminas aparecen en vaginosis y tricomoniasis [4].</li>
+<li>Frotar el hisopo o extenderlo en toda la lámina, o tomar con espéculo con gel, en lugar de agua, pared vaginal y rodar el hisopo en el centro [21].</li>
+<li>Mandar el recuento celular del LCR en un tubo cualquiera: la sangre de la punción infla el recuento y va el último tubo [6] [7].</li>
+<li>Refrigerar el LCR o el hemocultivo destinado a cultivo: mueren las bacterias lábiles y el cultivo sale negativo [6] [12] [10] [11].</li>
+<li>Diagnosticar hemorragia subaracnoidea solo por la sangre en el LCR, sin comparar tubos ni buscar xantocromía [6] [23] [7].</li>
+</ul></div>
+<div class="acc refs"><button type="button" class="acc-h" onclick="tog(this)">Referencias <span class="chev">▾</span></button>
+<div class="acc-b"><ol class="vanc">
+<li>Pontificia Universidad Católica del Ecuador. Sílabo de Medicina de Laboratorio, NRC 09-Q0986, décimo nivel, periodo 2026-01. Quito: PUCE; 2026. Documento institucional.</li>
+<li>Cadamuro J, Felder TK, Oberkofler H, Mrazek C, Wiedemann H, Haschke-Becher E. Relevance of EDTA carryover during blood collection. Clin Chem Lab Med. 2015;53(8):1271-8. doi:10.1515/cclm-2014-0944</li>
+<li>McCaughey EJ, Vecellio E, Lake R, Li L, Burnett L, Chesher D, et al. Key factors influencing the incidence of hemolysis: a critical appraisal of current evidence. Crit Rev Clin Lab Sci. 2017;54(1):59-72. doi:10.1080/10408363.2016.1250247</li>
+<li>Workowski KA, Bachmann LH, Chan PA, Johnston CM, Muzny CA, Park I, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep. 2021;70(4):1-187. doi:10.15585/mmwr.rr7004a1 PMID: 34292926</li>
+<li>Amsel R, Totten PA, Spiegel CA, Chen KC, Eschenbach D, Holmes KK. Nonspecific vaginitis. Diagnostic criteria and microbial and epidemiologic associations. Am J Med. 1983;74(1):14-22. doi:10.1016/0002-9343(83)91112-9 PMID: 6600371</li>
+<li>McPherson RA, Pincus MR, editores. Henry. Diagnóstico y tratamiento clínicos por métodos de laboratorio. 24.ª ed. Elsevier; 2023. Capítulo de líquidos corporales (líquido cefalorraquídeo, serosos y sinovial).</li>
+<li>Cruickshank A, Auld P, Beetham R, Burrows G, Egner W, Holbrook I, et al. Revised national guidelines for analysis of cerebrospinal fluid for bilirubin in suspected subarachnoid haemorrhage. Ann Clin Biochem. 2008;45(Pt 3):238-44. doi:10.1258/acb.2008.007257</li>
+<li>Moeller KE, Kissack JC, Atayee RS, Lee KC. Clinical interpretation of urine drug tests: what clinicians need to know about urine drug screens. Mayo Clin Proc. 2017;92(5):774-96. doi:10.1016/j.mayocp.2016.12.007 PMID: 28325505</li>
+<li>Gnoth C, Johnson S. Strips of hope: accuracy of home pregnancy tests and new developments. Geburtshilfe Frauenheilkd. 2014;74(7):661-9. doi:10.1055/s-0034-1368589. PMID: 25100881</li>
+<li>Doern GV, Carroll KC, Diekema DJ, Garey KW, Rupp ME, Weinstein MP, et al. Practical guidance for clinical microbiology laboratories: a comprehensive update on the problem of blood culture contamination and a discussion of methods for addressing the problem. Clin Microbiol Rev. 2019;33(1):e00009-19. doi:10.1128/CMR.00009-19. PMID: 31666280</li>
+<li>Ling CL, Roberts T, Soeng S, Cusack TP, Dance DAB, Lee SJ, et al. Impact of delays to incubation and storage temperature on blood culture results: a multi-centre study. BMC Infect Dis. 2021;21(1):173. doi:10.1186/s12879-021-05872-8. PMID: 33579205</li>
+<li>van de Beek D, Cabellos C, Dzupova O, Esposito S, Klein M, Kloek AT, et al. ESCMID guideline: diagnosis and treatment of acute bacterial meningitis. Clin Microbiol Infect. 2016;22(Suppl 3):S37-62. doi:10.1016/j.cmi.2016.01.007 PMID: 27062097</li>
+<li>Simundic AM, Baird G, Cadamuro J, Costelloe SJ, Lippi G. Managing hemolyzed samples in clinical laboratories. Crit Rev Clin Lab Sci. 2020;57(1):1-21. doi:10.1080/10408363.2019.1664391</li>
+<li>McPherson RA, Pincus MR, editors. Henry's clinical diagnosis and management by laboratory methods. 24th ed. Philadelphia: Elsevier; 2023.</li>
+<li>Don BR, Sebastian A, Cheitlin M, Christiansen M, Schambelan M. Pseudohyperkalemia caused by fist clenching during phlebotomy. N Engl J Med. 1990;322(18):1290-2. doi:10.1056/NEJM199005033221806. PMID: 2325722</li>
+<li>Saleh-Anaraki K, Jain A, Wilcox CS, Pourafshar N. Pseudohyperkalemia: three cases and a review of literature. Am J Med. 2022;135(7):e150-4. doi:10.1016/j.amjmed.2022.01.036. PMID: 35398330</li>
+<li>Rios Campillo C, Sanz de Pedro M, Iturzaeta JM, Qasem AL, Alcaide MJ, Fernandez-Puntero B, et al. Design of an algorithm for the detection of intravenous fluid contamination in clinical laboratory samples. Clin Chem Lab Med. 2023;61(11):2002-9. doi:10.1515/cclm-2023-0200. PMID: 37270688</li>
+<li>Clinical and Laboratory Standards Institute. GP41: Collection of diagnostic venous blood specimens. 7th ed. Wayne (PA): CLSI.</li>
+<li>Ercan S, Ramadan B, Gerenli O. Order of draw of blood samples affect potassium results without K-EDTA contamination during routine workflow. Biochem Med (Zagreb). 2021;31(2):020704. doi:10.11613/BM.2021.020704</li>
+<li>Nugent RP, Krohn MA, Hillier SL. Reliability of diagnosing bacterial vaginosis is improved by a standardized method of gram stain interpretation. J Clin Microbiol. 1991;29(2):297-301. doi:10.1128/jcm.29.2.297-301.1991 PMID: 1706728</li>
+<li>McPherson RA, Pincus MR, editores. Henry. Diagnóstico y tratamiento clínicos por métodos de laboratorio. 24.ª ed. Barcelona: Elsevier; 2023.</li>
+<li>Roodsarabi M, Mirabi P, Farhadi Z, Delavar MA, Pasha H. The effect of using lubricant for vaginal speculum insertion on the rate of unsatisfactory results of Pap smear: a systematic review and meta-analysis. BMC Womens Health. 2026;26(1). doi:10.1186/s12905-026-04674-x PMID: 42443870</li>
+<li>Wulff AB, Højgaard JLS, Hilsted L. Spectrophotometry of cerebrospinal fluid for xanthochromia is a sensitive and specific test for subarachnoid bleeding but adds little to computed tomography. Scand J Clin Lab Invest. 2020;80(8):681-6. doi:10.1080/00365513.2020.1846208 PMID: 33186071</li>
+</ol></div></div>
+</section>
+<script>
+function dcR1a(dc){
+  var k=sel(dc,'r1k')[0], ca=sel(dc,'r1ca')[0], h=sel(dc,'r1h')[0], d=sel(dc,'r1d')[0], t=sel(dc,'r1t')[0];
+  if(!k||!ca||!h||!d||!t){out(dc,'<p>Elige el potasio, el calcio, si la muestra está hemolizada, si varios analitos de rutina bajaron a la vez y el dato de la toma.</p>');return;}
+  var s='';
+  if(d==='si'){
+    s='<p><b>Causa más probable:</b> contaminación por infusión. Bajan a la vez analitos que el fluido no contiene; el potasio y el calcio dependen de la composición del líquido infundido [17].</p>'
+     +'<p><b>Conducta:</b> la muestra no representa al paciente; se repite la toma.</p>'
+     +'<span class="cf">Si los demás analitos fueran normales y solo hubiera potasio alto con calcio bajo y sin hemólisis → contaminación por EDTA [2].</span>';
+  } else if(k==='alto'&&ca==='bajo'&&h==='no'){
+    s='<p><b>Causa más probable:</b> contaminación por EDTA. El EDTA potásico aporta potasio y quela calcio, magnesio y hierro [2].</p>'
+     +'<p><b>Conducta:</b> seudohiperpotasemia: se repite la muestra, no se trata el potasio [13] [2].</p>'
+     +(t==='torn'?'<p>El torniquete prolongado no explica el calcio bajo; el EDTA sí [3] [2].</p>':'')
+     +'<span class="cf">Si la muestra estuviera hemolizada y el calcio fuera normal → hemólisis, no EDTA [3] [13].</span>';
+  } else if(k==='alto'&&h==='si'){
+    s='<p><b>Causa más probable:</b> hemólisis in vitro, que eleva el potasio de forma falsa [3] [13].'+(t==='torn'?' El torniquete de más de un minuto la favorece [3].':'')+'</p>'
+     +(ca==='bajo'?'<p>Con la muestra hemolizada no atribuyas el calcio bajo al EDTA sin repetir: la hemólisis ya explica el potasio [13].</p>':'')
+     +'<p><b>Conducta:</b> repetir la toma con técnica correcta [13].</p>'
+     +'<span class="cf">Si la muestra no estuviera hemolizada y el calcio fuera bajo → contaminación por EDTA [2].</span>';
+  } else if(k==='alto'&&ca==='norm'&&h==='no'){
+    if(t==='puno'){
+      s='<p><b>Causa más probable:</b> seudohiperpotasemia por puño cerrado: el músculo del antebrazo libera potasio y el torniquete impide que se lave [15] [16].</p>'
+       +'<p><b>Conducta:</b> repetir sin apretar el puño.</p>'
+       +'<span class="cf">Si el calcio fuera bajo y no hubiera hemólisis → contaminación por EDTA [2].</span>';
+    } else if(t==='torn'){
+      s='<p><b>Causa más probable:</b> toma con torniquete prolongado: estasis, hemoconcentración y más hemólisis aunque no se vea [3] [14].</p>'
+       +'<p><b>Conducta:</b> repetir con torniquete menor de un minuto [3].</p>'
+       +'<span class="cf">Si el calcio fuera bajo y la muestra no estuviera hemolizada → contaminación por EDTA [2].</span>';
+    } else {
+      s='<p><b>Lectura:</b> potasio alto sin hemólisis, sin calcio bajo, sin dilución y sin dato de toma defectuosa: no hay huella de interferente. No lo atribuyas a artefacto sin confirmar.</p>'
+       +'<span class="cf">Si hubieras apretado el puño durante la toma → seudohiperpotasemia [16].</span>';
+    }
+  } else if(k==='norm'&&ca==='bajo'){
+    s='<p><b>Lectura:</b> calcio bajo con potasio normal no es la huella del EDTA, que eleva el potasio [2]. Revisa otras causas.</p>'
+     +'<span class="cf">Si el potasio estuviera alto y la muestra sin hemólisis → contaminación por EDTA [2].</span>';
+  } else {
+    s='<p><b>Lectura:</b> sin potasio alto, calcio bajo ni dilución, este patrón no sugiere interferente preanalítico.</p>'
+     +'<span class="cf">Si el potasio subiera con calcio bajo y sin hemólisis → contaminación por EDTA [2].</span>';
+  }
+  out(dc,s);
+}
+</script>
+<!-- KIT_SCRIPT -->
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function rm(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function secK(k){return $('section.tab[data-tab="'+k+'"]')}
+function secOf(el){return el&&el.closest?el.closest('section.tab'):null}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(t,f,c){var b=mk('button',c||'chip',t);b.type='button';b.addEventListener('click',f);return b}
+function tx(el){return el.textContent.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'')}
+
+/* ---------- API pública (los simuladores y las partes la usan) ---------- */
+window.show=function(k){var ns=secK(k);if(!ns)return;$$('.tb,.tab').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-tab')===k)});$$('.sd-g').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-tab')===k)});$$('.bn[data-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===k)});var sc=$('.bn-scroll'),bb=$('.bn[data-tab].on');if(sc&&bb){try{sc.scrollTo({left:bb.offsetLeft-(sc.clientWidth-bb.offsetWidth)/2,behavior:rm()?'auto':'smooth'})}catch(e){}}window.scrollTo({top:0,behavior:'instant'});closePop();spy()};
+window.ir=function(k,id){var el=document.getElementById(id),s=secOf(el);if(!s)return;var off=el.closest('.ol-off');if(off&&off._ordExit)off._ordExit();show(s.getAttribute('data-tab'));var a=el.closest('.acc');if(a)a.classList.add('op');el.scrollIntoView({block:'start'});el.classList.add('hl');setTimeout(function(){el.classList.remove('hl')},1500)};
+window.tog=function(b){var a=b.closest('.acc');if(a)a.classList.toggle('op')};
+window.sel=function(dc,g){return $$('.chip.on[data-g="'+g+'"]',dc).map(function(c){return c.getAttribute('data-v')})};
+window.num=function(dc,n){var i=$('input[data-n="'+n+'"]',dc);if(!i||i.value==='')return NaN;return parseFloat(String(i.value).replace(',','.'))};
+window.out=function(dc,h){var o=$('.out',dc);if(o)o.innerHTML=h};
+window.rd=function(x,d){var p=Math.pow(10,d||0);return Math.round(x*p)/p};
+function outErr(dc,e){var o=$('.out',dc);if(o)o.textContent='Error de cálculo: '+(e&&e.message?e.message:String(e))}
+function runDc(dc){var fn=window[dc.getAttribute('data-fn')];if(typeof fn==='function'){try{fn(dc)}catch(e){outErr(dc,e)}}}
+window.ch=function(el){var dc=el.closest('.dc');if(!dc)return;if(el.classList.contains('chip')){var g=el.getAttribute('data-g');if(el.getAttribute('data-m')==='1'){el.classList.toggle('on')}else{var was=el.classList.contains('on');$$('.chip[data-g="'+g+'"]',dc).forEach(function(c){c.classList.remove('on')});if(!was)el.classList.add('on')}}runDc(dc)};
+
+/* ---------- Cascada: título numerado de cada nodo ---------- */
+function initNodos(f){$$('ol.tl > li.nodo',f).forEach(function(n,i){var p=mk('b','paso'),pn=mk('span','pn',(i+1)+' ·'),pt=mk('span','pt',n.getAttribute('data-paso')||'');p.appendChild(pn);p.appendChild(pt);var ra=n.getAttribute('data-rama');if(ra){var b=mk('span','badge b-az rama',ra);p.appendChild(document.createTextNode(' '));p.appendChild(b)}n.insertBefore(p,n.firstChild)})}
+var TGT={'1.º':'clave','De elección':'clave','Confirma':'ok','Solo si':'cond','Escala':'cond','Reevalúa':'cond','No pidas':'no','Evita':'no','Alarma':'alarma'};
+function initTg(){$$('ol.tg span.tg').forEach(function(s){var v=TGT[tx(s)];if(v)s.setAttribute('data-t',v)})}
+/* tablas apiladas en <600 px: cada celda lleva la etiqueta de su columna (el CSS las apila) */
+function initStk(){$$('.tw table').forEach(function(tb){if(tb.classList.contains('vis'))return;var hs=$$('thead th',tb).map(tx);if(!hs.length)return;tb.classList.add('stk');$$('tbody tr',tb).forEach(function(tr){Array.prototype.slice.call(tr.children).forEach(function(c,i){if(c.tagName==='TD'&&hs[i])c.setAttribute('data-l',hs[i])})})})}
+
+/* ---------- Perlas de examen: chips por perla y filtro global ---------- */
+var EX=[['puce','PUCE'],['caces','CACES'],['usmle1','USMLE 1'],['usmle2','USMLE 2'],['mir','MIR'],['enarm','ENARM']];
+var exName={};EX.forEach(function(e){exName[e[0]]=e[1]});
+var exCur='';
+function codes(p){return(p.getAttribute('data-ex')||'').split(/\s+/).filter(function(c){return exName[c]})}
+function setEx(c){exCur=c||'';var tot=0,vis=0;$$('aside.perla').forEach(function(p){tot++;var hide=exCur&&codes(p).indexOf(exCur)<0;p.classList.toggle('oc',!!hide);if(!hide)vis++;$$('.ex',p).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ex')===exCur);b.setAttribute('aria-pressed',b.getAttribute('data-ex')===exCur?'true':'false')})});$$('.perla-filtro').forEach(function(f){$$('.pf-b',f).forEach(function(b){var on=(b.getAttribute('data-ex')||'')===exCur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});var n=$('.pf-n',f);if(n)n.textContent=exCur?(vis+' de '+tot+' perlas con '+exName[exCur]):(tot+' perlas de examen')});$$('.bn-f').forEach(function(b){b.classList.toggle('act',!!exCur)})}
+function mkFiltro(){var f=mk('div','perla-filtro');f.setAttribute('role','group');f.setAttribute('aria-label','Filtrar perlas por examen');f.appendChild(mk('div','pf-t','Perlas por examen'));[['','Todos']].concat(EX).forEach(function(e){var b=btn(e[1],function(){setEx(e[0])},'pf-b');b.setAttribute('data-ex',e[0]);f.appendChild(b)});f.appendChild(mk('div','pf-n',''));return f}
+function initPerlas(){$$('aside.perla').forEach(function(p){var cs=codes(p);if(!cs.length||$('.perla-ex',p))return;var w=mk('div','perla-ex');cs.forEach(function(c){var b=btn(exName[c],function(){setEx(exCur===c?'':c)},'ex');b.setAttribute('data-ex',c);b.title='Filtrar perlas de '+exName[c];w.appendChild(b)});p.appendChild(w)})}
+
+/* ---------- Navegación adaptable ---------- */
+var heads=[];
+function closePop(){var p=$('.bn-pop');if(p)p.classList.remove('open')}
+function buildNav(){
+var src=$('nav.tabs');if(!src)return;
+var tabs=$$('button.tb',src).map(function(b,i){return{k:b.getAttribute('data-tab'),name:tx(b),i:i}});if(!tabs.length)return;
+var h1=$('h1'),hasPerla=!!$('aside.perla');
+function ic(t){return t.k==='pan'?'P':String(t.i+(secK('pan')&&tabs[0].k==='pan'?0:1))}
+/* menú lateral (≥760 px) */
+var side=mk('nav','side');side.setAttribute('aria-label','Secciones del widget');
+if(h1)side.appendChild(mk('div','sd-brand',tx(h1)));
+var ul=mk('ul','sd-list');
+tabs.forEach(function(t){var li=mk('li','sd-g');li.setAttribute('data-tab',t.k);var b=mk('button','sd');b.type='button';b.setAttribute('data-tab',t.k);b.appendChild(mk('span','sd-i',ic(t)));b.appendChild(mk('span','sd-n',t.name));b.addEventListener('click',function(){show(t.k)});li.appendChild(b);var sec=secK(t.k),hs=sec?$$('h2',sec):[];if(!hs.length&&sec)hs=$$('.etapa h3',sec);if(hs.length){var ol=mk('ol','sd-h');hs.forEach(function(h,j){if(!h.id)h.id='h-'+t.k+'-'+j;var a=mk('a','sl',tx(h));a.href='#'+h.id;a.addEventListener('click',function(e){e.preventDefault();h.scrollIntoView({behavior:rm()?'auto':'smooth',block:'start'});$$('.sl',ol).forEach(function(x){x.classList.toggle('cur',x===a)})});var l=mk('li');l.appendChild(a);ol.appendChild(l);heads.push({h:h,a:a,k:t.k})});li.appendChild(ol)}ul.appendChild(li)});
+side.appendChild(ul);if(hasPerla)side.appendChild(mkFiltro());
+/* barra inferior (<760 px) */
+var bot=mk('nav','bottom');bot.setAttribute('aria-label','Pestañas');
+if(hasPerla){var fb=mk('button','bn bn-f');fb.type='button';fb.setAttribute('aria-label','Filtrar perlas por examen');fb.appendChild(mk('span','bn-i','★'));fb.appendChild(mk('span','bn-l','Perlas'));fb.addEventListener('click',function(e){e.stopPropagation();pop.classList.toggle('open')});bot.appendChild(fb);var pop=mk('div','bn-pop');pop.appendChild(mkFiltro());bot.appendChild(pop);document.addEventListener('click',function(e){if(!e.target.closest('.bn-pop'))closePop()});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()})}
+var sc=mk('div','bn-scroll');tabs.forEach(function(t){var b=mk('button','bn');b.type='button';b.setAttribute('data-tab',t.k);b.setAttribute('aria-label',t.name);b.title=t.name;b.appendChild(mk('span','bn-i',ic(t)));b.appendChild(mk('span','bn-l',t.name));b.addEventListener('click',function(){show(t.k)});sc.appendChild(b)});bot.appendChild(sc);
+document.body.appendChild(side);document.body.appendChild(bot);document.documentElement.classList.add('nv');
+var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;spy()})},{passive:true})}
+function spy(){var cur=null,k=($('.tab.on')||{getAttribute:function(){}}).getAttribute('data-tab');heads.forEach(function(x){if(x.k!==k||!x.h.offsetParent)return;if(x.h.getBoundingClientRect().top<=140)cur=x});heads.forEach(function(x){x.a.classList.toggle('cur',x===cur)})}
+
+/* ---------- Ejercicio «Ordenar» ---------- */
+function shuffle(a){var b=a.slice(),i,j,t;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t}return b}
+function rect(e){return e.getBoundingClientRect()}
+function flip(els,first,stagger,dur){if(rm())return;els.forEach(function(e,i){var a=first[i],b=rect(e),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy||!e.animate)return;e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:dur||280,delay:(stagger||0)*i,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}
+function cleanHtml(src){var d=document.createElement('div');d.innerHTML=src;$$('[id]',d).forEach(function(e){e.removeAttribute('id')});return d}
+function ordItems(ol){
+if(ol.classList.contains('tl')){var ns=Array.prototype.filter.call(ol.children,function(n){return n.classList.contains('nodo')&&n.getAttribute('data-paso')});if(ns.length<2||ns.length!==ol.children.length)return null;return ns.map(function(n){var det=$('.det',n);return{f:n.getAttribute('data-paso'),h:det?det.innerHTML:n.innerHTML}})}
+var ls=Array.prototype.filter.call(ol.children,function(n){return n.tagName==='LI'});if(ls.length<2||!ls.every(function(l){return l.getAttribute('data-paso')}))return null;return ls.map(function(l){return{f:l.getAttribute('data-paso'),h:l.innerHTML}})}
+function initOrd(){$$('section.tab ol.tl, section.tab ol.steps.tg').forEach(function(ol){var items=ordItems(ol);if(items)mkOrd(ol,items)})}
+function mkOrd(ol,items){
+var n=items.length,bar=mk('div','ord-bar'),go=btn('Ordenar',function(){box?close():open()},'chip ord-go');go.setAttribute('aria-expanded','false');bar.appendChild(go);bar.appendChild(mk('span','mini','Recuerdo activo: ordena de memoria los '+n+' pasos y revisa.'));ol.parentNode.insertBefore(bar,ol);
+var box=null,chips,slots,bank,st,sel,done,drag,lastDrag=0,bRev,rev;
+function open(){box=build();bar.parentNode.insertBefore(box,ol);ol.classList.add('ol-off');ol._ordExit=close;go.textContent='Salir';go.classList.add('on');go.setAttribute('aria-expanded','true')}
+function close(){if(box&&box.parentNode)box.parentNode.removeChild(box);box=null;ol.classList.remove('ol-off');ol._ordExit=null;go.textContent='Ordenar';go.classList.remove('on');go.setAttribute('aria-expanded','false')}
+function say(t){if(st)st.textContent=t}
+function build(){
+done=false;sel=null;drag=null;
+var b=mk('div','ord');b.appendChild(mk('div','ord-h','Ordena los '+n+' pasos'));b.appendChild(mk('p','mini','Arrastra cada frase a su hueco, o toca la frase y luego el hueco. «Revisar» corrige y explica cada paso. Nada se guarda.'));
+bank=mk('div','ord-bank');bank.setAttribute('aria-label','Frases por ordenar');
+chips=items.map(function(it,i){var c=mk('button','ord-chip',it.f);c.type='button';c.setAttribute('data-i',i);return c});
+slots=items.map(function(it,i){var li=mk('li','ord-slot');li.setAttribute('data-i',i);var nn=mk('span','ord-n',String(i+1));var d=mk('div','ord-drop');d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Hueco '+(i+1));d.setAttribute('data-i',i);li.appendChild(nn);li.appendChild(d);return{li:li,drop:d}});
+var sl=mk('ol','ord-slots');slots.forEach(function(s){sl.appendChild(s.li)});
+var ob=mk('div','ord-btns');rev=btn('Revisar',review,'go');var rs=btn('Reiniciar',reset,'chip');ob.appendChild(rev);ob.appendChild(rs);
+st=mk('div','ord-st');st.setAttribute('aria-live','polite');
+b.appendChild(bank);b.appendChild(sl);b.appendChild(ob);b.appendChild(st);
+scramble(false);
+b.addEventListener('pointerdown',down);
+b.addEventListener('click',click);
+b.addEventListener('keydown',function(e){var d=e.target.closest&&e.target.closest('.ord-drop');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();click({target:d})}});
+b.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault()},{passive:false});
+return b}
+function scramble(anim){var first=chips.map(rect),o=chips.slice(),k=0;do{o=shuffle(chips);k++}while(k<6&&o.every(function(c,i){return c===chips[i]}));o.forEach(function(c){bank.appendChild(c)});if(anim&&box)flip(chips,first,25,320)}
+function put(c,target){if(done)return;var from=c.parentNode;if(target===from){return}var occ=target!==bank?target.firstElementChild:null,mv=[c];if(occ&&occ!==c)mv.push(occ);var first=mv.map(rect);c.style.transform='';c.classList.remove('drag');target.appendChild(c);if(occ&&occ!==c)from.appendChild(occ);flip(mv,first,0,260);mark()}
+function mark(){chips.forEach(function(c){var s=c===sel;c.classList.toggle('sel',s);c.setAttribute('aria-pressed',s?'true':'false')});var left=bank.children.length;if(!done)say(sel?'Frase elegida: toca el hueco donde va.':(left?'Faltan '+left+' frases por colocar.':'Todo colocado: pulsa Revisar.'))}
+function click(e){if(done||Date.now()-lastDrag<120)return;var t=e.target,c=t.closest&&t.closest('.ord-chip');
+if(c){if(sel&&sel!==c){var tg=c.parentNode;put(sel,tg===bank?bank:tg);sel=null;mark()}else{sel=sel===c?null:c;mark()}return}
+var d=t.closest&&t.closest('.ord-drop');if(!d){var sli=t.closest&&t.closest('.ord-slot');if(sli)d=$('.ord-drop',sli)}
+if(d&&sel){put(sel,d);sel=null;mark();return}
+if(t.closest&&t.closest('.ord-bank')&&sel){put(sel,bank);sel=null;mark()}}
+/* arrastre: ratón tras 5 px; táctil tras pulsar ~220 ms (antes de eso el dedo desplaza la página) */
+function down(e){if(done||e.button>0)return;var c=e.target.closest('.ord-chip');if(!c)return;var s={c:c,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==='touch'||e.pointerType==='pen',t:0};drag=s;if(s.touch)s.t=setTimeout(function(){if(drag===s&&!s.on)start(s)},220);document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cancel)}
+function start(s){s.on=true;sel=null;mark();s.sy=window.scrollY;s.c.classList.add('drag');s.px=s.x;s.py=s.y;auto()}
+function place(s){var dx=s.px-s.x,dy=s.py-s.y+(window.scrollY-s.sy);s.c.style.transform='translate('+dx+'px,'+dy+'px)';var tg=under(s.px,s.py);slots.forEach(function(x){x.li.classList.toggle('over',!!tg&&tg===x.drop)})}
+function auto(){var s=drag;if(!s||!s.on)return;var h=window.innerHeight,v=s.py<70?-14:(s.py>h-70?14:0);if(v){window.scrollBy({top:v,behavior:'instant'});place(s)}s.raf=requestAnimationFrame(auto)}
+function move(e){var s=drag;if(!s)return;var dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.on){var d=Math.hypot(dx,dy);if(s.touch){if(d>9){clearTimeout(s.t);end()}return}if(d>5)start(s);else return}
+s.px=e.clientX;s.py=e.clientY;place(s)}
+function under(x,y){var l=document.elementsFromPoint(x,y);for(var i=0;i<l.length;i++){var e=l[i];if(e.classList&&!e.classList.contains('ord-chip')){if(e.classList.contains('ord-drop'))return e;if(e.classList.contains('ord-slot'))return $('.ord-drop',e);if(e.classList.contains('ord-bank'))return e}}return null}
+function up(e){var s=drag;if(!s)return;if(s.on){lastDrag=Date.now();var tg=under(e.clientX,e.clientY),c=s.c;slots.forEach(function(x){x.li.classList.remove('over')});if(tg&&tg!==c.parentNode)put(c,tg);else{var f=[rect(c)];c.style.transform='';c.classList.remove('drag');flip([c],f,0,240)}}end()}
+function cancel(){var s=drag;if(s&&s.on){s.c.style.transform='';s.c.classList.remove('drag');slots.forEach(function(x){x.li.classList.remove('over')})}end()}
+function end(){if(drag){clearTimeout(drag.t);cancelAnimationFrame(drag.raf)}drag=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',cancel)}
+function review(){if(done)return;done=true;sel=null;box.classList.add('done');rev.disabled=true;
+var ok=0;chips.forEach(function(c){var p=c.parentNode;c._u=p.classList.contains('ord-drop')?parseInt(p.getAttribute('data-i'),10):-1;c.classList.remove('sel');c.disabled=true});
+var first=chips.map(rect);
+/* orden de huecos: cada frase vuelve a su sitio correcto */
+slots.forEach(function(s,i){var c=chips[i];s.drop.appendChild(c)});
+slots.forEach(function(s,i){var c=chips[i],good=c._u===i;if(good)ok++;s.li.classList.add(good?'ord-ok':'ord-ko');s.li.classList.remove('over');var m=mk('div','ord-mk',good?'✓ En su lugar':(c._u<0?'✗ Sin colocar · va en el paso '+(i+1):'✗ Lo habías puesto en el paso '+(c._u+1)+' · va en el paso '+(i+1)));s.li.insertBefore(m,null);var x=mk('div','ord-x');x.appendChild(cleanHtml(items[i].h));x.style.animationDelay=(i*90+220)+'ms';s.li.appendChild(x);s.drop.removeAttribute('tabindex');s.drop.removeAttribute('role')});
+flip(chips,first,90,520);
+say(ok+' de '+n+' en su lugar. '+(ok===n?'Orden completo.':'Las demás se recolocaron; lee la explicación de cada paso.'))}
+function reset(){if(!done&&!chips.some(function(c){return c.parentNode!==bank})){scramble(true);mark();return}
+done=false;sel=null;box.classList.remove('done');rev.disabled=false;slots.forEach(function(s){s.li.classList.remove('ord-ok','ord-ko');$$('.ord-mk,.ord-x',s.li).forEach(function(e){e.parentNode.removeChild(e)});s.drop.tabIndex=0;s.drop.setAttribute('role','button')});chips.forEach(function(c){c.disabled=false;c.classList.remove('sel')});scramble(true);mark()}
+}
+
+/* ---------- Arranque ---------- */
+function initRefs(){$$('ol.vanc > li').forEach(function(li){if($('.ref-links',li))return;var x=li.textContent,L=[],seen={};function add(u,l){if(seen[u])return;seen[u]=1;L.push([u,l])}
+var m,re1=/https?:\/\/[^\s<>"\]]+[^\s<>"\].,;)]/g;while((m=re1.exec(x)))add(m[0],/dailymed/.test(m[0])?'DailyMed':/salud\.gob\.ec/.test(m[0])?'MSP':/nice\.org\.uk/.test(m[0])?'NICE':'Página');
+var d=x.match(/\b(10\.\d{4,9}\/[^\s<>"]+?)(?=[.,;]?(\s|$|\[))/i);if(d)add('https://doi.org/'+d[1],'DOI');
+var p=x.match(/PMID:?\s*(\d{6,9})/i);if(p)add('https://pubmed.ncbi.nlm.nih.gov/'+p[1]+'/','PubMed');
+var sid=x.match(/Setid\s+([0-9a-f-]{36})/i);if(sid)add('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+sid[1],'DailyMed');
+if(!L.length){var q=x.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim().slice(0,180);add('https://scholar.google.com/scholar?q='+encodeURIComponent(q),'Buscar en Google Académico')}
+var w=mk('span','ref-links');L.forEach(function(e){var a=document.createElement('a');a.href=e[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent=e[1];w.appendChild(a)});li.appendChild(w)})}
+function init(){var f=$('.tb'),ph=[function(){$$('section.tab').forEach(initNodos)},initTg,initStk,initOrd,initPerlas,initRefs,buildNav,function(){setEx('')},function(){$$('.dc').forEach(runDc)},function(){show(secK('pan')?'pan':(f?f.getAttribute('data-tab'):''))}];ph.forEach(function(p){try{p()}catch(e){if(window.console)console.error('kit v11:',e)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>

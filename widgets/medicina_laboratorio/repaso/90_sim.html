@@ -1,0 +1,42 @@
+<script>
+function dcR1a(dc){
+  var k=sel(dc,'r1k')[0], ca=sel(dc,'r1ca')[0], h=sel(dc,'r1h')[0], d=sel(dc,'r1d')[0], t=sel(dc,'r1t')[0];
+  if(!k||!ca||!h||!d||!t){out(dc,'<p>Elige el potasio, el calcio, si la muestra está hemolizada, si varios analitos de rutina bajaron a la vez y el dato de la toma.</p>');return;}
+  var s='';
+  if(d==='si'){
+    s='<p><b>Causa más probable:</b> contaminación por infusión. Bajan a la vez analitos que el fluido no contiene; el potasio y el calcio dependen de la composición del líquido infundido [17].</p>'
+     +'<p><b>Conducta:</b> la muestra no representa al paciente; se repite la toma.</p>'
+     +'<span class="cf">Si los demás analitos fueran normales y solo hubiera potasio alto con calcio bajo y sin hemólisis → contaminación por EDTA [2].</span>';
+  } else if(k==='alto'&&ca==='bajo'&&h==='no'){
+    s='<p><b>Causa más probable:</b> contaminación por EDTA. El EDTA potásico aporta potasio y quela calcio, magnesio y hierro [2].</p>'
+     +'<p><b>Conducta:</b> seudohiperpotasemia: se repite la muestra, no se trata el potasio [13] [2].</p>'
+     +(t==='torn'?'<p>El torniquete prolongado no explica el calcio bajo; el EDTA sí [3] [2].</p>':'')
+     +'<span class="cf">Si la muestra estuviera hemolizada y el calcio fuera normal → hemólisis, no EDTA [3] [13].</span>';
+  } else if(k==='alto'&&h==='si'){
+    s='<p><b>Causa más probable:</b> hemólisis in vitro, que eleva el potasio de forma falsa [3] [13].'+(t==='torn'?' El torniquete de más de un minuto la favorece [3].':'')+'</p>'
+     +(ca==='bajo'?'<p>Con la muestra hemolizada no atribuyas el calcio bajo al EDTA sin repetir: la hemólisis ya explica el potasio [13].</p>':'')
+     +'<p><b>Conducta:</b> repetir la toma con técnica correcta [13].</p>'
+     +'<span class="cf">Si la muestra no estuviera hemolizada y el calcio fuera bajo → contaminación por EDTA [2].</span>';
+  } else if(k==='alto'&&ca==='norm'&&h==='no'){
+    if(t==='puno'){
+      s='<p><b>Causa más probable:</b> seudohiperpotasemia por puño cerrado: el músculo del antebrazo libera potasio y el torniquete impide que se lave [15] [16].</p>'
+       +'<p><b>Conducta:</b> repetir sin apretar el puño.</p>'
+       +'<span class="cf">Si el calcio fuera bajo y no hubiera hemólisis → contaminación por EDTA [2].</span>';
+    } else if(t==='torn'){
+      s='<p><b>Causa más probable:</b> toma con torniquete prolongado: estasis, hemoconcentración y más hemólisis aunque no se vea [3] [14].</p>'
+       +'<p><b>Conducta:</b> repetir con torniquete menor de un minuto [3].</p>'
+       +'<span class="cf">Si el calcio fuera bajo y la muestra no estuviera hemolizada → contaminación por EDTA [2].</span>';
+    } else {
+      s='<p><b>Lectura:</b> potasio alto sin hemólisis, sin calcio bajo, sin dilución y sin dato de toma defectuosa: no hay huella de interferente. No lo atribuyas a artefacto sin confirmar.</p>'
+       +'<span class="cf">Si hubieras apretado el puño durante la toma → seudohiperpotasemia [16].</span>';
+    }
+  } else if(k==='norm'&&ca==='bajo'){
+    s='<p><b>Lectura:</b> calcio bajo con potasio normal no es la huella del EDTA, que eleva el potasio [2]. Revisa otras causas.</p>'
+     +'<span class="cf">Si el potasio estuviera alto y la muestra sin hemólisis → contaminación por EDTA [2].</span>';
+  } else {
+    s='<p><b>Lectura:</b> sin potasio alto, calcio bajo ni dilución, este patrón no sugiere interferente preanalítico.</p>'
+     +'<span class="cf">Si el potasio subiera con calcio bajo y sin hemólisis → contaminación por EDTA [2].</span>';
+  }
+  out(dc,s);
+}
+</script>
