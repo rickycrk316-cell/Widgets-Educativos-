@@ -107,4 +107,4 @@ Esquema por pregunta: `id, caso, subtema, tipo (vineta|directa|excepto), nivel (
 - Reglas: solo datos presentes en las partes del widget (ya verificados); ≥55 % viñetas, 2–3 EXCEPTO, posición de la correcta balanceada, distractores plausibles, sin «todas/ninguna».
 - H2 (haiku): recorre ambas listas contra el widget, informa claves dudosas → orquestador corrige.
 - Orquestador: une, ajusta textos de `index.html`, publica con `publish_files`, registra slug aquí.
-- [ ] S1 · [ ] S2 · [ ] H2 · [ ] publicado
+- [ ] S1 · [x] S2 (sin sesgo de longitud) · [ ] H2 · [ ] publicado
