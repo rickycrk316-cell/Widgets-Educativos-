@@ -108,3 +108,22 @@ Esquema por pregunta: `id, caso, subtema, tipo (vineta|directa|excepto), nivel (
 - H2 (haiku): recorre ambas listas contra el widget, informa claves dudosas → orquestador corrige.
 - Orquestador: une, ajusta textos de `index.html`, publica con `publish_files`, registra slug aquí.
 - [x] S1 · [x] S2 (sin sesgo de longitud) · [x] H2 (4 arreglos menores; `cap` = Capnografía, no consulta) · [x] publicado (claude.ai/artifact/FRGTpCg11kWPkna5qMkrCU, slug 74c35219-bc59-4035-8785-283c78914cf5; copia de las preguntas en `simulacro_preguntas.json`)
+
+## 10 · Simulacro 2 (pedido: «basado en los objetivos del sílabo y en mi anterior intento»)
+
+Intento 1 (2026-12-15): 39/50 (78 %). Viñetas «analizar» 13/21. Fallos: A17 CICO→cricotirotomía · A18 SRI en hipotenso · A21 sugammadex 4 mg/kg en bloqueo profundo · A22 respuesta simpática = plano superficial · A24 capnograma en aleta de tiburón = obstrucción espiratoria · A28 TOF ≥0.9 (no levantar la cabeza) · T02 vía aérea en trauma · T06 ATLS 11 sangre antes que cristaloide · T08 TCE: PAS ≥100, sin hipotensión permisiva · T11 hemotórax masivo → tubo + sangre + cirujano · T17 bazo estable con sangrado activo → embolización. Lentas: A22, T11, A16.
+Diseño (50 nuevas, sin repetir enunciados de `simulacro_preguntas.json`, ≥30 viñetas de nivel analizar/aplicar):
+- S3 (sonnet), anestesia, 30 preguntas (ids B01–B30) → `simx2/q_an.json`:
+  - Refuerzo, 16: Vía aérea 6 (CICO, SRI en hipotenso o estómago lleno, vía aérea en trauma con collarín) · Fármacos y AG 6 (reversión, profundidad, extubación, SRI y fármacos) · Capnografía 4 (patrones, desaparición súbita, ETCO₂ en RCP o ventilación).
+  - Sílabo no evaluado, 8 → caso «Consulta preanestésica y cirugía segura» (ASA PS, ayuno ASA, premedicación, consentimiento, lista OMS). Fuera del widget: cada dato se verifica en PubMed o asahq.org (ASA PS 2020; ayuno ASA 2017 y actualización 2023; Haynes NEJM 2009). Lo no confirmado no se pregunta.
+  - Mantenimiento, 6: Neuroeje 3 (incluye punción lumbar y cefalea pospunción) · Accesos vasculares 3.
+- S4 (sonnet), trauma, 20 preguntas (ids U01–U20) → `simx2/q_tr.json`:
+  - Refuerzo, 14: Choque y líquidos 6 (tipos de choque por mecanismo y signos, sangre en ATLS 11, PAS objetivo con TCE, transfusión masiva, ácido tranexámico) · Tórax 5 (lesiones letales: neumotórax a tensión o abierto, hemotórax masivo, taponamiento, tórax inestable) · Abdomen 3 (manejo no operatorio, FAST, inestable).
+  - Mantenimiento, 6: xABCDE 3 (incluye vía aérea en trauma y gravedad) · TCE 3.
+- Reglas comunes:
+  - Correcta repartida por igual entre 0–3.
+  - La correcta no puede ser la opción más larga en más del 25 % de las preguntas, ni la más corta en más del 25 %.
+  - Las 4 opciones miden entre el 70 % y el 130 % del promedio de su pregunta.
+  - Sin «todas» ni «ninguna».
+- H3 (haiku ×2): verifica las claves contra el widget y las fuentes. El orquestador corrige, une, publica un artefacto nuevo («Simulacro 2») y registra aquí.
+- [ ] S3 · [ ] S4 · [ ] H3 · [ ] publicado
