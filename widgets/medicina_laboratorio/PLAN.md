@@ -58,4 +58,5 @@ Ids DOM con prefijo de pestaña (`e3-…`). Citas `[n]` dentro del rango asignad
 
 ## Estado
 - [x] Fase 0: sílabo leído, pruebas extraídas, principios y plan.
-- [x] Fase 1 kit · [x] Fase 2 contenido · [ ] Fase 3 pan/sin · [ ] Fase 4 ensamblaje · [ ] Fase 5 publicación
+- [x] Fase 1 kit · [x] Fase 2 contenido · [x] Fase 3 pan/sin · [x] Fase 4 ensamblaje · [x] Fase 5 publicación (artefacto https://claude.ai/artifact/2mNanhWjS1tyKNyrUfALzs)
+- [ ] Fase 6 simulacro de 50 preguntas (pedido por el usuario): shell del «Simulacro IDIS 9» + `preguntas.json` (25 por unidad, hechos solo del widget, estilo del docente), artefacto aparte; el kit no admite opción múltiple dentro del widget.

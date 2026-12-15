@@ -120,7 +120,7 @@ function dcE4a(dc){
   var g=num(dc,'e4gl'), s=num(dc,'e4gs'), p=num(dc,'e4pr'), c=num(dc,'e4le');
   var pr=sel(dc,'e4pred')[0], xa=sel(dc,'e4xan')[0];
   if(isNaN(g)||isNaN(s)||isNaN(p)||isNaN(c)||s<=0||!pr||!xa){
-    out(dc,'<p>Escribe glucosa del LCR, glucemia, proteínas y leucocitos, y elige el predominio celular y la xantocromía.</p>');return;
+    var fx=[];if(isNaN(g))fx.push('glucosa del LCR');if(isNaN(s)||s<=0)fx.push('glucemia');if(isNaN(p))fx.push('proteínas');if(isNaN(c))fx.push('leucocitos');if(!pr)fx.push('predominio celular');if(!xa)fx.push('xantocromía');out(dc,'<p>Faltan: '+fx.join(', ')+'.</p>');return;
   }
   var r=g/s, rt=(Math.round(r*100)/100).toString().replace('.',','), gb=r<0.23, ga=p>220, h='', pat, falta, cond, cf;
   var cab='<p><b>Relación glucosa LCR/glucemia:</b> '+rt+(gb?' (baja)':' (conservada)')+'. Umbrales del simulador: relación menor de 0,23 y proteínas mayores de 220 mg/dL (2,2 g/L), cada uno predictor de meningitis bacteriana con certeza ≥99 % [57].</p>';
