@@ -126,4 +126,4 @@ Diseño (50 nuevas, sin repetir enunciados de `simulacro_preguntas.json`, ≥30 
   - Las 4 opciones miden entre el 70 % y el 130 % del promedio de su pregunta.
   - Sin «todas» ni «ninguna».
 - H3 (haiku ×2): verifica las claves contra el widget y las fuentes. El orquestador corrige, une, publica un artefacto nuevo («Simulacro 2») y registra aquí.
-- [ ] S3 · [ ] S4 · [ ] H3 · [ ] publicado
+- [x] S3 · [x] S4 · [x] H3 (13 arreglos; corregida la CCHR del widget: inclusión y edad ≥65) · [x] publicado (claude.ai/artifact/KhEKDS7yJTGFMUjf1NzU9e, slug 976273a5-d1a7-4be6-9480-c4dc0edb0379; copia en `simulacro2_preguntas.json`)
