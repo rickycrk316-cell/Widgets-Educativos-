@@ -4,12 +4,12 @@ function dcE4a(dc){
   if(isNaN(g)||isNaN(s)||isNaN(p)||isNaN(c)||s<=0||!pr||!xa){
     out(dc,'<p>Escribe glucosa del LCR, glucemia, proteínas y leucocitos, y elige el predominio celular y la xantocromía.</p>');return;
   }
-  var r=g/s, rt=(Math.round(r*100)/100).toString().replace('.',','), gb=r<0.4, ga=p>100, h='', pat, falta, cond, cf;
-  var cab='<p><b>Relación glucosa LCR/glucemia:</b> '+rt+(gb?' (baja)':' (conservada)')+'.</p>';
+  var r=g/s, rt=(Math.round(r*100)/100).toString().replace('.',','), gb=r<0.23, ga=p>220, h='', pat, falta, cond, cf;
+  var cab='<p><b>Relación glucosa LCR/glucemia:</b> '+rt+(gb?' (baja)':' (conservada)')+'. Umbrales del simulador: relación menor de 0,23 y proteínas mayores de 220 mg/dL (2,2 g/L), cada uno predictor de meningitis bacteriana con certeza ≥99 % [510].</p>';
   if(xa==='si'&&c<=5){
     pat='Sangre en el espacio subaracnoideo sin inflamación: sospecha de hemorragia subaracnoidea [501] [508].';
-    falta='Falta la prueba de los tres tubos, la hora del sangrado (la xantocromía exige horas de evolución) y la tomografía.';
-    cond='Conducta: urgencia neuroquirúrgica; no atribuir a punción traumática mientras persista el color en el sobrenadante [501] [508].';
+    falta='Falta la prueba de los tres tubos, la hora del sangrado (más de 12 h desde el inicio para que la bilirrubina sea fiable [511]) y la tomografía.';
+    cond='Conducta: urgencia neuroquirúrgica; no atribuir a punción traumática mientras persista el color en el sobrenadante [511].';
     cf='Si el LCR se aclarara del tubo 1 al 3 y el sobrenadante fuera incoloro → punción traumática, no hemorragia [501].';
   } else if(c<=5&&!gb&&!ga){
     pat='Perfil sin inflamación: LCR normal o sin datos de meningitis [501].';

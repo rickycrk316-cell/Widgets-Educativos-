@@ -10,7 +10,7 @@ Objetivo: un widget hub v11 (`integral/`) para la **Evaluación integral (temas 
   - Parcial 1 (temas 1–4): sin prueba disponible → se aplican los mismos principios.
 
 ## Principios del docente (análisis del orquestador)
-1. **La preanalítica manda** (≈ 60 % de las preguntas): conservación (temperatura y tiempo), recipiente o anticoagulante, técnica de toma, error clásico que invalida.
+1. **La preanalítica manda** (preanalítica + regla térmica = 11 de 27 preguntas, 41 %, como principio dominante; además aparece de fondo en muchas otras): conservación (temperatura y tiempo), recipiente o anticoagulante, técnica de toma, error clásico que invalida.
 2. **Regla térmica**: se enfría lo que tiene células que siguen metabolizando y se mide gas o química (gasometría; orina si no se procesa en 1–2 h). **Nunca** se refrigera lo que busca bacterias lábiles (hemocultivo, LCR para cultivo: meningococo, neumococo, *H. influenzae*). **Nunca** se congela sangre entera (hemólisis).
 3. **Pares que se confunden**: medido vs calculado (gasómetro mide pH, pO₂, pCO₂), tamizaje vs confirmatorio (inmunocromatografía → GC/MS), frotis extendido (especie y % parasitemia) vs gota gruesa (sensibilidad, conteo absoluto).
 4. **Lectura de POC por principio**: sándwich (hCG: cualquier línea T dentro del tiempo = positivo; leer fuera de la ventana no vale) vs competitivo (drogas: una sola línea C = positivo).
@@ -58,4 +58,4 @@ Ids DOM con prefijo de pestaña (`e3-…`). Citas `[n]` dentro del rango asignad
 
 ## Estado
 - [x] Fase 0: sílabo leído, pruebas extraídas, principios y plan.
-- [x] Fase 1 kit · [ ] Fase 2 contenido · [ ] Fase 3 pan/sin · [ ] Fase 4 ensamblaje · [ ] Fase 5 publicación
+- [x] Fase 1 kit · [~] Fase 2 contenido (vis, e1, e3, e4 listos) · [ ] Fase 3 pan/sin · [ ] Fase 4 ensamblaje · [ ] Fase 5 publicación

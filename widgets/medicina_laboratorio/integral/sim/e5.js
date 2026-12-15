@@ -14,7 +14,7 @@ function dcE5a(dc){
     if(n>=3){
       h='<p><b>Entidad:</b> vaginosis bacteriana. Con células clave, pH mayor de 4,5 y test de aminas positivo ya hay 3 de los 4 criterios de Amsel [601] [602].</p>'
        +'<p><b>Dato que falta:</b> el aspecto del flujo (fino, homogéneo) completa el cuarto criterio; si el laboratorio dispone de Gram, un Nugent de 7 a 10 la confirma [601] [603].</p>'
-       +'<p><b>Conducta:</b> tratar como vaginosis bacteriana según el esquema vigente de la guía CDC [601]; no es una infección de transmisión sexual clásica que exija tratar a la pareja varón.</p>'
+       +'<p><b>Conducta:</b> tratar como vaginosis bacteriana según el esquema vigente de la guía CDC [601]; no hay que esperar al cultivo.</p>'
        +'<span class="cf">Si el pH fuera ≤4,5 y las aminas negativas → solo 1 criterio de Amsel: no es vaginosis por clínica; revisa el Gram con Nugent [601] [603].</span>';
     } else {
       h='<p><b>Entidad:</b> sospecha de vaginosis bacteriana, pero con solo '+n+' criterio'+(n>1?'s':'')+' de Amsel no se cumple el mínimo de 3 [601] [602].</p>'
@@ -25,7 +25,7 @@ function dcE5a(dc){
   } else if(fr==='trich'){
     h='<p><b>Entidad:</b> tricomoniasis (<i>Trichomonas vaginalis</i>): el protozoo móvil en solución salina es el hallazgo que la define [601].</p>'
      +'<p><b>Dato que falta:</b> '+(alto?'el pH suele ser mayor de 4,5, pero ':'el pH es normal; ')+'la tricomoniasis puede cursar con pH normal, así que no la descartes por el pH [601]. El fresco pierde sensibilidad en la primera hora, por eso se lee de inmediato [601].</p>'
-     +'<p><b>Conducta:</b> tratar según la guía CDC y estudiar y tratar a la pareja sexual; si el fresco es dudoso o negativo con sospecha, confirma con prueba de amplificación de ácidos nucleicos [601].</p>'
+     +'<p><b>Conducta:</b> tratar según la guía CDC y tratar también a la pareja sexual, con abstinencia hasta completar ambos el tratamiento [601]; si el fresco es dudoso o negativo con sospecha, confirma con prueba de amplificación de ácidos nucleicos [601].</p>'
      +'<span class="cf">Si el fresco no mostrara parásitos y la sospecha persistiera → prueba de amplificación de ácidos nucleicos, porque el fresco solo detecta una parte de los casos [601].</span>';
   } else if(fr==='lev'){
     if(!alto&&!pos){
