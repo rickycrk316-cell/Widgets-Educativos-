@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validador fijo del widget v11 (mono|multi). Uso: python3 validar.py widget.html [manifiesto.json]"""
+"""Validador fijo del widget v11 (mono|multi|curso). Uso: python3 validar.py widget.html [manifiesto.json]"""
 import sys, re, json, subprocess, tempfile, os, unicodedata
 try:
     from bs4 import BeautifulSoup, Tag
@@ -26,7 +26,7 @@ def nz(s):
     s = s.replace('º', 'o').replace('°', 'o').casefold()
     s = ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
     return re.sub(r'[\s.]', '', s)
-IDRE = re.compile(r'^(?:(e[1-5])-)?([ms])-(\d+)$')
+IDRE = re.compile(r'^(?:(e[1-8])-)?([ms])-(\d+)$')
 def kind(i):
     m = IDRE.match(i or ''); return m.group(2) if m else None
 # --- ensamblaje: separa kit / partes del LLM
@@ -49,9 +49,11 @@ if len(sys.argv) > 2:
     try: M = json.load(open(sys.argv[2], encoding='utf-8'))
     except Exception as e: err('manifiesto', f'manifiesto.json ilegible: {e}')
 MODE = struct
+if M is not None and M.get('modo') == 'curso' and struct == 'multi': MODE = 'curso'
+MULTI = MODE in ('multi', 'curso')  # curso comparte la estructura de barra vis/eK/sin, sin el contrato de enfermedad
 if M is None: warn('manifiesto', 'sin manifiesto: modo detectado por estructura')
 elif M.get('modo') is None: warn('manifiesto', f'falta "modo": usa "modo":"{struct}"')
-elif M.get('modo') != struct: err('modo', f'manifiesto "modo":"{M.get("modo")}" pero el HTML es {struct} (pestañas {tbs}): corrige uno de los dos')
+elif M.get('modo') != MODE: err('modo', f'manifiesto "modo":"{M.get("modo")}" pero el HTML es {struct} (pestañas {tbs}): corrige uno de los dos')
 ENT = [k for k in tbs if re.fullmatch(r'e\d+', k or '')]
 N = len(ENT)
 BASE = ['pan', 'def', 'fis', 'cli', 'dx', 'tx', 'seg']
@@ -63,13 +65,17 @@ if MODE == 'mono':
     for x in extra:
         if not re.fullmatch(r'[a-z]{2,4}', x or ''): err('pestañas', f'clave adicional "{x}": 2–4 letras minúsculas')
     if [k for k in tbs if k in BASE] != [k for k in BASE if k in tbs]: err('pestañas', f'orden de barra: {" ".join(BASE)} (+1 adicional en su lugar lógico)')
+elif MODE == 'curso':
+    exp = ['pan'] + (['vis'] if 'vis' in secs else []) + [f'e{i}' for i in range(1, N + 1)] + ['sin']
+    if not 2 <= N <= 8: err('entidades', f'{N} pestañas eK: curso exige 2–8')
+    if tbs != exp: err('pestañas', f'barra curso debe ser exactamente {" ".join(exp)} (vis opcional); hay {" ".join(map(str, tbs))}')
 else:
     exp = ['pan', 'vis'] + [f'e{i}' for i in range(1, N + 1)] + ['sin']
     if N > 5: err('entidades', f'{N} entidades: máximo 5; propone dividir el tema en dos widgets')
     if N < 3: err('entidades', f'{N} entidades: multi exige 3–5 (con 1–2 usa mono)')
     if tbs != exp: err('pestañas', f'barra multi debe ser exactamente {" ".join(exp)}; hay {" ".join(map(str, tbs))}')
 CONT = [k for k in tbs if k != 'pan' and k in secs]
-REFTAB = 'sin' if MODE == 'multi' else 'seg'
+REFTAB = 'sin' if MULTI else 'seg'
 # --- JS
 scripts = '\n'.join(s.string or '' for s in S.find_all('script'))
 llm_js = '\n'.join(s.string or '' for s in L.find_all('script'))
@@ -110,7 +116,7 @@ if pan:
         if len(et) < 7: err('panorama', f'{len(et)} etapas (mínimo 7)')
         gos = None
     else:
-        gos = ['vis'] + ENT
+        gos = (['vis'] if MODE == 'multi' or 'vis' in secs else []) + ENT
         if [e.get('data-go') for e in et] != gos: err('panorama', f'etapas data-go {[e.get("data-go") for e in et]} → deben ser {gos} (eje primero, luego una por entidad)')
     if words(txt(pan)) > 900: err('panorama', f'{words(txt(pan))} palabras (>900)')
     for i, e in enumerate(et, 1):
@@ -189,7 +195,7 @@ if MODE == 'multi':
 PGR = {}
 for k in CONT:
     s = secs[k]; pg = s.select('ol.pg')
-    if MODE == 'multi' and k == 'sin':
+    if MULTI and k == 'sin':
         if pg: err('pg', 'sin: sin preguntas guía')
         continue
     rng = (3, 3) if (MODE == 'multi' and k in ENT and k != 'e1') else (3, 5)
@@ -208,8 +214,8 @@ for s in S.select('section.tab'):
         if re.search(r'\d', txt(b)): warn('feynman', f'{k}: Feynman {i} contiene dígitos (revisar cifras/dosis)')
         if len(cs) != 2 or not txt(cs[0]).startswith('En medicina esto se llama…') or not txt(cs[1]).startswith('Dónde falla la comparación:'):
             err('feynman', f'{k}: Feynman {i}: dos p.mini.fey-c «En medicina esto se llama…» y «Dónde falla la comparación:»')
-if MODE == 'multi':
-    for k in ('vis', 'sin'):
+if MULTI:
+    for k in (('vis', 'sin') if MODE == 'multi' else ('sin',)):
         if k in secs and secs[k].select('.fey'): err('feynman', f'{k}: sin Feynman')
 # --- simuladores
 for dc in S.select('.dc'):
@@ -236,7 +242,7 @@ if MODE == 'mono':
     for k in DCT:
         if k not in ('dx', 'tx', 'seg'): warn('simulador', f'{k}: simulador fuera de pestaña de plan')
 else:
-    if 'vis' in secs:
+    if 'vis' in secs and MODE == 'multi':
         n = len(secs['vis'].select('.dc'))
         if n != 1: err('simulador', f'vis: {n} simuladores (exactamente 1, diferencial)')
         elif 'predic' not in txt(secs['vis'].select_one('.dc')).lower(): warn('simulador', 'vis: el rótulo del diferencial debe pedir predecir antes de pulsar')
@@ -253,16 +259,16 @@ seq = {}
 for el, kd, home in [(n, 'm', 'fis') for n in nodos] + [(g, 's', 'cli') for g in signos]:
     i = el.get('id', ''); k = (el.find_parent('section', class_='tab') or {}).get('data-tab')
     m = IDRE.match(i)
-    pref = f'{k}-' if MODE == 'multi' else ''
+    pref = f'{k}-' if MULTI else ''
     if MODE == 'mono' and k != home: err('ids', f'{i or kd}: {"nodos" if kd == "m" else "signos"} solo en {home}')
-    if MODE == 'multi' and k not in ENT: err('ids', f'{i or kd}: {"nodos" if kd == "m" else "signos"} solo en pestañas eK')
+    if MULTI and k not in ENT: err('ids', f'{i or kd}: {"nodos" if kd == "m" else "signos"} solo en pestañas eK')
     if not m or m.group(2) != kd: err('ids', f'id inválido «{i}» en {k}: usa «{pref}{kd}-n»'); continue
     if (m.group(1) or '') + ('-' if m.group(1) else '') != pref:
-        err('ids', f'id «{i}» en la sección {k}: ' + (f'el prefijo debe ser «{k}-» → «{k}-{kd}-{m.group(3)}»' if MODE == 'multi' else f'mono sin prefijo → «{kd}-{m.group(3)}»'))
+        err('ids', f'id «{i}» en la sección {k}: ' + (f'el prefijo debe ser «{k}-» → «{k}-{kd}-{m.group(3)}»' if MULTI else f'mono sin prefijo → «{kd}-{m.group(3)}»'))
     seq.setdefault((k, kd), []).append(int(m.group(3)))
 for (k, kd), ns in seq.items():
     if ns != list(range(1, len(ns) + 1)):
-        p = f'{k}-' if MODE == 'multi' else ''
+        p = f'{k}-' if MULTI else ''
         err('ids', f'{k}: numeración {kd} {ns} → {p}{kd}-1…{p}{kd}-{len(ns)} consecutiva en orden DOM')
 for k, s in secs.items():
     for o in s.select('ol.tl'):
@@ -313,11 +319,13 @@ TGL = {}
 for o in S.select('ol.tg'):
     k, g = grp(o) if MODE == 'multi' else ((o.find_parent('section', class_='tab') or {}).get('data-tab'), None)
     if 'steps' not in (o.get('class') or []): err('pasos', f'{k}: usa <ol class="steps tg">')
-    if MODE == 'mono': ctx = {'dx': 'dx', 'tx': 'tx'}.get(k)
+    if MODE == 'curso': ctx = 'curso' if k in secs and k != 'pan' else None
+    elif MODE == 'mono': ctx = {'dx': 'dx', 'tx': 'tx'}.get(k)
     else: ctx = 'dx' if k == 'vis' or g == 'Diagnóstico' else ('tx' if g == 'Tratamiento' else None)
     lab = f'{k}' + (f'/{g}' if g else '')
     if not ctx: err('pasos', f'{lab}: ol.steps.tg solo en ' + ('dx y tx' if MODE == 'mono' else 'vis, «Diagnóstico» y «Tratamiento»')); continue
     V, O = (DX, TX) if ctx == 'dx' else (TX, DX)
+    if ctx == 'curso': V = O = []
     got = []
     for li in o.find_all('li', recursive=False):
         first = next((c for c in li.contents if not (isinstance(c, str) and not c.strip())), None)
@@ -327,20 +335,22 @@ for o in S.select('ol.tg'):
         dp = (li.get('data-paso') or '').strip()
         if not dp: err('pasos', f'{lab}: <li> sin data-paso (frase clave ≤10 palabras para Ordenar)')
         elif words(dp) > 10: err('pasos', f'{lab}: data-paso de {words(dp)} palabras (≤10): «{dp[:40]}»')
-        if t in V: pass
+        if ctx == 'curso':
+            if not t or words(t) > 2: err('pasos', f'{lab}: etiqueta «{t}» de curso: libre, 1–2 palabras')
+        elif t in V: pass
         elif t in O: err('pasos', f'{lab}: «{t}» es etiqueta {"tx" if ctx == "dx" else "dx"}; aquí: {" · ".join(V)}')
         elif nz(t) in {nz(v) for v in V}:
             v = next(v for v in V if nz(v) == nz(t)); err('pasos', f'{lab}: etiqueta «{t}» → escribe literal «{v}»' + (' (º es U+00BA)' if v == '1.º' else ''))
         else: err('pasos', f'{lab}: etiqueta «{t}» fuera del vocabulario {ctx}: {" · ".join(V)}')
-        dm = DOSE.search(txt(li))
+        dm = DOSE.search(txt(li)) if ctx != 'curso' else None
         if dm: err('pasos', f'{lab}: dosis «{dm.group(0)}» en la lista: nombra el fármaco y remite a la tabla (fuente única)')
     key = '1.º' if ctx == 'dx' else 'De elección'
-    if got.count(key) != 1: err('pasos', f'{lab}: {got.count(key)} pasos «{key}» (exactamente 1)')
+    if ctx != 'curso' and got.count(key) != 1: err('pasos', f'{lab}: {got.count(key)} pasos «{key}» (exactamente 1)')
     TGL.setdefault((k, ctx), set()).update(got)
 if MODE == 'mono':
     for k in ('dx', 'tx'):
         if k in secs and not secs[k].select('ol.steps.tg'): err('pasos', f'{k}: falta <ol class="steps tg"> al inicio (pasos etiquetados)')
-elif 'vis' in secs and len(secs['vis'].select('ol.steps.tg')) != 1: err('pasos', 'vis: exactamente un <ol class="steps tg"> (diferencial, vocabulario dx)')
+elif MODE == 'multi' and 'vis' in secs and len(secs['vis'].select('ol.steps.tg')) != 1: err('pasos', 'vis: exactamente un <ol class="steps tg"> (diferencial, vocabulario dx)')
 # --- Qué verás
 for q in S.select('.qv'):
     k, g = grp(q) if MODE == 'multi' else ((q.find_parent('section', class_='tab') or {}).get('data-tab'), None)
@@ -362,9 +372,14 @@ for h in S.select('.hb.vi'):
     if p and not p[0].select('b,strong'): warn('discrepancia', 'hb vi: la regla correcta va en <b>')
 # --- vis y sin (multi)
 POS = {id(t): i for i, t in enumerate(S.find_all(True))}
-if MODE == 'multi' and 'vis' in secs:
+if MULTI and 'vis' in secs:
     v = secs['vis']; tv = v.select('table.vis')
-    if len(tv) != 1: err('vis', f'vis: {len(tv)} table.vis (exactamente 1)')
+    if MODE == 'curso':
+        for t in tv:
+            for r in (t.select('tbody > tr') or t.find_all('tr')[1:]):
+                th0 = r.find('th'); q, qx = (th0.select_one('span.q'), th0.select_one('span.qx')) if th0 and th0.parent is r else (None, None)
+                if not q or not qx or not txt(qx): err('vis', f'vis: fila «{txt(r.find(["th", "td"]))[:30] if r.find(["th", "td"]) else ""}»: th debe llevar span.q + span.qx')
+    elif len(tv) != 1: err('vis', f'vis: {len(tv)} table.vis (exactamente 1)')
     else:
         t = tv[0]
         if 'tw' not in (t.parent.get('class') or []): err('vis', 'table.vis dentro de <div class="tw">')
@@ -385,7 +400,7 @@ if MODE == 'multi' and 'vis' in secs:
                 if not txt(c): err('vis', f'vis: celda vacía en «{txt(cs[0])[:30]}»')
                 elif words(txt(c)) > 12: warn('vis', f'vis: celda de {words(txt(c))} palabras en «{txt(cs[0])[:30]}» (≤12)')
     ro = v.select('.hb.ro')
-    if not ro: err('vis', 'vis: falta hb ro (banderas rojas)')
+    if MODE == 'multi' and not ro: err('vis', 'vis: falta hb ro (banderas rojas)')
     seqv = [v.select_one(x) for x in ('table.vis', '.hb.ro', 'ol.steps.tg', '.dc')]
     if all(seqv) and [POS[id(x)] for x in seqv] != sorted(POS[id(x)] for x in seqv): warn('vis', 'vis: orden tabla → hb ro → ol.steps.tg → simulador')
     if M and M.get('amenaza') in ENT and M.get('amenaza') != 'e1' and ro:
@@ -393,7 +408,7 @@ if MODE == 'multi' and 'vis' in secs:
         if not f1 or name.get(am, '§') not in txt(f1): err('amenaza', f'vis: el primer ítem de hb ro debe nombrar la amenaza «{name.get(am)}»')
         if 'Alarma' not in TGL.get((am, 'dx'), set()): err('amenaza', f'{am} (amenaza ≠ e1): paso «Alarma» obligatorio en «Diagnóstico»')
         if 'Evita' not in TGL.get((am, 'tx'), set()): err('amenaza', f'{am} (amenaza ≠ e1): paso «Evita» obligatorio en «Tratamiento»')
-if MODE == 'multi' and 'sin' in secs:
+if MULTI and 'sin' in secs:
     ks = kids(secs['sin']); ok_ro = ok_rf = 0
     for c in ks:
         c_ = set(c.get('class') or [])
@@ -420,7 +435,7 @@ if pan and any(int(x) > len(refs) for x in re.findall(r'\[(\d+)\]', txt(pan))): 
 # --- orden de apertura, Feynman en def (mono), remisiones y posología fuera de tabla
 if MODE == 'mono' and 'def' in secs and len(secs['def'].select('.fey')) != 1: err('feynman', f'def: {len(secs["def"].select(".fey"))} Feynman (exactamente 1)')
 for k in CONT:
-    if MODE == 'multi' and k in ENT + ['sin']: continue
+    if (MODE == 'multi' and k in ENT + ['sin']) or (MODE == 'curso' and k == 'sin'): continue
     c0 = next(iter(kids(secs[k])), None)
     if c0 is not None and not ({'hb', 'az'} <= set(c0.get('class') or []) and c0.select_one('ol.pg')):
         warn('orden', f'{k}: la primera caja debe ser el hb az de preguntas guía (sin highlight previo)')
@@ -439,9 +454,10 @@ for k in ['pan'] + CONT:
     if dm: warn('posologia', f'{k}: posología fuera de la tabla de fármacos («{dm.group(0)}»): remite con span.rem')
 # --- palabras por pestaña (aviso; umbrales no calibrados)
 LIM = {'vis': 1200, 'e1': 2800} if MODE == 'multi' else {}
+DEF_LIM = 1200 if MODE == 'multi' else (2800 if MODE == 'curso' else 2500)
 WC = {k: words(txt(secs[k])) - sum(words(txt(x)) for x in secs[k].select('.acc.refs,.out')) for k in CONT}
 for k in CONT:
-    lim = LIM.get(k, 1200 if MODE == 'multi' else 2500)
+    lim = LIM.get(k, DEF_LIM)
     if WC[k] > lim: warn('palabras', f'{k}: {WC[k]} palabras (>{lim}): lo común va una vez en vis; recorta repeticiones')
     if MODE == 'multi' and k in ENT and k != 'e1' and WC.get('e1') and WC[k] > 0.8 * WC['e1']: warn('palabras', f'{k}: {WC[k]} palabras >80 % de e1 ({WC["e1"]}): la secundaria es delta, no monografía')
 # --- clases
@@ -457,7 +473,7 @@ for t in L.find_all(class_=True):
 # --- v11: núcleo, perlas, diagramas, tablas
 VALEX = {'puce', 'caces', 'usmle1', 'usmle2', 'mir', 'enarm'}
 for k in CONT:
-    if MODE == 'multi' and k == 'sin': continue
+    if MULTI and k == 'sin': continue
     s = secs[k]; nus = s.select('div.nucleo')
     if len(nus) != 1: err('nucleo', f'{k}: {len(nus)} div.nucleo (exactamente 1, tras las preguntas guía)')
     else:
@@ -490,7 +506,7 @@ for tb in S.select('table'):
 if MODE == 'mono':
     cnt = {'tabs': tbs, 'pg': {k: len(secs[k].select('ol.pg > li')) for k in CONT if secs[k].select('ol.pg > li')}, 'fey': {k: len(secs[k].select('.fey')) for k in CONT if secs[k].select('.fey')},
            'nodos': len(nodos), 'signos': len(signos), 'dc': DCT}
-else:
+else:  # multi y curso
     cnt = {'entidades': {k: name[k] for k in ENT}, 'tabs': tbs, 'pg': {k: len(secs[k].select('ol.pg > li')) for k in CONT if secs[k].select('ol.pg > li')},
            'fey': {k: len(secs[k].select('.fey')) for k in CONT if secs[k].select('.fey')}, 'nodos': {k: len(secs[k].select('.nodo')) for k in ENT if k in secs},
            'signos': {k: len(secs[k].select('.signo')) for k in ENT if k in secs}, 'dc': DCT}
@@ -498,7 +514,7 @@ if M is not None:
     ALL = ['modo', 'entidades', 'principal', 'amenaza', 'tabs', 'pg', 'fey', 'nodos', 'signos', 'dc', 'nucleo', 'dg', 'tema']
     for key in M:
         if key not in ALL and key not in ('titulo', 'salida', 'tipo'): err('manifiesto', f'clave desconocida "{key}" (permitidas: {", ".join(ALL)})')
-    req = [x for x in ALL if x not in ('dg', 'tema')] if MODE == 'multi' else ['tabs', 'pg', 'fey', 'nodos', 'signos', 'dc']
+    req = [x for x in ALL if x not in ('dg', 'tema')] if MODE == 'multi' else (['modo', 'tabs', 'pg', 'nucleo', 'dc'] if MODE == 'curso' else ['tabs', 'pg', 'fey', 'nodos', 'signos', 'dc'])
     for key in req:
         if key not in M: err('manifiesto', f'falta la clave "{key}"')
     if MODE == 'mono' and 'nucleo' not in M: warn('manifiesto', 'falta "nucleo" (lista ≤12)')
@@ -510,7 +526,7 @@ if M is not None:
     # v10.2 (manifiesto con "dg"): diagramas por pestaña, columna de mecanismo de acción y cero marcas de verificación
     TEMAS = ['ginecologia', 'salud-mental', 'digestivo', 'urologia', 'pediatria-ortopedia']
     if M.get('tema') is not None and M['tema'] not in TEMAS: warn('manifiesto', f'"tema":"{M["tema"]}" no tiene acento propio ({", ".join(TEMAS)}): usará azul')
-    if M.get('tema') is None: warn('manifiesto', 'falta "tema" (acento del widget)')
+    if M.get('tema') is None and MODE != 'curso': warn('manifiesto', 'falta "tema" (acento del widget)')
     for key, v in cnt.items():
         if key in M and M[key] != v: err('manifiesto', f'{key}: manifiesto {json.dumps(M[key], ensure_ascii=False)} ≠ HTML {json.dumps(v, ensure_ascii=False)}')
     if MODE == 'multi':

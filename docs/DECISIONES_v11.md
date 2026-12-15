@@ -67,6 +67,7 @@ Solo donde aclaran más que el texto (sin mínimos por pestaña). Mismo vocabula
 - **Kit v11 aparte**: `kit/v11/` (cabecera, script, validador, prueba de navegador). Solo lo usan los widgets con `"tipo": "v11"` en el manifiesto. Los widgets v10.2 están **congelados** (sin `tipo`; el kit v10 se retiró): conservan partes y HTML, pero no se reconstruyen ni se editan hasta migrarlos.
 - **Piloto**: `widgets/ginecologia/menopausia_th` (ciclo ovárico, menopausia y terapia hormonal), **sin sílabo**.
 - Skills de definiciones y apertura: adoptan el diseño v11 y la regla de cero marcas para widgets futuros; los widgets ya hechos no se tocan.
+- **Modo `curso`** (`"modo": "curso"`, p. ej. `widgets/medicina_laboratorio/integral`): para cursos o destrezas cuyas pestañas no son enfermedades. Barra `pan`, `vis` opcional, `e1`…`eN` (N 2–8), `sin`. El validador mantiene ensamblaje, pestañas, preguntas guía, núcleo, perlas, citas, prohibidos, `data-paso` y panorama; omite los 7 h2 fijos, Epidemiología, profundidad principal/secundaria, las 9 filas de `vis` (si hay `table.vis`, cada `th` lleva `span.q+span.qx`), `principal`/`amenaza` y el vocabulario DX/TX. Manifiesto: `modo`, `tabs`, `pg`, `nucleo` (objeto por `vis`/`eK`), `dc`; `tema` opcional.
 - Documentos obsoletos (prompt v10, skill v10 y v10.2, briefs) se **borran**; CLAUDE.md, README, DESIGN.md y PRODUCT.md se reescriben para v11. El kit v10.2 se retiró: los widgets antiguos quedan congelados.
 
 ## 10 · Contrato de clases nuevas del kit v11 (kit, validador y skill lo comparten)
@@ -82,3 +83,5 @@ Solo donde aclaran más que el texto (sin mínimos por pestaña). Mismo vocabula
 | `nav.side`, `nav.bottom`, `.perla-filtro` | generadas por el script a partir de `nav.tabs` | navegación adaptable |
 
 Las partes siguen escribiendo `nav.tabs>button.tb` (01_nav) y el script construye la navegación adaptable a partir de ella.
+
+**Nota para `curso`.** `span.tg` de `ol.steps.tg` es etiqueta libre de 1–2 palabras (no revela el orden; p. ej. «Antes», «Toma», «Error») y la lista puede ir en cualquier pestaña de contenido y lugar. Se añade `div.hb.am` con `hb-t` «Así lo pregunta el docente» + `p` (patrón del enunciado, familia de distractores y regla para elegir; sin opciones listadas).

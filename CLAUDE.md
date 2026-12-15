@@ -30,6 +30,7 @@ Fuente de verdad del diseño y del contenido v11: `docs/DECISIONES_v11.md`. Si a
 | Modo | Archivos (orden = orden en el HTML) |
 |---|---|
 | multi | `01_nav` `02_pan` `05_vis` `21_e1`…`25_e5` `80_sin` `90_sim` |
+| curso | `01_nav` `02_pan` `05_vis` `21_e1`…`28_e8` `80_sin` `90_sim` (`vis` opcional; pestañas que no son enfermedades; `"modo":"curso"`) |
 | mono | `01_nav` `02_pan` `10_def` `11_fis` `12_cli` `13_dx` `14_tx` `15_seg` `16x_*` (extra) `90_sim` |
 | definiciones | `p01_nav` `p10_t1`…`p90_t9` `p95_tg` `p96_js` |
 | apertura | `p01_nav` `p05_c0` `p10_t1`…`p90_t9` `p91_pb` `p92_jq` `p93_hx` `p95_tg` `p96_js`; términos 10+ como `p90a_t10`, `p90b_t11` (manifiesto: `terminos` `problemas` `hipotesis` `diagramas`) |

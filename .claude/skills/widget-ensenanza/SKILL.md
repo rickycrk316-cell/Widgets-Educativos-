@@ -255,6 +255,15 @@ Segmento 1 sin tratamiento, pronóstico ni plan diagnóstico. Segmento 2 · Epid
 
 **`sin`.** Solo `div.hb.ro` con `hb-t` `Errores que no se pueden cometer` (del grupo) y `.acc.refs`. Nada más.
 
+## 9b · Modo curso
+
+Para cursos o destrezas (p. ej. medicina de laboratorio) cuyas pestañas no son enfermedades: `"modo": "curso"` en el manifiesto. Barra `pan`, `vis` opcional, `e1`…`eN` (N 2–8), `sin`; partes `01_nav 02_pan 05_vis 21_e1…28_e8 80_sin 90_sim`.
+
+- Cada pestaña de contenido: caja `hb az` con `ol.pg` (3–5), `div.nucleo` (3–5 ideas ≤35 palabras), `h2` libres, perlas con `data-ex`, y ≥1 `ol.steps.tg` con `li[data-paso ≤10 palabras]>span.tg`. La etiqueta `span.tg` es libre (≤2 palabras) y no revela el orden.
+- Añade `div.hb.am` «Así lo pregunta el docente» (patrón del enunciado, familia de distractores, regla para elegir; sin opciones).
+- No aplican: los 7 h2 fijos, Epidemiología, profundidad principal/secundaria, las 9 filas de `vis` (si hay `table.vis`, `th>span.q+span.qx`), `principal`, `amenaza`, «Evita» y el vocabulario DX/TX.
+- Manifiesto: `modo`, `tabs`, `pg`, `nucleo` (objeto por `vis`/`eK`), `dc`; `tema` opcional.
+
 ## 10 · Fuentes y Vancouver
 
 - **Hipervínculos (v11):** cada `li` de `ol.vanc` lleva, cuando existan, `doi:…`, `PMID: n`, `Setid <id>` (DailyMed) o `Disponible en: <URL>`; el script del kit los convierte en enlaces a la página de la fuente (doi.org, PubMed, DailyMed, URL). Sin identificador (libros), enlace a búsqueda en Google Académico. No escribas `<a>` en las partes.
