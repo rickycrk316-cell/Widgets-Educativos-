@@ -1,0 +1,1387 @@
+[
+ {
+  "id": "L01",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 1 · Rangos de referencia",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "El rango de referencia de una prueba de laboratorio se define como el intervalo que:",
+  "opciones": [
+   "separa con exactitud a los sanos de los enfermos de la población",
+   "abarca el 95 % central de los valores de individuos sanos",
+   "incluye al 100 % de las personas sanas de la población",
+   "contiene solo los valores que descartan completamente enfermedad"
+  ],
+  "correcta": 1,
+  "explicacion": "El rango se construye con individuos de referencia sanos y abarca el 95 % central (percentiles 2,5 y 97,5), por lo que el 5 % de los sanos queda fuera por definición.",
+  "distractores": [
+   "Incorrecta: Eso describe un límite de decisión clínica; el rango describe a sanos.",
+   "Correcta",
+   "Incorrecta: Por diseño el 5 % de los sanos queda fuera del rango.",
+   "Incorrecta: Absoluto: un valor dentro del rango no descarta enfermedad."
+  ],
+  "perla": "El rango describe a los sanos; no separa sanos de enfermos y deja fuera al 5 % de ellos.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023",
+   "Fraser CG. Clin Chem Lab Med 2011"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L02",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 1 · Control de calidad (Westgard)",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En el laboratorio de un hospital básico del MSP, el control interno de glucosa muestra diez resultados consecutivos del mismo lado de la media. La interpretación más adecuada es:",
+  "opciones": [
+   "error aleatorio con pérdida de precisión por mayor dispersión",
+   "variabilidad biológica normal; se informa la corrida y se repite el control después",
+   "error posanalítico del informe; se recalibra el equipo y se informa igual",
+   "error sistemático con pérdida de exactitud; no se informa la corrida hasta resolver"
+  ],
+  "correcta": 3,
+  "explicacion": "Diez controles seguidos al mismo lado de la media (regla 10x) indican desplazamiento sostenido, es decir, error sistemático. Con una regla de rechazo, la corrida no se informa hasta resolver el fallo.",
+  "distractores": [
+   "Incorrecta: La tendencia al mismo lado es sistemática; el aleatorio es un punto lejano o gran dispersión.",
+   "Incorrecta: Con una regla de rechazo no se informan resultados hasta resolver el fallo.",
+   "Incorrecta: Confunde la fase y permite informar una corrida con control fuera de regla.",
+   "Correcta"
+  ],
+  "perla": "Tendencia o desplazamiento es error sistemático; punto lejano o dispersión es aleatorio; con rechazo no se informa.",
+  "fuentes": [
+   "Eggert AA et al. 1987 (Westgard)",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L03",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 1 · Sensibilidad, especificidad, VPP y VPN",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "Una prueba rápida se usa primero en un hospital y luego en una campaña de cribado comunitario de baja prevalencia. Al pasar a la campaña:",
+  "opciones": [
+   "la sensibilidad y la especificidad no cambian, pero el VPP disminuye",
+   "la sensibilidad disminuye y el VPP se mantiene igual que en el hospital",
+   "el VPP aumenta y el VPN disminuye, porque cambia la especificidad de la prueba",
+   "la sensibilidad y la especificidad aumentan, porque hay más sanos"
+  ],
+  "correcta": 0,
+  "explicacion": "Sensibilidad y especificidad son propiedades de la prueba. VPP y VPN dependen de la prevalencia: con prevalencia baja, como en un cribado, el VPP cae y un positivo debe confirmarse con otra prueba.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: La sensibilidad es propiedad de la prueba; el VPP sí depende de la prevalencia.",
+   "Incorrecta: Con prevalencia baja ocurre lo contrario: el VPP cae y el VPN sube.",
+   "Incorrecta: Ambas son propiedades de la prueba y no varían con la prevalencia."
+  ],
+  "perla": "Sensibilidad y especificidad no cambian; con prevalencia baja el VPP cae y el positivo se confirma.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L04",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 1 · Preanalítica: resultado incompatible",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "La interna rotativa recibe un potasio muy elevado en un paciente asintomático, con electrocardiograma normal, sin causa renal y con muestra hemolizada. La conducta más adecuada es:",
+  "opciones": [
+   "iniciar de inmediato el tratamiento de la hiperpotasemia según la cifra",
+   "recalibrar el analizador antes de pedir una nueva toma",
+   "repetir la muestra con una toma cuidadosa antes de tratar el valor",
+   "informar el resultado como crítico sin repetir la muestra"
+  ],
+  "correcta": 2,
+  "explicacion": "Un resultado aislado incompatible con el paciente estable obliga a descartar primero identificación, toma y contaminación. Con hemólisis y sin cambios electrocardiográficos es seudohiperpotasemia: se repite la muestra.",
+  "distractores": [
+   "Incorrecta: Es seudohiperpotasemia: se repite la muestra, no se trata.",
+   "Incorrecta: Culpa a la fase analítica por un error de toma; primero se descarta la preanalítica.",
+   "Correcta",
+   "Incorrecta: Un resultado incompatible con el paciente exige repetir antes de actuar."
+  ],
+  "perla": "Resultado absurdo en paciente estable: sospecha preanalítica y repite la toma antes de tratar.",
+  "fuentes": [
+   "Plebani M. Clin Chem Lab Med 2006",
+   "Simundic AM et al. 2020",
+   "Cadamuro J et al. 2015"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L05",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 1 · Control de calidad interno y externo",
+  "tipo": "excepto",
+  "nivel": "comprender",
+  "enunciado": "Sobre el control de calidad en el laboratorio clínico, todas las afirmaciones son correctas, EXCEPTO:",
+  "opciones": [
+   "el control interno usa muestras de concentración conocida procesadas con cada corrida de pacientes",
+   "los controles se grafican en Levey-Jennings con la media y ±1, 2 y 3 DE para evaluarlos",
+   "el control externo compara el desempeño del laboratorio con el de otros laboratorios",
+   "ante un control interno fuera de regla, se informan los resultados y se repite el control después"
+  ],
+  "correcta": 3,
+  "explicacion": "Un control fuera de límite invalida los resultados de pacientes de esa corrida: no se informa hasta resolver el fallo. Las otras tres afirmaciones describen correctamente el control interno, Levey-Jennings y el control externo.",
+  "distractores": [
+   "Incorrecta: Es verdadera, por eso no es la excepción.",
+   "Incorrecta: Es verdadera, por eso no es la excepción.",
+   "Incorrecta: Es verdadera, por eso no es la excepción.",
+   "Correcta"
+  ],
+  "perla": "Control fuera de regla de rechazo: la corrida no se informa hasta resolver el fallo.",
+  "fuentes": [
+   "Eggert AA et al. 1987 (Westgard)",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L06",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 2 · Punción capilar en el neonato",
+  "tipo": "directa",
+  "nivel": "recordar",
+  "enunciado": "En un recién nacido, la punción capilar para la toma de sangre se realiza en:",
+  "opciones": [
+   "el centro del talón, donde hay más tejido blando",
+   "las zonas laterales de la cara plantar del talón",
+   "la curvatura posterior del talón, por su buena perfusión",
+   "la yema del tercer dedo de la mano no dominante"
+  ],
+  "correcta": 1,
+  "explicacion": "En neonato y lactante se punciona la zona lateral de la cara plantar del talón. Se evitan el centro y la curvatura posterior por la cercanía del hueso (CLSI GP42).",
+  "distractores": [
+   "Incorrecta: Cerca del centro y la curvatura posterior hay hueso; se evitan.",
+   "Correcta",
+   "Incorrecta: Es zona de riesgo por la cercanía del hueso.",
+   "Incorrecta: Es el sitio del adulto y del niño mayor, no del neonato."
+  ],
+  "perla": "Neonato: zona lateral de la cara plantar del talón, nunca el centro ni la curvatura posterior.",
+  "fuentes": [
+   "CLSI GP42 (2020)"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L07",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 2 · Hemoglobinómetro y técnica capilar",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En una campaña de cribado de anemia en un centro de salud, la interna va a aplicar la gota de sangre a la cubeta del hemoglobinómetro. El paso correcto es:",
+  "opciones": [
+   "exprimir el dedo para que la gota llene la cubeta más rápido",
+   "usar la primera gota, que es la sangre menos diluida",
+   "dejar secar el alcohol, desechar la primera gota y no exprimir",
+   "aplicar la gota apenas se desinfecta, aunque el alcohol esté húmedo"
+  ],
+  "correcta": 2,
+  "explicacion": "La técnica correcta protege de líquido tisular y hemólisis: se deja secar el alcohol, se desecha la primera gota y se deja formar la gota con presión suave, sin exprimir.",
+  "distractores": [
+   "Incorrecta: Exprimir mezcla líquido tisular, hemoliza y altera el resultado.",
+   "Incorrecta: La primera gota contiene líquido tisular y restos de alcohol.",
+   "Correcta",
+   "Incorrecta: El alcohol húmedo hemoliza y diluye la muestra."
+  ],
+  "perla": "Capilar: alcohol seco, primera gota desechada y sin exprimir.",
+  "fuentes": [
+   "CLSI GP42 (2020)",
+   "Maroto-García J et al. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L08",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 2 · Hemoglobina y altitud (Quito)",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "En un centro de salud de Quito (≈ 2 850 m), una gestante tiene una hemoglobina que parece normal. La interpretación más adecuada es:",
+  "opciones": [
+   "interpretarla con el ajuste por altitud antes de descartar anemia",
+   "descartar anemia sin más ajustes, pues una cifra normal la excluye",
+   "confirmar anemia, porque a esa altura la hemoglobina baja de forma fisiológica",
+   "repetir con otro hemoglobinómetro, pues la altitud invalida este método"
+  ],
+  "correcta": 0,
+  "explicacion": "La hemoglobina aumenta con la altitud y la definición de anemia exige ajustarla. En Quito una cifra aparentemente normal se interpreta con el ajuste local antes de descartar anemia.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: Absoluto: a gran altitud la cifra aparente puede ocultar anemia.",
+   "Incorrecta: La hemoglobina aumenta con la altitud; no disminuye.",
+   "Incorrecta: La altitud no invalida el método; obliga a ajustar la interpretación."
+  ],
+  "perla": "A gran altitud la hemoglobina sube: ajusta por altitud antes de descartar anemia.",
+  "fuentes": [
+   "Sharma AJ et al. 2019"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L09",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 3 · Orden de tubos al vacío",
+  "tipo": "directa",
+  "nivel": "recordar",
+  "enunciado": "El orden de llenado de tubos de un sistema al vacío según CLSI GP41 es:",
+  "opciones": [
+   "lila, celeste, rojo o dorado, verde, gris, hemocultivo",
+   "hemocultivo, lila, celeste, rojo o dorado, verde, gris",
+   "celeste, rojo o dorado, hemocultivo, verde, gris, lila",
+   "hemocultivo, celeste, rojo o dorado, verde, lila, gris"
+  ],
+  "correcta": 3,
+  "explicacion": "Se llena primero el hemocultivo por asepsia; luego citrato, suero, heparina, EDTA y, al final, el tubo con fluoruro. El orden evita arrastrar aditivos entre tubos.",
+  "distractores": [
+   "Incorrecta: El hemocultivo va primero por asepsia y el EDTA casi al final.",
+   "Incorrecta: El EDTA (lila) antes del citrato y la química arrastra aditivo.",
+   "Incorrecta: El hemocultivo se llena primero, antes de manipular otros tubos.",
+   "Correcta"
+  ],
+  "perla": "Orden: hemocultivo, citrato, suero, heparina, EDTA y fluoruro al final.",
+  "fuentes": [
+   "CLSI GP41",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L10",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 3 · Contaminación por EDTA",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "La interna rotativa recibe un resultado con potasio alto y calcio bajo en un paciente asintomático; la muestra no está hemolizada. La causa más probable es:",
+  "opciones": [
+   "hemólisis in vitro por toma traumática",
+   "contaminación de la muestra con EDTA",
+   "falla de calibración del analizador",
+   "torniquete mantenido por 3 minutos"
+  ],
+  "correcta": 1,
+  "explicacion": "El EDTA potásico aporta potasio y quela calcio, magnesio y hierro. Potasio alto con calcio bajo y sin hemólisis es la huella de la contaminación por EDTA, relacionada con el orden de tubos.",
+  "distractores": [
+   "Incorrecta: El enunciado indica que no hay hemólisis.",
+   "Correcta",
+   "Incorrecta: Término de la fase analítica puesto donde no corresponde.",
+   "Incorrecta: La hemoconcentración no explica calcio bajo con potasio alto."
+  ],
+  "perla": "Potasio alto con calcio bajo y sin hemólisis: EDTA.",
+  "fuentes": [
+   "Cadamuro J et al. 2015",
+   "Ercan S et al.",
+   "CLSI GP41"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L11",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 3 · Torniquete y técnica de punción",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "Durante una flebotomía en el hospital básico, el torniquete permaneció 3 minutos y el paciente bombeó el puño. El efecto más probable en la muestra es:",
+  "opciones": [
+   "dilución con líquido tisular y descenso del hematocrito",
+   "contaminación con EDTA y calcio bajo",
+   "hemoconcentración y mayor riesgo de hemólisis",
+   "ningún efecto, porque el vacío del tubo compensa el tiempo de estasis"
+  ],
+  "correcta": 2,
+  "explicacion": "El torniquete debe durar menos de 1 minuto. Un tiempo mayor provoca estasis y hemoconcentración y se asocia a más hemólisis; además se evita bombear el puño.",
+  "distractores": [
+   "Incorrecta: Eso ocurre al exprimir un capilar, no con un torniquete prolongado.",
+   "Incorrecta: El EDTA depende del orden de tubos, no del torniquete.",
+   "Correcta",
+   "Incorrecta: Absoluto: el torniquete prolongado provoca estasis y hemoconcentración."
+  ],
+  "perla": "Torniquete menos de 1 minuto: más tiempo es estasis, hemoconcentración y hemólisis.",
+  "fuentes": [
+   "McCaughey EJ et al. 2017",
+   "Simundic AM et al. 2020",
+   "CLSI GP41"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L12",
+  "caso": "Calidad y preanalítica",
+  "subtema": "Tema 3 · Microhematocrito",
+  "tipo": "directa",
+  "nivel": "recordar",
+  "enunciado": "En la lectura del microhematocrito se debe:",
+  "opciones": [
+   "medir la columna de eritrocitos sobre la total, sin la capa de leucocitos y plaquetas",
+   "incluir la capa blanca de leucocitos y plaquetas en la columna de eritrocitos",
+   "leer el capilar inclinado para ver mejor la interfase entre plasma y células",
+   "dividir la columna de eritrocitos entre la columna de plasma del capilar"
+  ],
+  "correcta": 0,
+  "explicacion": "El hematocrito es la fracción del volumen ocupada por eritrocitos: se mide la columna de eritrocitos sobre la total (eritrocitos más plasma), sin la capa leucoplaquetaria.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: Incluir la capa leucoplaquetaria sobrestima el valor.",
+   "Incorrecta: Leer el tubo inclinado es un error de lectura.",
+   "Incorrecta: El hematocrito es fracción de la columna total, no cociente con el plasma."
+  ],
+  "perla": "Se lee solo la columna de eritrocitos sobre la total; la capa blanca no cuenta.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L13",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 4 · Hemocultivo: conservación (variante A11)",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "A las 02:00 se inoculan dos frascos de hemocultivo de un paciente con sospecha de sepsis en un hospital básico del MSP; el personal del laboratorio llega a las 08:00. Los frascos deben:",
+  "opciones": [
+   "refrigerarse hasta las 08:00 para conservar los microorganismos",
+   "congelarse para detener el crecimiento hasta su procesamiento",
+   "esperar 12 h a temperatura ambiente antes de incubarse",
+   "transportarse a temperatura ambiente e incubarse sin demora"
+  ],
+  "correcta": 3,
+  "explicacion": "Las bacterias lábiles mueren o tardan más en positivizar con la demora y el frío. El hemocultivo se transporta a temperatura ambiente lo antes posible y se incuba de inmediato; no se refrigera.",
+  "distractores": [
+   "Incorrecta: Nunca se refrigera lo que busca bacterias lábiles.",
+   "Incorrecta: Maniobra extrema que destruye los microorganismos.",
+   "Incorrecta: Tiempo extremo: la demora hace perder rendimiento.",
+   "Correcta"
+  ],
+  "perla": "Hemocultivo: temperatura ambiente e incubar de inmediato; nunca refrigerar ni congelar.",
+  "fuentes": [
+   "Doern GV et al. 2019",
+   "Ling CL et al."
+  ],
+  "visto": true
+ },
+ {
+  "id": "L14",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 4 · Sepsis-3",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "Según el consenso actual (Sepsis-3), la sepsis se define como:",
+  "opciones": [
+   "dos o más criterios de SIRS con un foco infeccioso sospechado o confirmado",
+   "disfunción orgánica con riesgo vital, con aumento del SOFA de 2 puntos o más",
+   "leucocitosis con desviación izquierda y fiebre en un paciente infectado",
+   "lactato mayor de 2 mmol/L con vasopresor tras volumen adecuado"
+  ],
+  "correcta": 1,
+  "explicacion": "Sepsis-3 define sepsis como disfunción orgánica con riesgo vital por respuesta desregulada a la infección, con aumento del SOFA de 2 o más. SIRS ya no se usa y el lactato con vasopresor define choque séptico.",
+  "distractores": [
+   "Incorrecta: SIRS es el criterio anterior, abandonado por su baja especificidad.",
+   "Correcta",
+   "Incorrecta: El hemograma apoya la respuesta inflamatoria pero no define sepsis.",
+   "Incorrecta: Eso define choque séptico, no sepsis."
+  ],
+  "perla": "Sepsis es SOFA aumentado en 2 o más; SIRS ya no define y lactato con vasopresor es choque.",
+  "fuentes": [
+   "Singer M et al. JAMA 2016"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L15",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 4 · Hemocultivo: interpretación de contaminantes",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "En un paciente febril se toman tres sets de hemocultivo por punciones distintas; solo un frasco crece estafilococo coagulasa negativo. La interpretación más adecuada es:",
+  "opciones": [
+   "bacteriemia confirmada, porque todo estafilococo aislado es patógeno",
+   "patógeno, porque el tiempo de positivización por sí solo lo define",
+   "probable contaminante, porque creció en un solo set",
+   "infección descartada por completo, pues los otros sets son negativos"
+  ],
+  "correcta": 2,
+  "explicacion": "Estafilococos coagulasa negativos, Corynebacterium y Micrococcus son contaminantes habituales. Un contaminante suele aparecer en un solo set; si crece en varios, se toma como patógeno.",
+  "distractores": [
+   "Incorrecta: Absoluto: los estafilococos coagulasa negativos son contaminantes habituales.",
+   "Incorrecta: El tiempo de positivización se superpone entre contaminantes y patógenos.",
+   "Correcta",
+   "Incorrecta: Absoluto: el hemocultivo no descarta por sí solo la infección."
+  ],
+  "perla": "Crecimiento en un solo set de un germen de piel: sospecha contaminante.",
+  "fuentes": [
+   "Doern GV et al. 2019"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L16",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 4 · Procalcitonina y marcadores",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "En el día 5 de tratamiento de una sepsis, la procalcitonina de un paciente cayó al menos 80 % desde su pico y la clínica mejora. La interpretación más adecuada es:",
+  "opciones": [
+   "apoya la suspensión del antibiótico junto con la evaluación clínica",
+   "obliga a suspender el antibiótico sin necesidad de valorar la clínica",
+   "reemplaza al hemocultivo para elegir el antibiótico",
+   "sirve sobre todo para decidir cuándo iniciar el antibiótico"
+  ],
+  "correcta": 0,
+  "explicacion": "La procalcitonina más la clínica ayuda a decidir cuándo suspender el antibiótico (sugerencia débil). En el ensayo holandés la regla fue una caída de al menos 80 % desde el pico. No se usa para decidir el inicio.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: No se usa sola; la sugerencia es débil y se combina con la clínica.",
+   "Incorrecta: La PCT no identifica el germen ni su sensibilidad.",
+   "Incorrecta: Se sugiere no usarla para decidir el inicio; ayuda a decidir la suspensión."
+  ],
+  "perla": "Procalcitonina: con la clínica ayuda a suspender; no sirve para decidir cuándo empezar.",
+  "fuentes": [
+   "Evans L et al. SSC 2021",
+   "de Jong E et al. 2016"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L17",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 4 · Antibiograma",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "Según EUCAST, un aislado informado como «I» en el antibiograma significa:",
+  "opciones": [
+   "intermedio: zona de duda técnica en la que no conviene usar el fármaco",
+   "resistente: alto riesgo de fracaso aun con exposición aumentada del fármaco",
+   "sensible con la dosis estándar y alta probabilidad de éxito terapéutico",
+   "sensible con exposición aumentada: funciona si se optimiza la dosis o la vía"
+  ],
+  "correcta": 3,
+  "explicacion": "EUCAST cambió «I» de «intermedio» a «sensible, con exposición aumentada»: hay alta probabilidad de éxito si se aumenta la exposición (dosis, infusión prolongada o concentración en el sitio).",
+  "distractores": [
+   "Incorrecta: Es el sentido antiguo; EUCAST cambió el significado de «I».",
+   "Incorrecta: Eso describe la categoría R.",
+   "Incorrecta: Eso describe la categoría S.",
+   "Correcta"
+  ],
+  "perla": "«I» ya no es duda técnica: funciona si se aumenta la exposición.",
+  "fuentes": [
+   "Arendrup MC et al. 2020 (EUCAST)"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L18",
+  "caso": "Orina y POC",
+  "subtema": "Tema 5 · Nitritos en la tira (variante B11)",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "Una mujer de 30 años con disuria consulta en un centro de salud. Orinó hace 2 horas; la tira muestra esterasa leucocitaria positiva y nitritos negativos. La explicación más probable del nitrito negativo es:",
+  "opciones": [
+   "ausencia de infección, porque el nitrito siempre es positivo en la cistitis",
+   "la esterasa positiva anula la reacción de Griess",
+   "retención vesical menor de 4 h, insuficiente para reducir el nitrato",
+   "glucosuria intensa que convierte los nitritos en nitratos"
+  ],
+  "correcta": 2,
+  "explicacion": "Las bacterias reducen el nitrato a nitrito solo con tiempo de contacto en la vejiga (unas 4 h o más). Con una micción reciente el nitrito puede ser negativo aunque haya infección.",
+  "distractores": [
+   "Incorrecta: Absoluto: un nitrito negativo no descarta infección.",
+   "Incorrecta: No hay tal interferencia; faltó tiempo de contacto en la vejiga.",
+   "Correcta",
+   "Incorrecta: No es el mecanismo; el nitrito exige retención y bacterias reductoras."
+  ],
+  "perla": "Nitrito positivo exige unas 4 h de retención; negativo no descarta infección.",
+  "fuentes": [
+   "Ferry SA et al. 2015",
+   "Powell HR et al.",
+   "Simerville JA et al. 2005"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L19",
+  "caso": "Orina y POC",
+  "subtema": "Tema 5 · hCG: prueba rápida sándwich (variante B13)",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En un centro de salud, una mujer con 3 días de retraso menstrual se realiza una prueba rápida de hCG en orina. Dentro del tiempo del fabricante aparece una línea de control intensa y una línea T muy tenue. La interpretación más adecuada es:",
+  "opciones": [
+   "negativa, porque la línea T debe tener la misma intensidad que la línea C",
+   "positiva, porque en una prueba sándwich cualquier línea T es positiva",
+   "no válida, porque una línea tenue obliga a repetir la prueba",
+   "dudosa, y debe confirmarse con GC/MS antes de informar"
+  ],
+  "correcta": 1,
+  "explicacion": "En la prueba sándwich (hCG) la línea T aparece si hay analito: cualquier línea dentro de la ventana de lectura es positiva, aunque sea tenue. La línea C valida la prueba.",
+  "distractores": [
+   "Incorrecta: La intensidad de la T no se compara con la C en una prueba sándwich.",
+   "Correcta",
+   "Incorrecta: La prueba es válida: hay línea C y la T está dentro de la ventana.",
+   "Incorrecta: GC/MS confirma tamizajes de drogas, no la hCG; término del tema vecino."
+  ],
+  "perla": "Sándwich (hCG): cualquier línea T dentro de la ventana es positiva.",
+  "fuentes": [
+   "Gnoth C, Johnson S 2014"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L20",
+  "caso": "Orina y POC",
+  "subtema": "Tema 5 · Tira: sangre y sedimento",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "En el hospital básico, la tira de una orina reciente muestra sangre positiva ++, pero el sedimento no tiene eritrocitos. La interpretación más adecuada es:",
+  "opciones": [
+   "pigmento libre (hemoglobinuria o mioglobinuria), que la tira no distingue de hematuria",
+   "hematuria, porque la tira solo detecta eritrocitos íntegros en la muestra",
+   "infección urinaria, porque la reacción de sangre depende de bacterias reductoras",
+   "contaminación de la toma, que no necesita más estudios ni repetición"
+  ],
+  "correcta": 0,
+  "explicacion": "La hemoglobina actúa como seudoperoxidasa: la tira no separa hematuria, hemoglobinuria ni mioglobinuria. El sedimento distingue eritrocitos de pigmento libre.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: La tira reacciona con hemoglobina, no solo con eritrocitos.",
+   "Incorrecta: Confunde la reacción de sangre con la de nitritos.",
+   "Incorrecta: Absoluto: la tira orienta y el sedimento aclara el origen."
+  ],
+  "perla": "Tira con sangre positiva y sin eritrocitos en el sedimento: pigmento libre.",
+  "fuentes": [
+   "Simerville JA et al. 2005",
+   "Delanghe J, Speeckaert M 2014"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L21",
+  "caso": "Orina y POC",
+  "subtema": "Tema 5 · Sedimento urinario: cilindros",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En un paciente con proteinuria +++ en la tira, el sedimento muestra cilindros eritrocitarios. La interpretación más adecuada es:",
+  "opciones": [
+   "contaminación vaginal; se repite la toma y no se interpreta",
+   "sangrado vesical, porque los cilindros se moldean en la vejiga",
+   "pielonefritis, porque el cilindro eritrocitario indica infección",
+   "hematuria glomerular: el cilindro solo se forma en la nefrona"
+  ],
+  "correcta": 3,
+  "explicacion": "Los cilindros se moldean en el túbulo sobre proteína de Tamm-Horsfall y son el único elemento que localiza en el riñón. El cilindro eritrocitario indica hematuria glomerular.",
+  "distractores": [
+   "Incorrecta: La contaminación se ve con células escamosas y bacterias, no cilindros.",
+   "Incorrecta: Los cilindros nunca se forman en vejiga ni uretra.",
+   "Incorrecta: El cilindro leucocitario sugiere pielonefritis; el eritrocitario, glomerulonefritis.",
+   "Correcta"
+  ],
+  "perla": "El cilindro es el único elemento que nace en el riñón.",
+  "fuentes": [
+   "Simerville JA et al. 2005",
+   "Guía europea de urianálisis"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L22",
+  "caso": "Orina y POC",
+  "subtema": "Tema 5 · Gram de orina y urocultivo",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "Una interna rotativa recibe el Gram de una orina con bacilos gramnegativos y leucocitos. Respecto al urocultivo, lo correcto es que:",
+  "opciones": [
+   "el Gram sustituye al urocultivo porque ya identifica especie y resistencia",
+   "el Gram orienta; el urocultivo previo al antibiótico confirma y da antibiograma",
+   "el Gram da el antibiograma, por lo que el urocultivo pasa a ser opcional",
+   "el urocultivo se toma después del antibiótico para confirmar la respuesta"
+  ],
+  "correcta": 1,
+  "explicacion": "El Gram orienta de inmediato (forma, Gram, leucocitos) y guía el tratamiento empírico, pero no identifica especie ni resistencia. Por eso se envía urocultivo antes del antibiótico.",
+  "distractores": [
+   "Incorrecta: El Gram no identifica especie ni resistencia.",
+   "Correcta",
+   "Incorrecta: El antibiograma lo da el cultivo, no el Gram.",
+   "Incorrecta: Se toma antes del antibiótico para no negativizarlo."
+  ],
+  "perla": "Gram orienta; el urocultivo, antes del antibiótico, confirma y da la sensibilidad.",
+  "fuentes": [
+   "Simerville JA et al. 2005",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L23",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 6 · Gram de secreción vaginal (variante B12)",
+  "tipo": "directa",
+  "nivel": "recordar",
+  "enunciado": "En un centro de salud se prepara el frotis de secreción vaginal para Gram (Nugent). Para extender la muestra, la interna debe:",
+  "opciones": [
+   "frotar el hisopo con presión sobre toda la superficie del portaobjetos",
+   "extender la secreción con otro portaobjetos como en un frotis de sangre",
+   "rodar el hisopo en círculos suaves en el centro del portaobjetos",
+   "mezclar la secreción con solución salina y depositar una gota gruesa"
+  ],
+  "correcta": 2,
+  "explicacion": "La clave de la cátedra es rodar el hisopo en círculos suaves en el centro de la lámina, sin frotar. Esta técnica viene del texto base (Henry) y no se confirmó en una fuente indexada.",
+  "distractores": [
+   "Incorrecta: Frotar altera las células y la morfología bacteriana.",
+   "Incorrecta: Esa es la técnica de la sangre, no de la secreción vaginal.",
+   "Correcta",
+   "Incorrecta: Se extiende el hisopo directamente; no se diluye ni se deposita gota."
+  ],
+  "perla": "Gram vaginal: rodar el hisopo en el centro de la lámina; no frotar.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023",
+   "Nugent RP et al. 1991"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L24",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 6 · Vaginosis, candidiasis y tricomoniasis",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "Una mujer consulta por flujo vaginal fino y homogéneo. El pH es mayor de 4,5, el test de aminas es positivo y el fresco muestra células clave. La interpretación más adecuada es:",
+  "opciones": [
+   "cumple al menos 3 de 4 criterios de Amsel: vaginosis bacteriana",
+   "tricomoniasis, porque las aminas positivas son exclusivas de Trichomonas",
+   "candidiasis, porque las células clave son levaduras en gemación",
+   "vaginosis solo si el Gram confirma necesariamente con Nugent"
+  ],
+  "correcta": 0,
+  "explicacion": "Amsel exige 3 de 4 criterios (flujo fino homogéneo, células clave, pH mayor de 4,5 y aminas positivas). Aquí se cumplen al menos tres: vaginosis bacteriana, sin necesidad de Gram.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: Las aminas positivas aparecen en vaginosis y tricomoniasis; la célula clave orienta a vaginosis.",
+   "Incorrecta: La candidiasis cursa con pH normal y pseudohifas; la célula clave es de vaginosis.",
+   "Incorrecta: Absoluto: tres criterios de Amsel bastan sin Gram."
+  ],
+  "perla": "Amsel: 3 de 4 criterios diagnostican vaginosis sin Gram; Nugent es el patrón de referencia.",
+  "fuentes": [
+   "Workowski KA et al. CDC 2021",
+   "Amsel R et al. 1983",
+   "Nugent RP et al. 1991"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L25",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 6 · Citología cervicovaginal",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "En una campaña de cribado, la interna rotativa debe tomar la citología del exocérvix y del endocérvix. El procedimiento correcto es:",
+  "opciones": [
+   "cepillo al exocérvix con giro de 360° y espátula de Ayre al endocérvix con media vuelta",
+   "espátula de Ayre y cepillo al endocérvix, ambos con giro de 360°",
+   "hisopo de algodón al exocérvix y cepillo al endocérvix con media vuelta",
+   "Ayre en el exocérvix con giro de 360° y cepillo en el endocérvix con media vuelta"
+  ],
+  "correcta": 3,
+  "explicacion": "La clave de la cátedra asigna la espátula de Ayre al exocérvix (360°) y el cepillo al endocérvix (media vuelta), con espéculo solo con agua. La guía europea no fija las rotaciones y rechaza el hisopo de algodón.",
+  "distractores": [
+   "Incorrecta: Instrumentos intercambiados: Ayre es del exocérvix y el cepillo, del endocérvix.",
+   "Incorrecta: Ayre se asigna al exocérvix y el cepillo se gira solo media vuelta.",
+   "Incorrecta: El hisopo de algodón es inapropiado para la citología.",
+   "Correcta"
+  ],
+  "perla": "Ayre = exocérvix 360°; cepillo = endocérvix media vuelta; solo agua en el espéculo.",
+  "fuentes": [
+   "Arbyn M et al. 2007 (guía europea)",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": false
+ },
+ {
+  "id": "L26",
+  "caso": "Orina y POC",
+  "subtema": "Tema 7 · Panel de drogas (variante)",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En un control preocupacional de una petrolera se aplica un panel inmunocromatográfico competitivo en orina. Todas las líneas de control (C) están presentes. Cocaína muestra una sola línea; THC muestra dos líneas, una de ellas muy tenue; anfetamina muestra dos líneas intensas. La interpretación más adecuada es:",
+  "opciones": [
+   "Positivo para THC y anfetamina, y negativo para cocaína",
+   "Positivo para los tres analitos, porque la línea tenue también cuenta",
+   "Positivo únicamente para cocaína",
+   "No interpretable, porque una línea tenue invalida el panel"
+  ],
+  "correcta": 2,
+  "explicacion": "En la prueba competitiva (analito pequeño) la línea T aparece si NO hay analito: una sola línea C es positivo y dos líneas, por tenue que sea la segunda, es negativo.",
+  "distractores": [
+   "Incorrecta: en la prueba competitiva la línea T aparece cuando NO hay analito",
+   "Incorrecta: dos líneas, por tenue que sea la T, es negativo",
+   "Correcta",
+   "Incorrecta: solo la ausencia de línea C invalida la prueba"
+  ],
+  "perla": "Drogas: una línea = positivo; dos líneas = negativo, aunque la T sea tenue.",
+  "fuentes": [
+   "Moeller KE et al. Mayo Clin Proc 2017",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L27",
+  "caso": "Orina y POC",
+  "subtema": "Tema 7 · Confirmatorio de drogas",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "En un trabajador de la petrolera, el panel inmunocromatográfico de drogas en orina resulta positivo. La prueba que debe solicitarse como confirmatoria es:",
+  "opciones": [
+   "Cromatografía acoplada a espectrometría de masas",
+   "Repetir el mismo casete con la muestra a 37 °C durante 12 h",
+   "Tira reactiva de orina con esterasa leucocitaria y nitritos",
+   "Hemograma con recuento diferencial"
+  ],
+  "correcta": 0,
+  "explicacion": "La inmunocromatografía es un tamizaje cualitativo con punto de corte y puede dar positivos falsos por reactividad cruzada; la confirmación se hace con GC/MS o LC-MS/MS.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: repetir el tamizaje no lo convierte en confirmatorio y el calor es un error",
+   "Incorrecta: son pruebas del urianálisis, no detectan drogas",
+   "Incorrecta: no identifica sustancias; es un examen de otro tema"
+  ],
+  "perla": "Tamizaje inmunocromatográfico; confirmación por GC/MS.",
+  "fuentes": [
+   "Moeller KE et al. Mayo Clin Proc 2017"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L28",
+  "caso": "Orina y POC",
+  "subtema": "Tema 7 · Estreptococo rápido",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "En niños y adolescentes con prueba rápida de antígeno para estreptococo negativa, la conducta más adecuada es:",
+  "opciones": [
+   "Descartar completamente la faringitis estreptocócica y dar el alta",
+   "Iniciar antibiótico solo con el puntaje clínico, sin cultivo",
+   "Repetir la prueba rápida después de 12 h",
+   "Realizar cultivo faríngeo de respaldo"
+  ],
+  "correcta": 3,
+  "explicacion": "En niños y adolescentes el antígeno negativo se confirma con cultivo porque su sensibilidad es limitada (85,8 %). En adultos no hace falta, por el bajo riesgo de fiebre reumática.",
+  "distractores": [
+   "Incorrecta: el negativo en niños no descarta: la sensibilidad rápida es 85,8 %",
+   "Incorrecta: la IDSA no autoriza decidir el antibiótico solo con la clínica",
+   "Incorrecta: repetir la misma prueba no la confirma; se usa el cultivo",
+   "Correcta"
+  ],
+  "perla": "Estreptococo rápido negativo: cultivo en el niño, no en el adulto.",
+  "fuentes": [
+   "Shulman ST et al. Clin Infect Dis 2012",
+   "McIsaac WJ et al. JAMA 2004"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L29",
+  "caso": "Orina y POC",
+  "subtema": "Tema 7 · Antígeno SARS-CoV-2",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "La interna rotativa atiende en un hospital básico del MSP a un paciente con 12 días de fiebre, tos y anosmia. El antígeno nasofaríngeo es negativo. La interpretación más adecuada es:",
+  "opciones": [
+   "Descarta completamente la infección, porque la especificidad es 99,1 %",
+   "No lo descarta, porque la sensibilidad baja y se confirma con RT-PCR",
+   "Es válido, porque el tiempo desde los síntomas no influye en el rendimiento",
+   "Se repite el antígeno con el hisopo a 37 °C para aumentar su sensibilidad"
+  ],
+  "correcta": 1,
+  "explicacion": "El antígeno rinde más en la primera semana (80,9 %) que en la segunda (53,8 %); con clínica compatible, un negativo no descarta y se confirma con RT-PCR.",
+  "distractores": [
+   "Incorrecta: la especificidad no informa sobre el negativo; la sensibilidad es 53,8 % en la segunda semana",
+   "Correcta",
+   "Incorrecta: la sensibilidad baja de 80,9 % a 53,8 % de la primera a la segunda semana",
+   "Incorrecta: el calor no es una maniobra que mejore la sensibilidad"
+  ],
+  "perla": "Antígeno negativo con clínica compatible: confirma con RT-PCR.",
+  "fuentes": [
+   "Dinnes J et al. Cochrane 2022"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L30",
+  "caso": "Líquidos corporales",
+  "subtema": "Tema 8 · GASA (variante)",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "Paciente con ascitis en un hospital básico del MSP: albúmina sérica 3,4 g/dL, albúmina del líquido ascítico 1,6 g/dL y proteína total del líquido 1,8 g/dL. La interpretación más adecuada es:",
+  "opciones": [
+   "Hipertensión portal; la proteína ascítica baja orienta a cirrosis",
+   "Sin hipertensión portal, porque la proteína total del líquido es baja",
+   "Peritonitis tuberculosa, porque un gradiente alto la confirma",
+   "Causa cardíaca, porque la proteína ascítica es menor de 2,5 g/dL"
+  ],
+  "correcta": 0,
+  "explicacion": "El GASA es 3,4 - 1,6 = 1,8 g/dL, igual o mayor que 1,1: hipertensión portal. Con proteína ascítica menor de 2,5 g/dL el patrón es de cirrosis.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: la proteína total es peor que el gradiente (55,6 % frente a 96,7 %)",
+   "Incorrecta: la peritonitis o tuberculosis cursan con GASA menor de 1,1",
+   "Incorrecta: la proteína alta (2,5 o más) orienta a causa cardíaca"
+  ],
+  "perla": "GASA de 1,1 g/dL o más: hipertensión portal, no importa la proteína total.",
+  "fuentes": [
+   "Runyon BA et al. Ann Intern Med 1992",
+   "Biggins SW et al. Hepatology 2021"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L31",
+  "caso": "Líquidos corporales",
+  "subtema": "Tema 8 · Patrón del LCR (variante)",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "Un paciente con fiebre y rigidez de nuca ingresa a un hospital básico del MSP. LCR: glucosa 18 mg/dL con glucemia simultánea de 90 mg/dL, proteínas 210 mg/dL y predominio de neutrófilos. La interpretación más adecuada es:",
+  "opciones": [
+   "Meningitis viral, porque la glucosa se conserva y predominan los linfocitos",
+   "Hemorragia subaracnoidea, porque las proteínas están muy altas",
+   "Normal, porque la glucosa no se interpreta con la glucemia",
+   "Meningitis bacteriana, con relación glucosa LCR/glucemia menor de 0,23"
+  ],
+  "correcta": 3,
+  "explicacion": "La relación 18/90 = 0,20 es menor de 0,23; con proteínas altas y neutrófilos el patrón es de meningitis bacteriana y no se espera el cultivo para iniciar antibiótico.",
+  "distractores": [
+   "Incorrecta: aquí la glucosa está baja y predominan neutrófilos",
+   "Incorrecta: la hemorragia se reconoce por sangre y xantocromía, no por este patrón",
+   "Incorrecta: la glucosa del LCR se compara siempre con la glucemia simultánea",
+   "Correcta"
+  ],
+  "perla": "Glucosa LCR baja frente a glucemia + neutrófilos + proteínas altas = bacteriana.",
+  "fuentes": [
+   "Spanos A et al. JAMA 1989",
+   "Tunkel AR et al. Clin Infect Dis 2004"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L32",
+  "caso": "Líquidos corporales",
+  "subtema": "Tema 8 · Tubos de LCR",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "En una punción lumbar con tres tubos numerados en el orden de salida, el tubo destinado al recuento celular y diferencial es:",
+  "opciones": [
+   "El primero, porque lleva el mayor volumen de líquido",
+   "El último, por ser el más limpio de sangre traumática",
+   "El segundo, porque debe refrigerarse para conservar las células",
+   "Cualquiera, porque la sangre de la punción no afecta el recuento"
+  ],
+  "correcta": 1,
+  "explicacion": "El último tubo es el menos contaminado por la sangre de la punción, por lo que el recuento no se infla; el primero va a química y el segundo a microbiología a temperatura ambiente.",
+  "distractores": [
+   "Incorrecta: el primero arrastra sangre de la punción y va a química y serología",
+   "Correcta",
+   "Incorrecta: el segundo es de microbiología y no se refrigera",
+   "Incorrecta: la sangre de punción infla el recuento: se usa el tubo más limpio"
+  ],
+  "perla": "Primero química, segundo microbiología, último recuento celular.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L33",
+  "caso": "Líquidos corporales",
+  "subtema": "Tema 8 · Sangre en el LCR",
+  "tipo": "directa",
+  "nivel": "analizar",
+  "enunciado": "Un LCR con sangre que se aclara del tubo 1 al 3 y sobrenadante incoloro corresponde a:",
+  "opciones": [
+   "Hemorragia subaracnoidea, porque hay sangre en el primer tubo",
+   "Meningitis bacteriana, porque el LCR no es transparente",
+   "Punción traumática",
+   "Hemorragia subaracnoidea, porque el sobrenadante debe ser incoloro"
+  ],
+  "correcta": 2,
+  "explicacion": "La sangre que se aclara del tubo 1 al 3 con sobrenadante incoloro es de la punción. En la hemorragia subaracnoidea es uniforme y el sobrenadante es xantocrómico.",
+  "distractores": [
+   "Incorrecta: la sangre subaracnoidea es uniforme en los tres tubos",
+   "Incorrecta: la sangre que se aclara no define meningitis; faltan glucosa y células",
+   "Correcta",
+   "Incorrecta: en la hemorragia el sobrenadante es xantocrómico"
+  ],
+  "perla": "Se aclara y es incoloro: punción. Uniforme y amarillo: subaracnoidea.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023",
+   "Wulff AB et al. Scand J Clin Lab Invest 2020"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L34",
+  "caso": "Líquidos corporales",
+  "subtema": "Tema 8 · Derrame pleural",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En un líquido pleural la proteína es 3,9 g/dL con proteína sérica de 6,0 g/dL (relación 0,65) y la relación de LDH líquido/suero es 0,4. El líquido es:",
+  "opciones": [
+   "Exudado, porque cumple al menos un criterio de Light",
+   "Trasudado, porque la relación de LDH no supera 0,6",
+   "Trasudado, porque debe cumplir los tres criterios para ser exudado",
+   "Derrame paraneumónico complicado que debe drenarse"
+  ],
+  "correcta": 0,
+  "explicacion": "La relación proteica de 0,65 supera 0,5, y basta un criterio de Light para clasificar exudado; el drenaje depende de pH o glucosa bajos o de pus, que aquí no constan.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: basta un criterio para exudado y la proteína supera 0,5",
+   "Incorrecta: un solo criterio de Light define exudado",
+   "Incorrecta: faltan pH bajo, glucosa baja o pus que lo definan"
+  ],
+  "perla": "Un solo criterio de Light basta para exudado.",
+  "fuentes": [
+   "Light RW et al. Ann Intern Med 1972"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L35",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 9 · Gota gruesa y frotis (variante)",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En una brigada del MSP en Esmeraldas, la gota gruesa de un paciente febril muestra Plasmodium. Para informar la especie y el porcentaje de parasitemia debe realizarse:",
+  "opciones": [
+   "Una nueva gota gruesa, porque concentra la sangre y conserva la morfología",
+   "Una gota gruesa fijada con metanol antes de teñir",
+   "Solo la prueba rápida, porque informa la especie y el porcentaje",
+   "Un frotis extendido fijado con metanol"
+  ],
+  "correcta": 3,
+  "explicacion": "El frotis extendido, fijado con metanol, conserva los eritrocitos íntegros: da la especie y el porcentaje. La gota gruesa detecta y cuenta, pero no identifica la especie con certeza.",
+  "distractores": [
+   "Incorrecta: la gota gruesa lisa los eritrocitos y borra la morfología fina",
+   "Incorrecta: fijarla impide la lisis de eritrocitos que da su sensibilidad",
+   "Incorrecta: la prueba rápida no da porcentaje de parasitemia",
+   "Correcta"
+  ],
+  "perla": "Gota gruesa detecta y cuenta; frotis da especie y porcentaje.",
+  "fuentes": [
+   "Tangpukdee N et al. Korean J Parasitol 2009",
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L36",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 9 · Pruebas rápidas de malaria",
+  "tipo": "directa",
+  "nivel": "analizar",
+  "enunciado": "Una prueba rápida HRP2 negativa en un paciente febril de zona con deleciones pfhrp2 se interpreta así:",
+  "opciones": [
+   "Descarta completamente malaria, porque la prueba rápida es confirmatoria",
+   "No la descarta; se confirma con gota gruesa por deleción de pfhrp2",
+   "Descarta malaria por P. falciparum, porque HRP2 solo detecta otras especies",
+   "Se repite la prueba rápida a 37 °C hasta que sea positiva"
+  ],
+  "correcta": 1,
+  "explicacion": "HRP2 es exclusiva de P. falciparum y el parásito puede tener delecionado pfhrp2 (25,7 % en la Amazonía peruana), con falso negativo; se confirma con gota gruesa.",
+  "distractores": [
+   "Incorrecta: es una prueba rápida y puede dar falso negativo",
+   "Correcta",
+   "Incorrecta: HRP2 es exclusiva de P. falciparum",
+   "Incorrecta: repetir con calor no resuelve la deleción del gen"
+  ],
+  "perla": "HRP2 negativa con fiebre y exposición no descarta malaria.",
+  "fuentes": [
+   "Maltha J et al. PLoS One 2012",
+   "Tangpukdee N et al. Korean J Parasitol 2009"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L37",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 9 · Leishmania frente a hemoparásitos",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "Un joven de zona cálida consulta en un centro de salud por una úlcera crónica en el antebrazo. El agente más probable y la muestra adecuada son:",
+  "opciones": [
+   "Trypanosoma cruzi; gota gruesa de sangre periférica",
+   "Plasmodium vivax; frotis extendido de sangre periférica",
+   "Leishmania; raspado del borde de la úlcera con Giemsa",
+   "Leishmania; gota gruesa de sangre periférica"
+  ],
+  "correcta": 2,
+  "explicacion": "Leishmania no es hemoparásito circulante: sus amastigotes están dentro de macrófagos del tejido y se buscan en el raspado del borde de la úlcera con Giemsa, cultivo o PCR.",
+  "distractores": [
+   "Incorrecta: T. cruzi es hemoparásito de la fase aguda y no se busca en la úlcera",
+   "Incorrecta: Plasmodium es intraeritrocitario y no produce úlceras cutáneas",
+   "Correcta",
+   "Incorrecta: los amastigotes están en el tejido, no en la sangre circulante"
+  ],
+  "perla": "Leishmania se busca en la lesión, no en sangre.",
+  "fuentes": [
+   "Aronson N et al. Clin Infect Dis 2016"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L38",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 9 · Trypanosoma cruzi",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "En la sospecha de infección crónica por T. cruzi, el estudio de laboratorio más adecuado es:",
+  "opciones": [
+   "Serología",
+   "Gota gruesa con Giemsa, porque concentra los tripomastigotes",
+   "Concentración de Strout con 5 a 10 mL de sangre",
+   "Microhematocrito con 0,3 a 0,5 mL de sangre"
+  ],
+  "correcta": 0,
+  "explicacion": "En la fase aguda hay tripomastigotes circulantes (examen directo, gota gruesa, Strout, microhematocrito). En la fase crónica el diagnóstico es serológico.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: la gota gruesa sirve en la fase aguda",
+   "Incorrecta: el Strout es una técnica de la fase aguda",
+   "Incorrecta: el microhematocrito es una técnica de la fase aguda"
+  ],
+  "perla": "Chagas agudo: parásito en sangre; crónico: serología.",
+  "fuentes": [
+   "Lopez-Albizu C et al. Front Parasitol 2023"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L39",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 10 · Dermatofitos (variante)",
+  "tipo": "vineta",
+  "nivel": "comprender",
+  "enunciado": "En un centro de salud se toma una escama de la piel del cuero cabelludo de un escolar con tiña. Los géneros que causan dermatofitosis son:",
+  "opciones": [
+   "Trichophyton y Aspergillus",
+   "Microsporum y Malassezia",
+   "Epidermophyton, Candida, Cryptococcus y Aspergillus",
+   "Trichophyton, Microsporum y Epidermophyton"
+  ],
+  "correcta": 3,
+  "explicacion": "Los dermatofitos son exactamente tres géneros: Trichophyton, Microsporum y Epidermophyton. Usan queratina como sustrato y se limitan a piel, pelo y uñas.",
+  "distractores": [
+   "Incorrecta: solo el primero es dermatofito; Aspergillus no lo es",
+   "Incorrecta: solo el primero es dermatofito; Malassezia causa pitiriasis versicolor",
+   "Incorrecta: solo el primero es dermatofito; los otros son levaduras",
+   "Correcta"
+  ],
+  "perla": "Dermatofitos: tres géneros; valida los dos elementos del par.",
+  "fuentes": [
+   "Murray PR et al. Microbiología médica 9.ª ed. 2021",
+   "Weitzman I, Summerbell RC. Clin Microbiol Rev 1995"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L40",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 10 · Malassezia y KOH",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "Un joven acude a un centro de salud con máculas hipopigmentadas en el dorso. El KOH de la escama muestra hifas cortas y levaduras agrupadas («espaguetis con albóndigas»). El agente más probable es:",
+  "opciones": [
+   "Trichophyton",
+   "Malassezia",
+   "Aspergillus",
+   "Epidermophyton"
+  ],
+  "correcta": 1,
+  "explicacion": "Malassezia es una levadura lipofílica de la piel; el KOH digiere la queratina y muestra hifas cortas con levaduras agrupadas, característico de la pitiriasis versicolor.",
+  "distractores": [
+   "Incorrecta: es dermatofito y no forma levaduras agrupadas",
+   "Correcta",
+   "Incorrecta: es un moho filamentoso y no una levadura de la piel",
+   "Incorrecta: es dermatofito de piel y uñas; no produce ese patrón"
+  ],
+  "perla": "KOH con «espaguetis con albóndigas»: Malassezia.",
+  "fuentes": [
+   "Murray PR et al. Microbiología médica 9.ª ed. 2021"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L41",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 10 · Antígenos fúngicos",
+  "tipo": "directa",
+  "nivel": "analizar",
+  "enunciado": "Un β-D-glucano negativo en la sospecha de criptococosis se interpreta así:",
+  "opciones": [
+   "Descarta completamente micosis invasora, porque el β-D-glucano detecta todos los hongos",
+   "Confirma Aspergillus, porque el β-D-glucano lo detecta con certeza en suero",
+   "No la descarta: Cryptococcus expresa poco β-D-glucano; se pide antígeno criptocócico",
+   "Se repite en LCR, porque esta prueba detecta la cápsula del hongo"
+  ],
+  "correcta": 2,
+  "explicacion": "El β-D-glucano detecta Candida, Aspergillus y Pneumocystis, pero Cryptococcus y Mucorales lo expresan poco; en la serie de Ostrosky-Zeichner solo 3 de 12 casos fueron positivos.",
+  "distractores": [
+   "Incorrecta: Cryptococcus y Mucorales escapan a esta prueba",
+   "Incorrecta: el glucano no distingue género y aquí no explica la sospecha",
+   "Correcta",
+   "Incorrecta: la cápsula la detecta el antígeno criptocócico, no el β-D-glucano"
+  ],
+  "perla": "Ningún antígeno negativo es absoluto; Cryptococcus: antígeno capsular.",
+  "fuentes": [
+   "Ostrosky-Zeichner L et al. Clin Infect Dis 2005",
+   "Murray PR et al. Microbiología médica 9.ª ed. 2021"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L42",
+  "caso": "Cervicovaginal y micosis",
+  "subtema": "Tema 10 · Cultivo Sabouraud",
+  "tipo": "directa",
+  "nivel": "comprender",
+  "enunciado": "En el agar Sabouraud para aislar dermatofitos, la cicloheximida se añade porque:",
+  "opciones": [
+   "Inhibe mohos contaminantes y Cryptococcus, no los dermatofitos",
+   "Inhibe las bacterias contaminantes, igual que el cloranfenicol",
+   "Inhibe a los dermatofitos y favorece el crecimiento de levaduras",
+   "Convierte los hongos dimórficos de moho en levadura"
+  ],
+  "correcta": 0,
+  "explicacion": "El Sabouraud es medio ácido con glucosa. El cloranfenicol inhibe bacterias; la cicloheximida inhibe mohos contaminantes y Cryptococcus sin afectar a los dermatofitos.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: las bacterias las inhibe el cloranfenicol",
+   "Incorrecta: los dermatofitos no son inhibidos por ella",
+   "Incorrecta: la conversión depende de la temperatura (25 °C y 37 °C)"
+  ],
+  "perla": "Cloranfenicol frena bacterias; cicloheximida frena mohos contaminantes.",
+  "fuentes": [
+   "Murray PR et al. Microbiología médica 9.ª ed. 2021"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L43",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 11 · Error preanalítico de gasometría",
+  "tipo": "directa",
+  "nivel": "analizar",
+  "enunciado": "En una gasometría arterial, el K⁺ falsamente elevado con pH, pO₂ y pCO₂ casi sin cambios indica como error preanalítico:",
+  "opciones": [
+   "Burbuja de aire en la jeringa",
+   "Demora a temperatura ambiente",
+   "Heparina líquida en exceso",
+   "Hemólisis de la muestra"
+  ],
+  "correcta": 3,
+  "explicacion": "La hemólisis libera potasio intracelular y solo eleva el K⁺ de forma falsa; el aire, la demora y la heparina líquida dejan una huella en pO₂, pH, pCO₂ o HCO₃⁻.",
+  "distractores": [
+   "Incorrecta: el aire lleva la pO₂ a unos 150 mmHg y baja la pCO₂",
+   "Incorrecta: la demora baja el pH, sube la pCO₂ y el lactato",
+   "Incorrecta: diluye y baja pCO₂ y HCO₃⁻, sin elevar el K⁺",
+   "Correcta"
+  ],
+  "perla": "Hemólisis: solo sube K⁺; el resto casi no cambia.",
+  "fuentes": [
+   "Baird G. Biochem Med 2013",
+   "Çuhadar S et al. Biochem Med 2022"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L44",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 11 · Punción arterial",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "En la prueba de Allen modificada, un color normal en menos de 10 s se interpreta como:",
+  "opciones": [
+   "Circulación colateral deficiente; la punción está contraindicada",
+   "Circulación colateral adecuada; puede puncionarse la radial",
+   "Prueba inválida, porque el color debe regresar en más de 10 s",
+   "Debe puncionarse la arteria cubital, que es el sitio de elección"
+  ],
+  "correcta": 1,
+  "explicacion": "En la prueba de Allen modificada se ocluyen radial y cubital, se cierra el puño, se suelta la cubital y un color normal en menos de 10 s indica colateral adecuada; la radial es de elección.",
+  "distractores": [
+   "Incorrecta: el color normal en menos de 10 s indica colateral adecuada",
+   "Correcta",
+   "Incorrecta: un regreso en menos de 10 s es el resultado normal",
+   "Incorrecta: el sitio de elección es la arteria radial"
+  ],
+  "perla": "Allen modificada: color normal en menos de 10 s = colateral adecuada.",
+  "fuentes": [
+   "Dev SP et al. N Engl J Med 2011"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L45",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 11 · Transporte del hemocultivo",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "En un hospital básico del MSP se obtienen dos frascos de hemocultivo en una guardia nocturna, pero el laboratorio recibe muestras solo por la mañana. La conducta correcta es:",
+  "opciones": [
+   "Refrigerarlos hasta que abra el laboratorio, para frenar a los contaminantes",
+   "Congelarlos para conservar el microorganismo hasta la mañana siguiente",
+   "Mantenerlos a temperatura ambiente y enviarlos pronto para incubar",
+   "Esperar 12 h antes de enviarlos, para que los gérmenes crezcan en el frasco"
+  ],
+  "correcta": 2,
+  "explicacion": "Lo que busca bacterias lábiles no se enfría: el hemocultivo se transporta a temperatura ambiente y se incuba sin demora; las incubaciones con demora pierden rendimiento.",
+  "distractores": [
+   "Incorrecta: el frío mata bacterias lábiles y negativiza el cultivo",
+   "Incorrecta: congelar destruye los microorganismos",
+   "Correcta",
+   "Incorrecta: la demora a la incubación pierde rendimiento"
+  ],
+  "perla": "Hemocultivo: nunca frío; incuba de inmediato.",
+  "fuentes": [
+   "Doern GV et al. Clin Microbiol Rev 2019",
+   "Ling CL et al. PLoS One"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L46",
+  "caso": "Sepsis y gasometría",
+  "subtema": "Tema 11 · Toma del hemocultivo",
+  "tipo": "excepto",
+  "nivel": "comprender",
+  "enunciado": "Para reducir la contaminación de un hemocultivo en un adulto se recomienda lo siguiente, EXCEPTO:",
+  "opciones": [
+   "Desinfectar la piel con alcohol-clorhexidina y dejarla secar al menos 30 s",
+   "Limpiar el tapón del frasco con alcohol isopropílico al 70 %",
+   "Tomar 2 o 3 punciones en sitios distintos, un set por punción",
+   "Puncionar apenas se aplica la clorhexidina, sin esperar a que seque"
+  ],
+  "correcta": 3,
+  "explicacion": "El antiséptico húmedo no ha actuado: hay que dejarlo secar al menos 30 s. Las demás medidas (tapón, 2 o 3 sets por punción en sitios distintos) reducen la contaminación.",
+  "distractores": [
+   "Incorrecta: el antiséptico solo actúa al secar; es correcta",
+   "Incorrecta: el tapón también contamina; es correcta",
+   "Incorrecta: un solo set impide distinguir contaminante; es correcta",
+   "Correcta"
+  ],
+  "perla": "Piel con alcohol-clorhexidina y esperar 30 s antes de puncionar.",
+  "fuentes": [
+   "Doern GV et al. Clin Microbiol Rev 2019"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L47",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 12 · Coccidios y Kinyoun",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "En un paciente con VIH y diarrea persistente con coproparasitario de rutina negativo, el estudio que debe solicitarse de forma expresa es:",
+  "opciones": [
+   "Tinción de Kinyoun para coccidios, solicitada de forma expresa",
+   "Sudan III en heces, porque confirma grasa neutra en las heces",
+   "Leucocitos fecales, para establecer la causa de la diarrea persistente",
+   "D-xilosa en heces, para evaluar la mucosa del intestino delgado"
+  ],
+  "correcta": 0,
+  "explicacion": "Cryptosporidium, Cyclospora y Cystoisospora no se detectan en el coproparasitario de rutina; exigen tinción ácido-alcohol resistente modificada solicitada expresamente.",
+  "distractores": [
+   "Correcta",
+   "Incorrecta: el Sudan III confirma esteatorrea, no busca coccidios",
+   "Incorrecta: no deben usarse para establecer la causa de la diarrea",
+   "Incorrecta: la D-xilosa se mide en sangre u orina, no en heces"
+  ],
+  "perla": "Kinyoun: coccidios, y se pide expresamente.",
+  "fuentes": [
+   "Shane AL et al. Clin Infect Dis 2017",
+   "Garcia LS et al. Clin Microbiol Rev 2018"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L48",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 12 · Malabsorción",
+  "tipo": "vineta",
+  "nivel": "analizar",
+  "enunciado": "Un adulto con diarrea crónica tiene Sudan III positivo y elastasa fecal normal. El siguiente estudio que evalúa la mucosa intestinal es:",
+  "opciones": [
+   "D-xilosa medida en heces",
+   "D-xilosa medida en sangre u orina",
+   "Azúcares reductores y pH fecal ácido",
+   "Tinción de Kinyoun"
+  ],
+  "correcta": 1,
+  "explicacion": "El Sudan III confirma la grasa; con elastasa normal el páncreas se descarta y la D-xilosa, que se absorbe sin digestión, evalúa la mucosa intestinal en sangre u orina.",
+  "distractores": [
+   "Incorrecta: la D-xilosa no se mide en heces",
+   "Correcta",
+   "Incorrecta: orientan a carbohidratos, no a la mucosa",
+   "Incorrecta: busca coccidios, no evalúa absorción"
+  ],
+  "perla": "D-xilosa: mucosa, medida en sangre u orina.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023",
+   "Vanga RR et al. Clin Gastroenterol Hepatol"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L49",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 12 · Carbohidratos en heces",
+  "tipo": "directa",
+  "nivel": "aplicar",
+  "enunciado": "En un lactante que recibe lactosa, las heces con pH ácido y azúcares reductores positivos se interpretan como:",
+  "opciones": [
+   "Esteatorrea, confirmada por el pH ácido",
+   "Insuficiencia pancreática exocrina, confirmada por azúcares reductores",
+   "Malabsorción de carbohidratos por fermentación bacteriana",
+   "Diarrea por coccidios, confirmada por azúcares reductores"
+  ],
+  "correcta": 2,
+  "explicacion": "Los carbohidratos no absorbidos fermentan por bacterias y acidifican las heces; pH ácido con azúcares reductores indica malabsorción de carbohidratos, como lactosa.",
+  "distractores": [
+   "Incorrecta: la grasa se confirma con Sudan III",
+   "Incorrecta: el páncreas se evalúa con elastasa fecal",
+   "Correcta",
+   "Incorrecta: los coccidios se buscan con Kinyoun"
+  ],
+  "perla": "pH ácido + azúcares reductores = carbohidratos; Sudan III = grasa.",
+  "fuentes": [
+   "Henry 24.ª ed. 2023"
+  ],
+  "visto": true
+ },
+ {
+  "id": "L50",
+  "caso": "Hemoparásitos y diarrea",
+  "subtema": "Tema 12 · C. difficile",
+  "tipo": "vineta",
+  "nivel": "aplicar",
+  "enunciado": "Una paciente hospitalizada que recibió antibiótico hace una semana presenta 4 deposiciones líquidas en 24 h sin otra explicación. La conducta diagnóstica más adecuada es:",
+  "opciones": [
+   "PCR sola en una muestra de heces formada",
+   "Leucocitos fecales; si son negativos se descarta C. difficile",
+   "Repetir la prueba cada 7 días como control de curación",
+   "GDH más toxina, con PCR si discordan, en heces no formadas"
+  ],
+  "correcta": 3,
+  "explicacion": "C. difficile se busca en heces no formadas con 3 o más deposiciones sin explicación en 24 h, con algoritmo de varios pasos; no se repite en 7 días ni como control de curación.",
+  "distractores": [
+   "Incorrecta: no se estudian heces formadas ni se usa PCR sola",
+   "Incorrecta: no establecen la causa; no descartan la infección",
+   "Incorrecta: no se repite en 7 días ni como control de curación",
+   "Correcta"
+  ],
+  "perla": "Antibiótico + diarrea: algoritmo de varios pasos en heces no formadas.",
+  "fuentes": [
+   "McDonald LC et al. Clin Infect Dis 2018"
+  ],
+  "visto": true
+ }
+]
