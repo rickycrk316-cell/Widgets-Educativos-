@@ -107,4 +107,4 @@ Esquema por pregunta: `id, caso, subtema, tipo (vineta|directa|excepto), nivel (
 - Reglas: solo datos presentes en las partes del widget (ya verificados); ≥55 % viñetas, 2–3 EXCEPTO, posición de la correcta balanceada, distractores plausibles, sin «todas/ninguna».
 - H2 (haiku): recorre ambas listas contra el widget, informa claves dudosas → orquestador corrige.
 - Orquestador: une, ajusta textos de `index.html`, publica con `publish_files`, registra slug aquí.
-- [ ] S1 · [x] S2 (sin sesgo de longitud) · [ ] H2 · [ ] publicado
+- [x] S1 · [x] S2 (sin sesgo de longitud) · [x] H2 (4 arreglos menores; `cap` = Capnografía, no consulta) · [x] publicado (claude.ai/artifact/FRGTpCg11kWPkna5qMkrCU, slug 74c35219-bc59-4035-8785-283c78914cf5; copia de las preguntas en `simulacro_preguntas.json`)
