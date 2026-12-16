@@ -87,3 +87,26 @@ Núcleo 20/80: la determinación social explica la salud por procesos colectivos
 
 Texto en `scratchpad/gpc14/gpc.txt`; páginas PDF: cap. 4 (47–60), cap. 5 (61–72), 6.2 dolor (79–94), caps. 7–10 (170–197), cap. 11 duelo (198–206), Anexo 2 escalas y NECPAL (209–225), Anexo 3 Buckman (226–234), Anexo 6 vía SC (271–275), Anexo 7 opioides (276–280). Extracciones Haiku: `x1_cap4_5_necpal.md`, `x2_dolor_sc_opioides.md`, `x3_buckman_familia_duelo.md`. Cita: «Ministerio de Salud Pública del Ecuador. Cuidados paliativos. Guía de Práctica Clínica. Quito: MSP, Dirección Nacional de Normatización; 2014.» con la página. Luego: Sonnet actualiza A (NECPAL, necesidades, dolor, vía SC completa, anexo 7) y otro Sonnet actualiza B (Buckman según anexo 3, conspiración de silencio, claudicación familiar, sedación, duelo cap. 11); perlas `caces` para datos de la GPC; republicar artefactos A y B.
 - **NECPAL no entra en el examen** (indicación de la Dra. Pozo, 16 dic.): en el widget A se conserva en el detalle de «Paliativos» (no se recorta), pero sale del núcleo, del Panorama y de la lista `nucleo`; sin perlas ni simulador de NECPAL. Prioridad de la ronda 3: dolor y opioides (anexo 7), vía SC (anexo 6), Buckman y conspiración de silencio (anexo 3), duelo (cap. 11), necesidades y toma de decisiones (caps. 4–5).
+
+## Ronda 4 (2026-12-16): imágenes generadas (Gemini, Nano Banana)
+
+Regla del kit: `figure.fig>img[src=data:image/jpeg;base64]+figcaption` (JPEG ≤760 px de ancho, calidad ≈82, con Pillow); la figcaption interpreta (qué mirar, por qué, con qué se confunde) y lleva la clave de los números con `[n]`. Imágenes sin texto: solo números en círculos; el significado va en la figcaption. Se insertan tras el `h2` indicado (fuera de `.duo`, `ol.tl` y acordeones). Luego construir, probar, commit y republicar.
+
+| Archivo | Widget · parte · tras el h2 | Clave de la figcaption (fuente) |
+|---|---|---|
+| C1_lengua_zonas | C · 13_dx · «Lengua» | 1 punta: Corazón y Pulmón; 2 bordes: Hígado y Vesícula; 3 centro: Bazo y Estómago; 4 raíz: Riñón (Maciocia) |
+| C2_cuatro_lenguas | C · 13_dx · «Lengua» | 1 pálida y delgada: deficiencia de Xue; 2 roja sin saburra: deficiencia de Yin; 3 roja con saburra amarilla espesa: calor por exceso; 4 pálida, hinchada, marcas dentales: deficiencia de Qi de Bazo con humedad (Maciocia; preguntas modelo) |
+| C3_pulso_posiciones | C · 13_dx · «Pulso» | 1–3 muñeca izquierda cun/guan/chi: Corazón, Hígado, Riñón; 4–6 derecha: Pulmón, Bazo, Riñón; guan a la altura de la apófisis estiloides (Maciocia) |
+| C4_rueda_cinco_elementos | C · 12_cli · «Cinco Elementos o Procesos» | anillo = Sheng (generación), estrella = Ke (control) (Maciocia, Lozano) |
+| C5_yinyang_desequilibrios | C · 12_cli · «Yin-Yang» | 1 equilibrio; 2 exceso de Yang (calor lleno); 3 exceso de Yin (frío lleno); 4 deficiencia de Yin (calor vacío); 5 deficiencia de Yang (frío vacío) (Maciocia) |
+| C6_tecnicas_mtc | C · 14_tx · «Técnicas de la MTC» | 1 acupuntura; 2 moxibustión indirecta; 3 ventosa estática; 4 ventosa deslizante con aceite (material docente) |
+| C7_oreja_microsistema | C · 11_fis · «Microsistemas» | somatotopía auricular invertida, según la propuesta de la auriculoterapia |
+| C8_fractales | C · 11_fis · «Complejidad, caos, fractales y resonancia» | autosemejanza a distintas escalas |
+| C9_dilucion_CH | C · 14x_hom · «Preparación: tintura madre, dilución y dinamización» | 1 tintura madre; 2 1 + 99 (1 CH); 3 sucusión; 4 2 CH (material docente) |
+| A1_sc_sitios | A · 14x_sc · «Sitios de punción» | 1 infraclavicular; 2 deltoidea; 3 abdomen; 4 cara anteroexterna del muslo (GPC 2014, anexo 6) |
+| A2_sc_tecnica | A · 14x_sc · «Técnica de colocación y cuidados» | pliegue y catlon a 45°; fijación con apósito transparente (GPC 2014, anexo 6) |
+| A3_via_dolor | A · 11_fis · «De la lesión al sufrimiento» | 1 transducción; 2 transmisión; 3 percepción; 4 modulación descendente |
+| A4_eva | A · 13_dx · «Del número de EVA al escalón» | 1–3 escalón 1; 4–6 escalón 2; 7–10 escalón 3 (GPC 2017) |
+| B1_entorno_malas_noticias | B · 14_tx · «Protocolo de seis etapas de Buckman» | etapa A: privacidad, sentados al mismo nivel, sin barreras, acompañante, pañuelos (GPC 2014, anexo 3) |
+| B2_conspiracion_silencio | B · 12_cli · «Reacciones de la familia y conspiración de silencio» | familia que oculta para proteger; paciente aislado (GPC 2014, anexo 3) |
+| B3_proceso_dual | B · 11_fis · «Modelos del duelo y de la adaptación» | oscilación entre orientación a la pérdida y a la restauración (Stroebe y Schut) |
