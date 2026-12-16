@@ -62,3 +62,23 @@ Núcleo 20/80: la determinación social explica la salud por procesos colectivos
 
 - [x] A, B y C construidos y validados (0 errores), probados en navegador (0 fallas), README y commit.
 - [ ] Pendiente: con la GPC MSP Cuidados paliativos 2014 (anexos 3, 6, 7; caps. 4, 6.2, 11) completar en A la pestaña «Vía SC» (sitios de punción, fármacos de uso SC, incompatibilidades) y contrastar Buckman (B) y duelo con la guía.
+
+## Ronda 2 (2026-12-16): material del docente y formato del examen
+
+**Examen:** miércoles 16 dic., 17:00, 1 h. 50 preguntas: 25 de MTC/componente 1 (Dres. Rangles, Ordoñez y Sangoquiza) y 25 de cuidados paliativos. Según el Dr. Sangoquiza, las preguntas son «más de razonamiento que de memoria» y salen todas de los documentos que envió. Lo más difícil para los estudiantes: Yin-Yang, **exceso y deficiencia**, y los **5 elementos con el órgano que simboliza cada uno**.
+
+**Fuente de verdad del componente 1 = material docente** (adjuntos; precedencia sobre fuentes secundarias). Extracciones en `scratchpad/dr/`: `tecnicas.md` (Técnicas en MTC), `homotox.md` (Principios de bioregulación y homotoxicología), `homeopatia1.md` y `homeopatia2.md`; preguntas modelo en `dr/preguntas.txt`. Se citan como «[Material docente] Título. Quito: PUCE, Desarrollo Humano 5; 2026», junto con la bibliografía de las preguntas: Lozano 2016 (cinco elementos), Kappstein 1985 (8 principios, Natura Medicatrix 10), Matos 2021 (Healthcare 9(2):177, doi:10.3390/healthcare9020177), Fioranelli 2019 (OAMJMS 7(18):3053–60, doi:10.3889/oamjms.2019.775), Smit 2009 (TEE).
+
+**Cómo preguntan (10 preguntas modelo):** viñeta (edad + síntoma + contexto) → «dentro del modelo X…» → 4 opciones de la misma categoría (otros elementos, otras combinaciones de los 8 principios, otras fases de la TEE, ventosa estática vs deslizante). Se resuelve traduciendo cada hallazgo a su categoría:
+- emoción → elemento (ira/frustración → Madera);
+- inicio agudo + pulso superficial → Exterior; aversión al frío + saburra blanca → Frío;
+- lengua pálida y delgada + pulso débil → deficiencia de Xue;
+- deficiencia → tonificar (aguja con movimientos suaves y lentos); exceso → sedar/dispersar;
+- frío o deficiencia de Yang → moxibustión (*Artemisia vulgaris*);
+- aceite + copa que se desplaza → ventosas deslizantes;
+- fitoterapia + fármacos crónicos → evaluar interacciones;
+- medicina de regulación de sistemas → enfermedad = desregulación de redes biológicas interconectadas;
+- signos inflamatorios agudos → fase de inflamación (humoral);
+- de deposición a impregnación → división **regulación/compensación** (izquierda: tiende a recuperar la homeostasis; derecha: predominan mecanismos compensatorios).
+
+**Cambios al widget C (sin preguntas de opción múltiple, regla del repo):** alinear terminología y contenido con el material docente; tabla de los 4 desequilibrios Yin-Yang (exceso/deficiencia de cada uno: calor y frío llenos y vacíos) con sus signos; tabla completa de los 5 elementos (órgano Zang, víscera Fu, emoción, color, estación, sabor, órgano de los sentidos, tejido) y ciclos Sheng/Ke; tonificación vs sedación; técnicas según `tecnicas.md`; TEE según `homotox.md` (fases y división regulación/compensación); homeopatía según los dos PDF; recuadro «Cómo pregunta el examen» en el Panorama del razonamiento (patrón, sin preguntas); simuladores de razonamiento: hallazgos → elemento, → 8 principios, → exceso/deficiencia de Yin o Yang, → técnica, → fase TEE. Los widgets A y B no cambian en esta ronda (no hubo material nuevo de paliativos).
