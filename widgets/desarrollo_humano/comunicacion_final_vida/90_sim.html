@@ -4,82 +4,82 @@ function dcDx(dc){
   var nuc=h.indexOf('nuc')>=0, det=h.indexOf('det')>=0, ot=h.indexOf('ot')>=0, sui=h.indexOf('sui')>=0;
   if(!s){out(dc,'<p>Elige si la persona querida sigue viva o ya murió. Si murió, indica la edad del doliente, los meses transcurridos, los hallazgos y cuántos de los 8 síntomas acompañantes presenta.</p>');return;}
   if(s==='vivo'){
-    h2='<p><b>Clasificación:</b> duelo anticipado (la persona aún vive); el trastorno de duelo prolongado exige que haya ocurrido la muerte [3].</p>'
-     +'<p><b>Conducta:</b> informar, normalizar la tristeza y el miedo, dar permiso para despedirse y buscar factores de riesgo (síntomas de duelo previos, depresión) que justifiquen más seguimiento [21].</p>';
-    if(sui){h2+='<p><b>Alarma:</b> ideación suicida; se evalúa de inmediato y se deriva a salud mental [3].</p>';}
-    h2+='<span class="cf">Si la persona hubiera muerto hace 12 meses o más con síntomas nucleares y deterioro → se valoraría el trastorno de duelo prolongado [3].</span>';
+    h2='<p><b>Clasificación:</b> duelo anticipado (la persona aún vive); el trastorno de duelo prolongado exige que haya ocurrido la muerte [4].</p>'
+     +'<p><b>Conducta:</b> informar, normalizar la tristeza y el miedo, dar permiso para despedirse y buscar factores de riesgo (síntomas de duelo previos, depresión) que justifiquen más seguimiento [24].</p>';
+    if(sui){h2+='<p><b>Alarma:</b> ideación suicida; se evalúa de inmediato y se deriva a salud mental [4].</p>';}
+    h2+='<span class="cf">Si la persona hubiera muerto hace 12 meses o más con síntomas nucleares y deterioro → se valoraría el trastorno de duelo prolongado [4].</span>';
     out(dc,h2);return;
   }
   if(!e){out(dc,'<p>Indica si el doliente es adulto o niño o adolescente, porque el tiempo mínimo cambia.</p>');return;}
   if(isNaN(m)||m<0){out(dc,'<p>Indica los meses desde la muerte.</p>');return;}
   var min=(e==='nino')?6:12, a8=isNaN(a)?0:a;
-  if(sui){h2+='<p><b>Alarma:</b> ideación suicida; evaluación urgente y derivación a salud mental, sin esperar el tiempo mínimo [3].</p>';}
-  if(ot){h2+='<p><b>Exclusión:</b> si otro trastorno (depresión mayor, estrés postraumático, sustancias) explica mejor los síntomas, no se diagnostica duelo prolongado y se trata ese trastorno [3].</p>';}
+  if(sui){h2+='<p><b>Alarma:</b> ideación suicida; evaluación urgente y derivación a salud mental, sin esperar el tiempo mínimo [4].</p>';}
+  if(ot){h2+='<p><b>Exclusión:</b> si otro trastorno (depresión mayor, estrés postraumático, sustancias) explica mejor los síntomas, no se diagnostica duelo prolongado y se trata ese trastorno [4].</p>';}
   if(m<6){
-    h2+='<p><b>Clasificación:</b> duelo en curso, dentro de lo esperable; no cumple el tiempo de ninguna clasificación (CIE-11 ≥6 meses; DSM-5-TR ≥'+min+' meses) [3] [4].</p>'
-     +'<p><b>Conducta:</b> acompañar, validar, informar sobre qué es normal y no medicalizar [4]. Reevalúa hacia los 6 meses, cuando los indicadores negativos suelen haber alcanzado su máximo [9].</p>'
-     +'<span class="cf">Si hubiera pasado el tiempo mínimo y persistieran los síntomas nucleares con deterioro → se valoraría el trastorno de duelo prolongado [3] [4].</span>';
+    h2+='<p><b>Clasificación:</b> duelo en curso, dentro de lo esperable; no cumple el tiempo de ninguna clasificación (CIE-11 ≥6 meses; DSM-5-TR ≥'+min+' meses) [4] [5].</p>'
+     +'<p><b>Conducta:</b> acompañar, validar, informar sobre qué es normal y no medicalizar [5]. Reevalúa hacia los 6 meses, cuando los indicadores negativos suelen haber alcanzado su máximo [10].</p>'
+     +'<span class="cf">Si hubiera pasado el tiempo mínimo y persistieran los síntomas nucleares con deterioro → se valoraría el trastorno de duelo prolongado [4] [5].</span>';
     out(dc,h2);return;
   }
   if(!nuc||!det){
-    h2+='<p><b>Clasificación:</b> '+m+' meses; '+(m<min?'cumple el tiempo de la CIE-11 pero aún no el del DSM-5-TR':'cumple el tiempo')+', pero faltan '+(!nuc?'los síntomas nucleares':'')+(!nuc&&!det?' y ':'')+(!det?'el deterioro funcional':'')+' para diagnosticar [3] [4].</p>'
-     +'<p><b>Conducta:</b> duelo sin criterios de trastorno; acompañar y dar seguimiento, con mayor atención si hay factores de riesgo [21].</p>'
-     +'<span class="cf">Si aparecieran anhelo o preocupación casi diarios con deterioro funcional que exceda la norma cultural → se valoraría duelo prolongado [3].</span>';
+    h2+='<p><b>Clasificación:</b> '+m+' meses; '+(m<min?'cumple el tiempo de la CIE-11 pero aún no el del DSM-5-TR':'cumple el tiempo')+', pero faltan '+(!nuc?'los síntomas nucleares':'')+(!nuc&&!det?' y ':'')+(!det?'el deterioro funcional':'')+' para diagnosticar [4] [5].</p>'
+     +'<p><b>Conducta:</b> duelo sin criterios de trastorno; acompañar y dar seguimiento, con mayor atención si hay factores de riesgo [24].</p>'
+     +'<span class="cf">Si aparecieran anhelo o preocupación casi diarios con deterioro funcional que exceda la norma cultural → se valoraría duelo prolongado [4].</span>';
     out(dc,h2);return;
   }
   if(m<min){
-    h2+='<p><b>Clasificación:</b> cumple el tiempo de la CIE-11 (≥6 meses) con síntomas nucleares y deterioro: puede corresponder a trastorno de duelo prolongado según la CIE-11 [4]. Aún no cumple el tiempo del DSM-5-TR (≥'+min+' meses) [3].</p>'
-     +'<p><b>Conducta:</b> derivar a evaluación en salud mental y ofrecer psicoterapia del duelo; reevaluar el criterio DSM-5-TR al cumplir el tiempo [22].</p>'
-     +'<span class="cf">Si hubieran pasado '+min+' meses o más y hubiera 3 o más síntomas acompañantes → cumpliría también los criterios del DSM-5-TR [3].</span>';
+    h2+='<p><b>Clasificación:</b> cumple el tiempo de la CIE-11 (≥6 meses) con síntomas nucleares y deterioro: puede corresponder a trastorno de duelo prolongado según la CIE-11 [5]. Aún no cumple el tiempo del DSM-5-TR (≥'+min+' meses) [4].</p>'
+     +'<p><b>Conducta:</b> derivar a evaluación en salud mental y ofrecer psicoterapia del duelo; reevaluar el criterio DSM-5-TR al cumplir el tiempo [25].</p>'
+     +'<span class="cf">Si hubieran pasado '+min+' meses o más y hubiera 3 o más síntomas acompañantes → cumpliría también los criterios del DSM-5-TR [4].</span>';
     out(dc,h2);return;
   }
   if(a8>=3){
-    h2+='<p><b>Clasificación:</b> trastorno de duelo prolongado: tiempo ≥'+min+' meses, síntoma nuclear, '+a8+' de 8 síntomas acompañantes y deterioro [3].</p>';
+    h2+='<p><b>Clasificación:</b> trastorno de duelo prolongado: tiempo ≥'+min+' meses, síntoma nuclear, '+a8+' de 8 síntomas acompañantes y deterioro [4].</p>';
   } else {
-    h2+='<p><b>Clasificación:</b> cumple el tiempo y los síntomas nucleares, pero tiene '+a8+' síntomas acompañantes (se requieren al menos 3 de 8 en el DSM-5-TR) [3]. Puede cumplir la CIE-11, que no fija un número de síntomas [4].</p>';
+    h2+='<p><b>Clasificación:</b> cumple el tiempo y los síntomas nucleares, pero tiene '+a8+' síntomas acompañantes (se requieren al menos 3 de 8 en el DSM-5-TR) [4]. Puede cumplir la CIE-11, que no fija un número de síntomas [5].</p>';
   }
-  h2+='<p><b>Conducta:</b> derivar a psicoterapia específica del duelo [22]; si hay depresión asociada, tratarla. <span class="rem">↪ Posología en «Duelo»</span></p>'
-   +'<span class="cf">Si otro trastorno explicara mejor los síntomas, o el duelo no excediera la norma cultural → no se diagnosticaría duelo prolongado [3].</span>';
+  h2+='<p><b>Conducta:</b> derivar a psicoterapia específica del duelo [25]; si hay depresión asociada, tratarla. <span class="rem">↪ Posología en «Duelo»</span></p>'
+   +'<span class="cf">Si otro trastorno explicara mejor los síntomas, o el duelo no excediera la norma cultural → no se diagnosticaría duelo prolongado [4].</span>';
   out(dc,h2);
 }
 function dcTx(dc){
   var s=sel(dc,'sit')[0], p=sel(dc,'pide')[0], h='';
-  if(!s){out(dc,'<p>Elige la situación para identificar en qué etapa del protocolo de Buckman estás y cómo responder.</p>');return;}
+  if(!s){out(dc,'<p>Elige la situación para identificar en qué etapa del protocolo de Buckman (A–F) estás y cómo responder.</p>');return;}
   if(s==='fam'){
     if(!p){out(dc,'<p>Indica si la paciente ha preguntado por su enfermedad, porque cambia la conducta.</p>');return;}
-    h='<p><b>Etapa:</b> Entorno, Percepción e Invitación, con abordaje de la conspiración de silencio [2] [1].</p>'
-     +'<p><b>Respuesta:</b> recibe a la familia en privado, explora el miedo y empatiza: «¿Qué le preocupa que pase si se lo contamos? Entiendo que quiera protegerla» [2] [7].</p>';
+    h='<p><b>Etapa:</b> B «Basarnos en lo que el paciente sabe» y C «Conocer lo que el paciente quiere saber», con manejo de la conspiración de silencio [1].</p>'
+     +'<p><b>Respuesta:</b> la conspiración es «un acto de amor». Explora las razones («¿Qué le preocupa que pase si se lo contamos?»), evalúa el costo emocional para la familia y negocia el acceso a la paciente [1] [8].</p>';
     if(p==='si'){
-      h+='<p><b>Conducta:</b> conspiración desadaptativa: la paciente quiere saber. Acuerda con la familia que no se le mentirá si pregunta, ofrece estar presentes y ofrece hablar con ella, incluso a solas si lo pide [2] [6].</p>'
-       +'<span class="cf">Si la paciente nunca hubiera preguntado y evitara el tema → sería adaptativa: respetar su ritmo y dejar abierta la invitación [2].</span>';
+      h+='<p><b>Conducta:</b> la paciente quiere saber y probablemente ya sospecha. Con el acceso negociado, evalúa su conocimiento (etapa B), promete a la familia no dar información no querida y programa hablar otra vez, con la familia junta si ambos conocen la realidad [1].</p>'
+       +'<span class="cf">Si la paciente nunca hubiera preguntado y evitara el tema → se respetaría su ritmo (silencio adaptativo) y se dejaría abierta la puerta en la etapa C [1] [3].</span>';
     } else {
-      h+='<p><b>Conducta:</b> conspiración adaptativa probable: la paciente evita el tema. No se impone la información; se comprueba con una invitación abierta («¿cuánto le gustaría saber?») y se deja abierta la puerta [2] [1].</p>'
-       +'<span class="cf">Si la paciente empezara a preguntar o a mostrar ansiedad por el silencio → pasaría a ser desadaptativa y se le informaría con su permiso [2].</span>';
+      h+='<p><b>Conducta:</b> la paciente evita el tema. No se impone la información; en la etapa C se explora con tacto cuánto quiere saber («¿Quiere que alguien sepa lo que le está pasando?») y se promete a la familia no dar información no querida [1].</p>'
+       +'<span class="cf">Si la paciente empezara a preguntar o a mostrar ansiedad por el silencio → se pasaría a B y D, informándola a su ritmo [1].</span>';
     }
   } else if(s==='tiempo'){
-    h='<p><b>Etapa:</b> Percepción e Invitación [1].</p>'
-     +'<p><b>Respuesta:</b> antes de responder, explora qué hay detrás de la pregunta: «Cuénteme qué le hace pensar en eso» o «¿Qué le han dicho hasta ahora?». Después responde con honestidad, sin cifras exactas que no puedas sostener, reconociendo la incertidumbre [1].</p>'
-     +'<span class="cf">Si el paciente dijera que prefiere no saber el tiempo → se respeta, se pregunta con quién desea hablar y se deja abierta la conversación [1] [13].</span>';
+    h='<p><b>Etapa:</b> B «Basarnos en lo que el paciente sabe» y C «Conocer lo que el paciente quiere saber» [1].</p>'
+     +'<p><b>Respuesta:</b> antes de contestar, explora qué hay detrás: «¿Qué le han dicho sobre su enfermedad?» · «¿Cómo ve usted esto de grave?». Luego, en la etapa D, responde con honestidad y en fragmentos, reconociendo la incertidumbre [1] [2].</p>'
+     +'<span class="cf">Si el paciente dijera que prefiere no saber el tiempo → se respeta, se pregunta con quién desea hablar y se deja la puerta abierta [1].</span>';
   } else if(s==='nosaber'){
-    h='<p><b>Etapa:</b> Invitación [1].</p>'
-     +'<p><b>Respuesta:</b> se respeta su derecho a no saber. «Entiendo. Si cambia de opinión, podemos hablar cuando quiera. ¿Hay algo que sí le gustaría saber sobre su cuidado?». Con su permiso, se informa a su hija [1] [13].</p>'
-     +'<span class="cf">Si el paciente pidiera más adelante conocer los detalles → se retoman desde la Percepción y se informa en fragmentos [1].</span>';
+    h='<p><b>Etapa:</b> C «Conocer lo que el paciente quiere saber» [1].</p>'
+     +'<p><b>Respuesta:</b> se respeta su decisión y se deja siempre abierta la puerta, porque algunos cambian de opinión; se discute el plan terapéutico (etapa D) y, con su permiso, se informa a su hija [1].</p>'
+     +'<span class="cf">Si el paciente pidiera más adelante conocer los detalles → se retoma desde la etapa B y se informa en fragmentos [1].</span>';
   } else if(s==='eno'){
-    h='<p><b>Etapa:</b> Emociones (respuesta empática) [1].</p>'
-     +'<p><b>Respuesta:</b> no te defiendas ni lo tomes como personal. Valida y explora: «Entiendo que esperar tanto tiempo con su familiar mal sea muy difícil. ¿Qué es lo que más le preocupa ahora?». Resuelve lo posible y fija cuándo volverás [1].</p>'
-     +'<span class="cf">Si detrás del enojo hubiera una duda sobre el pronóstico → se pasaría a la Percepción y la Invitación para informar [1].</span>';
+    h='<p><b>Etapa:</b> E «Escuchar con empatía la reacción» y manejo del enojo [1].</p>'
+     +'<p><b>Respuesta:</b> reconoce el enojo, identifica la causa, legitímalo si es apropiado y anima su expresión; no lo rechaces, no refutes la causa ni defiendas al equipo, porque eso genera una espiral ascendente [1]. Resuelve lo posible y fija cuándo volverás.</p>'
+     +'<span class="cf">Si detrás del enojo hubiera una duda sobre el pronóstico → se pasaría a las etapas B y C para informar [1].</span>';
   } else if(s==='llanto'){
-    h='<p><b>Etapa:</b> Emociones [1].</p>'
-     +'<p><b>Respuesta:</b> haz una pausa, ofrece un pañuelo y quédate: «Veo que esto es muy duro. Estoy aquí con usted». No sigas con el tratamiento mientras domine la emoción [1].</p>'
-     +'<span class="cf">Si el paciente dejara de llorar y preguntara «¿y ahora qué?» → pasarías a la Estrategia y el resumen [1].</span>';
+    h='<p><b>Etapa:</b> E «Escuchar con empatía la reacción del paciente» [1].</p>'
+     +'<p><b>Respuesta:</b> haz una pausa, quédate y reconoce la emoción con una frase breve; los silencios, la empatía y la escucha activa son el centro de esta etapa [1]. No sigas con el tratamiento mientras domine la emoción [2].</p>'
+     +'<span class="cf">Si el paciente dejara de llorar y preguntara «¿y ahora qué?» → pasarías a la etapa F «Facilitar el seguimiento y apoyo» [1].</span>';
   } else if(s==='neg'){
-    h='<p><b>Etapa:</b> Percepción (la negación es una defensa) [1].</p>'
-     +'<p><b>Respuesta:</b> no confrontes. Explora qué entiende: «¿Qué le dijeron sobre los resultados?». Repite la información con calma y acompaña la esperanza realista: «Ojalá fuera así. Vamos a ir viendo lo que pasa» [1].</p>'
-     +'<span class="cf">Si la negación le impidiera tomar decisiones urgentes o atender asuntos pendientes → se explora con tacto y se repite la información en otra conversación [1].</span>';
+    h='<p><b>Etapa:</b> B «Basarnos en lo que el paciente sabe» (la negación puede ser un mecanismo de defensa válido) [1].</p>'
+     +'<p><b>Respuesta:</b> no confrontes. Usa la pregunta de prueba de la guía: «Usted dice que vencerá esta enfermedad. ¿Hay algún momento, por unos pocos instantes, cuando usted no está seguro?». Rara vez la negación es completa; monitorea los cambios [1].</p>'
+     +'<span class="cf">Si el paciente diera señales de estar listo para hablar → no es ético ocultarle la verdad, aunque la familia prefiera el silencio [1].</span>';
   } else {
-    h='<p><b>Etapa:</b> Estrategia y resumen [1].</p>'
-     +'<p><b>Respuesta:</b> resume lo dicho, pregunta si está listo para hablar de las opciones, acuerda el plan y define el seguimiento: «Esto es lo que sabemos y esto es lo que haremos. Volveré mañana a las diez; ¿qué le gustaría que conversemos entonces?» [1] [13].</p>'
-     +'<span class="cf">Si el paciente aún se mostrara muy angustiado → volverías a la etapa de Emociones antes de planear [1].</span>';
+    h='<p><b>Etapa:</b> F «Facilitar el seguimiento y apoyo» [1].</p>'
+     +'<p><b>Respuesta:</b> acuerda el seguimiento, deja claro que estarás disponible, moviliza el apoyo familiar y social, mantén una actitud positiva sin falsas esperanzas y pide un resumen final: «¿cómo se siente?» [1].</p>'
+     +'<span class="cf">Si el paciente aún se mostrara muy angustiado → volverías a la etapa E antes de planear [1].</span>';
   }
   out(dc,h);
 }
@@ -87,28 +87,28 @@ function dcSeg(dc){
   var s=sel(dc,'sit')[0], e=sel(dc,'edad')[0], m=num(dc,'mes'), h=sel(dc,'hal'), h2='';
   var sint=h.indexOf('sint')>=0, dep=h.indexOf('dep')>=0, sui=h.indexOf('sui')>=0, rie=h.indexOf('rie')>=0;
   if(!s){out(dc,'<p>Elige si el paciente aún vive o ya murió e indica los hallazgos.</p>');return;}
-  if(sui){h2+='<p><b>Alarma:</b> ideación suicida; evaluación urgente y derivación a salud mental [3].</p>';}
+  if(sui){h2+='<p><b>Alarma:</b> ideación suicida; evaluación urgente y derivación a salud mental [4].</p>';}
   if(s==='ant'){
-    h2+='<p><b>Conducta:</b> duelo anticipado: informar, normalizar, ayudar a que la familia se despida y dar apoyo práctico y emocional [21].</p>';
-    if(rie){h2+='<p>Los factores de riesgo señalados justifican más seguimiento y un plan después de la muerte [21].</p>';}
-    h2+='<span class="cf">Si el paciente muriera y los síntomas persistieran más de 6 meses → se valoraría el duelo prolongado [9] [3].</span>';
+    h2+='<p><b>Conducta:</b> duelo anticipado: informar, normalizar, ayudar a que la familia se despida y dar apoyo práctico y emocional [24]. La GPC incluye la identificación del riesgo (factores, juicio clínico y genograma) dentro de los cuidados paliativos [1].</p>';
+    if(rie){h2+='<p>Los factores de riesgo señalados justifican más seguimiento y un plan después de la muerte [1] [24].</p>';}
+    h2+='<span class="cf">Si el paciente muriera y los síntomas persistieran más de 6 meses → se valoraría el duelo prolongado [10] [4].</span>';
     out(dc,h2);return;
   }
   if(isNaN(m)||m<0){out(dc,'<p>Indica los meses desde la muerte.</p>');return;}
   if(!sint && !dep){
-    h2+='<p><b>Conducta:</b> duelo sin criterios de trastorno: acompañamiento, psicoeducación y seguimiento; no se medicaliza [4].</p>';
-    if(m>=6){h2+='<p>A los '+m+' meses, si siguen elevados los indicadores negativos, merece evaluación [9].</p>';}
-    if(rie){h2+='<p>Con factores de riesgo, mantén el contacto durante los meses siguientes [21].</p>';}
-    h2+='<span class="cf">Si persistieran anhelo y preocupación con deterioro pasado el tiempo mínimo → derivar para psicoterapia del duelo [3] [22].</span>';
+    if(rie){h2+='<p><b>Clasificación:</b> duelo de riesgo. <b>Conducta:</b> seguimiento regular con apoyo emocional y valoración individual de psicoterapias específicas (grado B) [1].</p>';}
+    else{h2+='<p><b>Clasificación:</b> duelo normal. <b>Conducta:</b> no intervenciones formales o estructuradas (grado B); información sobre el duelo y recursos, y apoyo emocional básico (grado D); no se medicaliza [1] [5].</p>';}
+    if(m>=6){h2+='<p>A los '+m+' meses, si siguen elevados los indicadores negativos, merece evaluación [10]; la GPC fija 6 meses como duración mínima del duelo prolongado [1].</p>';}
+    h2+='<span class="cf">Si persistieran anhelo y preocupación con deterioro pasado el tiempo mínimo → duelo complicado: derivar a servicios especializados (grado B) [1] [25].</span>';
     out(dc,h2);return;
   }
-  if(sint){h2+='<p><b>Conducta:</b> derivar para psicoterapia específica del duelo complicado (16 sesiones semanales); la respuesta fue 82,5 % frente a 54,8 % con placebo solo [22].</p>';}
+  if(sint){h2+='<p><b>Conducta:</b> duelo complicado: derivar a servicios especializados (psicología, psiquiatría) para atención específica y estructurada (grado B) [1]; psicoterapia específica del duelo (16 sesiones semanales), con respuesta de 82,5 % frente a 54,8 % con placebo solo [25].</p>';}
   if(dep){
     var mx=(e==='e60')?20:40;
-    h2+='<p><b>Depresión asociada:</b> puede asociarse citalopram a la psicoterapia para reducir los síntomas depresivos; no mejora por sí solo la respuesta del duelo [22]. Inicio 20 mg por vía oral una vez al día; puede subir a 40 mg tras al menos una semana; máximo '+mx+' mg'+(e==='e60'?' por tener 60 años o más':'')+' [23]. <span class="rem">↪ Tabla en «Duelo»</span></p>';
+    h2+='<p><b>Depresión asociada:</b> puede asociarse citalopram a la psicoterapia para reducir los síntomas depresivos; no mejora por sí solo la respuesta del duelo [25]. Inicio 20 mg por vía oral una vez al día; puede subir a 40 mg tras al menos una semana; máximo '+mx+' mg'+(e==='e60'?' por tener 60 años o más':'')+' [26]. <span class="rem">↪ Tabla en «Duelo»</span></p>';
     if(!e){h2+='<p>Indica la edad para fijar el tope de dosis.</p>';}
   }
-  h2+='<span class="cf">Si el duelo no cumpliera criterios y no hubiera depresión → solo acompañamiento y seguimiento, sin fármaco [4].</span>';
+  h2+='<span class="cf">Si el duelo no cumpliera criterios y no hubiera depresión → solo acompañamiento y seguimiento, sin fármaco [5].</span>';
   out(dc,h2);
 }
 </script>
