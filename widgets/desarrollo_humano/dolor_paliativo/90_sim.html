@@ -24,7 +24,7 @@ function dcDx(dc){
   if(s.indexOf('mayor')>=0&&opioid){h+='<p><b>Adulto mayor:</b> dosis inicial más baja y titulación lenta [3].</p>';}
   if(s.indexOf('ren')>=0&&opioid){h+='<p><b>Insuficiencia renal:</b> dosis y frecuencias disminuidas; el fentanilo, la metadona y la oxicodona de acción rápida son los más seguros [3].</p>';}
   if(s.indexOf('hep')>=0&&opioid){h+='<p><b>Insuficiencia hepática severa:</b> reduce la dosis de opioide entre 25 y 50 % [3].</p>';}
-  if(s.indexOf('cog')>=0){h+='<p><b>Deterioro cognitivo:</b> evalúa el dolor por observación del comportamiento con PACSLAC o DOLOPLUS 2 [16] [3].</p>';}
+  if(s.indexOf('cog')>=0){h+='<p><b>Deterioro cognitivo:</b> evalúa el dolor por observación del comportamiento con PACSLAC o DOLOPLUS 2 [1] [3].</p>';}
   h+='<p>Si el dolor no se controla con las dosis máximas del escalón, sube al siguiente y no cambies a otro analgésico equipotente [3].</p>';
   h+='<span class="cf">'+(esc===1?'Si la EVA subiera a 4 o más → segundo escalón con opioide [3].':(esc===2?'Si la EVA fuera de 7 o más → tercer escalón con morfina oral [3].':'Si la EVA bajara a 3 o menos → primer escalón con no opioides [3].'))+'</span>';
   out(dc,h);
@@ -35,70 +35,70 @@ function dcTx(dc){
   if(m==='ini'){
     if(!pv||!ed){out(dc,'<p>Indica de qué analgésico viene el paciente (no opioide u opioide débil) y si es adulto o adulto mayor.</p>');return;}
     var lo,hi,fu;
-    if(ed==='mayor'){lo=2.5;hi=5;fu='[3]';} else if(pv==='no'){lo=5;hi=10;fu='[16]';} else {lo=10;hi=20;fu='[16]';}
+    if(ed==='mayor'){lo=2.5;hi=5;fu='[3]';} else if(pv==='no'){lo=5;hi=10;fu='[1]';} else {lo=10;hi=20;fu='[1]';}
     var itv=ed==='mayor'?'cada 4 a 6 horas':'cada 4 horas', n=ed==='mayor'?4:6;
     var tlo=lo*n, thi=hi*n;
-    h='<p><b>Morfina oral de liberación inmediata:</b> '+fm(lo)+' a '+fm(hi)+' mg '+itv+(pv==='debil'&&ed!=='mayor'?' o más':'')+', porque sustituye a '+(pv==='no'?'un analgésico no opioide':'un opioide débil')+' '+fu+'.</p>';
+    h='<p><b>Morfina oral de liberación inmediata:</b> '+fm(lo)+' a '+fm(hi)+(pv==='debil'&&ed!=='mayor'?' mg o más ':' mg ')+itv+', porque sustituye a '+(pv==='no'?'un analgésico no opioide':'un opioide débil')+' '+fu+'.</p>';
     h+='<p>Dosis de 24 horas esperada: unos '+fm(tlo)+' a '+fm(thi)+' mg si se completan las tomas (cálculo con '+n+' tomas).</p>';
-    h+='<p><b>Rescate:</b> 1/6 (15 %) de la dosis diaria, es decir, '+fm(tlo/6)+' a '+fm(thi/6)+' mg de morfina de liberación inmediata, siempre disponible [16].</p>';
-    h+='<p>Titula subiendo 25 a 50 % de la dosis diaria cada día; con 2 a 3 días sin dolor, pasa a liberación retardada en dos tomas al día [16].</p>';
-    h+='<p>Prescribe un laxante desde el primer día y deja un antiemético accesible [16].</p>';
-    h+='<span class="cf">Si el paciente viniera de '+(pv==='no'?'un opioide débil → la dosis inicial sería de 10 a 20 mg o más cada 4 horas':'un no opioide → la dosis inicial sería de 5 a 10 mg cada 4 horas')+' [16].</span>';
+    h+='<p><b>Rescate:</b> 1/6 (15 %) de la dosis diaria, es decir, '+fm(tlo/6)+' a '+fm(thi/6)+' mg de morfina de liberación inmediata, siempre disponible [1].</p>';
+    h+='<p>Titula subiendo 25 a 50 % de la dosis diaria cada día; con 2 a 3 días sin dolor, pasa a liberación retardada en dos tomas al día [1].</p>';
+    h+='<p>Prescribe un laxante desde el primer día y deja un antiemético accesible [1].</p>';
+    h+='<span class="cf">Si el paciente viniera de '+(pv==='no'?'un opioide débil → la dosis inicial sería de 10 a 20 mg o más cada 4 horas':'un no opioide → la dosis inicial sería de 5 a 10 mg cada 4 horas')+' [1].</span>';
     out(dc,h);return;
   }
   if(isNaN(d)||d<=0){out(dc,'<p>Indica la dosis regular de morfina oral de 24 horas (mg) del paciente.</p>');return;}
   if(m==='aj'){
     if(isNaN(rc)||rc<0){out(dc,'<p>Indica cuántos rescates usó en las últimas 24 horas.</p>');return;}
     var r6=d/6;
-    h='<p><b>Rescate correcto para esta dosis:</b> '+fm(r6)+' mg, 1/6 (15 %) de '+fm(d)+' mg [16]. <span class="mini">La GPC 2017 admite de 1/10 a 1/6, es decir, de '+fm(d/10)+' a '+fm(r6)+' mg [3]; el sílabo usa la de 2014.</span></p>';
-    if(!isNaN(rd_)&&rd_>0&&Math.abs(rd_-r6)>0.75){h+='<p>El rescate que usa ('+fm(rd_)+' mg) difiere del calculado; revisa que sea 1/6 de la dosis diaria [16].</p>';}
+    h='<p><b>Rescate correcto para esta dosis:</b> '+fm(r6)+' mg, 1/6 (15 %) de '+fm(d)+' mg [1]. <span class="mini">La GPC 2017 admite de 1/10 a 1/6, es decir, de '+fm(d/10)+' a '+fm(r6)+' mg [3]; el sílabo usa la de 2014.</span></p>';
+    if(!isNaN(rd_)&&rd_>0&&Math.abs(rd_-r6)>0.75){h+='<p>El rescate que usa ('+fm(rd_)+' mg) difiere del calculado; revisa que sea 1/6 de la dosis diaria [1].</p>';}
     if(rc<=3){
-      h+='<p><b>Conducta:</b> con '+rc+' rescates en 24 horas no se cumple el criterio de aumento (más de 3 al día); mantén la dosis basal, reevalúa y sigue titulando si el dolor no está controlado [16].</p>';
-      h+='<span class="cf">Si necesitara más de 3 rescates en 24 horas → se aumentaría la dosis basal 25 a 50 % [16].</span>';
+      h+='<p><b>Conducta:</b> con '+rc+' rescates en 24 horas no se cumple el criterio de aumento (más de 3 al día); mantén la dosis basal, reevalúa y sigue titulando si el dolor no está controlado [1].</p>';
+      h+='<span class="cf">Si necesitara más de 3 rescates en 24 horas → se aumentaría la dosis basal 25 a 50 % [1].</span>';
     } else {
       var n1=d*1.25, n2=d*1.5;
-      h+='<p><b>Conducta:</b> con '+rc+' rescates (más de 3 al día) sube la dosis basal 25 a 50 % de la dosis diaria: de '+fm(d)+' mg a '+fm(n1)+' a '+fm(n2)+' mg al día [16].</p>';
-      h+='<p>Si está con liberación retardada, eso son '+fm(n1/2)+' a '+fm(n2/2)+' mg cada 12 horas; nuevo rescate de '+fm(n1/6)+' a '+fm(n2/6)+' mg (1/6 de la nueva dosis) [16].</p>';
-      h+='<p>Reevalúa a las 24 horas: la titulación se repite cada día hasta controlar el dolor [16].</p>';
-      h+='<span class="cf">Si usara 3 rescates o menos → se mantendría la dosis basal y se reevaluaría [16].</span>';
+      h+='<p><b>Conducta:</b> con '+rc+' rescates (más de 3 al día) sube la dosis basal 25 a 50 % de la dosis diaria: de '+fm(d)+' mg a '+fm(n1)+' a '+fm(n2)+' mg al día [1].</p>';
+      h+='<p>Si está con liberación retardada, eso son '+fm(n1/2)+' a '+fm(n2/2)+' mg cada 12 horas; nuevo rescate de '+fm(n1/6)+' a '+fm(n2/6)+' mg (1/6 de la nueva dosis) [1].</p>';
+      h+='<p>Reevalúa a las 24 horas: la titulación se repite cada día hasta controlar el dolor [1].</p>';
+      h+='<span class="cf">Si usara 3 rescates o menos → se mantendría la dosis basal y se reevaluaría [1].</span>';
     }
     out(dc,h);return;
   }
   if(!ds){out(dc,'<p>Elige el opioide o la vía de destino.</p>');return;}
-  h='<p><b>Dosis de partida:</b> morfina oral de '+fm(d)+' mg en 24 horas [16].</p>';
+  h='<p><b>Dosis de partida:</b> morfina oral de '+fm(d)+' mg en 24 horas [1].</p>';
   if(ds==='sc'){
     var sc=d/2;
-    h+='<p><b>Morfina subcutánea:</b> '+fm(sc)+' mg en 24 horas (oral a SC: dividir entre 2) [16], es decir, '+fm(sc/6)+' mg cada 4 horas.</p><p><b>Rescate subcutáneo:</b> '+fm(sc/6)+' mg, 1/6 de la dosis SC de 24 horas [16].</p>';
-    h+='<span class="cf">Si la vía fuera intravenosa → la dosis es de 2 a 3 veces menor y la dosis de 24 horas sería de '+fm(d/3)+' a '+fm(d/2)+' mg [16].</span>';
+    h+='<p><b>Morfina subcutánea:</b> '+fm(sc)+' mg en 24 horas (oral a SC: dividir entre 2) [1], es decir, '+fm(sc/6)+' mg cada 4 horas.</p><p><b>Rescate subcutáneo:</b> '+fm(sc/6)+' mg, 1/6 de la dosis SC de 24 horas [1].</p>';
+    h+='<span class="cf">Si la vía fuera intravenosa → la dosis es de 2 a 3 veces menor y la dosis de 24 horas sería de '+fm(d/3)+' a '+fm(d/2)+' mg [1].</span>';
   } else if(ds==='oxi'){
-    h+='<p><b>Oxicodona oral:</b> '+fm(d/2)+' mg en 24 horas (10 mg de oxicodona equivalen a 20 mg de morfina oral; factor 2) [16].</p>';
-    h+='<p>En un paciente sin opioides previos, el inicio es 10 mg cada 12 horas; con más de 2 rescates al día se sube la dosis [16].</p>';
+    h+='<p><b>Oxicodona oral:</b> '+fm(d/2)+' mg en 24 horas (10 mg de oxicodona equivalen a 20 mg de morfina oral; factor 2) [1].</p>';
+    h+='<p>En un paciente sin opioides previos, el inicio es 10 mg cada 12 horas; con más de 2 rescates al día se sube la dosis [1].</p>';
     h+='<span class="cf">Si hubiera insuficiencia renal o hepática → se considera el riesgo de acumulación y se pide ayuda al especialista [3].</span>';
   } else if(ds==='hidro'){
     h+='<p><b>Hidromorfona oral:</b> '+fm(d/5)+' mg en 24 horas (relación 5:1 de la GPC 2017; la GPC 2014 no da factor) [3].</p>';
     h+='<span class="cf">Si fuera la vía subcutánea o intravenosa → la relación oral a parenteral de hidromorfona es 2:1 [3].</span>';
   } else if(ds==='fent'){
     var pf=(d<135)?25:(d<225)?50:(d<315)?75:(d<405)?100:(d<495)?125:(d<585)?150:(d<675)?175:(d<765)?200:(d<855)?225:(d<945)?250:(d<1035)?275:(d<1125)?300:0;
-    if(pf===0){h+='<p>La ficha técnica de la tabla llega hasta 1124 mg al día (300 µg/h); por encima de eso, individualiza con el especialista [16].</p>';}
+    if(pf===0){h+='<p>La ficha técnica de la tabla llega hasta 1124 mg al día (300 µg/h); por encima de eso, individualiza con el especialista [1].</p>';}
     else {
-      h+='<p><b>Fentanilo transdérmico (tabla de la ficha técnica):</b> parche de '+pf+' µg/h, cambiado cada 3 días [16].</p>';
-      h+='<p>Con la tabla de la Guía de Prescripción Terapéutica, 90 mg → 25, 180 mg → 50, 270 mg → 75 y 360 mg → 100 µg/h; la regla aproximada es la mitad de la dosis diaria de morfina, y un tercio con dosis altas [16].</p>';
+      h+='<p><b>Fentanilo transdérmico (tabla de la ficha técnica):</b> parche de '+pf+' µg/h, cambiado cada 3 días [1].</p>';
+      h+='<p>Con la tabla de la Guía de Prescripción Terapéutica, 90 mg → 25, 180 mg → 50, 270 mg → 75 y 360 mg → 100 µg/h; la regla aproximada es la mitad de la dosis diaria de morfina, y un tercio con dosis altas [1].</p>';
     }
-    h+='<p>El parche tarda unas 12 horas en actuar: da la última dosis de morfina retardada junto con el primer parche (o 3 dosis cada 4 horas si usaba liberación inmediata); rescate con 1/6 de morfina de liberación inmediata; si necesita más de 3 rescates al día, sube 12 a 25 µg/h [16].</p>';
-    h+='<span class="cf">Si el dolor fuera inestable o agudo → el parche no sirve y se usa un opioide de liberación inmediata [16].</span>';
+    h+='<p>El parche tarda unas 12 horas en actuar: da la última dosis de morfina retardada junto con el primer parche (o 3 dosis cada 4 horas si usaba liberación inmediata); rescate con 1/6 de morfina de liberación inmediata; si necesita más de 3 rescates al día, sube 12 a 25 µg/h [1].</p>';
+    h+='<span class="cf">Si el dolor fuera inestable o agudo → el parche no sirve y se usa un opioide de liberación inmediata [1].</span>';
   } else {
     var bu='';
-    if(d<30){bu='<p>La tabla de la GPC 2014 empieza en 30 mg de morfina al día; por debajo no hay conversión consignada [16].</p>';}
-    else if(d<=60){bu='<p><b>Buprenorfina transdérmica:</b> 35 µg/h (la tabla da 35 µg/h para 30 a 60 mg al día) [16].</p>';}
-    else if(d===90){bu='<p><b>Buprenorfina transdérmica:</b> 52,5 µg/h [16].</p>';}
-    else if(d===120){bu='<p><b>Buprenorfina transdérmica:</b> 70 µg/h [16].</p>';}
-    else if(d===240){bu='<p><b>Buprenorfina transdérmica:</b> dos parches de 70 µg/h [16].</p>';}
-    else {bu='<p>La tabla de la GPC 2014 solo lista 30 a 60 mg (35 µg/h), 90 mg (52,5), 120 mg (70) y 240 mg (dos parches de 70 µg/h); '+fm(d)+' mg no está tabulado, así que no se interpola: individualiza [16].</p>';}
+    if(d<30){bu='<p>La tabla de la GPC 2014 empieza en 30 mg de morfina al día; por debajo no hay conversión consignada [1].</p>';}
+    else if(d<=60){bu='<p><b>Buprenorfina transdérmica:</b> 35 µg/h (la tabla da 35 µg/h para 30 a 60 mg al día) [1].</p>';}
+    else if(d===90){bu='<p><b>Buprenorfina transdérmica:</b> 52,5 µg/h [1].</p>';}
+    else if(d===120){bu='<p><b>Buprenorfina transdérmica:</b> 70 µg/h [1].</p>';}
+    else if(d===240){bu='<p><b>Buprenorfina transdérmica:</b> dos parches de 70 µg/h [1].</p>';}
+    else {bu='<p>La tabla de la GPC 2014 solo lista 30 a 60 mg (35 µg/h), 90 mg (52,5), 120 mg (70) y 240 mg (dos parches de 70 µg/h); '+fm(d)+' mg no está tabulado, así que no se interpola: individualiza [1].</p>';}
     h+=bu;
-    h+='<p>La buprenorfina no es de elección, tiene techo analgésico y no sirve en dolor agudo; tras retirar el parche no se da otro opioide en 24 horas; el rescate es buprenorfina sublingual de 0,2 mg (1 o 2 comprimidos al día) [16].</p>';
-    h+='<span class="cf">Si el dolor fuera agudo o necesitara titulación rápida → el parche no sirve y se usa un opioide de liberación inmediata [16].</span>';
+    h+='<p>La buprenorfina no es de elección, tiene techo analgésico y no sirve en dolor agudo; tras retirar el parche no se da otro opioide en 24 horas; el rescate es buprenorfina sublingual de 0,2 mg (1 o 2 comprimidos al día) [1].</p>';
+    h+='<span class="cf">Si el dolor fuera agudo o necesitara titulación rápida → el parche no sirve y se usa un opioide de liberación inmediata [1].</span>';
   }
-  h+='<p class="mini">Las tablas de conversión son solo orientativas; individualiza la dosis y monitoriza la respuesta [16].</p>';
+  h+='<p class="mini">Las tablas de conversión son solo orientativas; individualiza la dosis y monitoriza la respuesta [1].</p>';
   out(dc,h);
 }
 function dcSeg(dc){
@@ -124,20 +124,23 @@ function dcSeg(dc){
     out(dc,h);return;
   }
   if(ef==='estre'){
-    h='<p><b>Estreñimiento por opioide:</b> es el único efecto que no se tolera con el tiempo; todo paciente con opioide regular recibe profilaxis con un estimulante (senna o bisacodilo) más un osmótico (lactulosa o polietilenglicol 3350) [3].</p>';
+    h='<p><b>Estreñimiento por opioide:</b> incidencia de 40 a 87 %; persiste con el tiempo, así que se pautan laxantes al iniciar el opioide: un estimulante (senna o bisacodilo) más un osmótico (lactulosa o polietilenglicol 3350) [1] [3].</p><p>Si es de difícil control puede ensayarse el cambio a fentanilo, con menor incidencia de estreñimiento [1].</p>';
     if(ob){h+='<p><b>Sospecha de obstrucción:</b> la metilnaltrexona está contraindicada; estudia la obstrucción [3].</p>';}
     else {h+='<p>Si no responde a otras combinaciones y no hay obstrucción, la metilnaltrexona es útil [3].</p>';}
     h+='<span class="cf">Si el paciente aún no tuviera laxante → se indica desde el primer día de opioide [3].</span>';
   } else if(ef==='nau'){
-    h='<p><b>Náusea o vómito por opioide:</b> el paciente debe tener acceso a antieméticos desde el inicio del opioide; no hay diferencias significativas entre ellos [3].</p>';
+    h='<p><b>Náusea o vómito por opioide:</b> incidencia de 15 a 30 %; metoclopramida, haloperidol o corticoides son opciones razonables, sin estudios comparativos; el antiemético está disponible desde el inicio [1] [3].</p>';
     h+='<p>Si el vómito impide la vía oral, usa otra vía: transdérmica, subcutánea, transmucosa o intravenosa [3].</p>';
     h+='<span class="cf">Si el vómito persistiera → cambia a la vía subcutánea o a un parche [3].</span>';
   } else if(ef==='sed'){
     h='<p><b>Sedación:</b> se anticipa y suele tolerarse con rapidez; en adultos mayores y sin opioides previos, se inicia con dosis bajas y titulación lenta [3].</p>';
     h+='<p>Si es excesiva, revisa la dosis y las comorbilidades (renal y hepática) y la combinación con otros sedantes; opioide más gabapentina aumenta la sedación [3].</p>';
     h+='<span class="cf">Si hubiera frecuencia respiratoria menor de 8 con cianosis → protocolo de naloxona [3].</span>';
+  } else if(ef==='mio'){
+    h='<p><b>Mioclonías por opioide:</b> se relacionan con dosis elevadas de morfina; la primera medida es reducir la dosis [1].</p><p>Si persisten, las series de casos usaron benzodiazepinas (diazepam, clonazepam o midazolam) y ácido valproico; no hay ensayos clínicos [1].</p>';
+    h+='<span class="cf">Si además hubiera delirium, convulsiones o dolor que exija la dosis alta → considera rotar a otro opioide con el especialista [1].</span>';
   } else if(ef==='rot'){
-    h='<p><b>Efectos intolerables o dolor no controlado:</b> rota de opioide; las tablas de conversión son solo referencia inicial y se individualiza [3].</p><ul><li>Efectos intolerables (náusea, estreñimiento, alucinaciones, disfagia), insuficiencia renal o mala adhesión oral: buprenorfina transdérmica, cuarta línea [3].</li><li>Neurotoxicidad con el opioide previo: dosis apropiada de otro opioide fuerte [3].</li><li>Metadona: solo con especialista; la dosis varía mucho y se ajusta cada semana [3].</li></ul>';
+    h='<p><b>Analgesia inadecuada o efectos que obligan a suspender:</b> sustituye el opioide inicial por otro (fentanilo, oxicodona o hidromorfona); no hay ensayos, hay amplia variabilidad individual y las tablas son solo orientativas [1].</p><ul><li>Efectos intolerables (náusea, estreñimiento, alucinaciones, disfagia), insuficiencia renal o mala adhesión oral: buprenorfina transdérmica, cuarta línea [3].</li><li>Neurotoxicidad con el opioide previo: dosis apropiada de otro opioide fuerte [3].</li><li>Metadona: solo con especialista; la dosis varía mucho y se ajusta cada semana [3].</li></ul>';
     h+='<span class="cf">Si fuera dolor no controlado con la dosis máxima de un escalón → se pasa al escalón siguiente, sin cambiar a un analgésico equipotente [3].</span>';
   } else if(ef==='ren'){
     h='<p><b>Insuficiencia renal:</b> opioides con precaución, con dosis y frecuencias disminuidas; el fentanilo, la metadona y la oxicodona de acción rápida son los de elección y más seguros [3].</p>';
