@@ -62,6 +62,7 @@ Núcleo 20/80: la determinación social explica la salud por procesos colectivos
 
 - [x] A, B y C construidos y validados (0 errores), probados en navegador (0 fallas), README y commit.
 - [x] Ronda 3 hecha: A y B actualizados con la GPC MSP 2014 y republicados.
+- [x] Ronda 4 hecha: 16 imágenes insertadas (A 4, B 3, C 9), validadas y republicadas.
 
 ## Ronda 2 (2026-12-16): material del docente y formato del examen
 
