@@ -22,8 +22,8 @@ function dcDx(dc){
     else if(s.fc>0)deq='Deficiencia de Yin (calor vacío): se tonifica el Yin';
     else deq='Deficiencia de Yang (frío vacío): se tonifica el Yang y se calienta';
   }
-  if(deq)extra+='<p><b>Desequilibrio de Yin y Yang:</b> '+deq+' [14] [41].</p>';
-  if(em)extra+='<p><b>Elemento implicado:</b> '+EL[em]+' [14] [40].</p>';
+  if(deq)extra+='<p><b>Desequilibrio de Yin y Yang:</b> '+deq+' [14] [16].</p>';
+  if(em)extra+='<p><b>Elemento implicado:</b> '+EL[em]+' [14] [15].</p>';
   var cf='';
   if(s.fc!==0)cf='Si el hallazgo dominante fuera de '+(s.fc>0?'frío':'calor')+' en lugar de '+(s.fc>0?'calor':'frío')+' → el patrón pasaría a '+(s.fc>0?'frío':'calor')+' y el principio terapéutico se invertiría de enfriar a calentar o al revés [14].';
   else cf='Si añades un hallazgo de calor (lengua roja o pulso rápido) o de frío (lengua pálida o pulso lento) → se podría clasificar el eje frío/calor [14].';
@@ -37,25 +37,25 @@ function dcTx(dc){
   var p=sel(dc,'pt')[0], s=sel(dc,'sit');
   if(!p){out(dc,'<p>Elige el patrón de la MTC para ver el principio terapéutico y la técnica según la doctrina.</p>');return;}
   var T={
-   frdef:{pr:'Tonificar y calentar',el:'Acupuntura con tonificación: movimientos suaves y lentos de la aguja [39]',al:'Moxibustión (artemisa), que calienta el meridiano y tonifica el Yang',ev:'',cf:'Si el patrón fuera calor por exceso → se dispersaría y enfriaría, y la moxibustión quedaría contraindicada por la doctrina [14].'},
-   calex:{pr:'Dispersar y enfriar',el:'Acupuntura con sedación o dispersión del exceso [39]',al:'Fitoterapia china de naturaleza fría, con especialista y tras evaluar interacciones [39]',ev:'Evita la moxibustión: calentaría un patrón de calor.',cf:'Si el cuadro fuera de frío por deficiencia → se tonificaría y calentaría, y entonces la moxibustión sería la alternativa [14].'},
+   frdef:{pr:'Tonificar y calentar',el:'Acupuntura con tonificación: movimientos suaves y lentos de la aguja [19]',al:'Moxibustión (artemisa), que calienta el meridiano y tonifica el Yang',ev:'',cf:'Si el patrón fuera calor por exceso → se dispersaría y enfriaría, y la moxibustión quedaría contraindicada por la doctrina [14].'},
+   calex:{pr:'Dispersar y enfriar',el:'Acupuntura con sedación o dispersión del exceso [19]',al:'Fitoterapia china de naturaleza fría, con especialista y tras evaluar interacciones [19]',ev:'Evita la moxibustión: calentaría un patrón de calor.',cf:'Si el cuadro fuera de frío por deficiencia → se tonificaría y calentaría, y entonces la moxibustión sería la alternativa [14].'},
    caldef:{pr:'Nutrir el yin y enfriar con suavidad',el:'Acupuntura con técnica de tonificación suave',al:'Fitoterapia china para nutrir el yin, con especialista',ev:'Evita la moxibustión y la dispersión fuerte.',cf:'Si la lengua tuviera saburra amarilla espesa en lugar de estar pelada → se pensaría en calor por exceso y se dispersaría [14].'},
-   estan:{pr:'Mover el Qi y desbloquear',el:'Acupuntura con técnica de dispersión',al:'Ventosas deslizantes (aceite y copa que se desplaza sobre la musculatura), ventosas estáticas (copa fija en una zona) o masaje tuina; para ventosas, evidencia baja a moderada en lumbalgia y cervicalgia [39] [19]',ev:'',cf:'Si hubiera frío por deficiencia además del dolor → se añadiría moxibustión para calentar [14].'},
-   defyang:{pr:'Tonificar el Yang y calentar',el:'Acupuntura con tonificación (movimientos suaves y lentos)',al:'Moxibustión (artemisa): calor sobre puntos, orientada al frío y la deficiencia de Yang [39]',ev:'Las ventosas deslizantes y el tuina no son la técnica térmica específica de este patrón.',cf:'Si el cuadro fuera de exceso de calor → se sedaría o dispersaría y se evitaría la moxibustión [39].'},
+   estan:{pr:'Mover el Qi y desbloquear',el:'Acupuntura con técnica de dispersión',al:'Ventosas deslizantes (aceite y copa que se desplaza sobre la musculatura), ventosas estáticas (copa fija en una zona) o masaje tuina; para ventosas, evidencia baja a moderada en lumbalgia y cervicalgia [19] [23]',ev:'',cf:'Si hubiera frío por deficiencia además del dolor → se añadiría moxibustión para calentar [14].'},
+   defyang:{pr:'Tonificar el Yang y calentar',el:'Acupuntura con tonificación (movimientos suaves y lentos)',al:'Moxibustión (artemisa): calor sobre puntos, orientada al frío y la deficiencia de Yang [19]',ev:'Las ventosas deslizantes y el tuina no son la técnica térmica específica de este patrón.',cf:'Si el cuadro fuera de exceso de calor → se sedaría o dispersaría y se evitaría la moxibustión [19].'},
    ext:{pr:'Expulsar el factor patógeno externo',el:'Acupuntura con técnica de dispersión',al:'Fitoterapia china con especialista; en viento-frío se calienta, en viento-calor no se usa moxibustión',ev:'',cf:'Si el pulso fuera profundo y no flotante → el patrón dejaría de ser externo y se trataría como interno [14].'}
   }[p];
   var h='<p><b>Principio terapéutico según la MTC:</b> '+T.pr+' [14].</p>'
-   +'<p><b>De elección:</b> '+T.el+' [14] [15].</p>'
+   +'<p><b>De elección:</b> '+T.el+' [14] [17].</p>'
    +'<p><b>Alternativa:</b> '+T.al+' [14].</p>';
   if(T.ev)h+='<p>'+T.ev+'</p>';
   var pr='';
-  if(s.indexOf('coag')>=0)pr+='<li>Anticoagulación o trastorno hemorrágico: la guía de la OMS trata los trastornos hemorrágicos como una precaución; evita ventosas y punciones sin valoración del especialista [21].</li>';
-  if(s.indexOf('tum')>=0)pr+='<li>Tumor maligno: la guía de la OMS lo trata como una precaución para la acupuntura; coordina con el equipo oncológico [21].</li>';
-  if(s.indexOf('emb')>=0)pr+='<li>Embarazo: evita la moxibustión; se han descrito complicaciones como rotura prematura de membranas, contracciones y parto prematuro [22]. Deriva a un médico con formación en acupuntura.</li>';
-  if(s.indexOf('piel')>=0)pr+='<li>Piel lesionada: no apliques moxibustión ni ventosas sobre la zona; la moxibustión puede causar quemaduras, alergia e infecciones [22].</li>';
-  if(s.indexOf('fito')>=0)pr+='<li>Fármacos crónicos: la fitoterapia china puede interactuar con los medicamentos convencionales y la calidad de los productos es variable; evalúa las interacciones antes de iniciarla y no suspendas el tratamiento habitual [39].</li>';
+  if(s.indexOf('coag')>=0)pr+='<li>Anticoagulación o trastorno hemorrágico: la guía de la OMS trata los trastornos hemorrágicos como una precaución; evita ventosas y punciones sin valoración del especialista [26].</li>';
+  if(s.indexOf('tum')>=0)pr+='<li>Tumor maligno: la guía de la OMS lo trata como una precaución para la acupuntura; coordina con el equipo oncológico [26].</li>';
+  if(s.indexOf('emb')>=0)pr+='<li>Embarazo: evita la moxibustión; se han descrito complicaciones como rotura prematura de membranas, contracciones y parto prematuro [27]. Deriva a un médico con formación en acupuntura.</li>';
+  if(s.indexOf('piel')>=0)pr+='<li>Piel lesionada: no apliques moxibustión ni ventosas sobre la zona; la moxibustión puede causar quemaduras, alergia e infecciones [27].</li>';
+  if(s.indexOf('fito')>=0)pr+='<li>Fármacos crónicos: la fitoterapia china puede interactuar con los medicamentos convencionales y la calidad de los productos es variable; evalúa las interacciones antes de iniciarla y no suspendas el tratamiento habitual [19].</li>';
   if(pr)h+='<p><b>Precauciones:</b></p><ul>'+pr+'</ul>';
-  h+='<p><b>Evidencia:</b> acupuntura en dolor crónico superior a simulada y a no acupuntura [6]; moxibustión con Cochrane en presentación podálica [18]; los mecanismos de la MTC son propuestos, no demostrados.</p>';
+  h+='<p><b>Evidencia:</b> acupuntura en dolor crónico superior a simulada y a no acupuntura [6]; moxibustión con Cochrane en presentación podálica [22]; los mecanismos de la MTC son propuestos, no demostrados.</p>';
   h+='<span class="cf">'+T.cf+'</span>';
   out(dc,h);
 }
@@ -71,14 +71,14 @@ function dcSeg(dc){
    des:{n:'6. Desdiferenciación',nv:'celular',l:'derecha',e:'proliferación celular anormal con pérdida de especificidad; todos los tumores malignos',nx:'—'}
   }[f];
   var izq=P.l==='izquierda';
-  var h='<p><b>Fase según la TEE:</b> '+P.n+' (nivel '+P.nv+'): '+P.e+' [33].</p>'
+  var h='<p><b>Fase según la TEE:</b> '+P.n+' (nivel '+P.nv+'): '+P.e+' [37].</p>'
    +'<p><b>División regulación/compensación (DRC):</b> la fase queda a la '+P.l+' de la DRC; '
-   +(izq?'la tendencia es hallar la homeostasis y el pronóstico es clínicamente bueno, con respuesta a esquemas simples':'predominan los mecanismos de compensación, el pronóstico es más dudoso y los esquemas son más complejos, con más soportes antihomotóxicos')+' [33] [34].</p>'
-   +'<p><b>Pilares del tratamiento:</b> desintoxicación y drenaje de la matriz, regulación del sistema de defensa y apoyo de la función celular [33].</p>';
-  if(a==='frenada')h+='<p><b>Antecedente:</b> una inflamación bloqueada o inhibida (por ejemplo, con antiinflamatorios) es una de las dos razones por las que el organismo pasa a almacenar toxinas, es decir, a la deposición [33].</p>';
-  if(a==='hipo')h+='<p><b>Antecedente:</b> una excreción hipofuncional o una carga tóxica excesiva es la otra razón por la que el organismo pasa a almacenar toxinas, es decir, a la deposición [33].</p>';
+   +(izq?'la tendencia es hallar la homeostasis y el pronóstico es clínicamente bueno, con respuesta a esquemas simples':'predominan los mecanismos de compensación, el pronóstico es más dudoso y los esquemas son más complejos, con más soportes antihomotóxicos')+' [37] [38].</p>'
+   +'<p><b>Pilares del tratamiento:</b> desintoxicación y drenaje de la matriz, regulación del sistema de defensa y apoyo de la función celular [37].</p>';
+  if(a==='frenada')h+='<p><b>Antecedente:</b> una inflamación bloqueada o inhibida (por ejemplo, con antiinflamatorios) es una de las dos razones por las que el organismo pasa a almacenar toxinas, es decir, a la deposición [37].</p>';
+  if(a==='hipo')h+='<p><b>Antecedente:</b> una excreción hipofuncional o una carga tóxica excesiva es la otra razón por la que el organismo pasa a almacenar toxinas, es decir, a la deposición [37].</p>';
   h+='<p><b>Evidencia:</b> los ensayos aleatorizados con placebo de la homotoxicología no demuestran eficacia [8]. Todo cuadro grave se evalúa y se trata con medicina basada en evidencia.</p>';
-  var cf=f==='dep'?'Si el hallazgo pasara a una respuesta desproporcionada a mínima carga → se habría cruzado la DRC hacia impregnación: de homeostasis a compensación [33].':(f==='imp'?'Si el cuadro volviera a ser silencioso y reversible con drenaje → estaría a la izquierda de la DRC, en deposición [33].':'Si el hallazgo avanzara a la siguiente fase ('+P.nx+') → cambiarían el nivel y la complejidad del esquema [33].');
+  var cf=f==='dep'?'Si el hallazgo pasara a una respuesta desproporcionada a mínima carga → se habría cruzado la DRC hacia impregnación: de homeostasis a compensación [37].':(f==='imp'?'Si el cuadro volviera a ser silencioso y reversible con drenaje → estaría a la izquierda de la DRC, en deposición [37].':'Si el hallazgo avanzara a la siguiente fase ('+P.nx+') → cambiarían el nivel y la complejidad del esquema [37].');
   h+='<span class="cf">'+cf+'</span>';
   out(dc,h);
 }
