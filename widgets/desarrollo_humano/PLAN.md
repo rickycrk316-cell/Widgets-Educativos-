@@ -61,7 +61,7 @@ Núcleo 20/80: la determinación social explica la salud por procesos colectivos
 ## Estado
 
 - [x] A, B y C construidos y validados (0 errores), probados en navegador (0 fallas), README y commit.
-- [ ] Pendiente: con la GPC MSP Cuidados paliativos 2014 (anexos 3, 6, 7; caps. 4, 6.2, 11) completar en A la pestaña «Vía SC» (sitios de punción, fármacos de uso SC, incompatibilidades) y contrastar Buckman (B) y duelo con la guía.
+- [x] Ronda 3 hecha: A y B actualizados con la GPC MSP 2014 y republicados.
 
 ## Ronda 2 (2026-12-16): material del docente y formato del examen
 
