@@ -1,6 +1,6 @@
 ---
 name: "widget-ensenanza"
-description: "Genera un widget HTML de estudio médico (v11) sobre cualquier tema: modo mono (1–2 entidades) o multi (3–5 con presentación común). Regla 20/80 con núcleo por pestaña, perlas por examen (PUCE, CACES, USMLE, MIR, ENARM), ejercicio de ordenar pasos, diseño tipo app, kit v11 y cero marcas de verificación."
+description: "Genera un widget HTML de estudio médico (v11) sobre cualquier tema: modo mono (1–2 entidades) o multi (3–5 con presentación común). Regla 20/80 con núcleo por pestaña, perlas por examen (PUCE, CACES, USMLE, MIR, ENARM), ejercicio de ordenar pasos, diseño tipo app, kit v11 y cero marcas de verificación. Modo libre (§15) para repaso dirigido, cramming y simuladores de examen publicados como artefacto."
 ---
 
 # Widget de enseñanza médica — v11
@@ -9,7 +9,7 @@ v11 respecto a v10.2: propósito 20/80 con `div.nucleo` por pestaña y perlas et
 
 ## 0 · Propósito y entrada
 
-**Propósito.** El widget condensa muchas fuentes. Primero rige la **regla 20/80**: el 20 % de la información que hace entender el otro 80 %. Sobre esa base va lo específico que se toma en exámenes: **Examen Integral PUCE, habilitación CACES (Ecuador), USMLE Step 1 y Step 2 CK, MIR (España) y ENARM (México)**, más los requisitos del sílabo cuando el tema está en él. **No se recorta: se reordena** (núcleo arriba, detalle completo debajo). Sin preguntas de práctica de opción múltiple: eso va en Anki.
+**Propósito.** El widget condensa muchas fuentes. Primero rige la **regla 20/80**: el 20 % de la información que hace entender el otro 80 %. Sobre esa base va lo específico que se toma en exámenes: **Examen Integral PUCE, habilitación CACES (Ecuador), USMLE Step 1 y Step 2 CK, MIR (España) y ENARM (México)**, más los requisitos del sílabo cuando el tema está en él. **No se recorta: se reordena** (núcleo arriba, detalle completo debajo). Sin preguntas de práctica de opción múltiple: eso va en Anki (excepción: simuladores de examen del modo libre, §15).
 
 **Entrada.** `Widget v11 · Tema: … · Modo: mono|multi · Enfoque: … · Guía: … · Bibliografía: … · Contexto local: … · Adjuntos: …`
 
@@ -344,3 +344,19 @@ Autoverificación (no la muestres; corrige antes de entregar):
 4. Línea de aviso: «Verificados N de M datos; corregidos C; eliminados X»; conflictos de precedencia; discrepancias nuevas propuestas para el registro, como filas `| Tema | Fuente | Dice | Regla correcta | Ref. |`; `Núcleo (Anki): …` con los ítems de `nucleo`.
 
 Solo si Ricardo confirma una fila, escríbela en `registro-discrepancias.md` (créalo si falta). Sin introducción, resumen ni cierre.
+
+## 15 · Modo libre: repaso dirigido, cramming y simuladores
+
+**Cuándo.** Entrada `Widget libre · …`, o pedidos de repaso intensivo, cramming, «widget de lo que me falta», simulador de examen o repaso a partir de resultados de un simulador. Aquí la libertad de diseño gana a §3, §7–§9, §11 y §14 (puntos 2–4, 12, 17–19); **§5.1 (veracidad, cero marcas) sigue siendo la regla 1**.
+
+**Qué cambia.**
+- Ubicación propia: `widgets/<tema>/<id>/` con `PLAN.md`, partes o fragmentos y un ensamblador pequeño propio (`construir_*.py`); no usa `manifiesto.json` ni `kit/construir.py`, y no entra en `kit/`.
+- Estructura libre según el objetivo: bloques por debilidad en vez de pestañas por entidad; cada bloque abre con los fallos del estudiante (su respuesta, la correcta, la regla y por qué era la trampa), luego núcleo 20/80, tablas, perlas por examen, «Ordenar» y tarjetas de recuerdo activo.
+- Se permiten preguntas de opción múltiple en simuladores de examen (viñeta + 4 opciones, feedback al final, explicación y fuente por pregunta).
+- Entrega como **artefacto publicado** (página única autocontenida); la memoria entre visitas va en la capability `db` (intentos, progreso de tarjetas), con `localStorage` solo como respaldo. Claude lee esos datos con `db_list` para el siguiente paso.
+- Citas Vancouver con numeración propia por bloque; sin `renumerar.py`.
+- Diagnóstico → repaso: leer los intentos (db), cruzar con las preguntas, agrupar fallos por patrón (fármaco en contexto, interpretación de labs, límites de clasificaciones) y priorizar bloques por rendimiento esperado; los subtemas sin pregunta en el simulador también entran.
+
+**Qué no cambia.** Veracidad y cero marcas (§5.1, §6 verificación), tablas de fármacos con «Mecanismo de acción», perlas etiquetadas por examen, sin contenido de marketing, prueba en navegador (Playwright, 390 y 1180 px, sin errores de consola) antes de publicar, y commit de fuentes + HTML generado.
+
+**Orquestación.** Orquestador: plan en `PLAN.md` (memoria del proyecto), contrato de fragmento y reparto. Ejecutores `sonnet`: un bloque cada uno y la página. `haiku`: resolución a ciegas de simuladores y lint mecánico. Verificación de cifras que cambian conducta antes de publicar.

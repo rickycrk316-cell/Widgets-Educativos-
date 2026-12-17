@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Repaso dirigido · Integral R2</title>
+<meta name="claude:search" content="Página de repaso intensivo de medicina con bloques por tema, tarjetas de recuerdo activo que se marcan como sabidas o por repasar, ejercicios de ordenar pasos y una ronda final mezclada. Parecido a una guía de estudio interactiva con flashcards.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6fa,#121218);--card:light-dark(#fff,#1d1d26);--ink:light-dark(#1b1b22,#ececf3);--ink2:light-dark(#555566,#a8a8bb);--line:light-dark(#dcdce6,#33333f);--ac:light-dark(#4f46e5,#a5b4fc);--acbg:light-dark(#eef0ff,#262a52);--onac:light-dark(#fff,#14143a);--ok:light-dark(#157347,#6ee7a8);--okbg:light-dark(#e3f6ec,#173626);--bad:light-dark(#b42318,#ffa59c);--badbg:light-dark(#fde8e6,#3d1b18);--warn:light-dark(#9a6700,#f5c76a);--warnbg:light-dark(#fff3d6,#3a2f12)}
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:820px;margin:0 auto;padding:14px 14px 80px}
+h1{font-size:1.5rem;line-height:1.2;margin:.2em 0}h2{font-size:1.3rem;margin:0 0 .6em;line-height:1.25}h3{font-size:1rem;margin:1.1em 0 .4em}
+p{margin:.5em 0}ul,ol{padding-left:1.3em;margin:.4em 0}li{margin:.25em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.muted{color:var(--ink2);font-size:.9rem}
+button{font:inherit;min-height:44px;min-width:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:600}
+button[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.big{font-size:3rem;font-weight:800;line-height:1}
+.diag{display:grid;gap:6px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 90px 46px;gap:8px;align-items:center;font-size:.9rem}
+.dg span:first-child{overflow-wrap:anywhere}.dg span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.bar.lo i{background:var(--bad)}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:8px 14px;margin:0 -14px;-webkit-overflow-scrolling:touch}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.chips a.on{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:600}
+.chips .cnt{flex:none;align-self:center;font-size:.85rem;color:var(--ink2);padding-left:6px;white-space:nowrap}
+section[data-titulo],section#ronda{margin:22px 0;padding-top:6px}
+.nucleo{background:var(--acbg);border:2px solid var(--ac);border-radius:14px;padding:12px 16px;margin:12px 0}
+.nucleo h3{margin-top:0;color:var(--ac);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.fallo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.fallo .fq{font-weight:600;margin-top:0}
+.fallo .ft{background:var(--badbg);color:var(--ink);border-left:4px solid var(--bad);border-radius:8px;padding:8px 10px}
+.fallo .fc{background:var(--okbg);color:var(--ink);border-left:4px solid var(--ok);border-radius:8px;padding:8px 10px}
+.fallo .fr{color:var(--ink2);font-size:.95rem}
+aside.perla{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+aside.perla::before{content:attr(data-x);display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--warn);border:1px solid var(--warn);border-radius:20px;padding:1px 8px;margin-bottom:4px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:.88rem;min-width:100%}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--acbg);white-space:nowrap}
+ol.refs{font-size:.78rem;color:var(--ink2);padding-left:1.6em}
+details.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.rc summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;list-style-position:inside}
+details.rc[open]{border-color:var(--ac)}
+details.rc.ok{border-left:5px solid var(--ok)}details.rc.rep{border-left:5px solid var(--warn)}
+.act{display:flex;gap:8px;margin:6px 0 12px}
+.act button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.ex h3{margin-top:0}.ex h3::before{content:"Ordena: ";color:var(--ac)}
+.ex ol{list-style:none;padding:0;margin:8px 0}
+.ex li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0;background:var(--bg)}
+.ex li .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ex li.ok{border-color:var(--ok);background:var(--okbg)}.ex li.no{border-color:var(--bad);background:var(--badbg)}
+.ex li button{padding:0}
+.ex .fb{font-weight:600;margin:6px 0}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:#0008}
+@media(min-width:760px){main{padding:24px 24px 80px}.chips{margin:0 -24px;padding:8px 24px}h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Repaso dirigido · Integral 2.ª rotación</h1>
+<!--DIAG-->
+<p class="muted">Abre por tus fallos: cada bloque empieza con lo que fallaste.</p>
+</header>
+<nav class="chips" id="chips" aria-label="Bloques"></nav>
+<!--BLOQUES-->
+<section id="ronda"><h2>Ronda final</h2>
+<p class="muted">Todas las tarjetas mezcladas: primero las que marcaste «Repasar» y las no vistas.</p>
+<div class="row"><button class="p" id="mez">Mezclar de nuevo</button><button id="rst">Reiniciar progreso</button><span class="muted" id="cnt2"></span></div>
+<div id="rf"></div></section>
+</main>
+<dialog id="dlg"><p id="dm"></p><div class="row"><button id="dn">Cancelar</button><button class="p" id="dy">Reiniciar</button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='ir2_repaso';
+let S={rc:{},ord:{}},db=null,dirty=false,busy=false,tm=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls=(w)=>{try{if(w)localStorage.setItem(K,JSON.stringify(w));else return JSON.parse(localStorage.getItem(K)||'null')}catch(e){}return null};
+const save=()=>{dirty=true;clearTimeout(tm);tm=setTimeout(flush,800)};
+const flush=async()=>{if(busy){tm=setTimeout(flush,300);return}if(!dirty)return;dirty=false;busy=true;S.ts=Date.now();const d=JSON.parse(JSON.stringify(S));
+ try{if(db)await db.doc('progreso/estado').set(d);else ls(d)}catch(e){ls(d)}busy=false};
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// tablas
+$$('table').forEach(t=>{const w=mk('div','scroll');t.replaceWith(w);w.append(t)});
+// chips
+const secs=$$('section[data-titulo]'),chips=$('#chips');
+secs.forEach(s=>{const a=mk('a','',s.dataset.titulo);a.href='#'+s.id;a.dataset.s=s.id;chips.append(a)});
+{const a=mk('a','','Ronda final');a.href='#ronda';a.dataset.s='ronda';chips.append(a)}
+const cnt=mk('span','cnt');chips.append(cnt);
+const setOn=id=>$$('.chips a').forEach(a=>{const on=a.dataset.s===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+const vis=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.isIntersecting?e.intersectionRatio:0));let b=null,m=0;vis.forEach((v,k)=>{if(v>m){m=v;b=k}});if(b){setOn(b);const a=$('.chips a.on');if(a&&chips.scrollWidth>chips.clientWidth)chips.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}},{rootMargin:'-60px 0px -40% 0px',threshold:[0,.05,.2,.5]});
+[...secs,$('#ronda')].forEach(s=>io.observe(s));
+// ordenar
+$$('ol.ord').forEach((ol,n)=>{
+ const titulo=ol.dataset.t||('ord'+n),items=[...ol.children].map(l=>l.innerHTML);
+ let ord=items.map((_,i)=>i);if(items.length>1)for(let k=0;k<20&&ord.every((v,i)=>v===i);k++)ord=shuf(ord);
+ const ex=mk('div','ex'),h=mk('h3','',titulo),ul=mk('ol'),fb=mk('p','fb'),row=mk('div','row');fb.setAttribute('role','status');
+ const bc=mk('button','p','Comprobar'),bv=mk('button','','Ver orden');row.append(bc,bv);
+ const draw=(res)=>{ul.textContent='';ord.forEach((v,p)=>{const li=mk('li');if(res)li.className=v===p?'ok':'no';const t=mk('span','t');t.innerHTML=items[v];
+  const u=mk('button','','↑'),d=mk('button','','↓');u.setAttribute('aria-label','Subir paso');d.setAttribute('aria-label','Bajar paso');u.disabled=p===0;d.disabled=p===ord.length-1;
+  const mv=q=>()=>{[ord[p],ord[q]]=[ord[q],ord[p]];fb.textContent='';draw();const b=ul.children[q]&&ul.children[q].querySelector(q<p?'button:first-of-type':'button:last-of-type');if(b&&!b.disabled)b.focus()};
+  u.onclick=mv(p-1);d.onclick=mv(p+1);li.append(mk('b','',p+1+'.'),t,u,d);ul.append(li)})};
+ bc.onclick=()=>{draw(true);const n=ord.filter((v,i)=>v===i).length;fb.textContent=n===ord.length?'Correcto: orden completo.':n+' de '+ord.length+' en su sitio. Ajusta y comprueba de nuevo.';if(n===ord.length&&!S.ord[titulo]){S.ord[titulo]=true;save()}};
+ bv.onclick=()=>{ord=items.map((_,i)=>i);draw(true);fb.textContent='Este es el orden correcto.'};
+ draw();ex.append(h,ul,row,fb);ol.replaceWith(ex)});
+// tarjetas
+const cards=[];
+secs.forEach(s=>$$('#'+s.id+' details.rc').forEach((d,i)=>cards.push({k:s.id+'#'+i,d,n:d.cloneNode(true)})));
+const N=cards.length,done=()=>Object.values(S.rc).filter(v=>v==='ok').length;
+const paint=()=>{const t=done()+' de '+N+' dominadas';cnt.textContent=t;$('#cnt2').textContent=t;$$('details.rc').forEach(d=>{const v=S.rc[d.dataset.k];d.classList.toggle('ok',v==='ok');d.classList.toggle('rep',v==='rep');const a=d.querySelector('.act');if(a){a.children[0].classList.toggle('on',v==='ok');a.children[1].classList.toggle('on',v==='rep');a.children[0].setAttribute('aria-pressed',v==='ok');a.children[1].setAttribute('aria-pressed',v==='rep')}})};
+const deco=d=>{d.addEventListener('toggle',()=>{if(!d.open||d.querySelector('.act'))return;const a=mk('div','act'),y=mk('button','','Lo sé'),r=mk('button','','Repasar');
+ const set=v=>()=>{S.rc[d.dataset.k]=S.rc[d.dataset.k]===v?undefined:v;if(!S.rc[d.dataset.k])delete S.rc[d.dataset.k];paint();save()};y.onclick=set('ok');r.onclick=set('rep');a.append(y,r);d.append(a);paint()})};
+cards.forEach(c=>{c.d.dataset.k=c.k;c.n.dataset.k=c.k;deco(c.d)});
+const ronda=()=>{const rf=$('#rf');rf.textContent='';const v=c=>S.rc[c.k]==='ok';const a=shuf(cards.filter(c=>!v(c))),b=shuf(cards.filter(v));[...a,...b].forEach(c=>{const d=c.n.cloneNode(true);d.removeAttribute('open');d.dataset.k=c.k;deco(d);rf.append(d)});paint()};
+$('#mez').onclick=ronda;
+const dlg=$('#dlg');$('#rst').onclick=()=>{$('#dm').textContent='Se borrarán tus tarjetas marcadas y los ejercicios resueltos. ¿Reiniciar el progreso?';dlg.showModal()};
+$('#dn').onclick=()=>dlg.close();
+$('#dy').onclick=()=>{S={rc:{},ord:{}};dlg.close();save();ronda();$$('ol').length;$$('.ex .fb').forEach(f=>f.textContent='')};
+const load=async()=>{let d=null;try{db=await Promise.race([window.claude?.use?.('db')??null,new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){db=null}
+ if(db){try{const s=await db.doc('progreso/estado').get();d=s&&typeof s.data==='function'?(s.exists===false?null:s.data()):s}catch(e){}}
+ if(!d)d=ls();if(d&&d.rc)S={rc:d.rc||{},ord:d.ord||{},ts:d.ts};
+ ronda()};
+(window.claude?.hot?.ready?window.claude.hot.ready(load):load());
+}
+</script>
+</body>
+</html>

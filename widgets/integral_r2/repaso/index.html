@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Repaso dirigido · Integral R2</title>
+<meta name="claude:search" content="Página de repaso intensivo de medicina con bloques por tema, tarjetas de recuerdo activo que se marcan como sabidas o por repasar, ejercicios de ordenar pasos y una ronda final mezclada. Parecido a una guía de estudio interactiva con flashcards.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6fa,#121218);--card:light-dark(#fff,#1d1d26);--ink:light-dark(#1b1b22,#ececf3);--ink2:light-dark(#555566,#a8a8bb);--line:light-dark(#dcdce6,#33333f);--ac:light-dark(#4f46e5,#a5b4fc);--acbg:light-dark(#eef0ff,#262a52);--onac:light-dark(#fff,#14143a);--ok:light-dark(#157347,#6ee7a8);--okbg:light-dark(#e3f6ec,#173626);--bad:light-dark(#b42318,#ffa59c);--badbg:light-dark(#fde8e6,#3d1b18);--warn:light-dark(#9a6700,#f5c76a);--warnbg:light-dark(#fff3d6,#3a2f12)}
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:820px;margin:0 auto;padding:14px 14px 80px}
+h1{font-size:1.5rem;line-height:1.2;margin:.2em 0}h2{font-size:1.3rem;margin:0 0 .6em;line-height:1.25}h3{font-size:1rem;margin:1.1em 0 .4em}
+p{margin:.5em 0}ul,ol{padding-left:1.3em;margin:.4em 0}li{margin:.25em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.muted{color:var(--ink2);font-size:.9rem}
+button{font:inherit;min-height:44px;min-width:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:600}
+button[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.big{font-size:3rem;font-weight:800;line-height:1}
+.diag{display:grid;gap:6px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 90px 46px;gap:8px;align-items:center;font-size:.9rem}
+.dg span:first-child{overflow-wrap:anywhere}.dg span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.bar.lo i{background:var(--bad)}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:8px 14px;margin:0 -14px;-webkit-overflow-scrolling:touch}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.chips a.on{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:600}
+.chips .cnt{flex:none;align-self:center;font-size:.85rem;color:var(--ink2);padding-left:6px;white-space:nowrap}
+section[data-titulo],section#ronda{margin:22px 0;padding-top:6px}
+.nucleo{background:var(--acbg);border:2px solid var(--ac);border-radius:14px;padding:12px 16px;margin:12px 0}
+.nucleo h3{margin-top:0;color:var(--ac);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.fallo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.fallo .fq{font-weight:600;margin-top:0}
+.fallo .ft{background:var(--badbg);color:var(--ink);border-left:4px solid var(--bad);border-radius:8px;padding:8px 10px}
+.fallo .fc{background:var(--okbg);color:var(--ink);border-left:4px solid var(--ok);border-radius:8px;padding:8px 10px}
+.fallo .fr{color:var(--ink2);font-size:.95rem}
+aside.perla{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+aside.perla::before{content:attr(data-x);display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--warn);border:1px solid var(--warn);border-radius:20px;padding:1px 8px;margin-bottom:4px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:.88rem;min-width:100%}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--acbg);white-space:nowrap}
+ol.refs{font-size:.78rem;color:var(--ink2);padding-left:1.6em}
+details.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.rc summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;list-style-position:inside}
+details.rc[open]{border-color:var(--ac)}
+details.rc.ok{border-left:5px solid var(--ok)}details.rc.rep{border-left:5px solid var(--warn)}
+.act{display:flex;gap:8px;margin:6px 0 12px}
+.act button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.ex h3{margin-top:0}.ex h3::before{content:"Ordena: ";color:var(--ac)}
+.ex ol{list-style:none;padding:0;margin:8px 0}
+.ex li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0;background:var(--bg)}
+.ex li .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ex li.ok{border-color:var(--ok);background:var(--okbg)}.ex li.no{border-color:var(--bad);background:var(--badbg)}
+.ex li button{padding:0}
+.ex .fb{font-weight:600;margin:6px 0}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:#0008}
+@media(min-width:760px){main{padding:24px 24px 80px}.chips{margin:0 -24px;padding:8px 24px}h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Repaso dirigido · Integral 2.ª rotación</h1>
+<div class="card"><div class="row sp"><div><span class="big">40/50</span> <span class="muted">80 % · 30 min 38 s · 50 preguntas</span></div></div><div class="diag" id="diag">
+<div class="dg"><span>C1 · Azoados agudos y crónicos</span><span class="bar lo"><i data-w="width:60%"></i></span><span>6/10</span></div>
+<div class="dg"><span>C2 · Envejecimiento</span><span class="bar"><i data-w="width:100%"></i></span><span>4/4</span></div>
+<div class="dg"><span>C3 · Síndromes geriátricos</span><span class="bar lo"><i data-w="width:67%"></i></span><span>4/6</span></div>
+<div class="dg"><span>C4 · Toxicodependencias</span><span class="bar"><i data-w="width:71%"></i></span><span>5/7</span></div>
+<div class="dg"><span>C5 · Ansiedad, pánico, estrés, fobias</span><span class="bar"><i data-w="width:100%"></i></span><span>6/6</span></div>
+<div class="dg"><span>C6 · Delirium y demencias</span><span class="bar"><i data-w="width:86%"></i></span><span>6/7</span></div>
+<div class="dg"><span>C7 · Ánimo y riesgo suicida</span><span class="bar"><i data-w="width:83%"></i></span><span>5/6</span></div>
+<div class="dg"><span>C8 · Lesiones dérmicas descamativas</span><span class="bar"><i data-w="width:100%"></i></span><span>4/4</span></div>
+</div></div>
+<p class="muted">Abre por tus fallos: cada bloque empieza con lo que fallaste.</p>
+</header>
+<nav class="chips" id="chips" aria-label="Bloques"></nav>
+<section id="b1" data-titulo="Azoados">
+<div class="nucleo"><h3>Núcleo</h3><ul>
+<li>LRA = creatinina ↑ ≥0,3 mg/dL en 48 h, ↑ ≥1,5× basal en 7 días, o diuresis &lt;0,5 mL/kg/h por 6 h; se clasifica en prerrenal, renal (NTA, NIA, GN) y posrenal [1].</li>
+<li>Con diuréticos el FENa se falsea: usa FEUrea (&lt;35 % prerrenal) [4][9].</li>
+<li>Prerrenal: sedimento hialino, Na urinario &lt;20, osmolalidad urinaria &gt;500, BUN/Cr &gt;20. NTA: cilindros granulosos «pardo-fangosos», Na urinario &gt;40, osmolalidad &lt;350, FENa &gt;2 % [1][4][6].</li>
+<li>Posrenal: ecografía renal (hidronefrosis) y sonda vesical si hay retención [1].</li>
+<li>ERC = TFG &lt;60 o daño renal (albuminuria) por ≥3 meses; se estadifica por G (TFG) y A (albuminuria) [2].</li>
+<li>ERC + hipertensión + albuminuria (A2–A3): IECA o ARA II primero, a dosis máxima tolerada; nunca juntos [3].</li>
+<li>Tras iniciar IECA/ARA II se acepta una alza de creatinina de hasta 30 % estable en 2 meses; más de 30 % o K ≥5,6: suspender y buscar hipovolemia o estenosis de arteria renal [3][5].</li>
+<li>GN postestreptocócica: C3 bajo, C4 normal, se normaliza en 6–8 semanas [6][7].</li>
+</ul></div>
+
+<div class="fallo" data-id="C1-06"><p class="fq">Mujer de 62 años, hipertensa, ERC G3a A3 (albuminuria 500 mg/g), TA 156/94, K 4,3: antihipertensivo de primera elección.</p><p class="ft">Elegiste: Amlodipino en monoterapia.</p><p class="fc">Correcta: IECA o ARA II a dosis máxima tolerada.</p><p class="fr"><b>Regla:</b> en ERC con albuminuria A2–A3 el fármaco inicial es un bloqueador del SRAA por su efecto antiproteinúrico y nefroprotector; el calcioantagonista baja la TA pero no la albuminuria de forma comparable y queda como adición [3]. La trampa fue elegir por «bajar TA» y no por «proteger el riñón».</p></div>
+
+<div class="fallo" data-id="C1-07"><p class="fq">Niño de 7 años con edema periorbitario, orina «té», TA 130/85, tres semanas tras impétigo, hematuria con eritrocitos dismórficos.</p><p class="ft">Elegiste: C3 y C4 normales con ANCA-MPO positivo.</p><p class="fc">Correcta: C3 disminuido con C4 normal.</p><p class="fr"><b>Regla:</b> infección previa + síndrome nefrítico = GN postestreptocócica = vía alterna activada: C3 ↓, C4 normal, recupera en 6–8 semanas [6][7]. ANCA-MPO con complemento normal es vasculitis pauciinmune (adulto, sin infección previa): era la trampa de «complemento normal».</p></div>
+
+<div class="fallo" data-id="C1-09"><p class="fq">Hombre de 64 años con ERC G3a A2 inicia enalapril; a las 2 semanas creatinina 1,2 → 1,4 (≈17 %), K 4,9, TA 132/82, asintomático.</p><p class="ft">Elegiste: Añadir espironolactona para controlar mejor la TA.</p><p class="fc">Correcta: Continuar el IECA con control de creatinina y potasio.</p><p class="fr"><b>Regla:</b> el alza de creatinina de hasta 30 % que se estabiliza en los primeros 2 meses se tolera y se asocia a protección renal a largo plazo; se retira solo si supera 30 % o hay K ≥5,6 [5]. Añadir un antagonista de aldosterona a un IECA duplica el riesgo de hiperpotasemia (RR 2,0) [8]: tu opción sumaba riesgo sin necesidad, con K ya en 4,9.</p></div>
+
+<div class="fallo" data-id="C1-10"><p class="fq">Hombre de 70 años con insuficiencia cardiaca en furosemida 80 mg, hipoperfusión, creatinina 2,6 (basal 1,1), FENa 2,5 %.</p><p class="ft">Elegiste: FENa repetida a las 24 horas.</p><p class="fc">Correcta: Fracción excretada de urea (&lt;35 % sugiere prerrenal).</p><p class="fr"><b>Regla:</b> el diurético aumenta la natriuresis y vuelve inútil el FENa (repetirlo conserva el sesgo); la urea se reabsorbe en el túbulo proximal y el diurético de asa la afecta poco, por eso la FEUrea es preferible con diuréticos [4].</p></div>
+
+<h3>Prerrenal vs. NTA (renal) vs. posrenal</h3>
+<table>
+<thead><tr><th>Dato</th><th>Prerrenal</th><th>NTA</th></tr></thead>
+<tbody>
+<tr><td>FENa</td><td>&lt;1 %</td><td>&gt;2 %</td></tr>
+<tr><td>FEUrea (útil con diuréticos) [4][9]</td><td>&lt;35 %</td><td>&gt;50 %</td></tr>
+<tr><td>BUN/creatinina</td><td>&gt;20</td><td>~10–15</td></tr>
+<tr><td>Na urinario (mEq/L)</td><td>&lt;20</td><td>&gt;40</td></tr>
+<tr><td>Osmolalidad urinaria (mOsm/kg)</td><td>&gt;500</td><td>&lt;350</td></tr>
+<tr><td>Sedimento</td><td>Cilindros hialinos o sedimento normal</td><td>Cilindros granulosos pardos (células epiteliales tubulares)</td></tr>
+<tr><td>Respuesta a volumen</td><td>Creatinina mejora en 24–72 h</td><td>No mejora</td></tr>
+</tbody></table>
+<p>Las cifras son orientativas; el FENa puede ser &lt;1 % en NTA por contraste, rabdomiólisis o sepsis temprana, y &gt;1 % en prerrenal con diuréticos o ERC [1][4][6]. <b>Posrenal:</b> obstrucción (próstata, litiasis, tumor, vejiga neurógena). Se sospecha con anuria o diuresis fluctuante; se confirma con ecografía (hidronefrosis) y se resuelve con sonda vesical o nefrostomía/catéter ureteral según el nivel [1][6].</p>
+
+<h3>NTA vs. nefritis intersticial aguda (NIA)</h3>
+<table>
+<thead><tr><th>Dato</th><th>NTA</th><th>NIA</th></tr></thead>
+<tbody>
+<tr><td>Causa</td><td>Isquemia prolongada, sepsis, contraste, aminoglucósidos, rabdomiólisis</td><td>Fármacos (β-lactámicos, AINE, IBP, sulfonamidas), infecciones, autoinmune</td></tr>
+<tr><td>Clínica</td><td>Antecedente de hipotensión o nefrotoxina</td><td>Tríada clásica: fiebre, exantema, eosinofilia (presente en una minoría)</td></tr>
+<tr><td>Orina</td><td>Cilindros granulosos pardos</td><td>Piuria estéril, cilindros leucocitarios, eosinofiluria (poco sensible y poco específica)</td></tr>
+<tr><td>Manejo</td><td>Soporte, evitar nefrotoxinas</td><td>Retirar el fármaco; corticoide si no mejora o la lesión es grave</td></tr>
+</tbody></table>
+<p>El corticoide en NIA se basa en estudios observacionales [6].</p>
+
+<h3>Clasificación KDIGO de la LRA</h3>
+<table>
+<thead><tr><th>Estadio</th><th>Creatinina sérica</th><th>Diuresis</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1,5–1,9× basal, o ↑ ≥0,3 mg/dL</td><td>&lt;0,5 mL/kg/h por 6–12 h</td></tr>
+<tr><td>2</td><td>2,0–2,9× basal</td><td>&lt;0,5 mL/kg/h por ≥12 h</td></tr>
+<tr><td>3</td><td>≥3× basal, o creatinina ≥4,0 mg/dL, o inicio de terapia de reemplazo renal</td><td>&lt;0,3 mL/kg/h por ≥24 h, o anuria ≥12 h</td></tr>
+</tbody></table>
+<p>Rige el criterio (creatinina o diuresis) que dé el estadio más alto [1].</p>
+
+<h3>Clasificación KDIGO de la ERC (G y A)</h3>
+<table>
+<thead><tr><th>Categoría</th><th>TFG (mL/min/1,73 m²)</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>G1</td><td>≥90</td><td>Normal o alta</td></tr>
+<tr><td>G2</td><td>60–89</td><td>Levemente disminuida</td></tr>
+<tr><td>G3a</td><td>45–59</td><td>Leve a moderada</td></tr>
+<tr><td>G3b</td><td>30–44</td><td>Moderada a grave</td></tr>
+<tr><td>G4</td><td>15–29</td><td>Gravemente disminuida</td></tr>
+<tr><td>G5</td><td>&lt;15</td><td>Falla renal</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Categoría</th><th>Albuminuria (mg/g de creatinina)</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>&lt;30</td><td>Normal a levemente aumentada</td></tr>
+<tr><td>A2</td><td>30–300</td><td>Moderadamente aumentada</td></tr>
+<tr><td>A3</td><td>&gt;300</td><td>Gravemente aumentada</td></tr>
+</tbody></table>
+<p>ERC exige &gt;3 meses de alteración. G1–G2 solo se llaman ERC si hay otro marcador de daño [2].</p>
+
+<h3>ERC diabética vs. hipertensiva</h3>
+<table>
+<thead><tr><th>Rasgo</th><th>Nefropatía diabética</th><th>Nefroesclerosis hipertensiva</th></tr></thead>
+<tbody>
+<tr><td>Inicio</td><td>Hiperfiltración, luego albuminuria creciente (A2 → A3)</td><td>Hipertensión de larga data primero; albuminuria leve a moderada</td></tr>
+<tr><td>Asociación típica</td><td>Retinopatía y otras microangiopatías</td><td>Hipertrofia ventricular izquierda; riñones pequeños</td></tr>
+<tr><td>Histología</td><td>Glomeruloesclerosis nodular (Kimmelstiel-Wilson)</td><td>Arterioloesclerosis hialina, esclerosis glomerular global</td></tr>
+<tr><td>Manejo común</td><td colspan="2">IECA/ARA II si hay albuminuria, control de TA, control glucémico (diabetes), evitar nefrotoxinas [2][3]</td></tr>
+</tbody></table>
+
+<h3>Fármacos en ERC y LRA</h3>
+<table>
+<thead><tr><th>Fármaco</th><th>Mecanismo de acción</th><th>Punto de examen en riñón</th></tr></thead>
+<tbody>
+<tr><td>IECA</td><td>Inhibe la enzima convertidora; baja angiotensina II y dilata la arteriola eferente</td><td>Primera línea en ERC con albuminuria A2–A3; tolerar alza de creatinina ≤30 %; vigilar K [3][5]</td></tr>
+<tr><td>ARA II</td><td>Bloquea el receptor AT1 de angiotensina II</td><td>Alternativa si hay tos por IECA; misma vigilancia. No combinar con IECA [3]</td></tr>
+<tr><td>Diuréticos (tiazida, asa)</td><td>Inhiben transporte de Na en túbulo distal (tiazida) o asa de Henle (asa)</td><td>Falsean el FENa (usar FEUrea) [4]; el asa se usa en TFG baja, la tiazida pierde eficacia con TFG muy baja</td></tr>
+<tr><td>Calcioantagonistas dihidropiridínicos (amlodipino)</td><td>Bloquean canales de calcio tipo L; vasodilatación arteriolar</td><td>Bajan la TA sin efecto antiproteinúrico equivalente; se suman al bloqueo del SRAA [3]</td></tr>
+<tr><td>Antagonista de aldosterona (espironolactona)</td><td>Bloquea el receptor mineralocorticoide</td><td>Sobre IECA/ARA II reduce proteinuria pero duplica el riesgo de hiperpotasemia [8]</td></tr>
+</tbody></table>
+<ul>
+<li>Contraindicaciones del bloqueo del SRAA: embarazo, angioedema previo, hiperpotasemia grave, estenosis bilateral de arteria renal [3][6].</li>
+<li>Si la creatinina sube más de 30 %, antes de suspender busca hipovolemia (diurético, vómito) y estenosis de arteria renal [3][5].</li>
+</ul>
+
+<h3>Glomerulonefritis y complemento</h3>
+<table>
+<thead><tr><th>Entidad</th><th>Complemento</th><th>Pista clínica o serología</th></tr></thead>
+<tbody>
+<tr><td>Postestreptocócica</td><td>C3 ↓, C4 normal; normaliza en 6–8 semanas</td><td>Niño, 1–3 semanas tras faringitis o 3 semanas tras impétigo, ASLO ↑ [6][7]</td></tr>
+<tr><td>Nefritis lúpica</td><td>C3 ↓ y C4 ↓</td><td>Anti-dsDNA positivo [6]</td></tr>
+<tr><td>GN membranoproliferativa por inmunocomplejos / endocarditis</td><td>C3 ↓, C4 a menudo ↓ en inmunocomplejos</td><td>Crioglobulinas, hepatitis C, endocarditis [6][7]</td></tr>
+<tr><td>Glomerulopatía C3</td><td>C3 ↓, C4 normal (vía alterna persistente)</td><td>No se normaliza a las 8 semanas [7]</td></tr>
+<tr><td>Vasculitis ANCA</td><td>Normal</td><td>ANCA-MPO o -PR3 [6][7]</td></tr>
+<tr><td>Enfermedad anti-MBG (Goodpasture)</td><td>Normal</td><td>Anti-MBG, hemorragia pulmonar [6][7]</td></tr>
+<tr><td>Nefropatía IgA</td><td>Normal</td><td>Hematuria macroscópica coincidente con infección (sinfaringítica, 1–2 días tras la infección) [6]</td></tr>
+</tbody></table>
+<p>La GN nefrítica cursa con hematuria dismórfica, edema, hipertensión y proteinuria subnefrótica; la nefrótica, con proteinuria &gt;3,5 g/día, hipoalbuminemia y edema masivo [6].</p>
+
+<aside class="perla" data-x="PUCE">FEUrea &lt;35 % = prerrenal cuando el paciente usa diuréticos; el FENa pierde validez [4].</aside>
+<aside class="perla" data-x="ENARM">IECA que sube la creatinina menos de 30 % en 2 meses: se continúa; no se suspende ni se añade espironolactona [3][5][8].</aside>
+<aside class="perla" data-x="USMLE">Cilindros granulosos pardos («muddy brown») = NTA; cilindros hialinos = prerrenal [1][6].</aside>
+<aside class="perla" data-x="MIR">C3 bajo con C4 normal que se normaliza en 6–8 semanas = GN postestreptocócica; si persiste más de 8–12 semanas piensa en glomerulopatía C3 o MPGN [7].</aside>
+<aside class="perla" data-x="CACES">ERC se define por &gt;3 meses; clasifica siempre con G (TFG) y A (albuminuria) juntas [2].</aside>
+<aside class="perla" data-x="USMLE">NIA por fármaco: retirar el agente; corticoide si no mejora; eosinofiluria no la descarta ni la confirma [6].</aside>
+<aside class="perla" data-x="PUCE">No combinar IECA con ARA II: más hiperpotasemia y lesión renal sin beneficio añadido [3].</aside>
+<aside class="perla" data-x="MIR">LRA estadio 3 KDIGO: creatinina ≥3× o ≥4,0 mg/dL, diuresis &lt;0,3 mL/kg/h por ≥24 h, anuria ≥12 h o inicio de diálisis [1].</aside>
+
+<ol class="ord" data-t="Abordaje inicial de la lesión renal aguda">
+<li>Confirmar LRA y estadificar (creatinina basal, diuresis) [1]</li>
+<li>Descartar obstrucción: ecografía renal y sonda vesical si hay retención [1]</li>
+<li>Evaluar volemia y corregirla (cristaloides si hipovolémico) [1]</li>
+<li>Suspender o ajustar nefrotoxinas y fármacos (AINE, IECA/ARA II, contraste) [1]</li>
+<li>Uroanálisis, sedimento e índices urinarios (FENa o FEUrea) para clasificar la causa [1][4]</li>
+<li>Vigilar K, acidosis y sobrecarga de volumen; diálisis ante indicaciones urgentes [1]</li>
+</ol>
+<ol class="ord" data-t="Seguimiento del IECA recién iniciado en ERC">
+<li>Medir creatinina y potasio basales</li>
+<li>Iniciar IECA o ARA II a dosis baja</li>
+<li>Repetir creatinina y K a las 1–2 semanas [3]</li>
+<li>Si la creatinina sube &lt;30 % y K &lt;5,6: continuar y titular a dosis máxima tolerada [3][5]</li>
+<li>Si sube &gt;30 %: buscar hipovolemia o estenosis de arteria renal y reconsiderar [3][5]</li>
+</ol>
+
+<details class="rc"><summary>Antihipertensivo de primera elección en ERC con albuminuria A3 (C1-06)</summary><p>IECA o ARA II a dosis máxima tolerada; no combinarlos [3].</p></details>
+<details class="rc"><summary>Perfil de complemento esperado en GN postestreptocócica (C1-07)</summary><p>C3 bajo, C4 normal; se normaliza en 6–8 semanas [6][7].</p></details>
+<details class="rc"><summary>Conducta si la creatinina sube 17 % tras iniciar enalapril (C1-09)</summary><p>Continuar el IECA con control de creatinina y K; se suspende solo si &gt;30 % o K ≥5,6 [5].</p></details>
+<details class="rc"><summary>Índice urinario fiable con furosemida y sospecha de prerrenal (C1-10)</summary><p>FEUrea &lt;35 % sugiere prerrenal; el FENa se falsea [4].</p></details>
+<details class="rc"><summary>FENa, Na urinario y osmolalidad urinaria en prerrenal</summary><p>FENa &lt;1 %, Na urinario &lt;20 mEq/L, osmolalidad &gt;500 mOsm/kg [1][6].</p></details>
+<details class="rc"><summary>Sedimento de NTA</summary><p>Cilindros granulosos pardos (células tubulares), FENa &gt;2 %, osmolalidad urinaria &lt;350 [4][6].</p></details>
+<details class="rc"><summary>Cuándo sospechar y cómo estudiar LRA posrenal</summary><p>Anuria o diuresis fluctuante, retención urinaria: ecografía renal (hidronefrosis) y sonda vesical [1].</p></details>
+<details class="rc"><summary>Hallazgos de NIA y conducta</summary><p>Fiebre, exantema, eosinofilia; piuria estéril, cilindros leucocitarios; retirar el fármaco, corticoide si no mejora [6].</p></details>
+<details class="rc"><summary>Criterios KDIGO de LRA estadio 1</summary><p>Creatinina 1,5–1,9× basal o ↑ ≥0,3 mg/dL; diuresis &lt;0,5 mL/kg/h por 6–12 h [1].</p></details>
+<details class="rc"><summary>Cortes de G3a, G3b, G4 y G5</summary><p>45–59, 30–44, 15–29 y &lt;15 mL/min/1,73 m² [2].</p></details>
+<details class="rc"><summary>Cortes de albuminuria A1, A2, A3</summary><p>&lt;30, 30–300 y &gt;300 mg/g de creatinina [2].</p></details>
+<details class="rc"><summary>Alza de creatinina tolerable con IECA y qué hacer si se supera</summary><p>Hasta 30 % estable en 2 meses; si se supera, buscar hipovolemia o estenosis de arteria renal [3][5].</p></details>
+<details class="rc"><summary>Complemento en nefritis lúpica vs. vasculitis ANCA</summary><p>Lupus: C3 y C4 bajos con anti-dsDNA; ANCA: complemento normal [6][7].</p></details>
+<details class="rc"><summary>Diferencia clave entre nefropatía diabética e hipertensiva</summary><p>Diabética: albuminuria creciente con retinopatía; hipertensiva: hipertensión previa, albuminuria leve, HVI [2][6].</p></details>
+
+<h3>Referencias</h3>
+<ol class="refs">
+<li>Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl. 2012;2(1):1-138.</li>
+<li>KDIGO CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314.</li>
+<li>KDIGO Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1-S87.</li>
+<li>Gotfried J, Wiesen J, Raina R, Nally JV Jr. Finding the cause of acute kidney injury: which index of fractional excretion is better? Cleve Clin J Med. 2012;79(2):121-126. doi:10.3949/ccjm.79a.11030. PMID 22301562.</li>
+<li>Bakris GL, Weir MR. Angiotensin-converting enzyme inhibitor-associated elevations in serum creatinine: is this a cause for concern? Arch Intern Med. 2000;160(5):685-693. doi:10.1001/archinte.160.5.685. PMID 10724055.</li>
+<li>Loscalzo J, Fauci A, Kasper D, et al., editores. Harrison. Principios de Medicina Interna. 21.ª ed. McGraw-Hill; 2022.</li>
+<li>KDIGO Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276.</li>
+<li>Bolignano D, Palmer SC, Navaneethan SD, Strippoli GFM. Aldosterone antagonists for preventing the progression of chronic kidney disease. Cochrane Database Syst Rev. 2014;(4):CD007004. doi:10.1002/14651858.CD007004.pub3. PMID 24782282.</li>
+<li>Carvounis CP, Nisar S, Guro-Razuman S. Significance of the fractional excretion of urea in the differential diagnosis of acute renal failure. Kidney Int. 2002;62(6):2223-9. doi:10.1046/j.1523-1755.2002.00683.x. PMID 12427149.</li>
+</ol>
+</section>
+
+<section id="b2" data-titulo="Geriatría y dermatología">
+<div class="nucleo"><h3>Núcleo</h3><ul>
+<li><b>Fried:</b> 5 criterios (pérdida de peso no intencional, agotamiento, debilidad de prensión, lentitud de marcha, baja actividad). <b>0 = robusto; 1–2 = prefrágil; ≥3 = frágil</b> [1].</li>
+<li><b>NPIAP 2016:</b> estadios 1–4 + inestadificable + lesión de tejido profundo [2]. Se estadifica por <b>qué tejido ves</b>.</li>
+<li><b>Grasa visible sin fascia, músculo, tendón ni hueso = estadio 3. Esfacelo/escara que tapa la base = inestadificable.</b></li>
+<li>Escalas: ABVD = Barthel; AIVD = Lawton; cognición = MMSE; ánimo = GDS-15; nutrición = MNA; marcha/caídas = Tinetti y TUG; funcionalidad oncológica = ECOG.</li>
+<li>Desnutrición en el adulto mayor: tamizar con MNA-SF (≥12 normal) y confirmar con MNA completo [3].</li>
+<li>Polifarmacia: criterios de Beers 2023 (evitar) y STOPP/START (retirar / iniciar); cuidado con la cascada de prescripción [4].</li>
+<li>Persona adulta mayor en Ecuador: ≥65 años (Ley Orgánica de las Personas Adultas Mayores, 2019) [5].</li>
+<li>Derma: lesión primaria = origina la enfermedad; secundaria = evoluciona o se modifica. Corticoide tópico: potencia según sitio y edad.</li>
+</ul></div>
+
+<h3>Fallos del simulador</h3>
+<div class="fallo" data-id="C3-02"><p class="fq">Hombre de 80 años: pierde 6 kg en un año sin proponérselo, cansancio constante y fuerza de prensión baja; marcha normal y actividad adecuada. ¿Fenotipo de Fried?</p><p class="ft">Elegiste: Prefrágil</p><p class="fc">Correcta: Frágil</p><p class="fr"><b>Regla:</b> cuenta criterios, no impresión clínica. Cumple 3 (peso, agotamiento, debilidad) = ≥3 = frágil. Prefrágil es solo 1–2; la trampa fue que la marcha y la actividad eran normales y parecía «leve». «Dismovilidad» no existe en Fried.</p></div>
+<div class="fallo" data-id="C3-05"><p class="fq">Hombre de 85 años encamado, úlcera sacra de 4 × 3 cm con grasa visible, granulación y esfacelo parcial; no se ve músculo, tendón ni hueso.</p><p class="ft">Elegiste: Lesión inestadificable (opción D)</p><p class="fc">Correcta: Estadio 3</p><p class="fr"><b>Regla:</b> inestadificable exige que el esfacelo o la escara <i>impidan ver la base</i>. Aquí el esfacelo es parcial y se ve la grasa, por lo que es estadio 3. Estadio 4 solo si se expone fascia, músculo, tendón, ligamento, cartílago o hueso [2].</p></div>
+
+<h3>Síndrome de fragilidad (Fried)</h3>
+<table><thead><tr><th>Criterio</th><th>Qué se evalúa</th></tr></thead><tbody>
+<tr><td>Pérdida de peso</td><td>No intencional en el último año (≥4,5 kg o ≥5 % del peso)</td></tr>
+<tr><td>Agotamiento</td><td>Autorreferido</td></tr>
+<tr><td>Debilidad</td><td>Fuerza de prensión baja para sexo e IMC</td></tr>
+<tr><td>Lentitud</td><td>Velocidad de marcha baja para sexo y talla</td></tr>
+<tr><td>Baja actividad física</td><td>Gasto calórico semanal bajo</td></tr>
+</tbody></table>
+<p>Interpretación: 0 = robusto · 1–2 = prefrágil · ≥3 = frágil [1]. En C3-02 había tres criterios: era frágil.</p>
+<aside class="perla" data-x="USMLE">Fragilidad ≠ discapacidad ≠ comorbilidad: son entidades distintas que se solapan. Fried predice caídas, hospitalización, dependencia y muerte [1].</aside>
+
+<h3>Úlceras por presión (NPIAP 2016)</h3>
+<table><thead><tr><th>Categoría</th><th>Hallazgo clave</th></tr></thead><tbody>
+<tr><td>Estadio 1</td><td>Piel íntegra con eritema que no palidece</td></tr>
+<tr><td>Estadio 2</td><td>Pérdida de espesor parcial con dermis expuesta; sin grasa ni esfacelo</td></tr>
+<tr><td>Estadio 3</td><td>Pérdida de espesor total; grasa visible; puede haber granulación y esfacelo; sin fascia, músculo, tendón, ligamento, cartílago ni hueso</td></tr>
+<tr><td>Estadio 4</td><td>Pérdida de espesor total con exposición de fascia, músculo, tendón, ligamento, cartílago o hueso</td></tr>
+<tr><td>Inestadificable</td><td>Base cubierta por esfacelo o escara; no se ve la profundidad</td></tr>
+<tr><td>Lesión de tejido profundo</td><td>Piel intacta o no, con decoloración persistente rojo oscuro, marrón o púrpura</td></tr>
+</tbody></table>
+<aside class="perla" data-x="USMLE">«Si ves grasa pero no hueso/tendón/músculo = 3; si el esfacelo no deja ver la base = inestadificable.» Una vez estadificada, una úlcera no «retrocede» de estadio al cicatrizar [2].</aside>
+<aside class="perla" data-x="PUCE">Prevención: reposicionar, superficies de apoyo, cuidado de la piel, nutrición y proteger prominencias óseas (sacro, trocánter, talón).</aside>
+
+<h3>Escalas geriátricas y puntos de corte</h3>
+<table><thead><tr><th>Escala</th><th>Qué mide</th><th>Rango / corte habitual</th></tr></thead><tbody>
+<tr><td>Barthel</td><td>ABVD (actividades básicas)</td><td>0–100; 100 = independiente; &lt;60 dependencia importante; &lt;20 total [6]</td></tr>
+<tr><td>Lawton y Brody</td><td>AIVD (instrumentales: teléfono, compras, medicación, dinero)</td><td>0–8; menor puntaje = mayor dependencia [7]</td></tr>
+<tr><td>MMSE (Folstein)</td><td>Cognición global</td><td>0–30; ≤23 sugiere deterioro (ajustar por escolaridad) [8]</td></tr>
+<tr><td>GDS-15 (Yesavage)</td><td>Depresión geriátrica</td><td>0–15; &gt;5 sugiere depresión [9]</td></tr>
+<tr><td>MNA completo</td><td>Estado nutricional</td><td>≥24 normal; 17–23,5 riesgo; &lt;17 desnutrición [3]</td></tr>
+<tr><td>MNA-SF</td><td>Tamizaje nutricional</td><td>0–14; ≥12 normal; 8–11 riesgo; 0–7 desnutrición [3]</td></tr>
+<tr><td>Tinetti</td><td>Equilibrio y marcha (riesgo de caídas)</td><td>0–28; ≤18 riesgo alto; 19–23 moderado; ≥24 bajo [10]</td></tr>
+<tr><td>Timed Up and Go</td><td>Movilidad funcional</td><td>≥12 s = riesgo de caídas [11][15]</td></tr>
+<tr><td>Velocidad de marcha</td><td>Rendimiento físico, sarcopenia</td><td>≤0,8 m/s = bajo rendimiento [12]</td></tr>
+<tr><td>ECOG</td><td>Estado funcional en oncología</td><td>0 asintomático … 4 encamado; 5 muerte</td></tr>
+</tbody></table>
+<aside class="perla" data-x="PUCE">Regla mnemotécnica: Barthel = Baño y básicas (ABVD); Lawton = Llamar, compras, medicinas (AIVD).</aside>
+
+<h3>Desnutrición del adulto mayor</h3>
+<ul>
+<li>Causas frecuentes: disfagia, mala dentición, depresión, demencia, polifarmacia, aislamiento social y enfermedades crónicas.</li>
+<li>Tamizar con MNA-SF; si es ≤11, aplicar el MNA completo y plan nutricional [3].</li>
+<li>Pérdida de peso no intencional es también criterio de Fried: nutrición y fragilidad se retroalimentan.</li>
+</ul>
+
+<h3>Iatrogenia y polifarmacia</h3>
+<table><thead><tr><th>Herramienta</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Criterios de Beers (AGS 2023)</td><td>Lista de medicamentos potencialmente inapropiados que se deben evitar en ≥65 años, o en ciertas enfermedades [4]</td></tr>
+<tr><td>STOPP</td><td>Fármacos a <b>retirar</b> por riesgo/beneficio desfavorable</td></tr>
+<tr><td>START</td><td>Fármacos indicados que se están <b>omitiendo</b></td></tr>
+</tbody></table>
+<ul>
+<li><b>Polifarmacia:</b> uso concomitante de múltiples fármacos (comúnmente ≥5); aumenta interacciones, caídas y delirium.</li>
+<li><b>Cascada de prescripción:</b> un efecto adverso se interpreta como enfermedad nueva y se trata con otro fármaco. Solución: sospechar siempre del fármaco y desprescribir.</li>
+</ul>
+<aside class="perla" data-x="MIR">Ante un síntoma nuevo en un anciano, el primer diagnóstico diferencial es un fármaco.</aside>
+
+<h3>Envejecimiento y marco legal</h3>
+<ul>
+<li>Demografía: la población adulta mayor crece más rápido que la total (transición demográfica por menor natalidad y mayor esperanza de vida).</li>
+<li>Teorías: <b>programadas</b> (reloj genético, telómeros) vs <b>por daño</b> (radicales libres, glicación, desgaste); ninguna explica todo.</li>
+<li>Ley Orgánica de las Personas Adultas Mayores (Ecuador, 2019): define persona adulta mayor desde los <b>65 años</b> [5].</li>
+</ul>
+<aside class="perla" data-x="CACES">Envejecimiento normal ≠ enfermedad: reduce reserva funcional (homeostenosis), no implica por sí solo deterioro cognitivo ni dependencia.</aside>
+
+<h3>Dermatología</h3>
+<h3>Lesiones primarias vs secundarias</h3>
+<table><thead><tr><th>Tipo</th><th>Lesiones</th></tr></thead><tbody>
+<tr><td>Primarias</td><td>Mácula, pápula, placa, nódulo, vesícula, ampolla, pústula, habón, tumor</td></tr>
+<tr><td>Secundarias</td><td>Escama, costra, erosión, úlcera, excoriación, fisura, liquenificación, cicatriz, atrofia</td></tr>
+</tbody></table>
+<aside class="perla" data-x="PUCE">Liquenificación = engrosamiento de la piel por rascado crónico (secundaria); es típica de la dermatitis atópica crónica [13].</aside>
+
+<h3>Dermatitis atópica</h3>
+<ul>
+<li>Enfermedad inflamatoria crónica y recidivante, muy pruriginosa, con antecedente de atopía (asma, rinitis).</li>
+<li>Criterios de Hanifin-Rajka, <b>mayores</b>: prurito; morfología y distribución típicas; dermatitis crónica o recidivante; antecedente personal o familiar de atopía. Diagnóstico: ≥3 mayores + ≥3 menores [13,14].</li>
+<li>Distribución por edad: lactante = mejillas y superficies extensoras; niño y adulto = pliegues flexurales (fosa antecubital, hueco poplíteo) [13].</li>
+</ul>
+<h3>Dermatitis seborreica</h3>
+<ul>
+<li>Se asocia a <i>Malassezia</i> y respuesta inflamatoria en zonas ricas en glándulas sebáceas: cuero cabelludo, cejas, surco nasolabial, región esternal, pliegues [13].</li>
+<li>Lactantes: «costra láctea». Tratamiento: antifúngicos tópicos (ketoconazol) y corticoide de baja potencia por poco tiempo.</li>
+</ul>
+<h3>Dermatitis de contacto</h3>
+<table><thead><tr><th>Rasgo</th><th>Irritativa</th><th>Alérgica</th></tr></thead><tbody>
+<tr><td>Mecanismo</td><td>Daño directo a la barrera; no inmunológico</td><td>Hipersensibilidad tipo IV (retardada)</td></tr>
+<tr><td>Sensibilización previa</td><td>No necesaria</td><td>Necesaria</td></tr>
+<tr><td>Aparición</td><td>Rápida, en cualquier persona expuesta</td><td>24–72 h tras reexposición; solo individuos sensibilizados</td></tr>
+<tr><td>Prueba</td><td>Clínica</td><td>Pruebas de parche</td></tr>
+</tbody></table>
+<h3>Potencia de corticoides tópicos</h3>
+<table><thead><tr><th>Potencia</th><th>Ejemplos</th><th>Mecanismo de acción</th></tr></thead><tbody>
+<tr><td>Superalta / alta</td><td>Clobetasol 0,05 %, fluocinonida 0,05 %</td><td>Se unen al receptor de glucocorticoides: inhiben citocinas proinflamatorias y vasodilatación (antiinflamatorio, vasoconstrictor, antiproliferativo)</td></tr>
+<tr><td>Media</td><td>Triamcinolona 0,1 %, mometasona 0,1 %</td><td>Igual</td></tr>
+<tr><td>Baja</td><td>Hidrocortisona 1–2,5 %, desonida</td><td>Igual</td></tr>
+</tbody></table>
+<aside class="perla" data-x="USMLE">Cara, pliegues, genitales y niños: usar baja potencia y por poco tiempo; evitar alta potencia por riesgo de atrofia, estrías y absorción sistémica [13].</aside>
+<aside class="perla" data-x="ENARM">El vehículo importa: ungüento &gt; crema &gt; loción en potencia y oclusión; en lesiones húmedas, crema o loción.</aside>
+<aside class="perla" data-x="MIR">Atopía + prurito + flexuras en adulto = dermatitis atópica; en lactante, mejillas y extensoras.</aside>
+
+<h3>Ordenar</h3>
+<ol class="ord" data-t="Valoración geriátrica integral (VGI), paso a paso">
+<li>Identificar al paciente y motivo de consulta (entrevista y antecedentes)</li>
+<li>Valorar la esfera clínica: comorbilidades, polifarmacia y síndromes geriátricos</li>
+<li>Valorar la esfera funcional: Barthel (ABVD) y Lawton (AIVD)</li>
+<li>Valorar la esfera mental: MMSE (cognición) y GDS-15 (ánimo)</li>
+<li>Valorar la esfera nutricional y la marcha: MNA, Tinetti, TUG</li>
+<li>Valorar la esfera social y cuidador</li>
+<li>Plan interdisciplinario: desprescribir, rehabilitar y seguimiento</li>
+</ol>
+
+<h3>Recuerdo activo</h3>
+<details class="rc"><summary>C3-02: ¿cómo clasifica Fried a quien cumple 3 criterios?</summary><p>Frágil (≥3). Prefrágil 1–2; robusto 0.</p></details>
+<details class="rc"><summary>C3-05: úlcera con grasa visible, granulación y esfacelo parcial, sin músculo ni hueso. ¿Estadio?</summary><p>Estadio 3.</p></details>
+<details class="rc"><summary>¿Cuáles son los 5 criterios de Fried?</summary><p>Pérdida de peso no intencional, agotamiento, debilidad de prensión, lentitud de marcha, baja actividad física.</p></details>
+<details class="rc"><summary>¿Cuándo una UPP es inestadificable?</summary><p>Cuando esfacelo o escara cubren la base y no se ve la profundidad.</p></details>
+<details class="rc"><summary>¿Qué expone el estadio 4?</summary><p>Fascia, músculo, tendón, ligamento, cartílago o hueso.</p></details>
+<details class="rc"><summary>Barthel vs Lawton</summary><p>Barthel = ABVD (básicas); Lawton = AIVD (instrumentales).</p></details>
+<details class="rc"><summary>Corte del MMSE y del GDS-15</summary><p>MMSE ≤23 sugiere deterioro; GDS-15 &gt;5 sugiere depresión.</p></details>
+<details class="rc"><summary>Cortes del MNA completo</summary><p>≥24 normal; 17–23,5 riesgo; &lt;17 desnutrición.</p></details>
+<details class="rc"><summary>Corte de Tinetti y de TUG</summary><p>Tinetti ≤18 riesgo alto de caídas; TUG ≥12 s riesgo.</p></details>
+<details class="rc"><summary>¿Qué es la cascada de prescripción?</summary><p>Tratar con otro fármaco un efecto adverso de un fármaco previo, interpretado como enfermedad nueva.</p></details>
+<details class="rc"><summary>Beers, STOPP y START</summary><p>Beers 2023 y STOPP: fármacos a evitar o retirar. START: fármacos indicados que faltan.</p></details>
+<details class="rc"><summary>Hanifin-Rajka: mayores</summary><p>Prurito; morfología y distribución típicas; curso crónico o recidivante; atopía personal o familiar.</p></details>
+<details class="rc"><summary>Dermatitis seborreica: agente y zonas</summary><p><i>Malassezia</i>; cuero cabelludo, cejas, surco nasolabial, esternal, pliegues.</p></details>
+<details class="rc"><summary>Corticoide tópico en cara y pliegues</summary><p>Baja potencia, corta duración; evitar alta potencia.</p></details>
+<details class="rc"><summary>Irritativa vs alérgica de contacto</summary><p>Irritativa: daño directo, sin sensibilización. Alérgica: tipo IV, requiere sensibilización, prueba de parche.</p></details>
+
+<ol class="refs">
+<li>Fried LP, Tangen CM, Walston J, Newman AB, Hirsch C, Gottdiener J, et al. Frailty in older adults: evidence for a phenotype. J Gerontol A Biol Sci Med Sci. 2001;56(3):M146-56. PMID: 11253156.</li>
+<li>Edsberg LE, Black JM, Goldberg M, McNichol L, Moore L, Sieggreen M. Revised National Pressure Ulcer Advisory Panel Pressure Injury Staging System. J Wound Ostomy Continence Nurs. 2016;43(6):585-97. PMID: 27749790.</li>
+<li>Rubenstein LZ, Harker JO, Salvà A, Guigoz Y, Vellas B. Screening for undernutrition in geriatric practice: developing the short-form Mini-Nutritional Assessment (MNA-SF). J Gerontol A Biol Sci Med Sci. 2001;56(6):M366-72. PMID: 11382797.</li>
+<li>2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-81. PMID: 37139824.</li>
+<li>Ecuador. Ley Orgánica de las Personas Adultas Mayores. Registro Oficial Suplemento 484; 2019.</li>
+<li>Mahoney FI, Barthel DW. Functional evaluation: the Barthel Index. Md State Med J. 1965;14:61-5.</li>
+<li>Lawton MP, Brody EM. Assessment of older people: self-maintaining and instrumental activities of daily living. Gerontologist. 1969;9(3):179-86.</li>
+<li>Folstein MF, Folstein SE, McHugh PR. «Mini-mental state»: a practical method for grading the cognitive state of patients for the clinician. J Psychiatr Res. 1975;12(3):189-98.</li>
+<li>Sheikh JI, Yesavage JA. Geriatric Depression Scale (GDS): recent evidence and development of a shorter version. Clin Gerontol. 1986;5(1-2):165-73.</li>
+<li>Tinetti ME. Performance-oriented assessment of mobility problems in elderly patients. J Am Geriatr Soc. 1986;34(2):119-26.</li>
+<li>Podsiadlo D, Richardson S. The timed «Up &amp; Go»: a test of basic functional mobility for frail elderly persons. J Am Geriatr Soc. 1991;39(2):142-8.</li>
+<li>Cruz-Jentoft AJ, Bahat G, Bauer J, Boirie Y, Bruyère O, Cederholm T, et al. Sarcopenia: revised European consensus on definition and diagnosis. Age Ageing. 2019;48(1):16-31. PMID: 30312372.</li>
+<li>Kang S, Lim HW, Andersen KE, et al. Fitzpatrick's Dermatology. 9th ed. New York: McGraw-Hill; 2019.</li>
+<li>Hanifin JM, Rajka G. Diagnostic features of atopic dermatitis. Acta Derm Venereol Suppl (Stockh). 1980;92:44-7.</li>
+<li>Centers for Disease Control and Prevention. STEADI: Assessment, Timed Up &amp; Go (TUG). Atlanta: CDC; 2017.</li>
+</ol>
+</section>
+
+<section id="b3" data-titulo="Psiquiatría">
+
+<div class="nucleo"><h3>Núcleo</h3><ul>
+<li>Cocaína = toxíndrome simpaticomimético (HTA, taquicardia, midriasis, diaforesis, hipertermia, agitación). Primera línea: <b>benzodiacepinas</b>; dolor torácico: AAS + nitroglicerina (o calcioantagonista) [1].</li>
+<li>Evitar el <b>betabloqueador</b> en la fase aguda: se teme la estimulación α sin oposición (vasoconstricción coronaria, HTA). La evidencia clínica es limitada, pero la guía y el examen lo tratan como «evitar» [1,2].</li>
+<li>Anti-recaída del alcohol: <b>elige por el órgano que falla</b>. Hígado malo con riñón normal → acamprosato. Usa opioides → no naltrexona. Disulfiram exige abstinencia y consentimiento [3–5].</li>
+<li>Intoxicación alcohólica aguda: soporte, <b>tiamina</b> y glucosa, y descartar TCE e hipoglucemia antes de atribuir todo al alcohol [8].</li>
+<li>Adicción: dopamina mesolímbica (ATV → núcleo accumbens). Tolerancia = más dosis para el mismo efecto; abstinencia = dependencia física; craving = psíquica [8].</li>
+<li>Lewy: demencia + ≥2 características centrales (fluctuaciones, alucinaciones visuales, trastorno conductual del sueño REM, parkinsonismo). <b>Neurolépticos típicos: evitar</b> (hipersensibilidad) [6].</li>
+<li>Regla del año: demencia antes o dentro de 1 año del parkinsonismo = Lewy; parkinsonismo &gt;1 año antes de la demencia = demencia por Parkinson [6].</li>
+<li>Bipolar: la <b>duración y el deterioro</b> deciden. Manía ≥7 días (o hospitalización, psicosis, deterioro marcado); hipomanía ≥4 días sin esas condiciones [7].</li>
+</ul></div>
+
+<div class="fallo" data-id="C4-04"><p class="fq">Hombre de 30 años, dolor torácico, agitación, midriasis, PA 180/110, FC 130, T 38 °C; orina positiva para cocaína; ECG sin elevación del ST. ¿Qué fármaco evitar?</p><p class="ft">Elegiste: Nitroglicerina (C).</p><p class="fc">Correcta: Propranolol (D).</p><p class="fr"><b>Regla:</b> en cocaína, benzodiacepina + AAS + nitroglicerina son terapias aceptadas. La trampa fue creer que la nitroglicerina era peligrosa por la hipertensión: es vasodilatadora y está indicada en el dolor isquémico. Lo que se evita es el betabloqueador no selectivo [1,2].</p></div>
+
+<div class="fallo" data-id="C4-07"><p class="fq">Dependencia grave al alcohol, abstinente 3 semanas, cirrosis descompensada (ictericia, ascitis), creatinina 0,8, sin opioides. ¿Mejor fármaco anti-recaída?</p><p class="ft">Elegiste: Naltrexona (B).</p><p class="fc">Correcta: Acamprosato (C).</p><p class="fr"><b>Regla:</b> la naltrexona tiene metabolismo hepático y advertencia de hepatotoxicidad, y se evita en insuficiencia hepática descompensada. El acamprosato no se metaboliza en el hígado y se elimina por el riñón: sirve en hepatopatía si la función renal es normal. Sin opioides la naltrexona no estaba contraindicada por eso, pero el hígado la descartó [3,4,5].</p></div>
+
+<div class="fallo" data-id="C6-05"><p class="fq">Varón de 76 años, deterioro de 2 años, fluctuaciones, alucinaciones visuales bien formadas, grita y golpea al dormir; tras haloperidol quedó rígido y somnoliento.</p><p class="ft">Elegiste: Enfermedad de Alzheimer; la reacción es un efecto adverso esperado y dosis-dependiente (B).</p><p class="fc">Correcta: Demencia con cuerpos de Lewy, con hipersensibilidad grave a antipsicóticos típicos (A).</p><p class="fr"><b>Regla:</b> fluctuaciones + alucinaciones visuales + trastorno conductual del sueño REM = tres características centrales de Lewy. La reacción grave al haloperidol no es «esperable» en Alzheimer: es una característica de apoyo de Lewy. Se evita el típico; si hace falta, quetiapina o clozapina a dosis bajas [6].</p></div>
+
+<div class="fallo" data-id="C7-02"><p class="fq">Varón de 26 años con un episodio depresivo mayor previo; hace 5 días duerme 3 h sin cansancio, hablador, grandiosidad, gasta de más. Sigue trabajando, sin psicosis ni hospitalización.</p><p class="ft">Elegiste: Trastorno bipolar tipo I (episodio maníaco) (B).</p><p class="fc">Correcta: Trastorno bipolar tipo II (episodio hipomaníaco actual) (A).</p><p class="fr"><b>Regla:</b> 5 días son ≥4 (hipomanía), pero no ≥7 (manía). Lo que la convertiría en manía sería psicosis, hospitalización o deterioro marcado; ninguno está presente. Hipomanía + depresión mayor previa = bipolar II [7].</p></div>
+
+<h3>Cocaína y simpaticomiméticos</h3>
+<table>
+<thead><tr><th>Hallazgo</th><th>Manejo</th></tr></thead>
+<tbody>
+<tr><td>Agitación, taquicardia, HTA, hipertermia</td><td>Benzodiacepinas IV (primera línea); medidas de enfriamiento si hay hipertermia [1]</td></tr>
+<tr><td>Dolor torácico isquémico</td><td>AAS, nitroglicerina y/o calcioantagonista; monitoreo, ECG seriado y troponinas [1]</td></tr>
+<tr><td>IAM con elevación del ST</td><td>Reperfusión; la ICP es lo preferido y se reserva la fibrinólisis si no hay ICP disponible [1]</td></tr>
+<tr><td>Betabloqueador</td><td>Evitar en fase aguda: teórica estimulación α sin oposición. Evidencia clínica limitada e inconsistente; los bloqueadores mixtos α/β (labetalol, carvedilol) se discuten como alternativa [1,2]</td></tr>
+</tbody></table>
+
+<h3>Fármacos anti-recaída del alcohol</h3>
+<table>
+<thead><tr><th>Fármaco</th><th>Mecanismo de acción</th><th>Contraindicaciones y puntos clave</th></tr></thead>
+<tbody>
+<tr><td>Naltrexona</td><td>Antagonista de receptores opioides (reduce el refuerzo y el craving)</td><td>Contraindicada si el paciente usa opioides; hepatotoxicidad: evitar en hepatitis aguda o insuficiencia hepática [3,4]</td></tr>
+<tr><td>Acamprosato</td><td>Modulador glutamatérgico/GABA (restablece el equilibrio tras la abstinencia)</td><td>Eliminación renal, sin metabolismo hepático: útil en hepatopatía; ajustar o evitar en ERC [3,5]</td></tr>
+<tr><td>Disulfiram</td><td>Inhibe la aldehído deshidrogenasa → se acumula acetaldehído (reacción aversiva: rubor, náuseas, taquicardia)</td><td>Requiere abstinencia previa y consentimiento informado; hepatotóxico: no en hepatopatía grave [3,4]</td></tr>
+</tbody></table>
+<p>Diazepam u otras benzodiacepinas no se usan como mantenimiento: riesgo de dependencia cruzada y abuso [3].</p>
+
+<aside class="perla" data-x="USMLE">En un paciente con cocaína «evita betabloqueador» es la respuesta clásica; la nitroglicerina y las benzodiacepinas son siempre las opciones seguras [1].</aside>
+<aside class="perla" data-x="PUCE">Pregunta de elección anti-recaída: lee primero hígado (¿cirrosis?), riñón (creatinina) y opioides (¿consume?). Esos tres datos resuelven el caso [3,5].</aside>
+<aside class="perla" data-x="ENARM">Disulfiram: es el único que no reduce el craving; funciona por aversión y depende de la adherencia, por eso requiere un paciente motivado y abstinente [3].</aside>
+
+<h3>Intoxicación alcohólica aguda y abstinencia</h3>
+<ul>
+<li>Intoxicación: soporte (vía aérea, posición, monitoreo), <b>tiamina</b> y glucosa, corrección hidroelectrolítica [8].</li>
+<li>Descartar siempre TCE, hipoglucemia y otras sustancias antes de atribuir la alteración de conciencia al alcohol [8].</li>
+<li>Abstinencia y delirium tremens (repaso breve): aparece tras suspender o reducir el consumo; el delirium tremens suele presentarse a las 48–96 h con desorientación, alucinaciones, hiperactividad autonómica; tratamiento con benzodiacepinas y tiamina [8].</li>
+</ul>
+<aside class="perla" data-x="CACES">Tiamina antes o junto con la glucosa en el paciente alcohólico desnutrido: previene o trata la encefalopatía de Wernicke [8].</aside>
+
+<h3>Cannabis</h3>
+<ul>
+<li>Intoxicación: inyección conjuntival, taquicardia, boca seca, aumento del apetito, alteración de la percepción del tiempo y ansiedad; puede haber paranoia [8].</li>
+<li><b>Hiperémesis cannabinoide</b>: consumo crónico y diario con vómitos cíclicos y dolor abdominal, que mejora con baños calientes; el tratamiento definitivo es suspender el cannabis [8].</li>
+</ul>
+
+<h3>Neurobiología de la adicción</h3>
+<table>
+<thead><tr><th>Concepto</th><th>Qué es</th></tr></thead>
+<tbody>
+<tr><td>Vía mesolímbica</td><td>Neuronas dopaminérgicas del área tegmental ventral (ATV) que proyectan al núcleo accumbens: circuito de recompensa y refuerzo [8]</td></tr>
+<tr><td>Tolerancia</td><td>Se necesita más dosis para lograr el mismo efecto [8]</td></tr>
+<tr><td>Dependencia física</td><td>Síndrome de abstinencia al suspender la sustancia [8]</td></tr>
+<tr><td>Dependencia psíquica</td><td>Craving y conducta de búsqueda compulsiva [8]</td></tr>
+<tr><td>Inversión de la tolerancia (sensibilización)</td><td>Con ciertos estimulantes y exposiciones repetidas, el mismo efecto se logra con menos dosis [8]</td></tr>
+</tbody></table>
+<aside class="perla" data-x="MIR">Tolerancia y sensibilización pueden coexistir según el efecto: por ejemplo, tolerancia al efecto euforizante y sensibilización a la conducta de búsqueda y al craving [8].</aside>
+
+<h3>Lewy vs demencia en Parkinson vs Alzheimer</h3>
+<table>
+<thead><tr><th>Rasgo</th><th>Demencia con cuerpos de Lewy</th><th>Demencia en Parkinson</th><th>Alzheimer</th></tr></thead>
+<tbody>
+<tr><td>Inicio</td><td>Demencia antes o ≤1 año del parkinsonismo</td><td>Parkinsonismo &gt;1 año antes de la demencia</td><td>Amnesia episódica insidiosa y progresiva</td></tr>
+<tr><td>Alucinaciones visuales</td><td>Precoces, recurrentes y bien formadas</td><td>Más tardías</td><td>Tardías</td></tr>
+<tr><td>Fluctuaciones</td><td>Marcadas</td><td>Posibles</td><td>Poco típicas</td></tr>
+<tr><td>Sueño REM</td><td>Trastorno conductual del sueño REM frecuente y precoz</td><td>Frecuente</td><td>Poco frecuente</td></tr>
+<tr><td>Antipsicóticos</td><td>Hipersensibilidad grave</td><td>Evitar típicos</td><td>Sin esa hipersensibilidad característica</td></tr>
+</tbody></table>
+<p>Criterios McKeith 2017: demencia + ≥2 características centrales (fluctuaciones, alucinaciones visuales recurrentes, trastorno conductual del sueño REM, parkinsonismo) = DCL probable; 1 característica central más ≥1 biomarcador indicativo también la sustenta. La hipersensibilidad a neurolépticos es característica de apoyo [6].</p>
+<p>Tratamiento: inhibidores de acetilcolinesterasa (IACE: rivastigmina, donepezilo) para cognición y alucinaciones; si es indispensable un antipsicótico, quetiapina o clozapina a dosis mínima [6].</p>
+<aside class="perla" data-x="USMLE">Reacción grave a haloperidol + alucinaciones visuales + fluctuaciones = Lewy hasta que se demuestre lo contrario [6].</aside>
+<aside class="perla" data-x="MIR">Regla del año: «demencia primero o dentro del año» = Lewy; «Parkinson de más de 1 año» = demencia por Parkinson. La evolución cronológica es la que clasifica, no la histología [6].</aside>
+
+<h3>Bipolar I vs II vs ciclotimia vs depresión</h3>
+<table>
+<thead><tr><th>Entidad</th><th>Criterio central</th><th>Duración mínima</th><th>Psicosis u hospitalización</th></tr></thead>
+<tbody>
+<tr><td>Bipolar I</td><td>≥1 episodio maníaco</td><td>≥7 días, o cualquier duración si requiere hospitalización</td><td>Puede haber; la psicosis o el deterioro marcado definen manía</td></tr>
+<tr><td>Bipolar II</td><td>≥1 hipomanía + ≥1 depresión mayor, sin manía previa</td><td>Hipomanía ≥4 días consecutivos</td><td>No: sin psicosis ni deterioro marcado ni hospitalización</td></tr>
+<tr><td>Ciclotimia</td><td>Síntomas hipomaníacos y depresivos que no cumplen criterios de episodio</td><td>≥2 años (≥1 año en niños y adolescentes)</td><td>No</td></tr>
+<tr><td>Depresión mayor</td><td>Episodios depresivos sin manía ni hipomanía</td><td>≥2 semanas por episodio</td><td>Puede haber características psicóticas</td></tr>
+</tbody></table>
+<aside class="perla" data-x="PUCE">Pregunta de tabla: cuenta los días y busca psicosis, hospitalización o deterioro marcado. Con 4–6 días y sin esos tres, es hipomanía; con psicosis, manía aunque dure 2 días [7].</aside>
+<aside class="perla" data-x="CACES">Un solo episodio maníaco ya define bipolar I, aunque nunca haya existido depresión [7].</aside>
+
+<ol class="ord" data-t="Manejo del dolor torácico por cocaína">
+<li>Evaluar vía aérea, monitorizar y obtener ECG y troponinas</li>
+<li>Benzodiacepina IV para el control de agitación, taquicardia e HTA</li>
+<li>Administrar ácido acetilsalicílico</li>
+<li>Nitroglicerina (o calcioantagonista) para el dolor isquémico persistente</li>
+<li>Si hay elevación del ST: reperfusión (ICP preferida); evitar betabloqueador</li>
+</ol>
+
+<details class="rc"><summary>C4-04: ¿Qué fármaco se evita en la intoxicación aguda por cocaína con dolor torácico?</summary><p>El betabloqueador no selectivo (propranolol), por la estimulación α sin oposición. Se usan benzodiacepinas, AAS y nitroglicerina [1,2].</p></details>
+<details class="rc"><summary>C4-07: ¿Mejor anti-recaída en cirrosis descompensada con función renal normal y sin opioides?</summary><p>Acamprosato: eliminación renal, sin metabolismo hepático [3,5].</p></details>
+<details class="rc"><summary>C6-05: ¿Qué diagnóstico sugiere la tríada fluctuaciones, alucinaciones visuales y reacción grave al haloperidol?</summary><p>Demencia con cuerpos de Lewy; evitar antipsicóticos típicos [6].</p></details>
+<details class="rc"><summary>C7-02: ¿Cuánto debe durar una hipomanía, y cuándo es manía?</summary><p>Hipomanía ≥4 días sin deterioro marcado ni psicosis; manía ≥7 días, o con hospitalización, psicosis o deterioro marcado [7].</p></details>
+<details class="rc"><summary>¿Primera línea para la agitación por cocaína?</summary><p>Benzodiacepinas [1].</p></details>
+<details class="rc"><summary>¿Mecanismo de la naltrexona y su contraindicación clásica?</summary><p>Antagonista opioide; contraindicada si usa opioides y se evita en hepatopatía descompensada [3,4].</p></details>
+<details class="rc"><summary>¿Mecanismo del acamprosato y cuándo ajustarlo?</summary><p>Modulador glutamatérgico/GABA; eliminación renal, se ajusta o evita en ERC [3,5].</p></details>
+<details class="rc"><summary>¿Cómo actúa el disulfiram y qué exige?</summary><p>Inhibe la aldehído deshidrogenasa y acumula acetaldehído; exige abstinencia previa y consentimiento informado [3,4].</p></details>
+<details class="rc"><summary>Alcohólico con alteración de conciencia: ¿qué se da y qué se descarta?</summary><p>Tiamina y glucosa; se descartan TCE e hipoglucemia [8].</p></details>
+<details class="rc"><summary>¿Qué es la hiperémesis cannabinoide?</summary><p>Vómitos cíclicos en consumo crónico de cannabis, aliviados con baños calientes; se trata suspendiendo el cannabis [8].</p></details>
+<details class="rc"><summary>¿Cuál es la vía mesolímbica de la recompensa?</summary><p>ATV → núcleo accumbens, mediada por dopamina [8].</p></details>
+<details class="rc"><summary>Regla del año en demencias con parkinsonismo</summary><p>Demencia antes o ≤1 año del parkinsonismo = Lewy; parkinsonismo &gt;1 año antes = demencia por Parkinson [6].</p></details>
+<details class="rc"><summary>¿Qué duración exige la ciclotimia?</summary><p>≥2 años en adultos (≥1 año en niños y adolescentes) [7].</p></details>
+
+<ol class="refs">
+<li>McCord J, Jneid H, Hollander JE, de Lemos JA, Cercek B, Hsue P, et al. Management of cocaine-associated chest pain and myocardial infarction: a scientific statement from the American Heart Association Acute Cardiac Care Committee. Circulation. 2008;117(14):1897-907. doi:10.1161/CIRCULATIONAHA.107.188950. PMID 18347214.</li>
+<li>Richards JR, Hollander JE, Ramoska EA, Fareed FN, Sand IC, Izquierdo Gómez MM, et al. β-Blockers, cocaine, and the unopposed α-stimulation phenomenon. J Cardiovasc Pharmacol Ther. 2017;22(3):239-49. PMID 28399647.</li>
+<li>Reus VI, Fochtmann LJ, Bukstein O, Eyler AE, Hilty DM, Horvitz-Lennon M, et al. The American Psychiatric Association practice guideline for the pharmacological treatment of patients with alcohol use disorder. Am J Psychiatry. 2018;175(1):86-90.</li>
+<li>Addolorato G, Mirijello A, Leggio L, Ferrulli A, Landolfi R. Management of alcohol dependence in patients with liver disease. CNS Drugs. 2013;27(4):287-99. PMID 23456576.</li>
+<li>Nielsen AS, Askgaard G, Thiele M. Treatment of alcohol use disorder in patients with liver disease. Curr Opin Pharmacol. 2022;62:145-51. PMID 34999372.</li>
+<li>McKeith IG, Boeve BF, Dickson DW, Halliday G, Taylor JP, Weintraub D, et al. Diagnosis and management of dementia with Lewy bodies: fourth consensus report of the DLB Consortium. Neurology. 2017;89(1):88-100. doi:10.1212/WNL.0000000000004058. PMID 28592453.</li>
+<li>American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR). Washington, DC: APA; 2022.</li>
+<li>Sadock BJ, Sadock VA, Ruiz P. Kaplan &amp; Sadock's Synopsis of Psychiatry. 12th ed. Philadelphia: Wolters Kluwer; 2022.</li>
+</ol>
+
+</section>
+
+
+<section id="ronda"><h2>Ronda final</h2>
+<p class="muted">Todas las tarjetas mezcladas: primero las que marcaste «Repasar» y las no vistas.</p>
+<div class="row"><button class="p" id="mez">Mezclar de nuevo</button><button id="rst">Reiniciar progreso</button><span class="muted" id="cnt2"></span></div>
+<div id="rf"></div></section>
+</main>
+<dialog id="dlg"><p id="dm"></p><div class="row"><button id="dn">Cancelar</button><button class="p" id="dy">Reiniciar</button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='ir2_repaso';
+let S={rc:{},ord:{}},db=null,dirty=false,busy=false,tm=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls=(w)=>{try{if(w)localStorage.setItem(K,JSON.stringify(w));else return JSON.parse(localStorage.getItem(K)||'null')}catch(e){}return null};
+const save=()=>{dirty=true;clearTimeout(tm);tm=setTimeout(flush,800)};
+const flush=async()=>{if(busy){tm=setTimeout(flush,300);return}if(!dirty)return;dirty=false;busy=true;S.ts=Date.now();const d=JSON.parse(JSON.stringify(S));
+ try{if(db)await db.doc('progreso/estado').set(d);else ls(d)}catch(e){ls(d)}busy=false};
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+$$('[data-w]').forEach(e=>e.style.width=e.dataset.w.replace(/^width:|;$/g,'').replace(/^:/,''));
+// tablas
+$$('table').forEach(t=>{const w=mk('div','scroll');t.replaceWith(w);w.append(t)});
+// chips
+const secs=$$('section[data-titulo]'),chips=$('#chips');
+secs.forEach(s=>{const a=mk('a','',s.dataset.titulo);a.href='#'+s.id;a.dataset.s=s.id;chips.append(a)});
+{const a=mk('a','','Ronda final');a.href='#ronda';a.dataset.s='ronda';chips.append(a)}
+const cnt=mk('span','cnt');chips.append(cnt);
+const setOn=id=>$$('.chips a').forEach(a=>{const on=a.dataset.s===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+const vis=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.isIntersecting?e.intersectionRatio:0));let b=null,m=0;vis.forEach((v,k)=>{if(v>m){m=v;b=k}});if(b){setOn(b);const a=$('.chips a.on');if(a&&chips.scrollWidth>chips.clientWidth)chips.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}},{rootMargin:'-60px 0px -40% 0px',threshold:[0,.05,.2,.5]});
+[...secs,$('#ronda')].forEach(s=>io.observe(s));
+// ordenar
+$$('ol.ord').forEach((ol,n)=>{
+ const titulo=ol.dataset.t||('ord'+n),items=[...ol.children].map(l=>l.innerHTML);
+ let ord=items.map((_,i)=>i);if(items.length>1)for(let k=0;k<20&&ord.every((v,i)=>v===i);k++)ord=shuf(ord);
+ const ex=mk('div','ex'),h=mk('h3','',titulo),ul=mk('ol'),fb=mk('p','fb'),row=mk('div','row');fb.setAttribute('role','status');
+ const bc=mk('button','p','Comprobar'),bv=mk('button','','Ver orden');row.append(bc,bv);
+ const draw=(res)=>{ul.textContent='';ord.forEach((v,p)=>{const li=mk('li');if(res)li.className=v===p?'ok':'no';const t=mk('span','t');t.innerHTML=items[v];
+  const u=mk('button','','↑'),d=mk('button','','↓');u.setAttribute('aria-label','Subir paso');d.setAttribute('aria-label','Bajar paso');u.disabled=p===0;d.disabled=p===ord.length-1;
+  const mv=q=>()=>{[ord[p],ord[q]]=[ord[q],ord[p]];fb.textContent='';draw();const b=ul.children[q]&&ul.children[q].querySelector(q<p?'button:first-of-type':'button:last-of-type');if(b&&!b.disabled)b.focus()};
+  u.onclick=mv(p-1);d.onclick=mv(p+1);li.append(mk('b','',p+1+'.'),t,u,d);ul.append(li)})};
+ bc.onclick=()=>{draw(true);const n=ord.filter((v,i)=>v===i).length;fb.textContent=n===ord.length?'Correcto: orden completo.':n+' de '+ord.length+' en su sitio. Ajusta y comprueba de nuevo.';if(n===ord.length&&!S.ord[titulo]){S.ord[titulo]=true;save()}};
+ bv.onclick=()=>{ord=items.map((_,i)=>i);draw(true);fb.textContent='Este es el orden correcto.'};
+ draw();ex.append(h,ul,row,fb);ol.replaceWith(ex)});
+// tarjetas
+const cards=[];
+secs.forEach(s=>$$('#'+s.id+' details.rc').forEach((d,i)=>cards.push({k:s.id+'#'+i,d,n:d.cloneNode(true)})));
+const N=cards.length,done=()=>Object.values(S.rc).filter(v=>v==='ok').length;
+const paint=()=>{const t=done()+' de '+N+' dominadas';cnt.textContent=t;$('#cnt2').textContent=t;$$('details.rc').forEach(d=>{const v=S.rc[d.dataset.k];d.classList.toggle('ok',v==='ok');d.classList.toggle('rep',v==='rep');const a=d.querySelector('.act');if(a){a.children[0].classList.toggle('on',v==='ok');a.children[1].classList.toggle('on',v==='rep');a.children[0].setAttribute('aria-pressed',v==='ok');a.children[1].setAttribute('aria-pressed',v==='rep')}})};
+const deco=d=>{d.addEventListener('toggle',()=>{if(!d.open||d.querySelector('.act'))return;const a=mk('div','act'),y=mk('button','','Lo sé'),r=mk('button','','Repasar');
+ const set=v=>()=>{S.rc[d.dataset.k]=S.rc[d.dataset.k]===v?undefined:v;if(!S.rc[d.dataset.k])delete S.rc[d.dataset.k];paint();save()};y.onclick=set('ok');r.onclick=set('rep');a.append(y,r);d.append(a);paint()})};
+cards.forEach(c=>{c.d.dataset.k=c.k;c.n.dataset.k=c.k;deco(c.d)});
+const ronda=()=>{const rf=$('#rf');rf.textContent='';const v=c=>S.rc[c.k]==='ok';const a=shuf(cards.filter(c=>!v(c))),b=shuf(cards.filter(v));[...a,...b].forEach(c=>{const d=c.n.cloneNode(true);d.removeAttribute('open');d.dataset.k=c.k;deco(d);rf.append(d)});paint()};
+$('#mez').onclick=ronda;
+const dlg=$('#dlg');$('#rst').onclick=()=>{$('#dm').textContent='Se borrarán tus tarjetas marcadas y los ejercicios resueltos. ¿Reiniciar el progreso?';dlg.showModal()};
+$('#dn').onclick=()=>dlg.close();
+$('#dy').onclick=()=>{S={rc:{},ord:{}};dlg.close();save();ronda();$$('ol').length;$$('.ex .fb').forEach(f=>f.textContent='')};
+const load=async()=>{let d=null;try{db=await Promise.race([window.claude?.use?.('db')??null,new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){db=null}
+ if(db){try{const s=await db.doc('progreso/estado').get();d=s&&typeof s.data==='function'?(s.exists===false?null:s.data()):s}catch(e){}}
+ if(!d)d=ls();if(d&&d.rc)S={rc:d.rc||{},ord:d.ord||{},ts:d.ts};
+ ronda()};
+(window.claude?.hot?.ready?window.claude.hot.ready(load):load());
+}
+</script>
+</body>
+</html>
