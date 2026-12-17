@@ -38,6 +38,7 @@ Widgets HTML de estudio, autocontenidos y offline. Los nuevos siguen **v11** (`d
 | Integral 2.ª rotación | `integral_r2/index.html` (artefacto) | **modo libre** | simulador diagnóstico de 50 viñetas (8 casos), historial en db | 0 |
 |  | `integral_r2/repaso/index.html` (artefacto) | **modo libre** | repaso dirigido por fallos: azoados, geriatría y derma, psiquiatría · 42 tarjetas, ordenar, ronda final | 0 |
 |  | `integral_r2/cramming/index.html` (artefacto) | **modo libre** | cramming de los 8 casos del sílabo: un bloque por caso · 63 perlas, 95 tarjetas, 8 ordenar, ronda final | 0 |
+|  | `integral_r2/sim2/index.html` (artefacto) | **modo libre** | simulador 2: 50 viñetas nuevas, variantes de los fallos del intento 1 y subtemas no preguntados | 0 |
 | Ginecología (sin sílabo) | `Ciclo_ovarico_menopausia_TH_widget_v11.html` | **v11** (piloto) | mono: menopausia y terapia hormonal + pestaña «Ciclo ovárico y cuerpo albo»: núcleo por pestaña, perlas por examen, ordenar pasos | 0 |
 
 Estado: **v11** y **definiciones** / **apertura** son kits vivos; «v10 congelado» no se reconstruye. «Marcas» = datos marcados `[VERIFICAR EN FUENTE]`: los 17 v10 congelados y las definiciones de dermatología, consumo de alcohol y ansiedad/pánico, las conservan hasta que se revisen; compruébalos antes de estudiar con ellos. Los widgets v11 y todo lo nuevo o migrado van con cero marcas: lo no confirmado se elimina.
