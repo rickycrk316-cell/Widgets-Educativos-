@@ -52,4 +52,7 @@ Excepción documentada a «sin opción múltiple»: esto NO es un widget v11 del
 7. Siguiente fase: leer intentos → widget dirigido a los subtemas fallados.
 
 ## Estado
-- Artefacto: (pendiente)
+- Pasos 1–6 hechos. Haiku a ciegas: 50/50 coincidencias, 4 dudas revisadas (ajustada C3-04). Prueba Playwright: respuestas perfectas = 50/50, 0 errores.
+- Artefacto: slug `2606eada-c8ff-48b0-8bb9-f864509e88d4` · https://claude.ai/artifact/5hMTy2LQFupgnN7z4Q2tNo · db colección `intentos` (leer con db_list).
+- Subtemas sin pregunta (cubrir en el widget dirigido): C2 demografia, teorias-envejecimiento · C3 desnutricion, iatrogenia · C4 alcohol-intoxicacion, cannabis, neurobiologia · C6 parkinson · C8 semiologia, atopica, seborreica, topicos.
+- Siguiente: paso 7 tras el intento del usuario.
